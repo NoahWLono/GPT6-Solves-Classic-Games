@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,hyperref}
+\title{Toward a Certified Strong Solution of English Draughts}
+\author{GPT6 Solves Classic Games}
+\date{Research note: incomplete}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chinook established a draw from the standard opening under perfect play. We specify a different target: a certified value and optimal action for every state in a fixed English draughts model. A ranked certificate separates search from verification. No full strong solution is claimed.
+\end{abstract}
+\section{Scope and rules}
+Schaeffer et al.~\cite{chinook} combined endgame databases and forward search. Their initial-position result does not classify every legal continuation, including those reached through errors. Our target is all reachable states from the standard start. Arbitrary setups with fresh history are a distinct optional domain. Proving an abstract algorithm correct is not itself a computed classification.
+A state contains side to move, piece colour and rank, and sufficient history. One transition is a complete turn. A capture is compulsory, but a player may choose any complete legal capture, not necessarily the longest. A man jumping to the crown row must stop there. Prove the generator sound and complete against the reference rules~\cite{wcdf}.
+WCDF rule 1.32.1 permits a claim based on an intended move creating a position for a third time. Rule 1.32.2 tests that each player's previous 40 moves contain neither advancement of an uncrowned man nor removal of a piece. Represent eligible claims explicitly rather than assuming that arrival at a repeated board terminates play. Make repetition identity and terminal precedence explicit. Clocks, forfeits and mutual draw offers are excluded.
+Capture reduces material. Between captures, each man's advancement reduces the sum of remaining distances to the crown row, with a crowned man's contribution zero. A repetition cannot span such irreversible turns. Capped counts since the last irreversible turn and capped no-progress counters are candidates for a proved compression of history.
+\section{Ranked certificates}
+In a finite alternating game with infinite play a draw, label every state win ($W$), loss ($L$) or draw ($D$) relative to the side to move. No-move losses and explicit draw terminals get the corresponding labels. Check these conditions on nonterminals:
+\begin{itemize}
+\item A $W$ state has an $L$ successor of strictly lower natural-number rank.
+\item Every successor of an $L$ state is $W$ of strictly lower rank.
+\item A $D$ state has a $D$ successor and no $L$ successor.
+\end{itemize}
+Rank descent forces decisive play to terminate under a winning strategy. From draw states each side can avoid defeat by staying in the draw region on its own turns and switching to a winning strategy should the opponent leave it. Without ranks, a two-node cycle could falsely certify a win and a loss.
+A predecessor queue propagates terminal results and labels the residue at the fixed point. The verifier independently checks coverage and all successors. Certificate soundness, generator completeness, and correspondence with the rules are distinct Lean obligations.
+\section{Scale and validation}
+The original paper estimates roughly $5\times10^{20}$ positions. Two uncompressed bits per entry at that scale alone would take about 125 decimal exabytes. This is an illustration, not a lower bound or a count of augmented states. Symbolic representations or verified quotients may reduce cost. Capture transitions can reuse smaller material tables if history semantics agree.
+Test choices between unequal capture lengths, promotion ending a jump sequence, and identical layouts with different claim rights. Report the domain and verification of each bounded table. A full result must cover the promised domain.
+\section{Bounded baseline}
+The separate C++ baseline enumerates 14,722,180 positions and 49,383,794 distinct successor edges over one- through four-piece board states. For exactly four pieces it reports 6,032,066 wins, 4,717,638 losses and 3,435,844 draws. The reference run took about 31 seconds. For comparison, the one- through three-piece run covered 536,632 states and 1,272,428 edges, with maximum decisive rank 62. It includes both turns and synthetic one-sided terminal boards, excludes uncrowned men on the promotion row, and checks decisive ranks and draw witnesses at every enumerated position. This is a board-only experiment with infinite play valued as a draw. It does not implement WCDF draw claims and is not covered by the Lean certificate proof. Neither its coverage nor its counts establish the full result.
+\begin{thebibliography}{9}
+\bibitem{chinook} J. Schaeffer et al., \emph{Checkers Is Solved}, Science 317 (2007), 1518--1522. \href{https://doi.org/10.1126/science.1144079}{doi:10.1126/science.1144079}.
+\bibitem{wcdf} World Checkers \& Draughts Federation, \emph{WCDF Rules of Draughts}, rules 1.18--1.21 and 1.29--1.32. \href{https://wcdf.net/rules/rules_of_checkers_english.pdf}{Official rules}.
+\end{thebibliography}
+
+\section*{Formalization checkpoint}
+An independently replayed five-piece signature, one red man against one white man and three white kings, has 6,171,200 states (both turns) and 28,109,403 distinct successor edges. Of the boundary edges, 1,292,080 are captures into smaller material, 665,028 are red promotions, and 516,550 are white promotions. The compiled Lean verifier checks completeness from the packed layout grammar and replays each local certificate. This is not kernel reduction of all rows. The same records admit a direct-address cache at one byte per state for this signature, checked by round-tripping every outcome and rank; the cache does not replace the certificate and does not encode histories.
+
+An eight-row decisive policy rooted in a separate five-piece board with an uncrowned man of each colour is checked by kernel computation. The resulting theorem asserts a win from a fresh history in the modeled game, including repetition and the quiet-move draw option. This is distinct from evaluating every legal history on that board. A larger compiled strategy replay checks 82 policy positions and all 91 required actions at a second root.
+
+A history-aware reuse rule accepts a descending policy when the certified quiet budget fits the current clock and no earlier position strictly below its current rank has already occurred twice. This is sound at a losing turn because every available reply descends, including a contemplated move that could support a repetition claim. A kernel-checked trace demonstrates reuse after a real repeat, while a separate test declines reuse when a doubled lower-rank successor can support a draw. The exact query falls back to the original evaluator whenever validation or the guard fails.
+
+A separate result concerns reuse of exact values rather than reuse of a particular ranked policy. Compare states on the same board with the same side to move, writing $a$ for the state with the lower quiet clock. Require the local counts to agree for every key whose count in $a$ is below three. There is no condition on the other keys: a count already at three in $a$ cannot become exactly two before the reset. Ordinary successors preserve the relation, and every claim available in $a$ is available in the higher-clock state unless the board is already terminal. Induction on finite forcing proofs therefore transfers decisive values toward $a$; by the absence of either forcing proof, a draw transfers in the opposite direction. The Lean checker rejects a legal two-king example in which another lap only increases counts yet removes an exact-third claim. The result verifies a cache probe, not a speedup or the optimality of a cached move under the new history.
+
+
+The material checker now takes exact counts of red and white men and kings rather than assuming a single composition. The proof relates the traversed canonical keys to the actual board contents and both turns. For mixed three-man boards, separate indexed inputs record the results after a red or white promotion, while any capture descends to the verified smaller board material. A separate policy witness checks a win after including promotion continuations and both draw mechanisms, which is weaker than classifying all histories of that material.
+
+The complete two-sided five-piece board-only inventory contains 44 material signatures and 278,901,616 board-and-turn pairs. It partitions into 142,669,544 wins, 113,986,288 losses, and 22,245,784 draws for the side to move. This aggregate excludes the one-sided synthetic terminals used in dependencies and all shorter-material records in the kings-only file. These are board-only classifications, not a count over draw-claim histories.
+
+The first six-piece experiment covers one king against five kings, independently enumerated for both colours. Compiled Lean replay accepted 21,748,608 board-and-turn states and 131,146,400 directed transitions. Its capture dependencies are the smaller king tables; it makes no claim for six-piece boards containing uncrowned men. A different twelve-row policy is checked directly by the kernel and proves a win from a six-piece fresh history.
+
+The Lean development now connects the board move generator to a declarative turn relation and proves that whole capture sequences do not hit the generator's fuel limit. A material-and-progress potential supports a well-founded evaluator for the history model. Separate theorems preserve draw claims under log compression and preserve the forced outcomes under an optional-draw pruning step. The resulting evaluator supplies an optimal value and next action relative to the formal model. It is not a practical strong solution for all positions: no comprehensive evaluated table or similarly usable complete strategy representation has been produced. The 992-board one-king-per-side check is a deliberately small certified case; the generalized proof must not be confused with a completed computation across the full ruleset and position space.
+
+\end{document}

@@ -1,0 +1,7 @@
+pieces,win,loss,draw
+1,120,120,0
+2,4916,4288,4740
+3,265692,239802,16954
+4,6032066,4717638,3435844
+states=14722180 edges=49383794 all local certificates checked
+max_decisive_rank=109
