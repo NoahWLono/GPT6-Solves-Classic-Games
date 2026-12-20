@@ -1,0 +1,33 @@
+python3 src/lone_heat.py build/heat
+original 1 sigma 2.1234918035516324 E 2.085862299091731 E2 4.429311495458655 bits 455 steps 2 bytes 6248 elapsed 1.45
+original 2 sigma 3.791708552217571 E 3.09205438974268 E2 11.724169073509204 bits 648 steps 2 bytes 19480 elapsed 4.59
+original 4 sigma 4.193104050911058 E 2.603897585660179 E2 10.918413514589222 bits 1437 steps 2 bytes 79672 elapsed 9.89
+original 8 sigma 4.8866744432826055 E 2.7288144268676984 E2 13.33482772023525 bits 2163 steps 2 bytes 161648 elapsed 18.31
+original 16 sigma 4.895173416627682 E 2.6788772157911773 E2 13.113568533150552 bits 2876 steps 2 bytes 269248 elapsed 29.91
+original 32 sigma 5.055730913639927 E 2.6930671595441518 E2 13.615422891015836 bits 3585 steps 2 bytes 401920 elapsed 45.08
+original 64 sigma 5.074912143222997 E 2.693752750562525 E2 13.67055854467011 bits 4302 steps 2 bytes 558712 elapsed 64.25
+last 1 sigma 1.0 E 1.0 E2 1.0 bits 1 steps 2 bytes 2168 elapsed 65.35
+last 2 sigma 1.9388534107383693 E 1.8847537373621908 E2 3.6542612120865723 bits 25 steps 2 bytes 4400 elapsed 67.46
+last 4 sigma 2.160773200025443 E 1.70706272061787 E2 3.6885753774736134 bits 763 steps 2 bytes 46016 elapsed 70.55
+last 8 sigma 2.188509240304536 E 1.6699593327156563 E2 3.6547214305810116 bits 1353 steps 2 bytes 103472 elapsed 75.49
+last 16 sigma 2.2075790417865777 E 1.6563021851212296 E2 3.6564179907389387 bits 1944 steps 2 bytes 182352 elapsed 82.77
+last 32 sigma 2.1798804199776116 E 1.6488394474569503 E2 3.5942728271981097 bits 2529 steps 2 bytes 281776 elapsed 90.81
+last 64 sigma 2.2131061750129923 E 1.6570686801502132 E2 3.6672689284610667 bits 3121 steps 2 bytes 402144 elapsed 101.96
+python3 src/check_lone_heat.py build/heat --summary build/heat-rebuilt.json
+original 1 sigma 2.1234918035516324 radius 2^- 4 cut rows 50 tilt splits {} elapsed 0.09
+original 2 sigma 3.791708552217571 radius 2^- 11 cut rows 150 tilt splits {'offer': 6} elapsed 0.29
+original 4 sigma 4.193104050911058 radius 2^- 17 cut rows 250 tilt splits {'offer': 14} elapsed 0.84
+original 8 sigma 4.8866744432826055 radius 2^- 19 cut rows 350 tilt splits {'offer': 20} elapsed 1.81
+original 16 sigma 4.895173416627682 radius 2^- 20 cut rows 450 tilt splits {'offer': 26} elapsed 3.36
+original 32 sigma 5.055730913639927 radius 2^- 21 cut rows 550 tilt splits {'offer': 32} elapsed 5.72
+original 64 sigma 5.074912143222997 radius 2^- 22 cut rows 650 tilt splits {'offer': 38} elapsed 9.23
+last 1 sigma 1.0 radius 2^- 0 cut rows 50 tilt splits {} elapsed 9.3
+last 2 sigma 1.9388534107383693 radius 2^- 9 cut rows 150 tilt splits {'response': 6} elapsed 9.44
+last 4 sigma 2.160773200025443 radius 2^- 15 cut rows 250 tilt splits {'response': 18} elapsed 9.8
+last 8 sigma 2.188509240304536 radius 2^- 16 cut rows 350 tilt splits {'response': 30} elapsed 10.51
+last 16 sigma 2.2075790417865777 radius 2^- 17 cut rows 450 tilt splits {'response': 42} elapsed 11.65
+last 32 sigma 2.1798804199776116 radius 2^- 18 cut rows 550 tilt splits {'response': 54} elapsed 13.25
+last 64 sigma 2.2131061750129923 radius 2^- 19 cut rows 650 tilt splits {'response': 66} elapsed 15.6
+pre-roll rows 117796 all ordered rolls incl opening 4241076 bar returns 4900
+cmp build/heat-rebuilt.json certs/heat/summary.json
+['make', 'reproduce-heat'] status=0 wall=117.869s cpu=94.364s rss=104148KiB

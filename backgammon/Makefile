@@ -607,3 +607,15 @@ test-toy: | build
 	xz -dc certs/toy12.xz | cmp build/toy12.txt -
 	python3 src/check_toy.py certs/toy12.xz --state 3 2 0 1 0 2 0
 	python3 -m unittest discover -s tests -p test_toy.py
+
+.PHONY: verify-heat reproduce-heat
+verify-heat: | build
+	python3 src/check_lone_heat.py certs/heat --summary build/heat-verified.json
+	cmp build/heat-verified.json certs/heat/summary.json
+	python3 -m unittest discover -s tests -p 'test_lone_heat.py'
+
+reproduce-heat: | build
+	python3 src/lone_heat.py build/heat
+	python3 src/check_lone_heat.py build/heat --summary build/heat-rebuilt.json
+	cmp build/heat-rebuilt.json certs/heat/summary.json
+	@for f in certs/heat/*.xz; do cmp "$$f" "build/heat/$$(basename "$$f")" || exit 1; done

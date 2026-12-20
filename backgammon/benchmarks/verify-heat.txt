@@ -1,0 +1,24 @@
+python3 src/check_lone_heat.py certs/heat --summary build/heat-verified.json
+original 1 sigma 2.1234918035516324 radius 2^- 4 cut rows 50 tilt splits {} elapsed 0.1
+original 2 sigma 3.791708552217571 radius 2^- 11 cut rows 150 tilt splits {'offer': 6} elapsed 0.29
+original 4 sigma 4.193104050911058 radius 2^- 17 cut rows 250 tilt splits {'offer': 14} elapsed 0.78
+original 8 sigma 4.8866744432826055 radius 2^- 19 cut rows 350 tilt splits {'offer': 20} elapsed 1.66
+original 16 sigma 4.895173416627682 radius 2^- 20 cut rows 450 tilt splits {'offer': 26} elapsed 2.91
+original 32 sigma 5.055730913639927 radius 2^- 21 cut rows 550 tilt splits {'offer': 32} elapsed 5.3
+original 64 sigma 5.074912143222997 radius 2^- 22 cut rows 650 tilt splits {'offer': 38} elapsed 8.79
+last 1 sigma 1.0 radius 2^- 0 cut rows 50 tilt splits {} elapsed 8.86
+last 2 sigma 1.9388534107383693 radius 2^- 9 cut rows 150 tilt splits {'response': 6} elapsed 9.0
+last 4 sigma 2.160773200025443 radius 2^- 15 cut rows 250 tilt splits {'response': 18} elapsed 9.33
+last 8 sigma 2.188509240304536 radius 2^- 16 cut rows 350 tilt splits {'response': 30} elapsed 9.97
+last 16 sigma 2.2075790417865777 radius 2^- 17 cut rows 450 tilt splits {'response': 42} elapsed 11.07
+last 32 sigma 2.1798804199776116 radius 2^- 18 cut rows 550 tilt splits {'response': 54} elapsed 12.66
+last 64 sigma 2.2131061750129923 radius 2^- 19 cut rows 650 tilt splits {'response': 66} elapsed 14.98
+pre-roll rows 117796 all ordered rolls incl opening 4241076 bar returns 4900
+cmp build/heat-verified.json certs/heat/summary.json
+python3 -m unittest discover -s tests -p 'test_lone_heat.py'
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.528s
+
+OK
+['make', 'verify-heat'] status=0 wall=15.710s cpu=13.198s rss=78852KiB

@@ -700,3 +700,7 @@ The last-four 56-bit run resumed from the audited coarse result. After checking 
 ## 14:04 · Uniform score comparison and a cap-independent proof method for the edges
 
 [Gaussian comparison](heat.md#from-a-local-inequality-to-a-uniform-normal-approximation). Checked the half-integral and normalization, all-score geometric edge bound including k=0 and Crawford, and a local-to-uniform theorem for the full game. A single one-sided local error of order \(t^{-3/2}\) implies a normal approximation with absolute error tending to zero uniformly in positive scores. Proved this implication by induction with an explicit decreasing reserve. The local error estimate itself is still needed. The 2,083-task integrated build passed.
+
+## 14:13 · Tied cube decisions and exact neutral payments
+
+[One checker per side](lone-heat.md), original and last scoring, cube limits 1 through 64. Generated and independently replayed 14 exact rational coefficients and full policy segments. Reconstructed all 117,796 pre-roll values from 4,900 bar rows and checked 4,241,076 ordered-roll decisions including openings. The last-checker coefficient drops from cap 16 to 32, then rises at 64. A money tie at 6 versus 1 splits in opposite directions on a positive or negative perturbation. The second generation was byte-identical. Native certificate replay and five unit tests passed, including damaged cut data and a comparison with the cubeless high-award chart. No claim of a Lean replay for these files. The standard fifteen-checker coefficient is still not evaluated.

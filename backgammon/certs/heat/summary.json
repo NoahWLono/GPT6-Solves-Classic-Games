@@ -1,0 +1,282 @@
+[
+  {
+    "bar": 50,
+    "boards": 1202,
+    "cap": 1,
+    "denominator_bits": 455,
+    "first": 2.085862299091731,
+    "last": false,
+    "ordered": 43302,
+    "primary_ties": {
+      "move": 280
+    },
+    "radius_bits": 4,
+    "scale_bits": 1160,
+    "second": 4.429311495458655,
+    "sigma": 2.1234918035516324,
+    "tilt_splits": {}
+  },
+  {
+    "bar": 150,
+    "boards": 3606,
+    "cap": 2,
+    "denominator_bits": 648,
+    "first": 3.09205438974268,
+    "last": false,
+    "ordered": 129846,
+    "primary_ties": {
+      "move": 840,
+      "offer": 6
+    },
+    "radius_bits": 11,
+    "scale_bits": 1512,
+    "second": 11.724169073509204,
+    "sigma": 3.791708552217571,
+    "tilt_splits": {
+      "offer": 6
+    }
+  },
+  {
+    "bar": 250,
+    "boards": 6010,
+    "cap": 4,
+    "denominator_bits": 1437,
+    "first": 2.603897585660179,
+    "last": false,
+    "ordered": 216390,
+    "primary_ties": {
+      "move": 1400,
+      "offer": 14
+    },
+    "radius_bits": 17,
+    "scale_bits": 2407,
+    "second": 10.918413514589222,
+    "sigma": 4.193104050911058,
+    "tilt_splits": {
+      "offer": 14
+    }
+  },
+  {
+    "bar": 350,
+    "boards": 8414,
+    "cap": 8,
+    "denominator_bits": 2163,
+    "first": 2.7288144268676984,
+    "last": false,
+    "ordered": 302934,
+    "primary_ties": {
+      "move": 1960,
+      "offer": 20
+    },
+    "radius_bits": 19,
+    "scale_bits": 3135,
+    "second": 13.33482772023525,
+    "sigma": 4.8866744432826055,
+    "tilt_splits": {
+      "offer": 20
+    }
+  },
+  {
+    "bar": 450,
+    "boards": 10818,
+    "cap": 16,
+    "denominator_bits": 2876,
+    "first": 2.6788772157911773,
+    "last": false,
+    "ordered": 389478,
+    "primary_ties": {
+      "move": 2520,
+      "offer": 26
+    },
+    "radius_bits": 20,
+    "scale_bits": 3850,
+    "second": 13.113568533150552,
+    "sigma": 4.895173416627682,
+    "tilt_splits": {
+      "offer": 26
+    }
+  },
+  {
+    "bar": 550,
+    "boards": 13222,
+    "cap": 32,
+    "denominator_bits": 3585,
+    "first": 2.6930671595441518,
+    "last": false,
+    "ordered": 476022,
+    "primary_ties": {
+      "move": 3080,
+      "offer": 32
+    },
+    "radius_bits": 21,
+    "scale_bits": 4560,
+    "second": 13.615422891015836,
+    "sigma": 5.055730913639927,
+    "tilt_splits": {
+      "offer": 32
+    }
+  },
+  {
+    "bar": 650,
+    "boards": 15626,
+    "cap": 64,
+    "denominator_bits": 4302,
+    "first": 2.693752750562525,
+    "last": false,
+    "ordered": 562566,
+    "primary_ties": {
+      "move": 3640,
+      "offer": 38
+    },
+    "radius_bits": 22,
+    "scale_bits": 5275,
+    "second": 13.67055854467011,
+    "sigma": 5.074912143222997,
+    "tilt_splits": {
+      "offer": 38
+    }
+  },
+  {
+    "bar": 50,
+    "boards": 1202,
+    "cap": 1,
+    "denominator_bits": 1,
+    "first": 1.0,
+    "last": true,
+    "ordered": 43302,
+    "primary_ties": {
+      "move": 280
+    },
+    "radius_bits": 0,
+    "scale_bits": 747,
+    "second": 1.0,
+    "sigma": 1.0,
+    "tilt_splits": {}
+  },
+  {
+    "bar": 150,
+    "boards": 3606,
+    "cap": 2,
+    "denominator_bits": 25,
+    "first": 1.8847537373621908,
+    "last": true,
+    "ordered": 129846,
+    "primary_ties": {
+      "move": 840,
+      "offer": 144,
+      "response": 6
+    },
+    "radius_bits": 9,
+    "scale_bits": 755,
+    "second": 3.6542612120865723,
+    "sigma": 1.9388534107383693,
+    "tilt_splits": {
+      "response": 6
+    }
+  },
+  {
+    "bar": 250,
+    "boards": 6010,
+    "cap": 4,
+    "denominator_bits": 763,
+    "first": 1.70706272061787,
+    "last": true,
+    "ordered": 216390,
+    "primary_ties": {
+      "move": 1400,
+      "offer": 288,
+      "response": 18
+    },
+    "radius_bits": 15,
+    "scale_bits": 1612,
+    "second": 3.6885753774736134,
+    "sigma": 2.160773200025443,
+    "tilt_splits": {
+      "response": 18
+    }
+  },
+  {
+    "bar": 350,
+    "boards": 8414,
+    "cap": 8,
+    "denominator_bits": 1353,
+    "first": 1.6699593327156563,
+    "last": true,
+    "ordered": 302934,
+    "primary_ties": {
+      "move": 1960,
+      "offer": 432,
+      "response": 30
+    },
+    "radius_bits": 16,
+    "scale_bits": 2197,
+    "second": 3.6547214305810116,
+    "sigma": 2.188509240304536,
+    "tilt_splits": {
+      "response": 30
+    }
+  },
+  {
+    "bar": 450,
+    "boards": 10818,
+    "cap": 16,
+    "denominator_bits": 1944,
+    "first": 1.6563021851212296,
+    "last": true,
+    "ordered": 389478,
+    "primary_ties": {
+      "move": 2520,
+      "offer": 576,
+      "response": 42
+    },
+    "radius_bits": 17,
+    "scale_bits": 2788,
+    "second": 3.6564179907389387,
+    "sigma": 2.2075790417865777,
+    "tilt_splits": {
+      "response": 42
+    }
+  },
+  {
+    "bar": 550,
+    "boards": 13222,
+    "cap": 32,
+    "denominator_bits": 2529,
+    "first": 1.6488394474569503,
+    "last": true,
+    "ordered": 476022,
+    "primary_ties": {
+      "move": 3080,
+      "offer": 720,
+      "response": 54
+    },
+    "radius_bits": 18,
+    "scale_bits": 3377,
+    "second": 3.5942728271981097,
+    "sigma": 2.1798804199776116,
+    "tilt_splits": {
+      "response": 54
+    }
+  },
+  {
+    "bar": 650,
+    "boards": 15626,
+    "cap": 64,
+    "denominator_bits": 3121,
+    "first": 1.6570686801502132,
+    "last": true,
+    "ordered": 562566,
+    "primary_ties": {
+      "move": 3640,
+      "offer": 864,
+      "response": 66
+    },
+    "radius_bits": 19,
+    "scale_bits": 3963,
+    "second": 3.6672689284610667,
+    "sigma": 2.2131061750129923,
+    "tilt_splits": {
+      "response": 66
+    }
+  }
+]
