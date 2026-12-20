@@ -60,3 +60,19 @@ For n≤3 men left per side out of fifteen, a conditioned non-contact slice has 
 
 * Three-left non-contact standard races, 587,926 pairs, 2,351,704 exact values (off, opponent, centered, owned). Independent C++ verifier passed, 4.954 s wall, peak 81,876 KiB. Python 22.187 s, 182,912 KiB generation.
 * One-checker contact capped money through 64 with and without Jacoby, each 13 contexts times 601 positions. One-checker match to five, 104 contexts times 601. All passed separate exact rational replay, with opening and score resets. Pilot cap four and length three also passed. The first replay attempt on the larger match raced an unfinished XZ stream and failed with EOF. After completion replay passed, and the generator now writes a temporary file and publishes it by rename.
+
+## 03:05 · Formal security and new experiment
+
+Lean/Mathlib derived attainability and unilateral security for the finite two-checker tree, including mixtures. Generic block-contraction, convergence, residual, depth-error and geometric survival lemmas also passed direct elaboration. Integrated rebuild in progress.
+
+Proposed normalized cube experiment on the same contact graph. Four relative rights including Jacoby center. Use 32-bit grid endpoints with signed 64-bit accumulation and test n=1,2 before full n=3. A Bellman bracket for stake-normalized equations alone does not validate the infinite-stake game. Need an integrability or strategy restriction argument for any inference.
+
+## 03:05:40 · Hypergammon compute
+
+Cubeless raw table reached 116 grid units maximum width in 315 sweeps over 889,942,653 edges. Independent verifier running. Normalized cube pilots n=1 and 2 reached 124 and 122 units (scale 2^28) in 33 and 119 sweeps. Launch n=3 at ≤450 sweeps. Estimate <6 GiB, 344 MB raw, 10–40 min CPU-limited. Do not infer money payoff from the Bellman experiment alone.
+
+## 03:07 · Cubeless Hypergammon independently verified
+
+7,953,353 live states passed direct replay, maximum width 116/2^56 points. Generator 804.456 s wall, 1572.349 CPU s, 3,945,264 KiB peak. Independent verifier 48.293 s wall, 100.578 CPU s, peak 169,648 KiB. Chunk round trip compared to the raw data. GNU manual example ADAAAQAkIAAAAA (roller 15,17,24 versus 13,13,23) rounds to −0.168 as reported. Winning the opening die comparison is worth about +0.08367954447 points conditional on winning that comparison, before learning the particular non-double. Pre-toss equity is zero.
+
+The stronger one-sided expected stake barrier attempt for the normalized cube passed at n=1 but exceeded the numerical budget at n=2. That failure proves neither divergence nor nonexistence. The n=2 policy **pair** barrier converged. Independent replay of cube equations and moment witnesses is pending. Mathlib source build and integrated lake build both succeeded.

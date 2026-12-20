@@ -35,7 +35,7 @@ verify-matrix: build/check_bounds
 	python3 scripts/measure.py build/check_bounds build/g15 build/b15.bin
 
 .PHONY: contact verify-contact renew
-build/contact: src/contact.cpp | build
+build/contact: src/contact.cpp src/contact_graph.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 build/check_contact: src/check_contact.cpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
@@ -71,3 +71,9 @@ races: build/check_races
 verify-races: build/check_races
 	xz -dc certs/races.xz >build/races.audit
 	build/check_races build/races.audit
+
+build/livecube: src/livecube.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+build/stake: src/stake.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
