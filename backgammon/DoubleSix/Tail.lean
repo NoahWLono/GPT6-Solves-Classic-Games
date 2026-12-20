@@ -1,4 +1,4 @@
-import DoubleSix.Rapid
+import DoubleSix.Faster
 import DoubleSix.Stochastic
 import DoubleSix.Security
 
@@ -119,26 +119,26 @@ theorem forced_bound {n : Nat} {m : ℝ} (hm : 0 ≤ m) (h : UB n m)
   | mix _ ht hu _ _ ih jh =>
     exact mix_le ht hu (ih v u j time force) (jh v u j time force)
 
-noncomputable def rho : ℝ := 1-((1:ℝ)/36)^1380
+noncomputable def rho : ℝ := 1-((1:ℝ)/36)^1260
 
 theorem rho_range : 0 ≤ rho ∧ rho < 1 := by
   unfold rho
   exact ⟨sub_nonneg.mpr (pow_le_one₀ (by norm_num) (by norm_num)),
     sub_lt_self _ (pow_pos (by norm_num) _)⟩
 
-theorem uniform_tail (k : Nat) : UB (1380*k) (rho^k) := by
+theorem uniform_tail (k : Nat) : UB (1260*k) (rho^k) := by
   induction k with
   | zero => intro b x v u h; rw [pow_zero]; exact (survival_unit h).2
   | succ k ih =>
     intro b x v u s
     rw [pow_succ']
-    exact forced_bound (pow_nonneg rho_range.1 _) ih s v u 1380
-      (Nat.mul_succ 1380 k) (Stride.rapid v (by decide) u)
+    exact forced_bound (pow_nonneg rho_range.1 _) ih s v u 1260
+      (Nat.mul_succ 1260 k) (Burden.rapid v (by decide) u)
 
 /-- Survival along the block horizons tends to zero, uniformly even if the
 choice of strategy tree varies with k. -/
 theorem almost_sure {b : Board} (v : Valid 15 b) (u : unlocked b) (p : ℕ → ℝ)
-    (h : ∀ k, Survival (1380*k) b (p k)) : Tendsto p atTop (𝓝 0) :=
+    (h : ∀ k, Survival (1260*k) b (p k)) : Tendsto p atTop (𝓝 0) :=
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
     (tendsto_pow_atTop_nhds_zero_of_lt_one rho_range.1 rho_range.2)
     (fun k => (survival_unit (h k)).1) (fun k => uniform_tail k _ _ v u (h k))

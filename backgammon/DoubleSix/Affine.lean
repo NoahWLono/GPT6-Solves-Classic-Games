@@ -74,7 +74,7 @@ theorem no_cube [Fintype C] [Fintype D] {a b : ℝ} (pos : 0 ≤ a) (c : C) (d :
   apply tendsto_nhds_unique x
   apply Tendsto.congr _ ((y.const_mul a).add_const b)
   intro n
-  simpa only [f,g,iterate_mul] using (steps (1380*n) v h p).symm
+  simpa only [f,g,iterate_mul] using (steps (1260*n) v h p).symm
 
 #print axioms no_cube
 end DoubleSix.Late

@@ -1,0 +1,53 @@
+ℹ [1/15] Replayed DoubleSix.Rules
+info: ././././DoubleSix/Rules.lean:189:0: 'DoubleSix.Rules.moves_iff' depends on axioms: [propext, Quot.sound]
+info: ././././DoubleSix/Rules.lean:190:0: 'DoubleSix.Rules.turn_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2/15] Replayed DoubleSix.Potential
+info: ././././DoubleSix/Potential.lean:97:0: 'DoubleSix.Rules.progress_turn' depends on axioms: [propext, Quot.sound]
+ℹ [3/15] Replayed DoubleSix.Progress
+info: ././././DoubleSix/Progress.lean:111:0: 'DoubleSix.Rules.can_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Progress.lean:112:0: 'DoubleSix.Rules.good_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Progress.lean:113:0: 'DoubleSix.Rules.forced_drop' depends on axioms: [propext, Quot.sound]
+ℹ [5/15] Replayed DoubleSix.Escape
+info: ././././DoubleSix/Escape.lean:126:0: 'DoubleSix.Rules.force_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/15] Replayed DoubleSix.Stride
+info: ././././DoubleSix/Stride.lean:138:0: 'DoubleSix.Rules.Stride.full' depends on axioms: [propext, Quot.sound]
+ℹ [7/15] Replayed DoubleSix.Tempo
+info: ././././DoubleSix/Tempo.lean:151:0: 'DoubleSix.Rules.Stride.neither' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/15] Replayed DoubleSix.Rapid
+info: ././././DoubleSix/Rapid.lean:142:0: 'DoubleSix.Rules.Stride.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/15] Built DoubleSix.Burden
+info: ././././DoubleSix/Burden.lean:149:0: 'DoubleSix.Rules.Burden.three' depends on axioms: [propext, Quot.sound]
+ℹ [11/15] Built DoubleSix.Reserve
+info: ././././DoubleSix/Reserve.lean:150:0: 'DoubleSix.Rules.Burden.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/19] Built DoubleSix.Mandatory
+info: ././././DoubleSix/Mandatory.lean:123:0: 'DoubleSix.Rules.Burden.after_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/21] Built DoubleSix.Exhaust
+info: ././././DoubleSix/Exhaust.lean:154:0: 'DoubleSix.Rules.Burden.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Exhaust.lean:155:0: 'DoubleSix.Rules.Burden.before_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Exhaust.lean:156:0: 'DoubleSix.Rules.Burden.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [15/146] Built DoubleSix.Faster
+info: ././././DoubleSix/Faster.lean:159:0: 'DoubleSix.Rules.Burden.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [699/708] Built DoubleSix.Series
+info: ././././DoubleSix/Series.lean:128:0: 'DoubleSix.Series.Sequence.product_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Series.lean:129:0: 'DoubleSix.Series.Sequence.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [703/735] Built DoubleSix.Decay
+info: ././././DoubleSix/Decay.lean:94:0: 'DoubleSix.Series.Law.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Decay.lean:95:0: 'DoubleSix.Series.Sequence.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [789/795] Built DoubleSix.Stationary
+info: ././././DoubleSix/Stationary.lean:77:0: 'DoubleSix.Series.Sequence.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [790/795] Built DoubleSix.Span
+info: ././././DoubleSix/Span.lean:81:0: 'DoubleSix.Series.Bias.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [791/795] Built DoubleSix.Root
+info: ././././DoubleSix/Root.lean:83:0: 'DoubleSix.Series.Law.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Root.lean:84:0: 'DoubleSix.Series.Sequence.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [792/795] Built DoubleSix.Mass
+info: ././././DoubleSix/Mass.lean:130:0: 'DoubleSix.Series.Atom.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Mass.lean:131:0: 'DoubleSix.Series.Sequence.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [793/795] Built DoubleSix.Exposure
+info: ././././DoubleSix/Exposure.lean:57:0: 'DoubleSix.Series.Exposure.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [794/795] Built DoubleSix.Flat
+info: ././././DoubleSix/Flat.lean:44:0: 'DoubleSix.Series.Exposure.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [795/795] Built DoubleSix.Stabilize
+info: ././././DoubleSix/Stabilize.lean:70:0: 'DoubleSix.Series.Exposure.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.Faster', 'DoubleSix.Stabilize'] status=0 wall=22.124s cpu=24.197s rss=1366316KiB

@@ -138,3 +138,17 @@ python3 src/second_query.py 1000000 --leader-rolls --board 9 10 --dice 3 1
 ```
 
 The two queries together cover every score with a player **one or two away**. Exchange named players as needed. At tied two-away use either player as the trailer and consistently relabel the roll, ownership and output. The output always favors the side with the stated first score. With both players at least three away, a gammon can fail to settle the match for either side, so these recurrences alone no longer suffice.
+
+## Standard fifteen-checker theorems
+
+The [six-award recursion](../DoubleSix/PostScores.lean) is proved in Lean for the actual standard initial position, opening dice, all legal turns and all subsequent contact. The proof compares the full match game in signed utility with a single-layer model in trailer probability. It matches the center and the leader-owned two cube, the only two reachable cube rights. [The comparison theorem](../DoubleSix/Coordinate.lean) only requires related contexts to match. Their carrier types and the utilities assigned to unreachable states can differ. The law holds for every cap \(2^k\) with \(k>0\). At one-away all it uses the fair opening. The analogous [checker-position comparison](../DoubleSix/PostScores.lean) is for \(n\ge2\).
+
+In particular there is a unique price parameter \(t\in[2^{1/6},2]\) with \(H((t^j)_j)=1\). The geometric bounds earlier on this page hold for all positive exponent caps with this same parameter. [The polynomial theorem](../DoubleSix/Sextic.lean) proves there exist nonnegative rational coefficients summing to at most one with
+\[
+ q_1t+q_2t^2+q_3t^3+q_4t^4+q_6t^6=1.
+\]
+It does not assert a degree-six minimal polynomial for the standard opening.
+
+[Freeze](../DoubleSix/Reprice.lean) chooses a single optimal pair and one optimal initial action for every opening roll. [Repricing](../DoubleSix/Frozen.lean) records the terminal label separately from the checker transitions of that pair. By uniqueness the resulting readout is linear in the replacement awards. Unit indicators give rational probabilities because the frozen transition probabilities are rational. The indicators are disjoint since \(t>1\). Their sum is at most one at every leaf, hence also at the opening. Weighting each by its original power of \(t\) restores every terminal and pass value, giving the displayed identity. The proof never moves a linear projection through a strategic maximum or minimum.
+
+For a direct consequence at individual live boards see [the leader-off formulas](late-match.md#any-trailer-score). No numerical solution of the full standard opening is required for these identities. The finite one-checker coefficients, score 33 threshold and two-away equality above apply only to that smaller game.

@@ -4,9 +4,9 @@ namespace DoubleSix.Executable
 open DoubleSix.Arena DoubleSix.Rules DoubleSix.Full
 
 /-- A closed-form sufficient depth. This is an existence and computability
-bound. No full 1380-turn tree is expanded by the verification tests. -/
-def blocks (span : ℕ) (bits : ℕ) := span * 2^bits * 36^1380
-def depth (span bits : ℕ) := 1380 * blocks span bits
+bound. No full 1260-turn tree is expanded by the verification tests. -/
+def blocks (span : ℕ) (bits : ℕ) := span * 2^bits * 36^1260
+def depth (span bits : ℕ) := 1260 * blocks span bits
 
 theorem geometric_linear (r : ℝ) (lo : 0 ≤ r) (n : ℕ) :
     r^n * (1 + n * (1-r)) ≤ 1 := by

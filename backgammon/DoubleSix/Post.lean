@@ -102,7 +102,7 @@ theorem upper : Upper pos (matchValue k score) := by
     | succ n ih => rw [iterate_succ_apply']; exact preserve pos ih
   have conv := Stochastic.block_converges (contraction _ (game (gameTerms k))) 0
   intro b live p
-  have h (n : ℕ) : Upper pos (((op k)^[1380])^[n] 0) := by
+  have h (n : ℕ) : Upper pos (((op k)^[1260])^[n] 0) := by
     rw [← iterate_mul]; exact inv _
   have centeredLimit := tendsto_pi_nhds.mp conv (b,p,none)
   have paidLimit := tendsto_pi_nhds.mp conv (b,p,paid pos)

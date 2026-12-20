@@ -44,7 +44,7 @@ For each pair of consecutive turns require both rolls to be drawn from {3,6}², 
  δ=36^{-9}108^{-1320}.
 \]
 
-An adaptive prescription that exits early uses fewer factors ≤1. All strategies, even cooperating to delay, have tail at kB bounded by (1−δ)^k by conditional induction. The mean number of ordinary turns is at most B/δ. A pending fixed Move may first require one extra turn. Opening ties have geometric tail (1/6)^n and are eliminated in the equations. The earlier formal proof obtained B=2,651 with only doubles. The stronger kernel-checked result below supersedes both bounds. These bounds are deliberately conservative. They use the mutual-lock exclusion and require no test of opening reachability.
+An adaptive prescription that exits early uses fewer factors ≤1. All strategies, even cooperating to delay, have tail at kB bounded by (1−δ)^k by conditional induction. The mean number of ordinary turns is at most B/δ. A pending fixed Move may first require one extra turn. Opening ties have geometric tail (1/6)^n and are eliminated in the equations. The earlier formal proof obtained B=2,651 with only doubles. The two stronger kernel-checked results below supersede both bounds. These bounds are deliberately conservative. They use the mutual-lock exclusion and require no test of opening reachability.
 
 ## Faster forced completion
 
@@ -62,7 +62,28 @@ From a good board, play a six doublet if either player can. When this requires w
 2. If only A is barred, B has a made point on 6. If B has a checker on 3, the two checkers on 6 can both advance there on threes. Otherwise A can enter without hitting.
 3. When neither player is barred, each checker at p > 6 faces a made point on 31−p in the other frame, since six is blocked. The same argument in reverse shows p is made. Each side has at least one such point or could play six. For a pair of opposing made points p and 31−p, the three targets coincide in absolute coordinates. If one side is blocked the other can move both checkers onto its own point. Regardless of the maximizing dice order, a legal double three therefore uses at least two steps. The no-blot condition applies.
 
-Thus within at most two turns a doublet can be prescribed giving two units of progress. [Tempo](../DoubleSix/Tempo.lean) and [Rapid](../DoubleSix/Rapid.lean) formalize the cases and induction. Even a bad board fits this bound. On becoming good in the escape procedure the waiting side still has a barred checker. This reduces the maximum height by 35, paying for the at most nine escape turns and any rounding. [Tail](../DoubleSix/Tail.lean) applies conditional induction and [Depth](../DoubleSix/Depth.lean) propagates the bound to the precision budget. The new exponent remains much too large for general numerical approximation by this bound alone.
+Thus within at most two turns a doublet can be prescribed giving two units of progress. [Tempo](../DoubleSix/Tempo.lean) and [Rapid](../DoubleSix/Rapid.lean) formalize the cases and induction. Even a bad board fits this bound. On becoming good in the escape procedure the waiting side still has a barred checker. This reduces the maximum height by 35, paying for the at most nine escape turns and any rounding. A further refinement follows.
+
+## Grouping hits within a turn
+
+**Improved theorem.** With n ≤ 15 checkers per player the forcing horizon is at most **84n turns**, or **1,260** at full size. Use the same choice of doublet as above, with a new height. Keep both bar indicators. From the preceding per-checker prices subtract zero through distance 8, one on 9, two on 12, three on 15 and four on 18, 21 and 24. Leave all other prices unchanged. Thus distances 0 through 25 have prices
+
+    0 2 10 10 3 11 12 4 12 14 5 13 17 6 14 21 7 15 26 8 16 33 9 17 42 10.
+
+A six still decreases the height by at least two. A three weakly decreases the base (without the bar indicators) and loses at least one unless hitting a blot at opponent distance 10, 13, 16 or 19. Call these four hits exceptional. A three from 6 onto an empty opponent point pays two. A three hitting on opponent distances 1 through 6 from any source except the bar pays at least two. [Lean checks the table](../DoubleSix/Burden.lean).
+
+If neither side is mobile on a six and neither is barred, all opposing men outside the home board are stacked. Hence no exceptional hit can occur. The earlier double-three proof works, including the cost of creating a bar. For the cases with bars, the following two counts are decisive.
+
+* **Mover unbarred.** Count an exceptional target q only if it is a blot and the opponent also has made q+3. At most one target in each pair (10,13) and (16,19) can be counted. Initially every source p outside home faces a made point on 31−p. Through a sequence of threes, every such source faces a made point on 31−p or 28−p. In fact, made opposing points persist. A new source at p came from p+3, where a made point on 28−(p+3) would have barred the move. So the other made point at 31−(p+3) must exist. At a hit q = 28−p is a blot and the first obstruction is required. The hit consumes its count and no new count can arise.
+* **Opponent unbarred.** Count all four exceptional blots. At most one of each pair (10,16) and (13,19) can occur, since the larger distance would otherwise have a legal six onto its own point. The count cannot increase during the turn.
+
+Thus in either case four threes pay at least two units of base. [Formal counting argument](../DoubleSix/Reserve.lean). Shorter turns require mandatory-use reasoning.
+
+* If just the opponent is barred and the mover has made 6 and occupied 3, an available 6-to-3 step persists until played. A short turn must use it and earn two units.
+* If the mover enters and stays barred, four entries are required. If the bar clears while the opponent was already barred, the initial entry and released indicator suffice. The same holds if the opponent's bar stays empty.
+* Otherwise the mover enters without a hit (the 3 lane is empty) and must also hit to create a new opposing bar. If the second step is ordinary the two steps suffice. If it is exceptional from p, its victim was originally unbarred and unable to move six. Therefore the mover had made p+3. The mover already held p, since the first entry was to 22. Immediately after the hit a p+3 to p step is available with no opposing checker at the destination. It persists until used. A short turn must use it and earn at least one further unit of base.
+
+[Mandatory-use lemmas](../DoubleSix/Mandatory.lean) and [turn bounds](../DoubleSix/Exhaust.lean). The new maximum per checker is 42, including any bar indicator. The same escape argument fits the bound since a barred checker saves at least 31. [The final induction](../DoubleSix/Faster.lean) gives two units in at most two turns after escape, or earlier termination. The contraction and precision proofs now use B = 1,260 and δ = 36^−1260. The guaranteed probability increased by a factor of 36^120. This is still too conservative for full-game numerical work.
 
 ## Consequences and certificates
 

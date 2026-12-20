@@ -47,3 +47,6 @@ import DoubleSix.Tags
 import DoubleSix.Rival
 import DoubleSix.Stabilize
 import DoubleSix.Lagged
+import DoubleSix.PostScores
+import DoubleSix.Leader
+import DoubleSix.Sextic

@@ -159,12 +159,12 @@ theorem dependence (g : Game G) (u v : S → ℝ) (n : ℕ) (s : S) :
       (by norm_num)
 
 theorem contraction (g : Game G) :
-    ContractingWith (⟨rho,rho_range.1⟩ : NNReal) ((T G g)^[1380]) := by
+    ContractingWith (⟨rho,rho_range.1⟩ : NNReal) ((T G g)^[1260]) := by
   refine ⟨NNReal.coe_lt_one.mp rho_range.2, LipschitzWith.of_dist_le_mul ?_⟩
   intro u v
   apply (dist_pi_le_iff (mul_nonneg rho_range.1 dist_nonneg)).mpr
   intro s
-  obtain ⟨p,hp,le⟩ := dependence G g u v 1380 s
+  obtain ⟨p,hp,le⟩ := dependence G g u v 1260 s
   have upper := uniform_tail 1 _ p (G.valid s) (G.unlocked s) (by simpa using hp)
   rw [pow_one] at upper
   rw [Real.dist_eq,mul_comm rho]

@@ -31,3 +31,17 @@ The trailer is legally allowed to roll without doubling. After doing so the exac
 Run in the backgammon directory. The [reader](../src/late_match.py) accepts decisive, crawford, post or taken. With post trailer and dice it shows play conditional on a take, unless --declined specifies a roll without an offer. It uses the [single-win checker certificate](exact-play.md) for all 7,953,353 normalized boards with at most three still active on each side. The wider theorem for arbitrary counts is symbolic. Only the closed last-three portion has the complete numerical lookup. These charts stop upon winning the current game. A fresh tied match is valued by symmetry, with no numerical full-board checker strategy bundled for that continuation.
 
 The [independent scan](../benchmarks/post-certified.txt) settled all 286,320,708 ordered trailer checker decisions in 275.0 CPU seconds and under 0.6 GiB. Among 3,324 unordered-roll overlaps there were 831 different pairs of successors. All were ties by affine cancellation. The signed pre-roll value conditional on declining to offer has width at most 91/2⁵⁶. There were 2,581,210 certified takes and 5,372,143 passes with the trailer on roll. The program counted 788,857 leader boards with point intervals. The count of exact zeros refers to s, not Z.
+
+## Any trailer score
+
+The new reduction needs **only the leader** to have borne off at least one checker. Let the trailer still need \(n\ge2\) points, let \(P_m\) be the [fresh post-Crawford opening probability](series.md#standard-fifteen-checker-theorems) for the trailer at \(m\)-away versus one-away with \(P_0=1\), and let \(w\) be the trailer's win probability under optimal win-only checker play from this board with the given roller. All entries below are **trailer match-winning probabilities**, including when the leader rolls.
+
+| Situation | Exact value |
+|---|---|
+| Crawford, either roller | \(P_{n-1}w\) |
+| Post-Crawford with an accepted two cube, either roller | \(P_{n-2}w\) |
+| Post-Crawford with a centered cube, **trailer** on roll | \(\min(P_{n-1},P_{n-2}w)\) |
+
+A leader win ends the match regardless of its multiplier. A trailer win is always a single at the current stake once the leader has a checker off. Those facts persist after every checker play. [Leader.lean](../DoubleSix/Leader.lean) proves the first two identities by positive affine transport. At the post-Crawford center the trailer may optimally offer immediately, with ties allowed. Passing gives the trailer \(P_{n-1}\), and accepting gives \(P_{n-2}w\), so the leader takes optimally when \(w\le P_{n-1}/P_{n-2}\) and passes optimally for the reverse inequality. The ratio belongs to \([1/2,1]\).
+
+[PostOffer.lean](../DoubleSix/PostOffer.lean) also gives a rule even when the leader has **no** checkers off. Whenever accepting is an optimal response, an offer is an optimal action. Always accepting bounds the centered trailer price above by the two-cube price, since every trailer award can only improve with a larger stake. Offering attains that bound in this case. With a leader checker off, always passing gives a second upper bound of \(P_{n-1}\), so an offer attains the minimum in all cases. Without that condition a trailer may play on for a gammon. These formulas do not by themselves evaluate the probabilities \(P_m\) or \(w\) on arbitrary full-sized boards.

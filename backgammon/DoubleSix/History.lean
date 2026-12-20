@@ -102,7 +102,7 @@ variable [Fintype S]
 /-- Arbitrary deviations at each history. It is not required that the
 different horizons use consistent choices. -/
 def LimitReward (s : S) (y : ℝ) : Prop :=
-  ∃ f d : ℕ → ℝ, (∀ k, Run G g allow (1380*k) s (f k) (d k)) ∧ Tendsto f atTop (𝓝 y)
+  ∃ f d : ℕ → ℝ, (∀ k, Run G g allow (1260*k) s (f k) (d k)) ∧ Tendsto f atTop (𝓝 y)
 
 theorem security_limit {a : ℝ} {v : S → ℝ}
     (localBound : ∀ p q, allow p q → ∀ s, a * v s ≤ a * T G (pairGame G g p q) v s)
@@ -177,8 +177,8 @@ theorem positional_run {p q : Policy G} (ok : allow p q) (n : ℕ) (s : S) :
 
 theorem positional_limit {p q : Policy G} (ok : allow p q) (s : S) :
     LimitReward G g allow s (value G (pairGame G g p q) s) := by
-  let f := fun k => (T G (pairGame G g p q))^[1380*k] 0 s
-  have h (k : ℕ) : ∃ d, Run G g allow (1380*k) s (f k) d :=
+  let f := fun k => (T G (pairGame G g p q))^[1260*k] 0 s
+  have h (k : ℕ) : ∃ d, Run G g allow (1260*k) s (f k) d :=
     positional_run G g allow ok _ s
   refine ⟨f, fun k => Classical.choose (h k), fun k => Classical.choose_spec (h k),?_⟩
   have c := Stochastic.block_converges (contraction G (pairGame G g p q)) 0
