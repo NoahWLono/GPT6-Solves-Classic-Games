@@ -1,0 +1,19 @@
+row=0 bytes=3396731
+row=4096 bytes=722160567
+row=8192 bytes=1468066828
+row=12288 bytes=2212651039
+row=16384 bytes=2953964264
+row=20480 bytes=3691308080
+row=24576 bytes=4425840774
+row=28672 bytes=5153720947
+row=32768 bytes=5878415921
+row=36864 bytes=6595794240
+row=40960 bytes=7307762386
+row=45056 bytes=8013245686
+row=49152 bytes=8709212536
+row=53248 bytes=9390758387
+raw=11778326784 coded=9542321788 tiles=22896
+['build/codec', 'pack', '54264', '4', '1', 'build/b15.bin', 'build/b15.dsc'] status=0 wall=31.271s cpu=57.290s rss=39188KiB
+['build/codec', 'unpack', 'build/b15.dsc'] status=0 wall=30.294s cpu=37.527s rss=31704KiB
+203467093
+f968c3dbf5337510bb2f3e9895ff18274373cfed991108fbe7a99e24077e2d3a  -

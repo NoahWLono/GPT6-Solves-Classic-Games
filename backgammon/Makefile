@@ -111,4 +111,14 @@ verify-single: build/check_contact
 	python3 scripts/contact_files.py unpack 3 --kind single
 	build/check_contact 3 build/single3.audit single
 build/homecube: src/homecube.cpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/codec: src/codec.cpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -lzstd -o $@
+build/check_homecube: src/check_homecube.cpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+.PHONY: owned-home verify-owned-home
+owned-home: build/homecube
+	python3 scripts/measure.py build/homecube 15 build/c15.bin
+verify-owned-home: build/check_homecube
+	python3 src/verify.py time 15 certs/time15.txt.xz --graph build/g15
+	python3 scripts/measure.py build/check_homecube build/g15 build/c15.bin

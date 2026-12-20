@@ -1,0 +1,3 @@
+pass=1 pairs=64112049 errors=0 invalid_width=0 maxWidth=26/16383
+pass=2 pairs=64112049 errors=0 invalid_width=0
+['build/check_homecube', 'build/g10', 'build/c10.bin'] status=0 wall=1.996s cpu=4.618s rss=390404KiB
