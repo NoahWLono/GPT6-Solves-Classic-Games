@@ -71,3 +71,24 @@ lake build DoubleSix.Standoff DoubleSix.BarBoundary
 ```
 
 For the optional external benchmark use the GNU executable, a settings directory and the directory containing the installed evaluation data. The proof build has no GNU dependency.
+
+## A second reachable test with a larger predicted margin
+
+Place both sides on
+
+    1 1 2 2 3 3 4 4 5 5 12 14 15 19 bar.
+
+The [22-turn path](../benchmarks/dance/middle-prefix.txt) begins by playing 8/3 and 8/4 on the opening 5–4. The single checker left at 8 is hit on turn two. On turn 20 a 1–4 hits a lone man on 13. The subsequent 6–4 makes a double hit, entering at 19 against a blot on 6 and playing 16/12 against a blot on 13. Finally the player with two on the bar enters one with a 6, hits back, and cannot play the 1. [Python replay](../scripts/middle_witness.py) checks the complete move generator. [Lean](../DoubleSix/Middle.lean) verifies the legal history, physical permutation and the necessary uniqueness inequalities. The centered cube may be offered and taken on either of the two final turns to reach the two ownership contexts. As before, the formal prefix theorem concerns checker play.
+
+To locate this position, extend the rear-checker search to extra points through 18 and allow more than one checker on the bar. Discard any pair of complementary occupied points. [GNU 0-ply](../benchmarks/dance/wide0.txt) ranked 7,296 static configurations. Recheck the best 48 at [two ply](../benchmarks/dance/wide2.txt), the leading ten at [three ply](../benchmarks/dance/wide3.txt) and four at [four ply](../benchmarks/dance/wide4.txt). The displayed position led each successive list. The last reported estimates were \(m\approx1.651455,\ n\approx1.726000,\ 97m-86n\approx11.7551\). Simultaneous absolute error bounds below 0.064 on these two displayed numbers would suffice to violate the inequality. There is no proof of such error bounds. The engine ratings from this search have no role in the Lean proof. [Times](../benchmarks/dance/wide-times.txt).
+
+```
+PYTHONPATH=src python3 scripts/middle_witness.py
+lake build DoubleSix.Middle
+export PYTHONPATH=src
+search=(python3 scripts/dance_candidates.py --gnu "$GNU" --settings "$PREFS" --data "$GNU_DATA" --inside)
+"${search[@]}" --through 18 --bar >build/wide0.txt
+"${search[@]}" --depth 2 --input build/wide0.txt --top 48 >build/wide2.txt
+"${search[@]}" --depth 3 --input build/wide2.txt --top 10 >build/wide3.txt
+"${search[@]}" --depth 4 --input build/wide3.txt --top 4
+```

@@ -12,12 +12,16 @@ import tempfile
 from compare_gnu import position
 
 
-def search():
+def search(through=9,bar=False):
     for d in range(1,7):
         yield d,()
+        options=[i for i in range(1,through+1) if i!=d]
+        if bar:
+            options.append(25)
         for k in (1,2,3):
-            for extra in combinations_with_replacement([i for i in range(1,10) if i!=d],k):
-                yield d,extra
+            for extra in combinations_with_replacement(options,k):
+                if all(25-i not in extra for i in extra):
+                    yield d,extra
 
 
 def sides(d,extra,inside=False):
@@ -66,8 +70,11 @@ def main():
                     help='replace each home blot by a man on the corresponding enemy point')
     ap.add_argument('--input',help='candidate list from a previous scan')
     ap.add_argument('--top',type=int)
+    ap.add_argument('--through',type=int,default=9,choices=range(1,19),
+                    help='largest additional point in the symmetric search')
+    ap.add_argument('--bar',action='store_true',help='allow further men on the bar')
     args=ap.parse_args()
-    pairs=list(search())
+    pairs=list(search(args.through,args.bar))
     if args.input:
         pairs=[]
         for line in Path(args.input).read_text().splitlines():
@@ -75,6 +82,11 @@ def main():
             d,x,*_=line.split()
             pairs.append((int(d),tuple(map(int,x.split(','))) if x!='-' else ()))
     pairs=pairs[:args.top]
+    for d,x in pairs:
+        s=sides(d,x,args.inside)
+        if len(s)>15 or d not in range(1,7) or any(
+                i not in range(1,26) or 25-i in s for i in s):
+            raise ValueError('invalid symmetric position')
     family=' rear' if args.inside else ''
     print(f'# heuristic only. GNU {args.depth}-ply{family}. die extras mean_opponent mean_self 97m_minus_86t',flush=True)
     rows=[]

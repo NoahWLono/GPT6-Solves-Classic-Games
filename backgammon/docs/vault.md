@@ -58,6 +58,18 @@ cmp certs/vault6.center.rows build/test6.center.rows
 
 All 3,407,716 prices of the [six-left run](../benchmarks/check-vault6.txt) matched the earlier exact singles table, with ordinary and Jacoby centers identical as required. [Automated negative tests](../scripts/vault_test.py) include three original checkers, where the two centers do differ, corruption, unsafe omissions and forced evictions.
 
+## All standard six-point homes
+
+The [owned replay](../benchmarks/audit15-owned.txt) independently checked 5,888,946,338 exact prices on 2,944,473,169 pairs, equivalent to 212,002,068,168 ordered roll cases. With the roller owning, 947,954,507 pairs strictly favor redoubling. At a hypothetical offer there are 1,088,727,777 strict passes, 25 indifferent replies and 1,855,745,367 strict takes. The two pre-roll rights agree exactly at 11,454,827 pairs. The [reconstructed journal](../benchmarks/audit15-journal.txt) matches the [original compressed digest](../benchmarks/vault15-journal.sha256). Independent replay of the centers is in progress.
+
+To rebuild or audit with 16 GiB RAM, allow at least 22 GB free in addition to the source and tools. Run production and replay separately. Keeping both journals requires an additional 6.59 GB. The 15,100 MB budget is the column cache alone. Leaving the optional dump disabled avoids over 565 GB of raw output.
+
+```
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE
+make vault N=15 VAULT_MEM=15100
+make verify-vault N=15 VAULT_MEM=15100
+```
+
 ## Query
 
 ```sh

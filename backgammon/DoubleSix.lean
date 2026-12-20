@@ -57,3 +57,4 @@ import DoubleSix.Coupled
 import DoubleSix.Fourth
 import DoubleSix.RaceFloor
 import DoubleSix.FairCount
+import DoubleSix.Middle

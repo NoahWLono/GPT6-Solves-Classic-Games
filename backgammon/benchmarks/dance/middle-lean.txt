@@ -1,0 +1,4 @@
+'DoubleSix.Middle.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Middle.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Middle.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Middle.olean', 'DoubleSix/Middle.lean'] status=0 wall=4.472s cpu=3.474s rss=1908032KiB
