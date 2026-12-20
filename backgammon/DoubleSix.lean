@@ -98,3 +98,5 @@ import DoubleSix.GaussLimit
 import DoubleSix.LoneResult
 import DoubleSix.FoldWindow
 import DoubleSix.FoldBias
+import DoubleSix.HeatLocal
+import DoubleSix.HeatWindow

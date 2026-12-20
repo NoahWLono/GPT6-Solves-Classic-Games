@@ -54,3 +54,11 @@ make test-cap-bounds
 python3 src/cap_bounds.py 10900 10000 --cap 2
 python3 src/cap_bounds.py 109000 100000 --cap 8 --digits 25
 ```
+
+## A direct exponential form
+
+For \(x=n-m-R\ge0\) and \(t=n+m-R\), the following additional estimate holds at every cap:
+\[
+ F_k(n,m)\le \exp\left[-{x\over2}\min\left({x\over Dt},{1\over25}\right)\right].
+\]
+Indeed choose \(u\) equal to the minimum. Then \(uD\le1\), so \(A=\exp(u-Du^2/2)\) lies in \([1,Q]\), and \(B=\exp(-u-Du^2/2)\le1\). The inequality \(\cosh(Du)\le\exp((Du)^2/2)\) gives \(A^D+B^D\le2\). The score bound now gives exponent \(-ux+Du^2t/2\le-ux/2\). [Kernel proof](../DoubleSix/HeatExponential.lean). Its [window consequence](../DoubleSix/HeatWindow.lean) is useful even when a constant-factor loss in the exponent is affordable.

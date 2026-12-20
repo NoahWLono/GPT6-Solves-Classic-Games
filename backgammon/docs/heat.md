@@ -71,3 +71,27 @@ The [induction](../DoubleSix/HeatInduction.lean) proves
  U(x+a,t)+r(t)\le F_k(n,m)+2\epsilon\qquad(t\ge N).
 \]
 The two edge estimates cover all initial cases. Otherwise every child has total at least \(N\), so the increment of \(r\) absorbs (1) through the affine comparison theorem. Removing the shift costs at most \(a/(2M\sqrt t)\). Exchange gives the other side, and \(\epsilon\) was arbitrary.
+
+## The uniform limit for all fifteen checkers
+
+The analytic hypothesis (1) holds. For **each fixed** \(k\), at the standard opening before Crawford, the corresponding rational \(\sigma=\sigma_k\) satisfies
+\[
+ \lim_{T\to\infty}\ \sup_{\substack{n,m\ge 1\\ n+m\ge T}}
+ \left|F_k(n,m)-G_\sigma\!\left({n-m\over\sqrt{n+m}}\right)\right|=0.
+\]
+This is [Heat.central](../DoubleSix/HeatLocal.lean). The proof allows score-dependent optimal play and all contact cycles. It gives no practical numerical value for \(\sigma_k\). It also makes no assumption that the distribution of the next award is the same throughout the match.
+
+**Expansion.** Write \(y=x/\sqrt t,\ s=t^{-1/2}\), \(\phi(y)=-G_\sigma'(y)\). For one possible game result \(z=\pm j\) set \(Y(r)=(y-zr)(1-jr^2)^{-1/2}\). Then \(Y(s)=(x-z)/\sqrt{t-j}\). At zero its first two derivatives are \(-z,jy\). For \(t\ge2D\), uniformly in \(x,z,j\),
+\[
+ G_\sigma(Y(s))=G_\sigma(y)+s\phi(y)
+ \left[z+{sy\over2\sigma}(j^2-\sigma j)\right]+O_k(s^3).
+\]
+
+To see uniformity, put \(L=(1-jr^2)^{-1/2}\), so \(L'=jrL^3\). The first three derivatives of \(Y\) are affine in \(Y\) with polynomial coefficients in \(j,z,r,L\), all bounded for \(0\le r\le s\). The third derivative of the composition is
+\[
+ \phi(Y)\left[(\sigma^{-1}-Y^2\sigma^{-2})(Y')^3+
+                  3Y\sigma^{-1}Y'Y''-Y'''\right].
+\]
+The bracket grows at most as the fifth power of \(1+|Y|\), while \(\phi(Y)(1+|Y|)^6\le (12\sigma)^3/(2M)\). Three applications of the mean-value theorem give the claimed error. See [differentiation including the origin](../DoubleSix/GaussSlope.lean), [motion](../DoubleSix/GaussMotion.lean), [growth](../DoubleSix/GaussGrowth.lean), [decay](../DoubleSix/GaussDecay.lean), [Taylor estimate](../DoubleSix/GaussTaylor.lean) and [expansion](../DoubleSix/GaussExpansion.lean).
+
+**Return to the game.** Replace \(w=sy/(2\sigma)\) by zero if \(|w|>\delta\), leaving it unchanged otherwise. This changes a prize by at most \(2D^2 s\phi(y)w^2/\delta=O_k(s^3)\), since \(\phi(y)y^2\) is bounded. The modified expression is exactly neutral relative to \(G_\sigma(y)\) by the quadratic identity and affine comparison. Thus (1) follows by monotonicity and translation. [Clipping proof](../DoubleSix/HeatStencil.lean). [End-to-end proof](../DoubleSix/HeatLocal.lean).
