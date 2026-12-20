@@ -107,3 +107,24 @@ The outcome proves the fixed policy has no profitable deviations at any gate of 
 For m sides, H tables and E packed checker endpoints, raw storage is 16 H m² bytes. The [producer](../src/chapters.cpp) keeps one full graph and one shrinking active copy. It uses at most two orientations at a time, and reads accepted tables from disk. Turns are processed by five-pip bands, with simultaneous reads then disjoint writes in each band. A choice can be discarded if its lower endpoint exceeds a competing upper endpoint for every orientation. This only accelerates production. The [checker](../src/check_chapters.cpp) regenerates all choices. Its dense storage is 16(H+1)m² bytes plus 4(H+1)m² for exact checking, then memory for sparse identities. The dense cost motivates tiling or separate verification groups for long matches.
 
 The [five-point runs](../benchmarks/ch2match.txt) used a single solver thread and under 70 MiB of peak resident memory. The first [checkpoint](../benchmarks/ch2match-start.txt) and subsequent run produced the same 73 files as a fresh uninterrupted computation. Exact verification after unpacking used about 222 MiB. Signed widths are at most 127/2⁵⁶ for that chart. No claim about the full fifteen-checker opening follows from the two-checker fresh-game awards.
+
+## Lossless compression of score tables
+
+Large charts have an alternative representation, DCF1. It uses the same [contact cut](fold.md) as the cubeless archives but works with certified stationary inequalities. Write \(L,U\) for a row in roller coordinates, and \(L',U'\) for a single outward-rounded optimal update, using the same tables in the children. For example, for roll \(d\) the lower contribution to the numerator is \(-\min_y U_{\bar i}(y)\), with the next roller in orientation \(\bar i\). The offer value is the componentwise minimum of the pass and take intervals. Use the componentwise maximum with the roll interval.
+
+By the verifier's two inequalities, \(L\le L'\le U'\le U\). Thus two unsigned differences suffice at every non-seed position,
+\[
+   r=L'-L,\quad s=U-U'.
+\]
+Where the lower and upper endpoints are already unchanged under the rounded update these are both zero. At seeds store the lower endpoint and total width. Store the fresh opening intervals once and recheck them after reconstruction. All widths and differences in this format are at most 65,535 units. The encoder fails on overflow.
+
+For decoding, traverse total pips upwards, excluding stored seeds. Each checker child is a known terminal, a seed or a strictly earlier pip layer, by [FoldCut](../DoubleSix/FoldCut.lean). Within one board traverse fields in increasing plan order. A take on this board always refers to an earlier field. Hence the decoder knows both updated endpoints before adding back the differences. Reversing **both** orders allows the encoder to overwrite prices with differences in place. In either traversal, boards in one pip layer are independent.
+
+[DCF1 layout](../src/chapter_fold.cpp) uses little-endian integers. Five unsigned 64-bit words give magic 0x31464344, byte length of the plan, counts of seed and non-seed live positions, and field count. Then come the verbatim plan, the signed 64-bit pairs of opening endpoints in field order, and the following four vectors for each field. Within each vector order positions by roller ID then opponent ID.
+
+1. Seed lower endpoints as signed 64-bit words.
+2. Seed widths as unsigned 16-bit words.
+3. Non-seed lower differences as unsigned 16-bit words.
+4. Non-seed upper differences as unsigned 16-bit words.
+
+[Archive handling](../scripts/chapter_fold.py) verifies the plan, Zstandard stream, parts and SHA-256 of every reconstructed raw table. It can check in memory without saving a second copy of the tables to disk. Digest equality certifies reproduction only. The policy verifier still has to succeed. The [tests](../benchmarks/chapter-fold-test.txt) compare the raw files byte for byte, check thread determinism, re-run the verifier, and reject malformed archives. Run with `make test-fold-chapters`.

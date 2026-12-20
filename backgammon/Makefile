@@ -668,3 +668,16 @@ check-lone-coefficient: | build
 	python3 scripts/lone_constant.py --lean >build/LoneDigits.lean
 	cmp DoubleSix/LoneDigits.lean build/LoneDigits.lean
 	python3 scripts/lone_constant.py
+
+build/chapter_fold: src/chapter_fold.cpp src/score_rules.hpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@ -lcrypto
+
+.PHONY: test-fold-chapters unpack-fold-chapters check-fold-chapters
+test-fold-chapters: build/chapters build/check_chapters build/chapter_fold
+	python3 scripts/chapter_fold_test.py
+test: test-fold-chapters
+unpack-fold-chapters: build/chapter_fold build/check_chapters
+	python3 scripts/chapter_fold.py unpack $(CHART)
+	build/check_chapters build/$(CHART) exact
+check-fold-chapters: build/chapter_fold
+	python3 scripts/chapter_fold.py check $(CHART)

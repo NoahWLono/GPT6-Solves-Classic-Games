@@ -1,0 +1,43 @@
+python3 scripts/chapter_fold_test.py
+live=601 seed=25 rest=576 fields=73 gridBytes=800384
+maxSlack=74
+live=601 seed=25 rest=576 fields=73 gridBytes=800384
+maxSlack=74
+live=601 seed=25 rest=576 fields=73 gridBytes=800384
+maxSlack=74
+live=106552 seed=9102 rest=97450 fields=6 gridBytes=13798512
+maxSlack=23
+live=106552 seed=9102 rest=97450 fields=6 gridBytes=13798512
+maxSlack=23
+live=106552 seed=9102 rest=97450 fields=6 gridBytes=13798512
+maxSlack=23
+live=106552 seed=9102 rest=97450 fields=3 gridBytes=7884864
+maxSlack=16
+live=106552 seed=9102 rest=97450 fields=3 gridBytes=7884864
+maxSlack=16
+live=106552 seed=9102 rest=97450 fields=3 gridBytes=7884864
+maxSlack=16
+live=106552 seed=9102 rest=97450 fields=4 gridBytes=9856080
+maxSlack=13
+live=106552 seed=9102 rest=97450 fields=4 gridBytes=9856080
+maxSlack=13
+live=106552 seed=9102 rest=97450 fields=4 gridBytes=9856080
+maxSlack=13
+/workspace/games/backgammon/build/tmp_ppkce79/1match/src/tmp8x3r8zqn/chapter.zst 17028 parts 1 sha256 3b0026ff1255c7f817460cbc3759116e30e88640f950b2eec0b8301d1daf559c
+/workspace/games/backgammon/build/tmp_ppkce79/1match/arc 73 raw digests matched 
+/workspace/games/backgammon/build/tmp_ppkce79/1match/arc 73 raw digests matched written to /workspace/games/backgammon/build/tmp_ppkce79/1match/dst
+mode=match size=5 contexts=104 tables=73 positions=62504 maxWidth=122/2^56 disjoint=0
+1 match 5 190223 bytes, equal raw files, replay and rejection tests passed
+/workspace/games/backgammon/build/tmp_ppkce79/2match/src/tmphw4lbu4i/chapter.zst 700498 parts 1 sha256 46d129e46e1ac05e2aee721017de82d23d55a2fe2b9ac5455c3ad55f8f909fb2
+/workspace/games/backgammon/build/tmp_ppkce79/2match/arc 6 raw digests matched 
+/workspace/games/backgammon/build/tmp_ppkce79/2match/arc 6 raw digests matched written to /workspace/games/backgammon/build/tmp_ppkce79/2match/dst
+2 match 2 2885298 bytes, equal raw files, replay and rejection tests passed
+/workspace/games/backgammon/build/tmp_ppkce79/2money/src/tmpnn7hv5g8/chapter.zst 259191 parts 1 sha256 5c7459541670fdbc06c1426a976d0f487af9c4ae3ccb26b6cb6203b9f9cec50c
+/workspace/games/backgammon/build/tmp_ppkce79/2money/arc 3 raw digests matched 
+/workspace/games/backgammon/build/tmp_ppkce79/2money/arc 3 raw digests matched written to /workspace/games/backgammon/build/tmp_ppkce79/2money/dst
+2 money 2 1442687 bytes, equal raw files, replay and rejection tests passed
+/workspace/games/backgammon/build/tmp_ppkce79/2late/src/tmp_cjc0wtl/chapter.zst 407382 parts 1 sha256 e59836dd6cd18d9cdcfd99c67dd30a40235b734222fd1ff95f8a6825b2753287
+/workspace/games/backgammon/build/tmp_ppkce79/2late/arc 4 raw digests matched 
+/workspace/games/backgammon/build/tmp_ppkce79/2late/arc 4 raw digests matched written to /workspace/games/backgammon/build/tmp_ppkce79/2late/dst
+2 late 4 1923588 bytes, equal raw files, replay and rejection tests passed
+['make', 'test-fold-chapters'] status=0 wall=33.515s cpu=23.270s rss=60608KiB

@@ -736,3 +736,9 @@ The [integrated build](../benchmarks/lean.txt) passed 2,102 tasks. Also checked 
 ## 14:50 · Formal lossless recovery of contact prices
 
 [Kernel proof](fold.md#kernel-checked-recovery). Checked the feedback cut on full legal paths, a forced-pass equivalence, a doublet cache window bound, the exact last-step reconstruction and its unsigned byte specialization. These results apply to every checker count conditional on the order and width tests. Compiled replay and file validation remain distinct from the proof. Direct Lean checks of the four modules succeeded. Retired the temporary raw original grid after another digest check. Both lossless archives are in the public repository.
+
+## 14:54 · Score-table compression and regression tests
+
+[DCF1](chapters.md#lossless-compression-of-score-tables) stores two Bellman differences per unseeded board. Four raw round trips and corruption tests passed. An early test requested generic exact action proofs for the one-checker five-point chart. That proof search left 252 comparisons open, including ties between distinct opening contexts. The interval verifier passed, and the separate rational [one-checker solution](../scripts/chapters_oracle.py) checks each of the 62,504 contextual entries. The tests use this comparison for that chart and the generic exact checker on the three two-checker cases. No change to the policy checker acceptance test.
+
+Hypergammon plans through three match points have 30 contexts and 19 distinct fields. Estimate 3,262,581,504 bytes of raw table data, a graph with about 890 million four-byte edges, a shrinking graph copy, scratch memory and two pairs of price columns. Budget 10 GB principal RAM and 30–150 minutes for generation, plus independent replay. The post-Crawford four-checker calculation must release memory first.
