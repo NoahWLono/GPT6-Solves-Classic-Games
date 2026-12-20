@@ -846,3 +846,7 @@ The first tabulation as a function failed the runtime smoke test, with no output
 ## 17:28 · Rational recovery without price enumeration
 
 [Policy elimination](pivot.md) passed standalone and integrated proofs. A greedy frozen turn program preserves both the extremal price and the strict lower inequality in sufficiently late charged sweeps. Scalar elimination preserves that inequality and certifies every pivot, in any order. Updating D+1 columns suffices for the linear solve. A separate acceptance test can stop earlier. The cyclic four-state execution recovered both price vectors at sweep 19. Dense storage is still quadratic and there is no practical sweep bound for the full game. Next remove checker permutations while preserving exact branch order.
+
+## 17:33 · Lossless canonical money program
+
+Proved equality of the ordered action trees after mapping every successor to its sorted key. [Canonical indexing](pivot.md#canonical-keys-with-the-same-ordered-choices) removes permutations of identical checkers. The correspondence retains both control functions, the stopping bound and the least price in either player's signs. The full build passed. The remaining static placements alone still exceed 64-bit capacity.

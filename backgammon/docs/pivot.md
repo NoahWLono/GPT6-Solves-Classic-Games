@@ -55,3 +55,15 @@ lake build DoubleSix.CashEngineDemo DoubleSix.CashWhole
 ```
 
 The [four-state execution](../benchmarks/pivot-lean.txt) supplies the game from [the example](sweep.md#a-four-state-execution-with-no-saddle). The only runtime inputs are rules and player label. At n=19 both solves recover the exact asymmetric vectors and the reserve trigger. The [identity theorem](../DoubleSix/CashEngineDemo.lean) proves equality with the independently derived prices for each label. The printed sweep count is runtime evidence. `Pivot.Whole` exports `compute`, `value`, `quote`, `choose`, `update` and `agree`. Its semantics are the [same price and action interface](cash-code.md) with the new search and possible different tie choices.
+
+## Canonical keys with the same ordered choices
+
+[Sorting the two lists](../DoubleSix/Canonical.lean) removes permutations of the checkers. [CashOrder](../DoubleSix/CashOrder.lean) proves the stronger fact needed by the watcher. Every legal trace has the same position in the filtered list after sorting. Its endpoint differs only by permutation. This works because the move generator walks source numbers, not indices into the unsorted lists.
+
+Let e encode the sorted representative and d include a representative back into the full domain. The [tree identity](../DoubleSix/CashSorted.lean) is
+\[
+       e(d(x))=x,\qquad \mathrm{mapNext}(e,G(s))=H(e(s)).
+\]
+It retains every ordered roll, payment, decision bit, subtree and multiplier. In particular the [finite probability and price iterates](../DoubleSix/CashMap.lean) agree. Taking increasing limits from the strict lower barrier gives the same least fixed point on each set of equivalent states. Conversely a fixed point in the smaller game lifts to a fixed point in the original. A guard also lifts with the initial mode and reserve counter unchanged. The [memory correspondence](../DoubleSix/CashLift.lean) includes the response to **any** opposing choice.
+
+The [canonical solver](../DoubleSix/CashKeys.lean) operates on sorted keys and can be called on ordinary unsorted roots. Its `actions` and `optimal` are theorems in the **original** game. The proof includes equality of exact prices to the larger procedure. The two controllers may select different guards. Six contexts per checker placement remain in this reference program, since it handles both named rollers and the three rights.
