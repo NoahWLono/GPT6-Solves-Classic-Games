@@ -1,0 +1,4 @@
+'DoubleSix.Cash.Quarter.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+(19, [(1 : Rat)/28, (1 : Rat)/7, (-1 : Rat)/7, (-2 : Rat)/7], true, some 20, none)
+(19, [(-1 : Rat)/7, (-2 : Rat)/7, (1 : Rat)/28, (1 : Rat)/7], true, some 20, none)
+['lean', '-j1', '-o', 'build/DoubleSix/CashEngineDemo.olean', 'DoubleSix/CashEngineDemo.lean'] status=0 wall=3.843s cpu=2.818s rss=1848904KiB
