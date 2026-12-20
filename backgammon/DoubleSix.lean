@@ -69,3 +69,6 @@ import DoubleSix.TiltPhase
 import DoubleSix.TiltStrict
 import DoubleSix.TiltSolve
 import DoubleSix.Coin
+
+import DoubleSix.TiltAtom
+import DoubleSix.TiltNecessary

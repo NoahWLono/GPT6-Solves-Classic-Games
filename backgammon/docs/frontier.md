@@ -26,7 +26,7 @@ This upper bound also allows insufficient caps. Hence along \(n\ge cm\) for any 
       1\le\rho< (44-9\sqrt6)/20.
 \]
 
-The last strict inequality uses the irrationality of the comparison threshold. These statements leave open whether \(\rho=1\) and the behavior at the critical ratio.
+The last strict inequality uses the irrationality of the comparison threshold. Whether \(\rho=1\) remains open. A [sharper comparison](critical-band.md) gives \(F_k(\rho m,m)\ge\sqrt{m-1}/(56m)\) when the first score is integral and the cap is sufficient. It also proves the converse to item 2, including exclusion at equality.
 
 ## Why a threshold exists
 

@@ -1,0 +1,21 @@
+PYTHONPATH=src python3 -m unittest discover -s tests -p test_critical.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.085s
+
+OK
+python3 src/critical.py 21 20 --assume 21/20 --fraction
+sufficient cube cap, pre-Crawford opening 21 away against 20 away
+unconditional integrated lower bound 7.04115338844005026e-3
+exact lower bound 1138049013461/161628209283072
+conditional on rho >= 21/20 integrated lower bound 8.84910478789504068e-3
+exact lower bound 287245746666691200364321555195563881791488000000000000000000000/32460430015431999968619493682032835511850959272235390105491169601
+python3 src/critical.py 2100 2000 --assume 21/20
+sufficient cube cap, pre-Crawford opening 2100 away against 2000 away
+unconditional integrated lower bound 5.53381487453492279e-5
+conditional on rho >= 21/20 integrated lower bound 8.90272197506153937e-4
+python3 src/critical.py 2200 2000 --assume 21/20
+sufficient cube cap, pre-Crawford opening 2200 away against 2000 away
+unconditional integrated lower bound 5.89590237169899821e-7
+conditional on rho >= 21/20 integrated lower bound 6.22696766177677850e-5
+['make', 'test-critical'] status=0 wall=0.628s cpu=0.231s rss=14464KiB

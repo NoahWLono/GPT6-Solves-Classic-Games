@@ -14,6 +14,43 @@ def Floor (k N : ℕ) (r : ℝ) (z : ℕ) :=
 
 theorem factor_nonneg (N : ℕ) : 0 ≤ 14*(N:ℝ) := by positivity
 
+/-- A sufficient local test for a change of units from a tilted
+one-game value to a match value. At a continuing win the points agree.
+Extra losses can be charged to the tilted game. -/
+theorem Joint.priced (hn : 1<n) (hm : 1<m) (nN : n ≤ N) (mN : m ≤ N)
+    (Nk : N ≤ 2^k) (u v : Units)
+    (win : ∀ a b, a ≤ 12*N → 0 < b → (a=b ∨ n ≤ b) →
+      u.eval (reward r false a) ≤ v.eval (prizes k n m false b))
+    (lose : ∀ a b, b ≤ a → 0 < b →
+      u.eval (reward r true a) ≤ v.eval (prizes k n m true b)) :
+    Twin (trial (k+1) k r) (stage k n m) (Joint N n) u v := by
+  constructor
+  · constructor
+    · exact fun _ => ⟨rfl,rfl⟩
+    · intro c d cd p l
+      change u.eval (reward r p (Cube.stake (decode c)*Cube.factor l false (decode c))) ≤
+        v.eval (prizes k n m p (Cube.stake (decode d)*Cube.factor l false (decode d)))
+      rw [award_points l c,award_points l d]
+      obtain ⟨weak,cap,same⟩ := cd.amounts
+      have pd := (payout d l le_rfl).1
+      have big : amount c * Cube.factor l false Cube.center ≤ 12*N :=
+        (payout _ l cap).2.trans (by omega)
+      cases p
+      · apply win _ _ big pd
+        rcases same with h|h
+        · exact Or.inl (congrArg (·*_) h)
+        exact Or.inr (h.trans (Nat.le_mul_of_pos_right _ (terminal l).1))
+      exact lose _ _ (Nat.mul_le_mul_right _ weak) pd
+    intro c d cd opt
+    rcases cd.maximizer (r:=r) hn hm nN Nk opt with e|⟨legal,size,after⟩
+    · exact Or.inl e
+    refine Or.inr ⟨legal,?_,after⟩
+    exact win _ _ (cd.amounts.2.1.trans (by omega)) (stake_pos d) (Or.inl size)
+  intro c d cd opt
+  obtain ⟨legal,size,after⟩ := cd.minimizer hn hm mN Nk opt r
+  refine ⟨legal,?_,after⟩
+  exact lose _ _ size.ge (stake_pos d)
+
 section
 variable (hz : Floor k N r (n+m)) (hn : 1<n) (hm : 1<m)
     (nN : n ≤ N) (mN : m ≤ N) (lo : 1 ≤ r) (hi : r ≤ 2)
@@ -47,35 +84,13 @@ include lo hi
 theorem Floor.compare (Nk : N ≤ 2^k) :
     Twin (trial (k+1) k r) (stage k n m) (Joint N n) (shift (r*m-n))
       (timesP (14*N) (factor_nonneg N)) := by
-  constructor
-  · constructor
-    · exact fun _ => ⟨rfl,rfl⟩
-    · intro c d cd p l
-      rw [shift_eval,times_eval]
-      change reward r p (Cube.stake (decode c)*Cube.factor l false (decode c)) + _ ≤
-        _ * probability.eval (prizes k n m p (Cube.stake (decode d)*Cube.factor l false (decode d)))
-      rw [award_points l c,award_points l d]
-      obtain ⟨weak,cap,same⟩ := cd.amounts
-      have pd := (payout d l le_rfl).1
-      have big : amount c * Cube.factor l false Cube.center ≤ 12*N :=
-        (payout _ l cap).2.trans (by omega)
-      cases p
-      · apply hz.gain hn hm nN mN big pd _ hi
-        rcases same with h|h
-        · exact Or.inl (congrArg (·*_) h)
-        exact Or.inr (h.trans (Nat.le_mul_of_pos_right _ (terminal l).1))
-      exact hz.loss hn hm nN mN (Nat.mul_le_mul_right _ weak) pd lo
-    intro c d cd opt
-    rcases cd.maximizer (r:=r) hn hm nN Nk opt with e|⟨legal,size,after⟩
-    · exact Or.inl e
-    refine Or.inr ⟨legal,?_,after⟩
+  apply Joint.priced hn hm nN mN Nk
+  · intro a b ha hb he
     rw [shift_eval,times_eval]
-    exact hz.gain hn hm nN mN (cd.amounts.2.1.trans (by omega)) (stake_pos d) (Or.inl size) hi
-  intro c d cd opt
-  obtain ⟨legal,size,after⟩ := cd.minimizer hn hm mN Nk opt r
-  refine ⟨legal,?_,after⟩
+    exact hz.gain hn hm nN mN ha hb he hi
+  intro a b ha hb
   rw [shift_eval,times_eval]
-  exact hz.loss hn hm nN mN size.ge (stake_pos d) lo
+  exact hz.loss hn hm nN mN ha hb lo
 
 theorem Floor.interior (Nk : N ≤ 2^k) :
     W k r+(r*m-n) ≤ 14*N*F k n m := by

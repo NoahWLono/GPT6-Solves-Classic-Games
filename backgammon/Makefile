@@ -548,3 +548,10 @@ coarse-factor4: build/factor build/check_factor
 	build/factor 4 build/f4full 162
 	sha256sum -c certs/f4.sha256
 	build/check_factor 4 build/f4full
+
+.PHONY: test-critical
+test-critical:
+	PYTHONPATH=src python3 -m unittest discover -s tests -p test_critical.py
+	python3 src/critical.py 21 20 --assume 21/20 --fraction
+	python3 src/critical.py 2100 2000 --assume 21/20
+	python3 src/critical.py 2200 2000 --assume 21/20

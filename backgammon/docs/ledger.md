@@ -612,3 +612,9 @@ The [toy execution](../benchmarks/elimination.txt) used 3.890 s wall, 3.124 s CP
 ## 11:56 · First full four-original-checker enclosure
 
 The [coarse pair](factor.md#four-original-checkers) passed an independent all-board check after 162 iterations, including the exact update and both inequalities. Maximum signed width \(60/2^{27}\). The run took 1,299.114 s and replay 101.144 s. Checkpointed both grid digests, kept the last grid as input and retired the redundant coarse checkpoint and preceding grid after successful verification. The fine pass uses 230 additional updates from this endpoint, estimated 14.82 GB working storage and 8.14 GB disk for two endpoints and one recovery image. Allow 45–100 min for generation and a separate replay. Optimality of individual checker decisions remains to be checked.
+
+## 12:02 · Quantitative standard match bounds through the critical ray
+
+[Integrated biased race](critical-band.md). For \(r\le\rho\) in the admissible interval, \(p=r/(1+r)\), the sum of \(r\) times all race probabilities through the opposing score is a lower bound after division by \(14\max(n,m)\), for every sufficient cube cap. At the exact critical score this yields both a one-term binomial bound and the explicit \(\sqrt{m-1}/(56m)\) estimate. A finite diagonal argument gives the necessary inequality \(\rho(A-1)\le1-L\) on geometric bases, even with any fixed prefactor. Thus uniform geometric bounds exist at precisely the rational slopes strictly above \(\rho\).
+
+The [kernel run](../benchmarks/lean.txt) covered all new results including [the Crawford boundary](../DoubleSix/TiltPost.lean). Full incremental rebuild 36.663 s after a 39.972 s build of the critical-score formula. [Integer calculator and separate tests](../benchmarks/critical.txt) passed. Examples assuming 21/20 are conditional. The critical ratio, exact behavior at it, and full standard score table are open.
