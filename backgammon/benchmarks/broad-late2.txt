@@ -1,0 +1,17 @@
+retained=5155554 elapsed=0.214444
+iteration=1 max=1 increment=1 elapsed=0.220982
+iteration=5 max=11 increment=4 elapsed=0.245123
+iteration=10 max=22 increment=3 elapsed=0.30191
+iteration=15 max=30 increment=2 elapsed=0.350317
+iteration=20 max=33 increment=1 elapsed=0.402014
+iteration=25 max=35 increment=1 elapsed=0.438828
+iteration=30 max=36 increment=1 elapsed=0.49852
+iteration=35 max=36 increment=1 elapsed=0.53364
+iteration=40 max=36 increment=1 elapsed=0.564366
+iteration=45 max=36 increment=1 elapsed=0.611368
+iteration=50 max=36 increment=1 elapsed=0.639976
+iteration=55 max=36 increment=1 elapsed=0.668606
+iteration=60 max=36 increment=1 elapsed=0.721537
+iteration=65 max=36 increment=1 elapsed=0.752338
+iteration=69 max=36 increment=0 elapsed=0.799464
+['build/weights', '2', 'build/late2.raw', 'build/shield-late2.raw', '300', '256'] status=0 wall=0.828s cpu=0.649s rss=28680KiB

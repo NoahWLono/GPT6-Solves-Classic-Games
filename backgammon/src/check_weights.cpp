@@ -20,7 +20,9 @@ template<class T>vector<T> read_file(const char *path,int n){
 
 int main(int argc,char **argv) try {
     static_assert(endian::native==endian::little && sizeof(H)==4);
-    if(argc!=4)throw invalid_argument("check_weights N verified_table weights");
+    if(argc<4||argc>5)throw invalid_argument("check_weights N verified_table weights [margin]");
+    I gap=argc==5?stoll(argv[4]):0;
+    require(0<=gap && gap<=S,"margin");
     auto all=sides(stoi(argv[1]));
     int m=int(all.size());
     Walker w{m};
@@ -53,7 +55,7 @@ int main(int argc,char **argv) try {
                     int worst=-1;
                     for(int j=0;j<t.count;j++){
                         int x=t.ends[j];
-                        if(-I(b[x][k])>=l) worst=max(worst,int(h[x][1-i]));
+                        if(-I(b[x][k])+gap>=l) worst=max(worst,int(h[x][1-i]));
                     }
                     if(worst<0) flag=1;
                     moment[i]+=weight*worst;
@@ -61,9 +63,9 @@ int main(int argc,char **argv) try {
                 }
             }
             // Both extrema are in 36*S units. Strict elimination only.
-            bool optionalRoll=upper[1]>=min<I>(36*S,2*lower[0]);
-            bool optionalOffer=min<I>(36*S,2*upper[0])>=lower[1];
-            bool optionalTake=optionalOffer && 2*lower[0]<=36*S;
+            bool optionalRoll=upper[1]+36*gap>=min<I>(36*S,2*lower[0]);
+            bool optionalOffer=min<I>(36*S,2*upper[0])+36*gap>=lower[1];
+            bool optionalTake=optionalOffer && 2*lower[0]<=36*(S+gap);
             offers+=optionalOffer;takes+=optionalTake;
             int dd=optionalTake?2*moment[0]:0;
             int rr=optionalRoll?moment[1]:0;
@@ -73,7 +75,7 @@ int main(int argc,char **argv) try {
             count++;
         }
     }
-    cout<<"positions="<<count<<" retainedBranches="<<branches<<" offers="<<offers
+    cout<<"margin="<<gap<<" positions="<<count<<" retainedBranches="<<branches<<" offers="<<offers
         <<" takes="<<takes<<" minSlack="<<slack<<"/36 maxWeight="<<peak<<" errors="<<flag<<endl;
     require(count>0 && peak>0 && slack>=36 && !flag,"no contraction");
 } catch(const exception &e){cerr<<e.what()<<'\n';return 1;}

@@ -1,0 +1,2 @@
+margin=256 positions=106552 retainedBranches=200867 offers=21609 takes=9248 minSlack=36/36 maxWeight=43 errors=0
+['build/check_weights', '2', 'build/live2.raw', 'build/shield-live2.raw', '256'] status=0 wall=0.437s cpu=0.363s rss=8448KiB

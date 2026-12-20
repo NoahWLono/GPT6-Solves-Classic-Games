@@ -2,7 +2,7 @@
 
 **Standard backgammon remains unsolved here.** This directory contains a [Lean-verified exact algorithm](DoubleSix/Exact.lean) for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. [Exactly optimal cubeless checker play](docs/exact-play.md) is certified on every Hypergammon board and on every standard board with at most three checkers left per side. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
 
-[Working paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Storage and data](docs/storage.md) · [Rules](docs/rules.md) · [Theory](docs/theory.md) · [Unlimited money](docs/unlimited.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
+[Working paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Storage and data](docs/storage.md) · [Rules](docs/rules.md) · [Theory](docs/theory.md) · [Unlimited money](docs/unlimited.md) · [Safe exact money decisions](docs/safe-money.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
 
 ## What has been checked
 
@@ -17,11 +17,12 @@
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
+| Up to two original or two left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
 | Up to three **left** per side in standard play, including contact | [Exact checker choices](docs/exact-play.md) on 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
 | Standard money without a cube cap | Two reachable profiles have no ordinary expectation, including [one checker left and pure play](docs/last-checker.md) | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
 
-Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. The total search proves computability for capped money and fixed-length matches. Its cost precludes obtaining the full numerical policies here. No neural evaluations or rollouts are used as proofs.
+Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. The [sorted search](DoubleSix/Compact.lean) proves computability for capped money and fixed match-score layers. The [exchange theorem](DoubleSix/Fair.lean) gives exactly 50% at every fresh equal-score opening. Its cost precludes obtaining the full numerical policies here. No neural evaluations or rollouts are used as proofs.
 
 ## Reproduce
 
@@ -34,6 +35,8 @@ make exact                # regenerate and independently replay time15 and win1,
 make verify-races         # all 2,351,704 exact race values
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
+make verify-fine N=2      # exact money decisions and safety test
+make verify-fine VARIANT=late N=2 # last two of fifteen
 make verify-one-live      # exact unlimited money and unilateral stake bound
 make verify-weights N=3   # unconditional cutoffs and uniqueness
 make verify-mini          # money through 64, Jacoby through 64 and matches through five

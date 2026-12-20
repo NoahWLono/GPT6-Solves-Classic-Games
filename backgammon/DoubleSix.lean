@@ -21,3 +21,4 @@ import DoubleSix.LastSeries
 import DoubleSix.Compact
 import DoubleSix.Fair
 import DoubleSix.Sparse
+import DoubleSix.Guard

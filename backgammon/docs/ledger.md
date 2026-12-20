@@ -262,3 +262,25 @@ The owned-state contraction test succeeded. The independent [scan](../benchmarks
 ## 04:45 · Exact checker-play policy certificates
 
 Every independent scan passed with zero errors. For cubeless Hypergammon, all 286,320,708 ordered decisions now have an exactly optimal selector, including the 742,040 unordered rolls where the intervals had overlapped. The 70,693 sharpened rows cost only 212,444 additional bytes. For the standard last-three game at single scoring 63,559 sharpened rows cost 209,548 bytes. Exact policies for one and two original checkers passed as well. [Proof, limitations and reproduction](exact-play.md). The signed value tables outside the sharpened rows are still rigorous intervals. Integrated Lean verified the abstract sparse inequalities and action-optimality test. The full numerical checks require ordinary native execution.
+
+### 04:46 · Planning exact money choices
+
+Use the old 2^28 enclosure to discard any successor proved inferior under all four future rights. Keep the union of the survivors. Refine pre-roll intervals on a 2^56 grid by exact outward arithmetic. A fresh validator must include every original legal play when it checks the result. Estimate below 0.2 GiB and 15 s for a one-core two-checker pilot. A three-checker run needs approximately 1.4 GB of values plus 1–3 GB of pruned edges and up to 1.4 GB of disk for atomic replacement. Allow 10–35 minutes depending on parallelism. Use the time between runs to identify potential exact ties before proposing further compression.
+
+At n=2 both variants refined in below three seconds, peaks about 31 MiB and widths 126 or 119 over 2^56. Starting the n=3 Hypergammon pass with one core alongside the three-core late-game job. Its raw file needs 686,859,264 bytes. Include a second file at checkpoint replacement. Expected size for both jobs together stays within the available disk, with old scratch files safe to remove after comparison.
+
+The first trial of the n=2 cube-equality producer rejected its own reconstruction outside the original game box. The comparison 36 min(S,2 L₀) can be as low as −216 S under gammons and backgammons, outside int64 at S=2^56. Changed this comparison to signed 128-bit arithmetic. The interval generator computes 2× the already divided roll, so it does not use this product.
+
+### 04:49 · Early cube refinements
+
+After widening the comparison, 315 pairs in original n=2 and 93 pairs in late n=2 lacked certificates on the initial pass. Many intervals touched one unit from the wrong side by one grid step. Whenever the roller has borne off, its lower bound is at least −1 by never offering and passing. When the other side has borne off the symmetric upper bound is 1. At the centered Jacoby right both bounds apply without a bear-off. Intersect these exact constraints before looking for ties. In a separate late pair the two rolls of interest are different doubles, but every nonconstant successor term agrees. Investigate symbolic cancellation there.
+
+### 04:51 · A safeguard for exact policies against arbitrary opponents
+
+The independent 2-checker scans passed both money charts at grid 2^56, including three symbolic row identities. Develop a broader retention test on the coarse 2^28 grid allowing a margin of 256 units. If it passes, every excluded decision forfeits more than twice the full width of the known finite-cutoff strategy. The loss can fund a permanent switch to that strategy after the offending turn. The new weight certificate can give an integrable exact policy while the opponent follows arbitrary strategies. Budget less than 0.2 GiB and 20 seconds for two-checker trials. At three checkers allow 2 GiB and 4–10 minutes, reusing the existing reconstruction.
+
+### 04:54 · Guarded play at one and two checkers
+
+The margin 256 weight checks passed on both variants at n=1,2. An independent checker certified all decisions on the finer 2^56 boxes. For each n=2 chart there are 15,343,488 ordered checker actions selected, 319,656 offer decisions, and 106,552 distinct response decisions. The late chart required three affine identities. The original and late charts respectively have peak widths 126/2^56 and 119/2^56. All four precise archives decoded bit-for-bit. Lean accepted the summability and limiting security lemma from aggregate drift, bounded fallback and gain assumptions.
+
+For three original checkers the earlier weight vector does not work at the new margin. The [first trial](../benchmarks/try-broad-live3.txt) has minimum slack −1514/36 when 12 additional branches are allowed, despite passing the original narrower test. Regenerating weights on the enlarged graph. The last-three standard chart reached width 125/2^28 at 167 turns. Its independent cutoff is in progress.

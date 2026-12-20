@@ -1,0 +1,4 @@
+boards=106552 width=126/72057594037927936 corrections=10044 overlaps=106494 identities=0
+orderedChoices=15343488 offerDecisions=319656 offers=101471 distinctResponses=106552 takes=61917
+errors box=0 checker=0 offer=0 response=0
+['build/check_fine', '2', 'build/fine-live2.raw', 'build/cube-live2.txt'] status=0 wall=1.182s cpu=0.914s rss=13476KiB

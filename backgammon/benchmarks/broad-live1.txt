@@ -1,0 +1,6 @@
+retained=25242 elapsed=0.000865259
+iteration=1 max=1 increment=1 elapsed=0.000922856
+iteration=5 max=12 increment=4 elapsed=0.00101624
+iteration=10 max=17 increment=1 elapsed=0.00113063
+iteration=13 max=17 increment=0 elapsed=0.00120144
+['build/weights', '1', 'build/live1.raw', 'build/shield-live1.raw', '300', '256'] status=0 wall=0.003s cpu=0.003s rss=8448KiB

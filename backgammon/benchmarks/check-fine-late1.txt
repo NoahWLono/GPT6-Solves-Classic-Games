@@ -1,0 +1,4 @@
+boards=601 width=80/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=798 distinctResponses=601 takes=350
+errors box=0 checker=0 offer=0 response=0
+['build/check_fine', '1', 'build/fine-late1.raw', 'build/cube-late1.txt', 'single'] status=0 wall=0.006s cpu=0.003s rss=8448KiB

@@ -187,7 +187,7 @@ build/check_lift: src/check_lift.cpp src/audit_turns.hpp src/check_men.hpp | bui
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 
 .PHONY: late verify-late verify-policy produce-policy
-LATE_TURNS = $(word $(N),36 120 0)
+LATE_TURNS = $(word $(N),36 120 167)
 late:
 	scripts/late.sh $(N)
 verify-late: build/check_live build/cutoff build/check_weights
@@ -210,3 +210,32 @@ produce-policy: build/ties build/lift
 	python3 scripts/shrink_lift.py build/$(POLICY).audit build/lift-$(POLICY).txt build/lift-$(POLICY).xz
 	xz -dc build/lift-$(POLICY).xz >build/refined-$(POLICY).txt
 	xz -dc certs/lift-$(POLICY).xz | cmp build/refined-$(POLICY).txt -
+build/refine: src/refine.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/cube_lift: src/cube_lift.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/check_fine: src/check_fine.cpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/finepack: src/finepack.cpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+VARIANT ?= live
+FINE := $(VARIANT)$(N)
+PARENT_WEIGHT := $(if $(filter late,$(VARIANT)),lweight,weight)
+SINGLE_OPTION := $(if $(filter late,$(VARIANT)),single)
+FINE_H := $(if $(filter late,$(VARIANT)),$(LATE_TURNS),$(HORIZON))
+
+.PHONY: fine-source verify-fine unpack-fine
+unpack-fine: build/finepack
+	python3 scripts/contact_files.py unpack $(N) --kind $(VARIANT)
+	python3 scripts/contact_files.py unpack $(N) --kind $(PARENT_WEIGHT)
+	python3 scripts/fine_archive.py unpack $(VARIANT) $(N)
+verify-fine: unpack-fine build/cutoff build/check_weights build/check_fine
+	python3 scripts/measure.py build/cutoff $(N) build/$(FINE).audit $(FINE_H) $(SINGLE_OPTION)
+	python3 scripts/measure.py build/check_weights $(N) build/$(FINE).audit build/shield-$(FINE).audit 256
+	python3 scripts/measure.py build/check_fine $(N) build/fine-$(FINE).audit build/cube-$(FINE).audit $(SINGLE_OPTION)
+fine-source: build/refine build/weights build/cube_lift
+	python3 scripts/contact_files.py unpack $(N) --kind $(VARIANT)
+	build/refine $(N) build/$(FINE).audit build/fine-$(FINE).raw 260
+	build/weights $(N) build/$(FINE).audit build/shield-$(FINE).raw 300 256
+	build/cube_lift $(N) build/fine-$(FINE).raw build/cube-$(FINE).txt
+	sha256sum -c certs/fine-$(FINE).sha256

@@ -1,0 +1,7 @@
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
+['build/cube_lift', '1', 'build/fine-live1.raw', 'build/cube-live1.txt'] status=0 wall=0.005s cpu=0.002s rss=8448KiB

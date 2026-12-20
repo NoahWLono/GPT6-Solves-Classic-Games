@@ -1,0 +1,2 @@
+margin=256 positions=601 retainedBranches=1023 offers=332 takes=81 minSlack=36/36 maxWeight=15 errors=0
+['build/check_weights', '1', 'build/late1.raw', 'build/shield-late1.raw', '256'] status=0 wall=0.003s cpu=0.002s rss=8448KiB

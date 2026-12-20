@@ -14,7 +14,7 @@ struct Row {
 struct Part {
     vector<Row> nodes;
     vector<uint32_t> edges;
-    void build(const Boards &g,int a,const vector<Interval> &db) {
+    void build(const Boards &g,int a,const vector<Interval> &db,int margin) {
         Generator gen(g);
         vector<uint32_t> plays;
         for(int b=1;b<g.N;++b) if(g.valid(a,b)){
@@ -37,15 +37,15 @@ struct Part {
                     auto h=edges.size();
                     for(int j=0;j<m;j++) {
                         int id=p[j]&mask;
-                        if(db[id][field]<=hi) edges.push_back(id);
+                        if(db[id][field]<=hi+margin) edges.push_back(id);
                     }
                     if(h==edges.size())throw logic_error("empty candidate");
                     edges[h]|=uint32_t(edges.size()-h)<<24;
                 }
                 p+=m;
             }
-            bool roll=U[1]>=min<I>(I(S)*36,2*L[0]);
-            bool take=2*L[0]<=I(S)*36 && 2*U[0]>=L[1];
+            bool roll=U[1]+36LL*margin>=min<I>(I(S)*36,2*L[0]);
+            bool take=2*L[0]<=I(S+margin)*36 && min<I>(I(S)*36,2*U[0])+36LL*margin>=L[1];
             nodes.push_back({a*g.N+b,roll,take});
         }
         edges.shrink_to_fit();
@@ -78,7 +78,9 @@ struct Part {
 };
 }
 int main(int argc,char **argv) try {
-    if(argc!=5)throw invalid_argument("weights N bracket output maxSteps");
+    if(argc<5||argc>6)throw invalid_argument("weights N bracket output maxSteps [margin]");
+    int margin=argc==6?stoi(argv[5]):0;
+    if(margin<0||margin>S)throw invalid_argument("margin");
     static_assert(endian::native==endian::little);
     auto start=chrono::steady_clock::now();
     Boards g(stoi(argv[1]));
@@ -91,7 +93,7 @@ int main(int argc,char **argv) try {
     size_t entries=0;
     #pragma omp parallel for schedule(dynamic,2) reduction(+:entries)
     for(int a=1;a<g.N;a++){
-        graph[a].build(g,a,db);
+        graph[a].build(g,a,db,margin);
         entries+=graph[a].edges.size();
     }
     cerr<<"retained="<<entries<<" elapsed="<<chrono::duration<double>(chrono::steady_clock::now()-start).count()<<endl;
