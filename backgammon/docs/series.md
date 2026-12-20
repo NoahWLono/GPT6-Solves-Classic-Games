@@ -93,3 +93,46 @@ Approximations here are for display. [The test](../tests/test_post.py) uses exac
 * Lean checks the implication from the abstract opening laws to the [recursion bounds](../DoubleSix/Series.lean), [rate inequalities and uniqueness](../DoubleSix/Decay.lean) and [linear test](../DoubleSix/Stationary.lean). The large tables, instantiated linear tests and query arithmetic have a native Python replay. These files have not been reflected into Lean.
 
 For the original one-checker game, three consecutive 6-6 turns force termination. There is no block. The first roller either finishes or travels from the bar to distance 1. The intervening roller cannot land on distance 24 to hit that checker, since the first step of six already brings the mover to at most distance 19. The first roller then finishes. Passes can only end the game sooner and legal takes must be followed by rolling. This gives a uniform three-turn stopping probability of at least 1/36³ even with both players trying to prolong the game.
+
+## Every two-away score in the one-checker game
+
+With one **original** checker, write \(A_n\) for a fresh \(n\)-away versus two-away game, \(n\ge2\). This is before Crawford. Surprisingly,
+
+\[
+ A_n=P_n
+\]
+
+and the centered values agree at each board and orientation. A leader offer at unit stake never strictly improves the leader's value. Both assertions are certified for all \(n\) by the replay below. They depend on the absence of single board wins.
+
+A win by the two-away leader on the board always ends the match. If the trailer gains \(j\) points by play or pass, then the continuation value is \(P_{n-j}\) by induction. In the special case \(n-j=1\), it is the trailer's probability as the new leader of a one-away versus two-away Crawford game. Either board winner takes the match, so this equals \(1/2=P_1\). For a pass by the trailer after a leader offer, the leader becomes one away and the trailer's price is instead \(C_n\).
+
+The actual check covers all the following cube contexts.
+
+| Command tier | Stake | Who can offer | Price of a trailer board win with factor \(f\) |
+|---|---:|---|---|
+| `center` | 1 | Both | \(P_{n-f}\) |
+| `two-L` | 2 | Neither, leader owns | \(P_{n-2f}\) |
+| `two-T` | 2 | Trailer owns, can offer for \(n>2\) | \(P_{n-2f}\) |
+| `four-L` | 4 | Neither, leader owns, present for \(n>2\) | \(P_{n-4f}\) |
+
+The first two contexts reuse the one-away values with a new **extra test** for the leader's ability to double from the center. Holding the board fixed with the leader on roll, the verifier checks
+
+\[
+  \text{roll}\ \le\ \max(C_n,\text{two-T}).
+\]
+
+The trailer chooses the larger continuation after an offer and the leader minimizes. The last two contexts use a second fixed policy computation with awards \(P_{n-2j}\). A trailer redouble brings \(P_{n-2}\) on a pass. After every take, the offerer must roll. No other active rights arise.
+
+For \(2\le n\le60\), [the independent program](../src/check_second.py) replays every row, comparing all five-point-match overlaps at every live board. It records every chosen result and cube action in a fixed traversal, including conditional and off-path choices. The final 28 scores through 60 have byte-for-byte identical decision records and use the same reward coefficients. The crossing at (9,10) still makes 33 sharp.
+
+All entries from 33 on, including the leader's pass price, are fixed linear forms in \(P_{n-j}\) for \(1\le j\le12\) on those profiles. For \(n\ge45\) each of these inputs satisfies the same nonnegative six-term recurrence, as does every real linear combination. At score 61, combine the preceding six sets of equations with that recurrence. The move sets, pass and take options are identical. All selected comparisons remain optimal by nonnegative addition and all Bellman equalities hold by linearity. Continue by induction. This also gives an efficient query method using **six values of the requested quantity**, even when those values are obtained on different terminal lags. [Lean checks the recurrence and comparison lemma](../DoubleSix/Lagged.lean). The numeric instantiation is checked by Python.
+
+```
+make check-second
+make reproduce-second
+python3 src/second_query.py 32 --leader-rolls --board 9 10 --dice 3 1
+python3 src/second_query.py 7 --tier two-T --board 9 10
+python3 src/second_query.py 1000000 --leader-rolls --board 9 10 --dice 3 1
+```
+
+The two queries together cover every score with a player **one or two away**. Exchange named players as needed. At tied two-away use either player as the trailer and consistently relabel the roll, ownership and output. The output always favors the side with the stated first score. With both players at least three away, a gammon can fail to settle the match for either side, so these recurrences alone no longer suffice.

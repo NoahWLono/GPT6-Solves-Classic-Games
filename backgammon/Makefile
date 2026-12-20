@@ -444,3 +444,15 @@ reproduce-post: | build
 	cmp build/postfamily/plan certs/postfamily/plan
 	for f in certs/postfamily/*.xz; do xz -dc $$f >build/post1.data && xz -dc build/postfamily/$$(basename $$f) | cmp - build/post1.data || exit 1; done
 	$(MAKE) check-post
+
+.PHONY: check-second reproduce-second
+check-second: | build
+	python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
+	cmp build/post1.poly certs/post1.poly
+	python3 src/check_second.py
+	python3 -m unittest discover -s tests -p test_second.py
+reproduce-second: | build
+	python3 src/second.py build/second 60
+	cmp build/second/plan certs/second/plan
+	for f in certs/second/*.xz; do xz -dc $$f >build/second.data && xz -dc build/second/$$(basename $$f) | cmp - build/second.data || exit 1; done
+	$(MAKE) check-second
