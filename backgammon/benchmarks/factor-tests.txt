@@ -1,0 +1,5 @@
+build/factor_divide
+3200000 integer divisions agreed
+python3 scripts/factor_test.py
+contact 106552 prices, ranks, paths, both restart parities, threads and negative tests passed
+single 106552 prices, ranks, paths, both restart parities, threads and negative tests passed

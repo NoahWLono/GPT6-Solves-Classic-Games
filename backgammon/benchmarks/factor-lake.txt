@@ -1,0 +1,15 @@
+ℹ [2/5] Replayed DoubleSix.Rules
+info: ././././DoubleSix/Rules.lean:189:0: 'DoubleSix.Rules.moves_iff' depends on axioms: [propext, Quot.sound]
+info: ././././DoubleSix/Rules.lean:190:0: 'DoubleSix.Rules.turn_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/5] Built DoubleSix.Rival
+info: ././././DoubleSix/Rival.lean:108:0: 'DoubleSix.Rival.counterexample' does not depend on any axioms
+info: ././././DoubleSix/Rival.lean:109:0: 'DoubleSix.Rival.compose' does not depend on any axioms
+info: ././././DoubleSix/Rival.lean:110:0: 'DoubleSix.Rival.separation' does not depend on any axioms
+info: ././././DoubleSix/Rival.lean:111:0: 'DoubleSix.Rival.inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/5] Built DoubleSix.Factor
+info: ././././DoubleSix/Factor.lean:160:0: 'DoubleSix.Factor.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5/5] Built DoubleSix.Tags
+info: ././././DoubleSix/Tags.lean:115:0: 'DoubleSix.Factor.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Tags.lean:116:0: 'DoubleSix.Factor.cache_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.Tags', 'DoubleSix.Rival'] status=0 wall=4.580s cpu=3.757s rss=499020KiB

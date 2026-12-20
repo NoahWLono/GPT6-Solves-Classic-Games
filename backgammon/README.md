@@ -24,6 +24,7 @@
 | [Two-original-checker matches through eleven](docs/chapters.md) | Exactly optimal checker, offer and response policies across 710 score and cube contexts. Signed widths ≤132/2⁵⁶ | [Openings](certs/ch2eleven/openings.csv), [replay](benchmarks/sharp-ch2eleven.txt), [compressed through five](certs/ch2match/) |
 | [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
 | Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
+| [Contact without the full turn graph](docs/factor.md) | Exactly optimal Hypergammon actions, widths ≤38/2⁵⁶. All 70,693 corrected points agree with the earlier certificate | [Replay](benchmarks/policy-wide3.txt), [Lean optimizer](DoubleSix/Factor.lean), [comparison](benchmarks/factor-cross.txt) |
 | Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
 | Up to three original or three left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2⁵⁶ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
@@ -67,6 +68,7 @@ make verify-single        # up to three active per side of the standard fifteen
 make verify-system        # exact 2-original rational values, including contact
 make verify-system MODE=single # exact last-two rational values, including contact
 make verify-policy N=3    # Hypergammon intervals and exact optimal checker play
+make reproduce-factor3    # Low-memory Hypergammon recomputation. Requires AVX-512F
 make verify-policy MODE=single N=3 # same for the last three of fifteen
 make verify-post          # same checker chart, post-Crawford cube and checker choices
 ```

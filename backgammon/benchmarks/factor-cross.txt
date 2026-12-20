@@ -1,0 +1,3 @@
+n 2 overlap 106552 inside earlier 106552 same raw 33335 identical exact points 2789
+n 3 overlap 7953353 inside earlier 7953323 same raw 1326850 identical exact points 70693
+['python3', 'scripts/factor_cross.py'] status=0 wall=7.905s cpu=7.840s rss=245400KiB

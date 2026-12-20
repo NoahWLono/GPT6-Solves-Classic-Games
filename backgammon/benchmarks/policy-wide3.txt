@@ -1,0 +1,10 @@
+grid=171714816 suffix=55508544 iteration=342
+bars=3 live=3275 overlaps=0 elapsed=0.00748881
+bars=2 live=76726 overlaps=0 elapsed=0.0985264
+bars=1 live=937677 overlaps=678 elapsed=0.955787
+bars=0 live=7953353 overlaps=742040 elapsed=8.44221
+live=7953353 ordered=286320708 prefixes=1391541950 maxWidth=38/72057594037927936 affected=250890 overlap=742040 orderedOverlap=1353064 errors=0 updateErrors=0
+verified both barriers and final update
+refined=70693 decisions=742040 changed=0 unsettled=0 pointErrors=0
+certified optimal actions
+['build/check_factor_wide', '3', 'build/fw3full', 'proof=build/fw3full.delta'] status=0 wall=9.486s cpu=16.596s rss=226476KiB

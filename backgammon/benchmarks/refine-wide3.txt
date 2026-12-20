@@ -1,0 +1,2 @@
+flagged=742040 unequalTraces=0 unresolved=0 corrections=70693 depth=3 cycles=0 offGrid=0
+['build/factor_refine', '3', 'build/fw3full', 'build/fw3full.flags', 'build/fw3full.delta'] status=0 wall=0.440s cpu=0.439s rss=185492KiB

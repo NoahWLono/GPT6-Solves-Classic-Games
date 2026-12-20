@@ -389,3 +389,41 @@ rebuild-chapters: build/chapters build/check_chapters
 	build/chapters build/$(CHART)
 	python3 scripts/chapter_files.py check build/$(CHART) certs/$(CHART)
 	build/check_chapters build/$(CHART) exact
+
+.PHONY: plan-factor
+build/factor: src/factor.cpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+plan-factor: build/factor
+	build/factor $(N) - 0 plan
+build/check_factor: src/check_factor.cpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/factor_divide: src/factor_divide.cpp src/factor_ops.hpp src/factor_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+build/factor_wide: src/factor_wide.cpp src/factor_ops.hpp src/factor_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+build/check_factor_wide: src/check_factor_wide.cpp src/factor_proof.hpp src/factor_prices.hpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/factor_refine: src/factor_refine.cpp src/factor_graph.hpp src/factor_prices.hpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+.PHONY: test-factor reproduce-factor2 reproduce-factor3
+FACTORTOOLS = build/factor build/factor_wide build/check_factor build/check_factor_wide build/factor_refine
+test-factor: $(FACTORTOOLS) build/contact build/factor_divide
+	build/factor_divide
+	python3 scripts/factor_test.py
+reproduce-factor2: $(FACTORTOOLS)
+	build/factor_wide 2 build/fw2full 232
+	xz -dc certs/fw2.delta.xz >build/fw2full.delta
+	sha256sum -c certs/fw2.sha256
+	build/check_factor_wide 2 build/fw2full proof=build/fw2full.delta
+reproduce-factor3: $(FACTORTOOLS)
+	build/factor 3 build/f3full 158
+	build/check_factor 3 build/f3full
+	build/factor_wide 3 build/fw3full 184 from=build/f3full.last coarse
+	xz -dc certs/fw3.delta.xz >build/fw3full.delta
+	sha256sum -c certs/fw3.sha256
+	build/check_factor_wide 3 build/fw3full proof=build/fw3full.delta
+
+.PHONY: compare-factor
+compare-factor:
+	python3 scripts/factor_cross.py

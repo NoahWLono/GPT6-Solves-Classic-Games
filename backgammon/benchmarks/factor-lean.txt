@@ -1,0 +1,10 @@
+'DoubleSix.Factor.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Factor.olean', 'DoubleSix/Factor.lean'] status=0 wall=1.339s cpu=1.111s rss=497000KiB
+'DoubleSix.Factor.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Factor.cache_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Tags.olean', 'DoubleSix/Tags.lean'] status=0 wall=0.910s cpu=0.867s rss=452776KiB
+'DoubleSix.Rival.counterexample' does not depend on any axioms
+'DoubleSix.Rival.compose' does not depend on any axioms
+'DoubleSix.Rival.separation' does not depend on any axioms
+'DoubleSix.Rival.inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Rival.olean', 'DoubleSix/Rival.lean'] status=0 wall=0.447s cpu=0.399s rss=445656KiB

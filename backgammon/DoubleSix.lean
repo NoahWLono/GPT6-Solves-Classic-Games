@@ -43,3 +43,5 @@ import DoubleSix.Dead
 import DoubleSix.BarBoundary
 import DoubleSix.Threshold
 import DoubleSix.Standoff
+import DoubleSix.Tags
+import DoubleSix.Rival

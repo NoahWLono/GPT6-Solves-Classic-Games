@@ -1,0 +1,90 @@
+# Contact games without a stored turn graph
+
+For four checkers on a standard 24-point board, each side has 23,751 possible lists, and there are 339,136,154 live disjoint pairs. Storing even one 32-bit endpoint per unordered roll and board needs 28,487,436,936 bytes. Many rolls have numerous legal endpoints. The method below never stores the complete turn graph. Its full-precision plan fits in 16 GiB of RAM.
+
+## Calculation
+
+Pad sorted lists of distances to n with zeros for borne-off checkers. Rank by colex order, with a bar man at 25. Rank zero is a finished side. All checker actions are in the perspective of the current roller. Input is the **opposing** estimate at the end of a turn, negated once, or the appropriate win award if this player has finished. Call the resulting function X. There is no further sign change within a turn.
+
+For a fixed sequence of dice form a pair consisting of the maximum number used and the largest X among prefixes of that length. The empty order gives (0,X). With d first, consider (0,X) and, for every allowed d-step, the optimal suffix at the child with its count incremented by one. Take the lexicographic maximum. Induction covers every legal prefix. All nonempty prefixes of a fixed order start with the same die, so its priority cannot change the chosen suffix. Compare the two orders at the root by length, first die if length one, then X. For doubles only one order is needed.
+
+The [Lean evaluator](../DoubleSix/Factor.lean) produces an actual maximizing legal trace for any natural-valued board price. It uses the same [declarative prefix relation](../DoubleSix/Rules.lean) as the full game. The [packing theorem](../DoubleSix/Tags.lean) verifies the equivalent one-order recurrence with packed value Q times length plus X, for 0≤X<Q. Each d-step strictly decreases the mover's pip count, and either leaves the opponent unchanged or increases their bar count by one.
+
+The [vector code](../src/factor_ops.hpp) computes only 19 reusable scalars per pair. They are X and the six repeated-die orders at lengths 1, 2 and 3. For each possible first die d it scans its legal first actions just once, reading X, all six single steps and the two longer d suffixes at each child. The remaining maximum for a double is selected without encoding length four. For mixed rolls an available length-two sequence overrides either single step. Otherwise use the higher single if possible and the lower one if necessary. A zero sentinel distinguishes the absence of a first action from every real payload, which has a positive bias.
+
+## Why hits are affordable
+
+The mover's colex rank decreases strictly on every step. The opposing rank stays constant or increases to a list with at least one man on the bar. Within a tile of opposing lists, evaluate movers by increasing rank. For a hit into another tile, the needed suffix has already been computed there. The [planner](../src/factor_graph.hpp) assigns a tile a level strictly above the levels of all other tiles its hits can reach. Only tiles intersecting the set of opposing sides with at least one bar man must survive for reuse by another tile. Others reuse one work area per thread. The layers are computed from the hit transitions, including mixed tiles at the boundaries of bar counts.
+
+With M lists per player, g tiles, h tiles meeting the bar set, t threads, w lanes and B bytes per scalar, intermediate storage is
+
+    19 · M · (h+t) · w · B.
+
+At four checkers there are 3,276 opposing sides with a man on the bar. For five this same method already requires over 420 GB at low precision. No estimate presumes unbounded computational resources.
+
+## In-place transposition
+
+The [coarse pass](../src/factor.cpp) has two 32-bit tables in 16-lane tiles. The [wide pass](../src/factor_wide.cpp) uses eight-lane tiles and **one** 64-bit table. Each 8 by 8 block carries a 64-bit mask for its valid live pairs and a 32-bit starting offset. Disjointness is symmetric, so opposite blocks contain the same number of valid pairs.
+
+For a fixed opposing group B and current mover group A, first read all original prices with opponent B as roller against A. Expand the packed block and transpose its entries. Save each negated price as the zero-step field when that mover is processed. All other reads concern already evaluated partial turns. Once the block is in registers, the output for A against B fits exactly into the old space for B against A. Alternate the mapping of logical block coordinates to physical offsets at each iteration. Each block is read and overwritten by one task. No full copy is needed. Full-size external records are written in a common canonical order regardless of parity.
+
+At n=4 and four threads the principal allocations are 10,579,645,440 bytes in the coarse pass and 14,810,952,032 bytes in the wide pass. The latter includes 2,713,089,232 bytes for all live values, 410 persistent opponent tiles, four working tiles and the mask/offset directory. Add ancillary arrays, system memory and the file cache. The width in a wide producer log labelled `diagonalWidth` samples diagonal blocks only. The independent replay calculates the **global** width.
+
+## Value and policy certificates
+
+Let F(v) average over the 36 ordered dice the maximum payoff of each move, paying −v of the successor or the signed terminal award. With roller signs F is order reversing. Start at the minimum possible price. Odd iterations are rounded upward, even ones downward. One bound suffices to start an iteration. The two most recent estimates give L and U. Independently require
+
+    L ≤ U,      36L ≤ 36F(U),      36F(L) ≤ 36U.
+
+These tests use integers, with no rounded division on the right. The [stopping argument](theory.md) gives enclosure. For a one-sided lower security policy at every checker gate choose the legal successor with smallest upper price for the opponent. These inequalities are sufficient for that guarantee throughout play. Every completed replay also checks the last iteration exactly, so an accidentally coarse barrier cannot substitute for the requested update. Resuming from an arbitrary file still requires replay.
+
+The [independent verifier](../src/check_factor_wide.cpp) generates pieces by counts and reconstructs the die steps, hits and orientation using a [separate rank calculation](../src/factor_men.hpp). It examines the empty move, all first steps and **both orders of every two-step prefix**. For doubles it appends up to two more plays using a lookup for that repeated die. In the low-precision [checker](../src/check_factor.cpp) this stores only endpoint minima. In the wide version it stores up to two distinct IDs, including underuse penalties.
+
+Choose first by (upper price, ID). Retain a rival minimizing lower price among all **different** legal endpoint IDs. If a partial set lacks this global winner, the set's own winner and rival together still include its minimum lower price. If the set contains the global winner it must have chosen that same winner. Thus this two-element summary composes under unions, preserving both minima and the test for an overlapping rival. Repeated paths to a single ID cannot defeat this check. See the [Lean summary lemmas](../DoubleSix/Rival.lean).
+
+At an overlap the [generator](../src/factor_refine.cpp) attempts to compute exact point prices recursively. A busy state, a depth limit or an inexact division can make it fail. Its output carries no authority. The final verifier makes its own list of overlapping decisions. The [correction checker](../src/factor_proof.hpp) requires each point to be inside the original enclosure. It re-enumerates the full legal traces at affected decisions, and checks **both** Bellman inequalities at each changed row. These conditions establish the refined enclosure even if there are cycles. See [sparse refinement](../DoubleSix/Sparse.lean).
+
+Use the lexicographic minimum of **(refined upper price, original upper price, successor ID)**. On every unmarked decision the raw choice was separated, hence it still has smallest refined upper endpoint and wins this tiebreak. At a marked decision check that the chosen refined upper price is no larger than the refined lower price of every other ID. The second key matters. If old prices were [0,2] and [2,3], and only the second changed to the point 2, choosing arbitrarily on equal refined uppers could select 2 even if the first is worth 1 to the opponent. Lean checks both this counterexample and the inheritance result.
+
+The proofs concern the mathematics and Lean algorithms. Native code, machine instructions, layouts and generated values have separate tests and independent native replay. They have not been refined to a Lean machine-code model.
+
+## Wire format
+
+The high precision grid files `.prev` and `.last` each begin with eight little-endian unsigned 64-bit integers. They give magic 0x32465344, n, single-win flag, iteration index, scale S=2⁵⁶, bias, M and the live count. Bias is 3S+1 for original n and S+1 for last n. The subsequent 64-bit prices are bias plus S times equity, in order of increasing roller and then opponent ID, skipping all nonlive pairs. The [reader](../src/factor_query.py) deletes forbidden point coordinates and computes the opponent's colex ID in the smaller alphabet to find a price directly. Even indices are lower bounds and odd indices upper bounds. Sum and round the 36 prices before subtracting the bias. The unsigned sum including a ceiling adjustment is at most 36(6S+1)+35, below 2⁶⁴.
+
+The coarse format starts with 16 unsigned little-endian 32-bit integers. They give magic 0x31465344, n, single-win flag, iteration, scale S=2²⁷ or 2²⁸ for single wins, bias as above, M, number of tiles and eight zeros. Then each increasing opponent tile lists 16 prices for each mover in order, including unused slots. To convert the uncentered price P to a finer grid of scale R use 1+(P−1)R/S. All integer scale conversions are exact.
+
+Correction files contain increasing pairs of decimal row ID and nonnegative offset z. The ID is roller rank times M plus opponent rank. The exact signed value is the original lower bound plus z/(2⁵⁶ · 36¹²). IDs 0 through 2 are reserved for losses by single, gammon and backgammon. In the last-checker setting the physical labels are retained and every loss is one. Flag files are temporary pairs of 32-bit board ID and a 21-bit mask, dice in order 1–1, 2–1, 2–2, 3–1 and so on. The final replay does not accept an external flag file.
+
+## Reproduction
+
+The production path requires AVX-512F on an x86-64 CPU. The proof reader needs C++20, 128-bit integers and OpenMP, with no vector instructions required by the source. Override `PAR=-fopenmp` for portable replay compilation. Use Linux little-endian.
+
+```sh
+make test-factor
+OMP_NUM_THREADS=2 make reproduce-factor2
+OMP_NUM_THREADS=2 make reproduce-factor3
+make compare-factor
+python3 src/factor_query.py build/fw3full --opening --dice 6 3
+python3 src/factor_query.py build/fw3full 15,17,24 13,13,23 --dice 4 2
+```
+
+To regenerate the point proof from scratch or check a saved point file, after reproducing the high precision grids run
+
+```sh
+build/check_factor_wide 3 build/fw3full flags=build/replay.flags
+build/factor_refine 3 build/fw3full build/replay.flags build/replay.delta
+cmp build/replay.delta build/fw3full.delta
+build/check_factor_wide 3 build/fw3full proof=build/replay.delta
+```
+
+For the last n of fifteen append `late` at **each** solver, refinement and replay step. For restarts add `every=25` when starting and `from=BASE.save` when continuing. The step count is additional steps. Either parity is accepted. For instance, twenty more wide steps from an odd or even wide output work with `build/factor_wide 3 build/extension 20 from=build/fw3full.last`. Use `coarse` only when loading the 32-bit format into the wider pass. Every new grid pair needs a fresh replay and any corrections must refer to its actual endpoints.
+
+| Original checkers | Live | Coarse steps | Wide steps | Global width in units 2⁻⁵⁶ | Overlapping decisions | Exact points | Policy replay |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 2 | 106,552 | 0 | [232](../benchmarks/factor-wide2.txt) | 67 | 26,374 | 2,789 | [Log](../benchmarks/policy-wide2.txt) |
+| 3 | 7,953,353 | [158](../benchmarks/factor3.txt) | [184](../benchmarks/factor-wide3.txt) | 38 | 742,040 | 70,693 | [Log](../benchmarks/policy-wide3.txt) |
+
+Under the measured two-thread workload, the Hypergammon passes took 31.972 and 62.059 seconds. Final replay took 9.486 seconds. Peak producer RSS was 250,400 KiB, versus 3,945,264 KiB in the [earlier graph run](../benchmarks/contact3.txt). Timings were taken under changing concurrent load. Every [cross-checked interval](../benchmarks/factor-cross.txt) overlaps the corresponding earlier enclosure. Thirty three-checker intervals extend beyond an earlier endpoint. All point corrections agree exactly in rational value.
+
+[Regression tests](../benchmarks/factor-tests.txt) compare every two-checker value on an early iteration, verify rank and policy extraction, restart at either parity and reject omissions and corruptions. [Lean output](../benchmarks/factor-lean.txt) includes the theorem dependencies. The 24-point four-checker program is an experimental target until both verification stages succeed on an entire pair of grids.
