@@ -322,3 +322,19 @@ Lean accepted a rational policy compiler for the two normalized extremal solutio
 ## 05:21 · Standard last-three unlimited-money coarse certificate
 
 All four streams regenerated and matched bit-for-bit. Independent checks passed. [Settled values](unlimited.md) under personal limits are unique with width at most 125/2²⁸. The larger margin retained 32 more branches and still satisfied strict drift with peak 65. The fine calculation remains active. Previous-horizon buffers can be reconstructed with the cutoff checker.
+
+## 05:21 · Reduced-board plan
+
+Evaluate a small contact domain independently, with an eight-point board, two original checkers per player, home width two and two fair two-sided dice. Start with both checkers on 7 and 8 (one at each distance). The upper bound before exclusion of overlaps is 54²=2,916 live pairs and 11,664 ordered-roll decisions. Use worst-choice drift to test stopping, high-precision iteration only as a policy proposal, sparse integer elimination for exact values, and complete rational comparison afterwards. Budget under 500 MiB and five CPU minutes for Python pilots, 2–4 GiB and a tentative 1–30 CPU minutes for Lean kernel replay, with small proof batches. A four-point version can isolate rule and solver issues before the larger check.
+
+## 05:26 · Reduced checker games and cyclic verification
+
+For two original checkers on four and eight points the [Python solver](../src/reduced.py) found exact rational values in both cubeless scoring modes, with 262 and 2,144 live states. Eight points required 393-bit and 405-bit common denominators. Integer elimination was sparse, at most 16,257 row products per accepted final system. Drift certificates propose worst-case expected lengths at most 14 and 200. Four-point kernel replay passed as a single theorem and then in smaller batches at lower peak memory. The eight-point row pilot used 1.3 GiB, motivating the split. Lean accepted the [legal endpoint characterization](../DoubleSix/ReducedSound.lean) and [arbitrary-strategy stopping theorem](../DoubleSix/ReducedPlay.lean) for valid certificates. Whole eight-point replay is in progress.
+
+## 05:29 · Sparsity investigation
+
+The exact reduced-board evaluation suggests checking how large a linear system remains after freezing a certified contact policy. Estimate at most 21 edges per live state, two adjacency arrays, explicit DFS stacks, label arrays and the table. For two original checkers allow 200 MiB, under ten seconds and an optional 9.4 MB edge file. For the 7.95 million live Hypergammon or last-three states allow 4 GiB and 2–5 CPU minutes each. Retain summary statistics before attempting any large rational elimination. State-space components here are specific to the chosen optimal policy, not the graph of all legal moves.
+
+## 05:31 · Standard last-three money policies certified
+
+Every checker selection and cube decision across the four fields [passed replay](../benchmarks/check-fine-late3.txt). There are 1,145,282,832 ordered decisions including two equivalent centers. The width is at most 117/2⁵⁶ per stake. Of the 1,286,557 unordered overlaps, the point file left 312 distinct comparisons, all exactly equal by affine expansion. The roughly 104 MB incremental chart was decoded and all three raw streams matched. Test query at 15,17,24 against 13,13,23 with an owned cube and roll 4-2 passed.

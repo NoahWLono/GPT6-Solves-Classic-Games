@@ -1,0 +1,13 @@
+side=512 exact=103374 conflicts=768
+side=1024 exact=107950 conflicts=1026
+side=1536 exact=113741 conflicts=1065
+side=2048 exact=115477 conflicts=1065
+side=2560 exact=115549 conflicts=1065
+side=3072 exact=115818 conflicts=1065
+r=0 closeChoice=307603 closeOffer=0
+r=1 closeChoice=438914 closeOffer=0
+r=2 closeChoice=270020 closeOffer=0
+r=3 closeChoice=270020 closeOffer=0
+closeTake=0 exact=115973 maxDepth=32 unequal=0 offerStrict=0
+unresolved choice=312 offer=0 take=0
+['build/cube_lift', '3', 'build/fine-late3.raw', 'build/cube-late3.txt'] status=0 wall=75.394s cpu=75.141s rss=724512KiB

@@ -11,6 +11,9 @@ These results concern reduced domains with a fully live doubling cube. Neither a
 | Two original | 106,552 | 126 | 119 | 43 | [decisions](../benchmarks/check-fine-live2.txt), [weight](../benchmarks/check-broad-live2.txt) |
 | Last two of fifteen | 106,552 | 119 | 120 | 36 | [decisions](../benchmarks/check-fine-late2.txt), [weight](../benchmarks/check-broad-late2.txt) |
 | Three original (Hypergammon) | 7,953,353 | 122 | 172 | 72 | [decisions](../benchmarks/check-fine-live3.txt), [weight](../benchmarks/check-broad-live3.txt) |
+| Last three of fifteen | 7,953,353 | 117 | 167 | 65 | [decisions](../benchmarks/check-fine-late3.txt), [weight](../benchmarks/check-broad-late3.txt) |
+
+In the last-three standard slice the verifier checked 1,145,282,832 ordered choices including the two equivalent centered rights. Of 23,860,059 possible offer decisions, 6,193,509 result in an offer. There are 6,518,170 takes among 7,953,353 distinct response states. Because all players have already borne off, Jacoby changes no payment in this slice. The 115,973 point rows and 312 affine identities resolve all overlapping choices. The [compressed supplement](../benchmarks/archive-late3.txt) occupies 104,344,536 bytes plus hashes. The replay took 221.1 CPU seconds for the fine check.
 
 For Hypergammon the replay covered 1,145,282,832 ordered checker choices across four rights. It found 6,514,020 offers among 23,860,059 decisions and 5,081,042 takes among 7,953,353 distinct response states. The 2,425,630 overlaps are counted by unordered roll and right. Adding 204,734 exact point rows left 884 distinct successor comparisons. Each was an affine identity, including 880 at Jacoby center. The final replay took 254.9 CPU seconds and 1,008,548 KiB peak RSS, excluding coarse reconstruction and weight verification. The [compressed supplement](../benchmarks/archive-live3.txt) is 134,136,068 bytes plus hashes.
 
@@ -66,6 +69,8 @@ The residual value on histories still being monitored is bounded in absolute exp
     make verify-fine N=3
     python3 src/safe_policy.py live 3 15,17,24 13,13,23 --cube jacoby --dice 4 2
     make verify-fine VARIANT=late N=2
+    make verify-fine VARIANT=late N=3
+    python3 src/safe_policy.py late 3 15,17,24 13,13,23 --cube ours --dice 4 2
     python3 src/safe_policy.py live 2 21,23 20,24 --cube ours --dice 6 5
     python3 src/safe_policy.py late 2 bar,21 3 --cube theirs --dice 3 3
 

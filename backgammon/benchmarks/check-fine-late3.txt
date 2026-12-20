@@ -1,0 +1,4 @@
+boards=7953353 width=117/72057594037927936 corrections=115973 overlaps=1286557 identities=312
+orderedChoices=1145282832 offerDecisions=23860059 offers=6193509 distinctResponses=7953353 takes=6518170
+errors box=0 checker=0 offer=0 response=0
+['build/check_fine', '3', 'build/fine-late3.raw', 'build/cube-late3.txt', 'single'] status=0 wall=112.331s cpu=221.102s rss=1008292KiB
