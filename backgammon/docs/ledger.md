@@ -80,3 +80,9 @@ The stronger one-sided expected stake barrier attempt for the normalized cube pa
 ## 03:14 · Lean full-size existence results
 
 Force_all now proves that from any valid unlocked board the dice can force completion in 5,411 turns. The argument uses doubles only, with repeated same-lane entry until the simultaneous-bar case clears or an even move becomes available. Uniform_tail and almost_sure bound finite-horizon survival, for arbitrary choices including mixtures, by (1−36^−5411)^k at k blocks. This is a different, weaker numerical bound than the paper's 5,410-turn construction. Arena.dependence lifts it to the nested max/min/roll operator. Full.cubeless_value, money_value and match_layer_value proved unique fixed points over the concrete 15-checker state type (the last conditional on award continuation values). These are existence proofs. No full-board numerical table or full game strategy evaluation was computed.
+
+## 03:15 · Policy and match extension
+
+Arena.saddle proves simultaneous pre-roll saddle inequalities for all positional selectors. Full.unique_openings recursively resolves the opening values at all scores, and Full.sufficient proves that using the match length as a cube exponent cap removes no legal offer. This is a noncomputable formal construction, not a numerical evaluation. The Lean tree explicitly uses every legal turn, with an immaterial duplicate leaf.
+
+Full n=3 effort after cube iteration will use two additional independent certificate types. The fixed-pair expected-stake bound needs about 6 GiB including the graph, 172 MB raw and likely under 100 sweeps. The positive-probability win ranks against arbitrary unilateral choices need around 5 GiB, 43 MB raw and an expected 10–30 sweeps. Budget 30 minutes and allow failure, since existence of either witness is not assumed. Pilot n=2 validated both.

@@ -37,7 +37,7 @@ verify-matrix: build/check_bounds
 .PHONY: contact verify-contact renew
 build/contact: src/contact.cpp src/contact_graph.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
-build/check_contact: src/check_contact.cpp | build
+build/check_contact: src/check_contact.cpp src/check_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 N ?= 2
 contact: build/contact build/check_contact
@@ -76,4 +76,10 @@ build/livecube: src/livecube.cpp src/contact_graph.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 
 build/stake: src/stake.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+build/wins: src/wins.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+build/check_live: src/check_live.cpp src/check_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@

@@ -1,4 +1,60 @@
 # Project Double Six
 
-Work in progress on formal backgammon. Standard backgammon remains unsolved here.
-See the [research ledger](docs/ledger.md). Original material in this directory is MIT-licensed.
+**Standard backgammon remains unsolved here.** This directory contains proofs of well-posedness for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
+
+[Rules](docs/rules.md) · [Theory](docs/theory.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
+
+## What has been checked
+
+| Domain | Result | Evidence |
+|---|---|---|
+| Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, positional saddle inequalities and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Noncomputable existence results |
+| One and two left in each home | 36 and 729 exact live win values | [Kernel replay](DoubleSix/Replay.lean), [security](DoubleSix/Security.lean), exact text policies |
+| One-sided home | 54,264 exact minimum-mean times counting the empty board | [C++ and separate Python replay](docs/certificates.md) |
+| Up to six left each in home | 851,929 exact win probabilities and roll policies | [XZ certificate](certs/win6.txt.xz) |
+| Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
+| Up to three **left** per player in standard non-contact play | 587,926 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
+| One **original** checker each, including contact | 601 exact cubeless values, capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
+| Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
+| Standard money without a cube cap | A reachable profile has no ordinary expected payoff | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
+
+Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. No neural evaluations or rollouts are used as proofs.
+
+## Reproduce
+
+Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a C++20 compiler supporting 128-bit integers, OpenMP, Make, xz, and Lean 4.19.0 with Lake. No Python packages are required. The Lean and Mathlib revisions are pinned. The default native flags target the build computer. Override with `PAR=-fopenmp` to omit native CPU tuning. Choose parallelism with `OMP_NUM_THREADS`.
+
+```sh
+make test                 # rules, small certificates, restart and corruption checks
+make proof                # lake build, may compile Mathlib from source
+make exact                # regenerate and independently replay time15 and win1,2,6
+make verify-races         # all 2,351,704 exact race values
+make verify-mini          # money through 64, Jacoby through 64 and matches through five
+make renew                # generate exact cubeless one-man values again
+make verify-contact N=3   # unpack + independently scan the Hypergammon intervals
+```
+
+Use `make races`, `make mini` and `make contact N=3` to regenerate the larger files. Use `python3 archive/fetch.py` to retrieve locally the referenced copyrighted rules. The checked six-point matrix takes 11,778,326,784 bytes on disk. The repository carries its exact generator and digests. Allow at least 16 GiB memory and 13 GB free disk for the following commands and run them separately from a cold Lean build.
+
+```sh
+make matrix
+make verify-matrix
+sha256sum -c certs/home.sha256
+# After interruption with a completed checkpoint, replace make matrix by
+# OMP_NUM_THREADS=3 build/bounds 15 build/b15.bin resume
+```
+
+## Query
+
+Enter distances from **each player's own bear-off**, with 25 for the bar. A slash in the returned trace separates source and target, and 0 means off. For the exact race below the optimal centered-cube action is double/take. The roll argument also shows how to play after a roll.
+
+```sh
+python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
+python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
+# After make verify-contact N=3
+python3 src/query.py contact 3 build/contact3.audit 15,17,24 13,13,23 --dice 4 2
+# After make matrix
+python3 src/query.py home 15 build/b15.bin 6,6 6,6 --dice 2 1
+```
+
+In the interval query, “choose” maximizes the guaranteed lower endpoint. “Excluded” has a strictly worse upper endpoint. “Unresolved” is a competitor the error bars do not separate. Multiple traces leading to the same board are equivalent. Check the certificate before relying on any raw query.
