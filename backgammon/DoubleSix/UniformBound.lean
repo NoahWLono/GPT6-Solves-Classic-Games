@@ -6,7 +6,7 @@ namespace DoubleSix.CapRate
 open DoubleSix.Surface DoubleSix.Exponential DoubleSix.Contest
 open DoubleSix.Boundary DoubleSix.Series Real
 noncomputable section
-variable {K T ε t a b B : ℝ} {h k n m : ℕ}
+variable {K T ε θ t a b B : ℝ} {h k n m : ℕ}
 
 def fund (T B : ℝ) := 6+T*(1+24*B+B^2)
 
@@ -24,8 +24,8 @@ theorem sufficient (rt : Root H t) (ok : (family k).accepts a b)
     by linarith only [z,e,mul_le_mul_of_nonneg_left (add_le_add one sq) pt,
       mul_le_mul_of_nonneg_left lim pt]⟩
 
-theorem funded (hk : 0 < k) (ep : 0 < ε) (small : ε ≤ 1) (high : Big (exp (2*ε)) h)
-    (pt : 0 < T) (size : (depth h:ℝ) ≤ T*ε) (a0 : log 2 ≤ K)
+theorem funded (hk : 0 < k) (ep : 0 < ε) (small : ε ≤ 1) (high : Allow h ε θ)
+    (pt : 0 < T) (size : (depth h:ℝ) ≤ T*θ) (a0 : log 2 ≤ K)
     (rt : Root H t) (ok : (family k).accepts a b) (close : log t ≤ a+ε)
     (money : MatchRate.reserve T t a b ≤ K) (n : ℕ) (hm : 0 < m) :
     cost k n m ≤ K + rate k n m + 3*ε*n := by
@@ -54,8 +54,8 @@ theorem funded (hk : 0 < k) (ep : 0 < ε) (small : ε ≤ 1) (high : Big (exp (2
   exact c.trans (add_le_add_right (add_le_add_left
     (under (family k) pt.le (Nat.cast_nonneg n) (Nat.cast_nonneg m)) _) _)
 
-theorem bound (hk : 0 < k) (ep : 0 < ε) (small : ε ≤ 1) (high : Big (exp (2*ε)) h)
-    (pt : 0 < T) (size : (depth h:ℝ) ≤ T*ε) (lim : log 2 - log ε ≤ B)
+theorem bound (hk : 0 < k) (ep : 0 < ε) (small : ε ≤ 1) (high : Allow h ε θ)
+    (pt : 0 < T) (size : (depth h:ℝ) ≤ T*θ) (lim : log 2 - log ε ≤ B)
     (n : ℕ) (hm : 0 < m) :
     cost k n m ≤ fund T B + rate k n m + 3*ε*n := by
   obtain ⟨t,rt⟩ := law.exists_root.exists

@@ -54,7 +54,7 @@ theorem finite (q k n m : ℕ) (hk : 0 < k) (hm : 0 < m) :
   obtain ⟨ep,one,big,p,size,lim⟩ := data q
   exact ⟨by linarith only [upper_cost hk n hm],by
     unfold error
-    linarith only [bound hk ep one big p size lim n hm]⟩
+    linarith only [bound hk ep one (precise ep big) p size lim n hm]⟩
 
 theorem ordinary (q n m : ℕ) (hm : 0 < m) :
     MatchRate.rate n m - log 2 ≤ MatchRate.cost n m ∧

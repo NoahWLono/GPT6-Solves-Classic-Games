@@ -1,4 +1,4 @@
-"""Integer evaluation of DoubleSix/UniformNumbers.lean at any score.
+"""Integer evaluation of DoubleSix/SoftFinite.lean at any score.
 
 The model is the ordinary fifteen-checker opening with a fresh Crawford
 entitlement. The bounds compare negative log probability to its own rate.
@@ -15,7 +15,7 @@ def reserve(q: int) -> int:
     if q < 0:
         raise ValueError("non-negative resolution required")
     b = q + 1
-    return 6 + 6 * HEIGHT * 4**q * (1 + 24*b + b*b)
+    return 6 + 48 * 4**q * (1 + 24*b + b*b)
 
 
 def loss(n: int, q: int) -> Fraction:
@@ -41,10 +41,10 @@ def minimum(n: int) -> tuple[int, Fraction]:
 
 
 def comparison(n: int, k: int) -> Fraction:
-    """Max rate error at cube cap 2**k, using also 0 <= S <= n."""
+    """Max rate error at cap 2**k. log(2) < 1 suffices for this version."""
     if n < 0 or k < 1:
         raise ValueError("expected n >= 0, k >= 1")
-    return Fraction(n, 2**max(0, k-67))
+    return Fraction(n, 2**(k-1))
 
 
 def cutoff(k: int) -> int:
@@ -65,7 +65,7 @@ def upper(x: Fraction, places: int = 18) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, nargs="+")
-    parser.add_argument("--cap-exponent", type=int, default=96)
+    parser.add_argument("--cap-exponent", type=int, default=32)
     args = parser.parse_args()
     for n in args.n:
         if n < 1 or args.cap_exponent < 1:

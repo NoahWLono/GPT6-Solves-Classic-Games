@@ -8,7 +8,7 @@ class UniformScore(unittest.TestCase):
     def test_reserve(self):
         for q in range(0, 80, 5):
             d = Fraction(1, 2**q)
-            t = 3*2**(65+q+2)/d
+            t = 3*2**(1+q+2)/(d/2)
             self.assertEqual(reserve(q), 6+t*(1+24*(q+1)+(q+1)**2))
             self.assertEqual(2*d*2**(65+q), HEIGHT)
         self.assertLess(4 + 15*(PLACEMENTS+1), 4*HEIGHT)
@@ -23,7 +23,7 @@ class UniformScore(unittest.TestCase):
     def test_mesh(self):
         self.assertEqual(cutoff(1), 67)
         self.assertEqual(comparison(3, 1), 3)
-        self.assertEqual(comparison(3, 77), Fraction(3, 1024))
+        self.assertEqual(comparison(3, 11), Fraction(3, 1024))
         self.assertEqual(upper(Fraction(1,3), 2), "0.34")
         self.assertEqual(upper(Fraction(1,4), 2), "0.25")
         for bad in [lambda: minimum(-1), lambda: cutoff(0), lambda: comparison(5,0)]:

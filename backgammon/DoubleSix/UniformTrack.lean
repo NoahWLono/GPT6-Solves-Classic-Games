@@ -35,12 +35,12 @@ theorem height_track (hn : 1 < n) (hm : 1 < m) (inc : h < k) (enough : 2^(h+1) �
   exact ⟨(allowed (h+2) (h+1) (h+2) A L true c).mpr ⟨hc,own,price_lt hc⟩,taken hc hd cd.1,
     Or.inr (tick hc).2⟩
 
-theorem lower_at_height (big : Big A h) (pl : 0 ≤ L) (up : L ≤ 1)
+theorem lower_at_height
     (hn : 1 < n) (hm : 1 < m) (inc : h < k) (room : 2^(h+1) ≤ n)
     (pos : 0 ≤ c)
     (gain : ∀ j : ℕ, 0 < j → j ≤ depth h → c*A^j ≤ F k (n-j) m)
     (loss : ∀ j : ℕ, 0 < j → j ≤ depth h → c*L^j ≤ F k n (m-j)) :
-    c * J h A L ≤ F k n m := by
+    c * openingValue (extended h A L) ≤ F k n m := by
   have align := height_track (A:=A) (L:=L) hn hm inc room
   unfold stage matchLayer extended menu at align
   have allow (p j) (pj : 0 < j) (cap : j ≤ depth h) :
@@ -54,7 +54,6 @@ theorem lower_at_height (big : Big A h) (pl : 0 ≤ L) (up : L ≤ 1)
   have q := align.opening (u:=scale c pos) (v:=probability) (i:=0) (j:=-1)
     (by norm_num [Boundary.chance]) allow
   rw [scaled] at q
-  rw [← big.opening pl up]
   exact q.trans (Contest.price k (by omega : 0 < n) (by omega : 0 < m)).le
 
 #print axioms height_track

@@ -900,3 +900,9 @@ All 851,929 ordered pairs, including every decisive win probability, the two-awa
 [Proved in Lean](growing-caps.md) that on every score ray the ordinary tournament decay rate holds for any sequence of caps increasing to infinity, however slowly. Before passing to the limit there is a single finite logarithmic error bound for all caps of at least two. The loss depends only on the first score and a freely chosen integer resolution. The ordinary match obeys the same estimate. Integer replay and three tests passed in well below 10 MiB of data.
 
 A physical rank plus complementation below half replaces the previous bound based on labeled checkers. The resulting exponential test at gain e works at height 66. This remains an enormous universal cutoff. The resulting finite errors are only informative at extremely long scores. Full Lean build passed without warnings. The standard opening value and the exact critical ratio are still unknown.
+
+## 19:14 · Paying for an extra redouble
+
+The previous finite-score constant came from the rarest possible positive cubeless winning chance. [Replaced that dependence](growing-caps.md#paying-for-the-last-offer) with a small change to the loss price. At an extra offer the old roll is at most the average of the new pass and an old take under the adjusted award. Lean checks the Bellman inequality, the score induction and the full-opening rate difference of at most \((\log 2)2^{1-k}x\) for every \(k\ge2\). Exact equality at positive rates retains its earlier sufficient cutoff.
+
+At the same q the new quadratic penalty is \(2^{63}\) times smaller. The optimized bound at \(n=10^{32}\) falls from 0.004721606 per point to less than \(3.74\cdot10^{-9}\). Three updated integer tests pass. Practical precision at normal match lengths remains open. Next use the offer comparison to shorten the finite rational price calculation.

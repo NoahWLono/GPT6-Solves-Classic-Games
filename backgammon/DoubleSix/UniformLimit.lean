@@ -17,7 +17,7 @@ theorem all_caps (ep : 0 < ε) (small : ε ≤ 1) :
     exact_mod_cast (show 0 < depth h by omega)
   have pt := div_pos d ep
   have size : (depth h:ℝ) ≤ T*ε := (div_mul_cancel₀ _ ep.ne').ge
-  exact ⟨fund T (log 2-log ε),fun _ n _ hk hm => bound hk ep small big pt size le_rfl n hm⟩
+  exact ⟨fund T (log 2-log ε),fun _ n _ hk hm => bound hk ep small (precise ep big) pt size le_rfl n hm⟩
 
 theorem tracking (px : 0 ≤ x) (live : ∀ᶠ i in atTop, 0 < m i)
     (active : ∀ᶠ i in atTop, 0 < k i)
