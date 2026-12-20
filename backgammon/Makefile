@@ -650,8 +650,14 @@ build/factor_fold: src/factor_fold.cpp src/factor_men.hpp | build
 test-fold: build/factor_fold build/factor_wide
 	python3 scripts/fold_test.py
 
-.PHONY: unpack-late4
+.PHONY: check-fold4 unpack-factor4 unpack-late4
+check-fold4: build/factor_fold
+	python3 scripts/fold_files.py check fw4
+	python3 scripts/fold_files.py check fws4
 
+unpack-factor4: build/factor_fold
+	python3 scripts/fold_files.py unpack fw4
+	$(MAKE) verify-factor4
 
 unpack-late4: build/factor_fold
 	python3 scripts/fold_files.py unpack fws4

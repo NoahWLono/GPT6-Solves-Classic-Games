@@ -135,7 +135,7 @@ The midpoint is about 0.0730424919416654 points. Before determining the opening 
 
 ### Regeneration
 
-Use a little-endian machine with AVX-512F for generation, four threads, at least 16 GiB available RAM, and 11 GB free disk without checkpoints. The coarse pair occupies 4,514,590,208 bytes, the wide pair 5,426,178,592. The source, [SHA-256 digests](../certs/fw4.sha256), [2,112,452-byte compressed point file](../certs/fw4.delta.xz), opening prices and measured logs are versioned. Regenerate the multi-gigabyte pair locally.
+Use a little-endian machine with AVX-512F for generation, four threads, at least 16 GiB available RAM, and 11 GB free disk without checkpoints. The coarse pair occupies 4,514,590,208 bytes, the wide pair 5,426,178,592. The source, [SHA-256 digests](../certs/fw4.sha256), [2,112,452-byte compressed point file](../certs/fw4.delta.xz), opening prices and measured logs are versioned. Use the [lossless archive](fold.md#four-original-checkers) and run `make unpack-factor4` for the 177-second decoding path followed by the policy check. A full recomputation is also available.
 
 ```sh
 export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE

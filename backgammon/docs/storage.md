@@ -59,6 +59,9 @@ The [overlap program](../scripts/cube_overlap.py) retrieves every live six-left 
 
 ## Paired wide contact grids
 
+**Both four-checker grids are now public in both scoring systems.** The [pip-ordered decoder](fold.md) reconstructs all four multi-gigabyte files from 1,053,518,662 compressed bytes. Use `make unpack-factor4` or `make unpack-late4`. The alternative below applies when you already have one complete iterate and want to save just its companion.
+
+
 The final upper and lower grids in the [factorized solver](factor.md) use the same row order. Keep the previous grid and store the absolute integer width at each legal board using one byte. The command fails on a reversed interval or width greater than 255. The iteration parity determines whether to add or subtract in reconstruction. DSG1 uses the successor's DSF2 header with magic changed to 0x31475344 followed by the width bytes. Always check the original hashes after reconstruction. A file of widths alone does not certify a value.
 
 ```sh

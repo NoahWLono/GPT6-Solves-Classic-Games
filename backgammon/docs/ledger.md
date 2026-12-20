@@ -722,3 +722,7 @@ Testing a second form of lossless compression that cuts cycles at bar and revers
 ## 14:43 · Cut cycles to store the two last-four grids
 
 [Compression and proof of recovery](fold.md). Starting prices on bar and reversed-pass positions suffice for exact reconstruction from the gap bytes. The full 525,646,026-byte archive decoded to both original hashes in 172.659 seconds, 11,465,708 KiB peak. Gaps alone cannot certify prices. Still use the independent checker after decoding. Small tests passed at even and odd iterations and with damaged inputs. Both three-checker variants also matched their scratch grids byte for byte. The four-original archive is being replayed next.
+
+## 14:46 · Both four-checker archives recovered
+
+The [original-checker replay](../benchmarks/check-fold4.txt) also matched both hashes, 176.859 seconds and 11,465,472 KiB peak. Across both variants, 1,053,518,662 compressed bytes in 24 parts reproduce 10,852,357,184 raw bytes. Each replay regenerated 286,462,026 positions including reversed-pass consistency checks. Started the 2-away versus 1-away replay after checking the fine-pair and correction hashes. The Mathlib dependencies are paused for peak memory during the first pass.

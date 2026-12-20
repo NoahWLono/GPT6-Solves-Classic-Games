@@ -46,6 +46,7 @@
 | [Two-original-checker matches through eleven](docs/chapters.md) | Exactly optimal checker, offer and response policies across 710 score and cube contexts. Signed widths ≤132/2⁵⁶ | [Openings](certs/ch2eleven/openings.csv), [replay](benchmarks/sharp-ch2eleven.txt), [compressed through five](certs/ch2match/) |
 | [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
 | Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
+| [Four-checker contact archives](docs/fold.md) | All four interval grids, 10,852,357,184 bytes restored from 1,053,518,662. Both digest pairs match | [Original](certs/fw4-fold), [last four](certs/fws4-fold), [decoder](src/factor_fold.cpp) |
 | [Four original checkers each](docs/factor.md#exact-policy-and-certified-equity-intervals) | Exact cubeless policy on 339,136,154 boards, signed equity widths ≤33/2⁵⁶. Includes all bar states | [Replay](benchmarks/policy-wide4.txt), [opening prices](certs/opening4.json), [cross-check](benchmarks/embedded4.txt) |
 | [Last four of fifteen](docs/factor.md#last-four-of-fifteen) | Exact cubeless and one-point-match checker policies on 339,136,154 boards. Win probability widths ≤33/2⁵⁷ | [Policy replay](benchmarks/policy-wide-late4.txt), [embedding](benchmarks/embedded-late4.txt), [query](benchmarks/last-four-query.txt) |
 | [Contact without the full turn graph](docs/factor.md) | Exactly optimal Hypergammon actions, widths ≤38/2⁵⁶. All 70,693 corrected points agree with the earlier certificate | [Replay](benchmarks/policy-wide3.txt), [Lean optimizer](DoubleSix/Factor.lean), [comparison](benchmarks/factor-cross.txt) |
@@ -101,6 +102,7 @@ make verify-system        # exact 2-original rational values, including contact
 make verify-system MODE=single # exact last-two rational values, including contact
 make verify-policy N=3    # Hypergammon intervals and exact optimal checker play
 make reproduce-factor3    # Low-memory Hypergammon recomputation. Requires AVX-512F
+make unpack-factor4       # Recover from the compressed four-original archive and check
 make reproduce-factor4    # Four original checkers, AVX-512F and 16 GiB available
 make unpack-late4         # Decode both grids and independently verify the policy
 make reproduce-late4      # Last four of fifteen, includes independent action checks

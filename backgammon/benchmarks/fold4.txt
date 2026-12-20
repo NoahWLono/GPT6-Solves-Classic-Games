@@ -1,0 +1,4 @@
+boards=339136154 bar=52674128 reversedPass=1508982 anchors=54183110 peakWidth=33 unpackedBytes=772601098
+['build/factor_fold', 'pack', 'build/fw4full.prev'] status=0 wall=20.460s cpu=2.748s rss=12160KiB
+527872636 build/fw4full.fold.zst
+891491046aae75678e4963ce08e69cb0f3004fbfacaa5913d0c48d964006735b  build/fw4full.fold.zst

@@ -59,3 +59,16 @@ python3 scripts/fold_files.py split fws4
 ```
 
 The compression bitstream can depend on the Zstandard version. The two reconstructed grid digests are independent of it. A fresh solve from the original rules and trivial bounds remains available via `make reproduce-late4`.
+
+## Four original checkers
+
+The [ordinary award archive](../certs/fw4-fold) uses the same 54,183,110 seed positions. Their prices change because gammons and backgammons count. [Compression](../benchmarks/fold4.txt) gave **527,872,636 bytes**. [Recovery](../benchmarks/check-fold4.txt) took 176.859 seconds and 11,465,472 KiB peak and matched both original digests. In both cases the recovery step examined 85,297,169,802 two-step prefixes. It can skip the seeds where the roller is on the bar. The complete independent Bellman checks include that additional work.
+
+```sh
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE
+make check-fold4     # recover both variants and check the four hashes in sequence
+make unpack-factor4  # write ordinary grids and run policy and opening tests
+make test-fold       # small round-trip and rejection tests
+```
+
+To regenerate the split files, replace `fws4` with `fw4` in the compression commands. Each archive has a manifest of chunks and a separate checksum of the complete compressed stream. [Reader](../scripts/fold_files.py). The algebra governing recovery and the calibrated memory estimates refer to these particular four-checker archives. Other sizes, rules or iteration counts can change the number of anchors, or violate the one-byte width limit.
