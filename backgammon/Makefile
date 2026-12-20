@@ -701,3 +701,14 @@ check-parallel: | build
 	python3 scripts/sheet.py $(N) --check DoubleSix
 	python3 scripts/parallel_home.py $(N) --check
 	lake build DoubleSix.Parallel$(N)Final
+
+build/corridor: src/corridor.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/check_corridor: src/check_corridor.cpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+.PHONY: check-corridor generate-corridor
+check-corridor: build/check_corridor
+	python3 scripts/corridor_files.py check
+generate-corridor: build/corridor build/check_corridor
+	python3 scripts/corridor_files.py generate
+test: check-corridor

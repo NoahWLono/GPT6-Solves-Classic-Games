@@ -776,3 +776,9 @@ Testing capped money charts on the same Hypergammon graph. 13 fields for the ori
 ## 15:33 · Packed formal replay through four active home checkers
 
 [Full mathematical description](parallel-home.md). Proved exact maximum, range and carry tests for packed natural numbers. Checked single-step menus and insertion witnesses for all shapes. All 43,681 ordered home pairs, and 1,572,516 ordered decisions per phase, transfer into the Lean match model. Every stored decisive value matched win6. The first compile of the ten individual blocks took about 322 seconds including a failed final join. The elaborator inferred the wrong length from a sum expression. Writing the total as a numeral fixed the join without changing the blocks or the data. [Successful final build](../benchmarks/parallel4-lean.txt) and 2,335-task integrated run. Size five has 461 live sides and 212,521 pairs, about 5 MB of source. Budget 4–6 GB RAM and up to two hours of kernel replay.
+
+## 15:39 · Global enclosures by strict comparison
+
+[Mathematical argument, format and tests](corridor.md). Proved the maximum-violation argument and the interior pass breakpoint in Lean. Composed the checker and cube tests with the full fifteen-checker normalized operator. Replayed all four small archives, including negative tests. The two-original search hit a magnitude limit with one preliminary sweep but succeeded with two. Concrete enclosures use independent native replay. Integrated Lean build passed at 2,338 tasks.
+
+The four-checker memory census found 1,620,229 of 9,737,910 eight-lane bar blocks empty. Two 56-bit grids and compact scratch are projected at 15.45 GB plus indices and runtime. Test the representation at smaller sizes before attempting production.

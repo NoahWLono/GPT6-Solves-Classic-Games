@@ -1,0 +1,17 @@
+n=2 input=build/live2.raw base=build/contact2.raw initial=1 passes=110 peak=845387665 residual=4992416
+n=2 input=build/live2.raw base=build/contact2.raw initial=2 passes=110 peak=272555443 residual=334
+n=2 input=build/live2.raw base=build/contact2.raw initial=3 passes=110 peak=237797349 residual=2
+n=2 input=build/live2.raw base=build/contact2.raw initial=4 passes=110 peak=205442377 residual=2
+n=2 input=build/live2.raw base=build/contact2.raw initial=5 passes=92 peak=204513729 residual=0
+n=2 input=build/live2.raw base=build/contact2.raw initial=6 passes=77 peak=187310425 residual=0
+n=2 input=build/live2.raw base=build/contact2.raw initial=7 passes=61 peak=183351259 residual=0
+n=2 input=build/live2.raw base=build/contact2.raw initial=8 passes=28 peak=158439057 residual=0
+n=2 input=build/late2.raw base=build/single2.raw initial=0 passes=110 peak=353559821 residual=17018
+n=2 input=build/late2.raw base=build/single2.raw initial=4 passes=99 peak=197836291 residual=0
+n=2 input=build/late2.raw base=build/single2.raw initial=8 passes=9 peak=118434537 residual=0
+n=2 input=build/late2.raw base=build/single2.raw initial=12 passes=9 peak=68102580 residual=0
+n=2 input=build/late2.raw base=build/single2.raw initial=16 passes=9 peak=38255552 residual=0
+n=2 input=build/live2.raw base=- initial=12 passes=104 peak=1403504813 residual=0
+n=2 input=build/live2.raw base=- initial=18 passes=18 peak=312063017 residual=0
+n=2 input=build/live2.raw base=- initial=24 passes=12 peak=120695155 residual=0
+n=2 input=build/live2.raw base=- initial=30 passes=9 peak=54008596 residual=0

@@ -1,0 +1,5 @@
+n=2 input=build/live2.raw base=build/contact2.raw initial=2 passes=225 peak=272556019 residual=0
+n=2 input=build/late2.raw base=build/single2.raw initial=0 passes=342 peak=353638483 residual=0
+n=2 input=build/live2.raw base=build/contact2.raw initial=3 passes=136 peak=237797349 residual=0
+n=2 input=build/live2.raw base=build/contact2.raw initial=1 passes=371 peak=9231719814625 residual=1087773655468
+n=2 input=build/late2.raw base=build/single2.raw initial=1 passes=159 peak=281872945 residual=0

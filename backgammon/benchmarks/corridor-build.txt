@@ -1,0 +1,18 @@
+python3 scripts/corridor_files.py generate
+n=1 input=build/live1.audit base=- initial=0 passes=56 peak=5276457231 residual=0
+n=1 late=0 cubeless=0 preliminary=0 boards=601 arcs=13161 width=124/268435456 breakpointTests=258 offers=100
+certs/corridor/live1.xz 5368 bytes
+negative checks passed
+n=1 input=build/late1.audit base=- initial=0 passes=55 peak=4924237253 residual=0
+n=1 late=1 cubeless=0 preliminary=0 boards=601 arcs=13161 width=88/268435456 breakpointTests=344 offers=260
+certs/corridor/late1.xz 5548 bytes
+negative checks passed
+n=2 input=build/live2.audit base=build/contact2.audit initial=2 passes=225 peak=272556019 residual=0
+n=2 late=0 cubeless=1 preliminary=2 boards=106552 arcs=5966773 width=122/268435456 breakpointTests=10394 offers=21485
+certs/corridor/live2.xz 1604084 bytes
+negative checks passed
+n=2 input=build/late2.audit base=build/single2.audit initial=0 passes=342 peak=353638483 residual=0
+n=2 late=1 cubeless=1 preliminary=0 boards=106552 arcs=5966773 width=126/268435456 breakpointTests=12243 offers=32620
+certs/corridor/late2.xz 1494816 bytes
+negative checks passed
+['make', 'generate-corridor'] status=0 wall=22.734s cpu=13.973s rss=48208KiB

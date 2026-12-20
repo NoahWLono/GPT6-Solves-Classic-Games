@@ -1,0 +1,14 @@
+python3 scripts/corridor_files.py check
+n=1 late=0 cubeless=0 preliminary=0 boards=601 arcs=13161 width=124/268435456 breakpointTests=258 offers=100
+certs/corridor/live1.xz 5368 bytes
+negative checks passed
+n=1 late=1 cubeless=0 preliminary=0 boards=601 arcs=13161 width=88/268435456 breakpointTests=344 offers=260
+certs/corridor/late1.xz 5548 bytes
+negative checks passed
+n=2 late=0 cubeless=1 preliminary=2 boards=106552 arcs=5966773 width=122/268435456 breakpointTests=10394 offers=21485
+certs/corridor/live2.xz 1604084 bytes
+negative checks passed
+n=2 late=1 cubeless=1 preliminary=0 boards=106552 arcs=5966773 width=126/268435456 breakpointTests=12243 offers=32620
+certs/corridor/late2.xz 1494816 bytes
+negative checks passed
+['make', 'check-corridor'] status=0 wall=3.177s cpu=2.547s rss=40120KiB
