@@ -1,0 +1,5 @@
+boards=924 edges=69022 height=13
+row=512 pairs=683008 marked=0 tiny=0 seconds=0.154759
+row=923 pairs=851929 marked=0 tiny=0 seconds=0.218984
+exact=851929 choices=17890509 ordered=30669444 shift=2 denominator=36^71 level=1
+['build/precise', '6', 'build/precise6', '1', 'dump'] status=0 wall=0.224s cpu=0.648s rss=10880KiB

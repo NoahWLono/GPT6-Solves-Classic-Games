@@ -279,3 +279,19 @@ rebuild-system: system-policy build/feedback build/lift_system
 	sha256sum -c certs/$(SYS).sha256
 build/frontier: src/frontier.cpp src/bear.hpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
+build/precise: src/precise.cpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -o $@
+build/check_precise: src/check_precise.cpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -o $@
+
+.PHONY: precise verify-precise test-precise
+precise: build/precise
+	python3 scripts/measure.py build/precise $(N) build/precise$(N) $(DUMP) $(RESUME)
+	cmp build/precise$(N).rows certs/precise$(N).rows
+	cmp build/precise$(N).exceptions certs/precise$(N).exceptions
+verify-precise: build/check_precise
+	python3 -c "import verify; verify.export($(N), 'build/sg$(N)')"
+	python3 scripts/measure.py build/check_precise build/sg$(N) certs/precise$(N)
+test-precise: build/precise build/check_precise
+	python3 scripts/precise_test.py
+test: test-precise

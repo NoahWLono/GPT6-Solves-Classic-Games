@@ -1,0 +1,19 @@
+boards=8008 edges=978377 height=22
+row=512 pairs=7937024 marked=0 tiny=0 seconds=1.33363
+row=1024 pairs=15349760 marked=0 tiny=0 seconds=2.79406
+row=1536 pairs=22238208 marked=0 tiny=0 seconds=4.20827
+row=2048 pairs=28602368 marked=0 tiny=0 seconds=5.54695
+row=2560 pairs=34442240 marked=0 tiny=0 seconds=6.94048
+row=3072 pairs=39757824 marked=0 tiny=0 seconds=8.23181
+row=3584 pairs=44549120 marked=0 tiny=0 seconds=9.56883
+row=4096 pairs=48816128 marked=0 tiny=0 seconds=11.1205
+row=4608 pairs=52558848 marked=0 tiny=0 seconds=12.3536
+row=5120 pairs=55777280 marked=0 tiny=0 seconds=13.4938
+row=5632 pairs=58471424 marked=0 tiny=0 seconds=14.4877
+row=6144 pairs=60641280 marked=0 tiny=0 seconds=15.3622
+row=6656 pairs=62286848 marked=0 tiny=0 seconds=16.1617
+row=7168 pairs=63408128 marked=0 tiny=0 seconds=16.6518
+row=7680 pairs=64005120 marked=0 tiny=0 seconds=17.0348
+row=8007 pairs=64112049 marked=0 tiny=0 seconds=17.2061
+exact=64112049 choices=1346353029 ordered=2308033764 shift=2 denominator=36^71 level=1
+['build/precise', '10', 'build/precise10'] status=0 wall=17.223s cpu=50.677s rss=278968KiB

@@ -14,6 +14,7 @@
 | One and two left in each home | 36 and 729 exact live win values | [Kernel replay](DoubleSix/Replay.lean), [security](DoubleSix/Security.lean), exact text policies |
 | One-sided home | 54,264 exact minimum-mean times counting the empty board | [C++ and separate Python replay](docs/certificates.md) |
 | Up to six left each in home | 851,929 pairs with exact win probabilities and three unlimited-cube equities | [Win certificate](certs/win6.txt.xz), [cube fields](certs/home6.xz) |
+| [Up to ten left in each home](docs/precise.md) | Exact cubeless equity for 64,112,049 live pairs by streamed replay | [Arithmetic and policy margin audit](benchmarks/check-precise10.txt) |
 | Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
@@ -31,13 +32,14 @@ Coverage counts are normalized static positions, including positions whose reach
 
 ## Reproduce
 
-Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a C++20 compiler supporting 128-bit integers, OpenMP, Make, xz, Zstandard development headers, and Lean 4.19.0 with Lake. No Python packages are required. The Lean and Mathlib revisions are pinned. The default native flags target the build computer. Override with `PAR=-fopenmp` to omit native CPU tuning. Choose parallelism with `OMP_NUM_THREADS`.
+Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a C++20 compiler supporting 128-bit integers, OpenMP, Make, xz, Zstandard and OpenSSL development headers, and Lean 4.19.0 with Lake. No Python packages are required. The Lean and Mathlib revisions are pinned. The default native flags target the build computer. Override with `PAR=-fopenmp` to omit native CPU tuning. Choose parallelism with `OMP_NUM_THREADS`.
 
 ```sh
 make test                 # rules, small certificates, restart and corruption checks
 make reduced              # regenerate and compare both reduced contact games
 LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6
+make verify-precise N=10  # streaming exact value and comparison audit
 make verify-races         # all 2,351,704 exact race values
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk

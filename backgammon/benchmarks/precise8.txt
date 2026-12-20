@@ -1,0 +1,9 @@
+boards=3003 edges=298199 height=18
+row=512 pairs=2811904 marked=0 tiny=0 seconds=0.390828
+row=1024 pairs=5099520 marked=0 tiny=0 seconds=0.749805
+row=1536 pairs=6862848 marked=0 tiny=0 seconds=1.06752
+row=2048 pairs=8101888 marked=0 tiny=0 seconds=1.33139
+row=2560 pairs=8816640 marked=0 tiny=0 seconds=1.5838
+row=3002 pairs=9012004 marked=0 tiny=0 seconds=1.91029
+exact=9012004 choices=189252084 ordered=324432144 shift=2 denominator=36^71 level=1
+['build/precise', '8', 'build/precise8'] status=0 wall=1.936s cpu=5.670s rss=46696KiB

@@ -1,0 +1,11 @@
+checked=1024 boards=15349760 tied=25953129 margin=47775744 corrections=0 tiny=0 seconds=6.94409
+checked=2048 boards=28602368 tied=27390953 margin=47775744 corrections=0 tiny=0 seconds=13.9482
+checked=3072 boards=39757824 tied=27834213 margin=44001088 corrections=0 tiny=0 seconds=23.4154
+checked=4096 boards=48816128 tied=27931163 margin=44001088 corrections=0 tiny=0 seconds=31.2537
+checked=5120 boards=55777280 tied=27970273 margin=44001088 corrections=0 tiny=0 seconds=39.8462
+checked=6144 boards=60641280 tied=27970273 margin=44001088 corrections=0 tiny=0 seconds=45.935
+checked=7168 boards=63408128 tied=27970273 margin=44001088 corrections=0 tiny=0 seconds=50.7432
+checked=8007 boards=64112049 tied=27970273 margin=44001088 corrections=0 tiny=0 seconds=51.8301
+minimum_projection=44001088 mover=2143 other=7879 roll=9 best=764 competitor=629
+exact=64112049 ordered=2308033764 verified
+['build/check_precise', 'build/sg10', 'certs/precise10'] status=0 wall=51.882s cpu=60.806s rss=299232KiB

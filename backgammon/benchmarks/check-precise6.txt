@@ -1,0 +1,4 @@
+checked=923 boards=851929 tied=1065746 margin=1451188224 corrections=0 tiny=0 seconds=0.42546
+minimum_projection=1451188224 mover=753 other=177 roll=1 best=625 competitor=608
+exact=851929 ordered=30669444 verified
+['build/check_precise', 'build/sg6', 'certs/precise6'] status=0 wall=0.439s cpu=0.403s rss=10240KiB
