@@ -1,0 +1,344 @@
+sides=3276 live=7953353 lanes=16 tiles=205 barCache=75348/75348 grids=63626824 working=160746508 scale=268435456 workers=1 late=1 plain=0
+step=1 time=1.68958 total=2.70149
+step=2 time=1.59217 total=4.29449
+step=3 time=0.710999 total=5.00555
+step=4 time=0.651965 total=5.65807
+step=5 time=0.633384 total=6.29151
+step=6 time=0.647656 total=6.93921
+step=7 time=0.65496 total=7.59422
+step=8 time=0.701255 total=8.29552
+step=9 time=0.668182 total=8.96375
+step=10 time=0.735743 total=9.69954
+step=11 time=0.681 total=10.3806
+step=12 time=0.65676 total=11.0374
+step=13 time=0.57175 total=11.6092
+step=14 time=0.650258 total=12.2595
+step=15 time=0.596765 total=12.8563
+step=16 time=0.615843 total=13.4722
+step=17 time=0.587695 total=14.06
+step=18 time=0.618063 total=14.6781
+step=19 time=0.6076 total=15.2857
+step=20 time=0.681321 total=15.9671
+step=21 time=0.713944 total=16.6811
+step=22 time=0.809944 total=17.4911
+step=23 time=0.650546 total=18.142
+step=24 time=0.638494 total=18.7805
+step=25 time=0.614512 total=19.3951
+step=26 time=0.707402 total=20.1026
+step=27 time=0.635015 total=20.7376
+step=28 time=0.673792 total=21.4115
+step=29 time=0.635321 total=22.0468
+step=30 time=0.663217 total=22.7101
+step=31 time=0.635197 total=23.3454
+step=32 time=0.669239 total=24.0146
+step=33 time=0.725927 total=24.7406
+step=34 time=0.656657 total=25.3975
+step=35 time=0.638217 total=26.0358
+step=36 time=0.673174 total=26.709
+step=37 time=0.654441 total=27.3635
+step=38 time=0.645714 total=28.0092
+step=39 time=0.659838 total=28.6691
+step=40 time=0.66761 total=29.3368
+step=41 time=0.673701 total=30.0105
+step=42 time=0.64647 total=30.657
+step=43 time=0.609026 total=31.2661
+step=44 time=0.629445 total=31.8956
+step=45 time=0.708689 total=32.6044
+step=46 time=0.677607 total=33.282
+step=47 time=0.661936 total=33.944
+step=48 time=0.64844 total=34.5925
+step=49 time=0.60651 total=35.1991
+step=50 time=0.645922 total=35.845
+step=51 time=0.597918 total=36.443
+step=52 time=0.661476 total=37.1045
+step=53 time=0.77255 total=37.8771
+step=54 time=1.05768 total=38.9349
+step=55 time=0.650038 total=39.5849
+step=56 time=0.668986 total=40.254
+step=57 time=0.619809 total=40.8738
+step=58 time=0.706913 total=41.5808
+step=59 time=0.760155 total=42.341
+step=60 time=0.647047 total=42.9881
+step=61 time=0.816272 total=43.8045
+step=62 time=0.667592 total=44.4725
+step=63 time=0.638503 total=45.1111
+step=64 time=0.832862 total=45.944
+step=65 time=0.662514 total=46.6065
+step=66 time=0.686811 total=47.2934
+step=67 time=0.661888 total=47.9553
+step=68 time=0.696788 total=48.6522
+step=69 time=1.04165 total=49.6939
+step=70 time=1.54491 total=51.2388
+step=71 time=0.723997 total=51.9629
+step=72 time=0.726613 total=52.6895
+step=73 time=0.695379 total=53.385
+step=74 time=0.650692 total=54.0357
+step=75 time=0.619521 total=54.6553
+step=76 time=0.649054 total=55.3044
+step=77 time=0.743016 total=56.0474
+step=78 time=0.654047 total=56.7019
+step=79 time=0.682327 total=57.3843
+step=80 time=0.691013 total=58.0754
+step=81 time=0.696335 total=58.772
+step=82 time=0.735139 total=59.5072
+step=83 time=0.967983 total=60.4757
+step=84 time=0.774522 total=61.2503
+step=85 time=1.1085 total=62.3588
+step=86 time=0.648043 total=63.0069
+step=87 time=0.659994 total=63.6669
+step=88 time=0.626663 total=64.2936
+step=89 time=0.652388 total=64.9461
+step=90 time=0.798574 total=65.7447
+step=91 time=0.623786 total=66.3685
+step=92 time=0.6754 total=67.044
+step=93 time=0.640656 total=67.6847
+step=94 time=1.31729 total=69.002
+step=95 time=1.40872 total=70.4108
+step=96 time=0.877595 total=71.2884
+step=97 time=0.608612 total=71.8971
+step=98 time=0.651039 total=72.5482
+step=99 time=0.646117 total=73.1944
+step=100 time=1.27427 total=74.4687
+step=101 time=0.733831 total=75.2026
+step=102 time=0.774553 total=75.9772
+step=103 time=0.806243 total=76.7834
+step=104 time=0.693936 total=77.4774
+step=105 time=0.658175 total=78.1356
+step=106 time=0.703397 total=78.8391
+step=107 time=0.641337 total=79.4805
+step=108 time=0.756466 total=80.237
+step=109 time=0.658556 total=80.8956
+step=110 time=0.76058 total=81.6563
+step=111 time=0.696092 total=82.3525
+step=112 time=0.710295 total=83.0629
+step=113 time=0.629349 total=83.6923
+step=114 time=1.01844 total=84.7108
+step=115 time=0.651692 total=85.3625
+step=116 time=1.42242 total=86.785
+step=117 time=1.62813 total=88.4132
+step=118 time=1.13576 total=89.549
+step=119 time=0.962314 total=90.5114
+step=120 time=1.39665 total=91.9081
+step=121 time=0.612431 total=92.5205
+step=122 time=0.667524 total=93.1881
+step=123 time=0.541104 total=93.7293
+step=124 time=0.727873 total=94.4572
+step=125 time=1.21401 total=95.6712
+step=126 time=1.64536 total=97.3167
+step=127 time=0.882697 total=98.1994
+step=128 time=0.735804 total=98.9353
+step=129 time=0.651381 total=99.5867
+step=130 time=0.714129 total=100.301
+step=131 time=0.646787 total=100.948
+step=132 time=0.701172 total=101.649
+step=133 time=0.666651 total=102.316
+step=134 time=0.700842 total=103.017
+step=135 time=0.691851 total=103.708
+step=136 time=0.73419 total=104.443
+step=137 time=0.663297 total=105.106
+step=138 time=0.740161 total=105.846
+step=139 time=0.658441 total=106.505
+step=140 time=0.696986 total=107.202
+step=141 time=0.659767 total=107.862
+step=142 time=0.691152 total=108.553
+step=143 time=0.652522 total=109.205
+step=144 time=0.696047 total=109.902
+step=145 time=0.665111 total=110.567
+step=146 time=0.835435 total=111.402
+step=147 time=0.701 total=112.103
+step=148 time=0.709159 total=112.812
+step=149 time=0.670459 total=113.483
+step=150 time=0.674836 total=114.158
+step=151 time=0.624508 total=114.782
+step=152 time=0.67956 total=115.462
+step=153 time=0.631703 total=116.094
+step=154 time=0.66635 total=116.761
+step=155 time=0.623172 total=117.384
+step=156 time=0.670059 total=118.054
+step=157 time=0.628997 total=118.683
+step=158 time=0.671745 total=119.355
+step=159 time=0.658996 total=120.014
+step=160 time=1.73233 total=121.746
+step=161 time=1.85359 total=123.6
+step=162 time=1.7845 total=125.385
+step=163 time=1.81028 total=127.195
+step=164 time=1.77782 total=128.973
+step=165 time=1.01169 total=129.984
+step=166 time=0.697769 total=130.682
+step=167 time=0.706218 total=131.389
+step=168 time=0.823969 total=132.213
+step=169 time=0.740385 total=132.953
+step=170 time=0.723664 total=133.677
+step=171 time=0.678095 total=134.355
+step=172 time=0.691622 total=135.047
+step=173 time=0.645465 total=135.692
+step=174 time=0.6593 total=136.351
+step=175 time=0.597659 total=136.949
+step=176 time=0.660155 total=137.609
+step=177 time=0.65252 total=138.262
+step=178 time=0.642616 total=138.905
+step=179 time=0.644382 total=139.549
+step=180 time=0.746742 total=140.296
+step=181 time=0.963929 total=141.26
+step=182 time=1.21113 total=142.471
+step=183 time=0.634474 total=143.106
+step=184 time=0.865322 total=143.971
+step=185 time=0.693101 total=144.665
+step=186 time=0.726325 total=145.588
+['build/factor_rights', '3', 'build/drl3', '186', 'pair', 'late'] status=0 wall=145.704s cpu=104.454s rss=159932KiB
+grid=171714816 suffix=55351296 iteration=186
+bars=3 live=3275 elapsed=0.702827
+bars=2 live=76726 elapsed=1.05398
+bars=1 live=937677 elapsed=4.51196
+bars=0 live=7953353 elapsed=21.9098
+right=0 plain=0 stepOnly=0 k=186 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0 crossed=0 barrierErrors=0 width=43/268435456 zeroWidth=172105 overlaps=307827 orderedOverlaps=559164 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+bars=3 live=3275 elapsed=0.371595
+bars=2 live=76726 elapsed=0.538086
+bars=1 live=937677 elapsed=2.6152
+bars=0 live=7953353 elapsed=20.85
+right=1 plain=0 stepOnly=0 k=186 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0 crossed=0 barrierErrors=0 width=46/268435456 zeroWidth=1451289 overlaps=439169 orderedOverlaps=785002 offerUnsettled=1 answerUnsettled=0 offers=1906982 takes=6518170
+['build/check_rights', '3', 'build/drl3', 'late'] status=0 wall=43.106s cpu=33.620s rss=288312KiB
+sides=3276 live=7953353 lanes=16 tiles=205 barCache=75348/75348 grids=63626824 working=160746508 scale=268435456 workers=1 late=1 plain=0
+cutoff=186 margin=512 widthLimit=256 multiplier=8192 extra=63626824
+iteration=1 peaks=2,3 sum=31157803 time=1.28069
+iteration=2 peaks=5,7 sum=59714395 time=2.4332
+iteration=3 peaks=9,11 sum=86050232 time=3.42598
+iteration=4 peaks=13,15 sum=107822779 time=4.24822
+iteration=5 peaks=16,19 sum=130153328 time=5.09469
+iteration=6 peaks=20,21 sum=148496197 time=5.9907
+iteration=7 peaks=21,25 sum=168269815 time=6.996
+iteration=8 peaks=25,27 sum=184323119 time=7.94876
+iteration=9 peaks=27,29 sum=201419948 time=8.89558
+iteration=10 peaks=31,31 sum=215233693 time=9.79146
+iteration=11 peaks=32,35 sum=229721227 time=10.697
+iteration=12 peaks=35,37 sum=241505553 time=11.7641
+iteration=13 peaks=37,41 sum=253682108 time=13.0449
+iteration=14 peaks=40,41 sum=263544578 time=14.2536
+iteration=15 peaks=41,45 sum=273604560 time=15.0875
+iteration=16 peaks=44,45 sum=281895950 time=15.9629
+iteration=17 peaks=45,49 sum=290153652 time=16.7979
+iteration=18 peaks=47,49 sum=297001050 time=17.6753
+iteration=19 peaks=48,53 sum=303743457 time=18.5487
+iteration=20 peaks=50,53 sum=309386688 time=19.3617
+iteration=21 peaks=51,55 sum=314860757 time=20.1259
+iteration=22 peaks=53,57 sum=319481431 time=21.0337
+iteration=23 peaks=54,59 sum=323902035 time=21.8861
+iteration=24 peaks=55,59 sum=327670355 time=22.8469
+iteration=25 peaks=56,61 sum=331233526 time=23.7385
+iteration=26 peaks=57,61 sum=334276714 time=24.6087
+iteration=27 peaks=57,63 sum=337140739 time=25.6669
+iteration=28 peaks=58,63 sum=339598427 time=27.6277
+iteration=29 peaks=58,65 sum=341886925 time=28.7646
+iteration=30 peaks=59,65 sum=343867142 time=29.6723
+iteration=31 peaks=60,65 sum=345700363 time=30.4797
+iteration=32 peaks=60,65 sum=347295218 time=31.256
+iteration=33 peaks=60,67 sum=348761569 time=32.0406
+iteration=34 peaks=61,67 sum=350033730 time=32.8513
+iteration=35 peaks=61,67 sum=351208364 time=33.6741
+iteration=36 peaks=61,67 sum=352236580 time=34.5005
+iteration=37 peaks=61,67 sum=353180077 time=35.3325
+iteration=38 peaks=62,67 sum=354007451 time=36.1913
+iteration=39 peaks=62,67 sum=354762158 time=37.0522
+iteration=40 peaks=62,67 sum=355423072 time=37.8779
+iteration=41 peaks=62,67 sum=356027739 time=38.7288
+iteration=42 peaks=62,69 sum=356558013 time=39.569
+iteration=43 peaks=62,69 sum=357040114 time=40.3705
+iteration=44 peaks=62,69 sum=357467113 time=41.1932
+iteration=45 peaks=62,69 sum=357856721 time=42.0285
+iteration=46 peaks=63,69 sum=358198027 time=42.8793
+iteration=47 peaks=63,69 sum=358509740 time=43.772
+iteration=48 peaks=63,69 sum=358784991 time=44.6459
+iteration=49 peaks=63,69 sum=359032599 time=45.478
+iteration=50 peaks=63,69 sum=359252753 time=46.299
+iteration=51 peaks=63,69 sum=359451710 time=47.0988
+iteration=52 peaks=63,69 sum=359627202 time=48.0502
+iteration=53 peaks=63,69 sum=359786233 time=48.7975
+iteration=54 peaks=63,69 sum=359925787 time=49.566
+iteration=55 peaks=63,69 sum=360053243 time=50.3032
+iteration=56 peaks=63,69 sum=360165058 time=51.142
+iteration=57 peaks=63,69 sum=360265632 time=51.9513
+iteration=58 peaks=63,69 sum=360354070 time=52.8626
+iteration=59 peaks=63,69 sum=360430926 time=53.7489
+iteration=60 peaks=63,69 sum=360500854 time=54.7728
+iteration=61 peaks=63,69 sum=360563188 time=55.6296
+iteration=62 peaks=63,69 sum=360618067 time=56.3969
+iteration=63 peaks=63,69 sum=360668398 time=57.1717
+iteration=64 peaks=63,69 sum=360712946 time=57.9638
+iteration=65 peaks=63,69 sum=360753347 time=58.7326
+iteration=66 peaks=63,69 sum=360789836 time=59.5555
+iteration=67 peaks=63,69 sum=360823216 time=60.3251
+iteration=68 peaks=63,69 sum=360852359 time=61.1906
+iteration=69 peaks=63,69 sum=360879538 time=62.0007
+iteration=70 peaks=63,69 sum=360903253 time=62.8829
+iteration=71 peaks=63,69 sum=360925637 time=63.8458
+iteration=72 peaks=63,69 sum=360944747 time=64.8567
+iteration=73 peaks=63,69 sum=360961877 time=65.6726
+iteration=74 peaks=63,69 sum=360976892 time=66.5052
+iteration=75 peaks=63,69 sum=360990027 time=67.389
+iteration=76 peaks=63,69 sum=361001457 time=68.1986
+iteration=77 peaks=63,69 sum=361012010 time=68.9423
+iteration=78 peaks=63,69 sum=361021623 time=69.7372
+iteration=79 peaks=63,69 sum=361030616 time=70.4834
+iteration=80 peaks=63,69 sum=361038264 time=71.2661
+iteration=81 peaks=63,69 sum=361045582 time=72.063
+iteration=82 peaks=63,69 sum=361051965 time=72.8418
+iteration=83 peaks=63,69 sum=361058081 time=73.6375
+iteration=84 peaks=63,69 sum=361063387 time=74.4374
+iteration=85 peaks=63,69 sum=361068308 time=75.2512
+iteration=86 peaks=63,69 sum=361072638 time=76.0868
+iteration=87 peaks=63,69 sum=361076053 time=76.8863
+iteration=88 peaks=63,69 sum=361079443 time=77.7417
+iteration=89 peaks=63,69 sum=361082423 time=78.5666
+iteration=90 peaks=63,69 sum=361085012 time=79.3801
+iteration=91 peaks=63,69 sum=361087233 time=80.2489
+iteration=92 peaks=63,69 sum=361089347 time=81.1018
+iteration=93 peaks=63,69 sum=361091069 time=81.9528
+iteration=94 peaks=63,69 sum=361092847 time=82.8313
+iteration=95 peaks=63,69 sum=361094318 time=83.6603
+iteration=96 peaks=63,69 sum=361095432 time=84.5714
+iteration=97 peaks=63,69 sum=361096316 time=85.4252
+iteration=98 peaks=63,69 sum=361097227 time=86.2495
+iteration=99 peaks=63,69 sum=361097923 time=87.1514
+iteration=100 peaks=63,69 sum=361098581 time=87.9605
+iteration=101 peaks=63,69 sum=361099256 time=88.7426
+iteration=102 peaks=63,69 sum=361099797 time=89.5878
+iteration=103 peaks=63,69 sum=361100252 time=90.4428
+iteration=104 peaks=63,69 sum=361100782 time=91.4898
+iteration=105 peaks=63,69 sum=361101116 time=92.6603
+iteration=106 peaks=63,69 sum=361101465 time=94.0367
+iteration=107 peaks=63,69 sum=361101748 time=97.0353
+iteration=108 peaks=63,69 sum=361102083 time=99.5496
+iteration=109 peaks=63,69 sum=361102323 time=102.039
+iteration=110 peaks=63,69 sum=361102556 time=104.75
+iteration=111 peaks=63,69 sum=361102676 time=106.454
+iteration=112 peaks=63,69 sum=361102838 time=107.303
+iteration=113 peaks=63,69 sum=361102956 time=108.107
+iteration=114 peaks=63,69 sum=361103067 time=108.953
+iteration=115 peaks=63,69 sum=361103148 time=110.671
+iteration=116 peaks=63,69 sum=361103296 time=113.285
+iteration=117 peaks=63,69 sum=361103351 time=114.206
+iteration=118 peaks=63,69 sum=361103405 time=115.13
+iteration=119 peaks=63,69 sum=361103438 time=115.985
+iteration=120 peaks=63,69 sum=361103485 time=116.945
+iteration=121 peaks=63,69 sum=361103515 time=117.833
+iteration=122 peaks=63,69 sum=361103567 time=118.733
+iteration=123 peaks=63,69 sum=361103635 time=119.581
+iteration=124 peaks=63,69 sum=361103698 time=120.531
+iteration=125 peaks=63,69 sum=361103744 time=121.301
+iteration=126 peaks=63,69 sum=361103773 time=122.054
+iteration=127 peaks=63,69 sum=361103797 time=122.776
+iteration=128 peaks=63,69 sum=361103808 time=123.564
+iteration=129 peaks=63,69 sum=361103820 time=124.366
+iteration=130 peaks=63,69 sum=361103821 time=125.139
+iteration=131 peaks=63,69 sum=361103821 time=125.869
+['build/factor_drift', '3', 'build/drl3.last', 'build/drl3.h', '250', 'late'] status=0 wall=126.057s cpu=93.247s rss=222120KiB
+grid=128786112 cache=55351296 unit=268435456
+bars=3 live=3275 elapsed=0.277747
+bars=2 live=76726 elapsed=0.390212
+bars=1 live=937677 elapsed=1.67807
+bars=0 live=7953353 elapsed=13.8277
+cutoff=186 boards=7953353 prefixes=1391541950 spread=46 margin=512 peak=69 potentialTakes=625523 excess=58,19,0 errors=0
+['build/check_drift', '3', 'build/drl3', 'build/drl3.h', 'late'] status=0 wall=13.964s cpu=5.521s rss=182928KiB
+0bd78f5c85556edca94eefebd35b04ab5ec6472ba8783ea65d51f617b7a46d3c  build/drl3.last
+457b747c3dd132da09aa5198bb9377425143abe8d47d0a6de49fae2f4d06976b  build/drl3.prev
+b713783f90d2788e5acfed32a1f2a31f5b2772f984e55eb29f030a6afb668a36  build/drl3.h

@@ -42,3 +42,26 @@ build/check_rights 3 build/rsw3 step wide
 The [two-checker suite](../benchmarks/test-rights.txt) checks the two scoring conventions, two precisions, both restart parities, explicit scale conversion, different thread counts and rejection of altered input. It includes local checks at steps 132 and 316. The [Hypergammon test](../benchmarks/rights3-step.txt) compares steps 7 and 10 at every live board, for both owners. This tests the representation on nontrivial contacts. The earlier [safe solutions](safe-money.md) remain the policy certificates for these games.
 
 Use `every=K` to atomically replace the last checkpoint at multiples of K. The step count on resumption is **additional**. The flag `pair` saves the penultimate grid too. On four checkers a high-precision checkpoint takes 5.43 GB. Allow for an extra temporary copy if using atomic replacement. The native tests, including the new graph traversal and file arithmetic, sit outside the Lean trusted kernel.
+
+## Exact comparisons inside a narrow table
+
+Run `make test-right-proof`. This adds [inductive point and equality replay](../src/right_proof.cpp) to the preceding bounds and the [separate contraction and stake checks](drift.md). The [small tests](../benchmarks/right-proof-test.txt) give both scoring conventions through two checkers. The steps below illustrate a fully fresh scan of the final two fields. Their numbers are in units of current stake.
+
+```sh
+make build/factor_rights build/check_rights build/right_proof
+export OMP_NUM_THREADS=2
+build/factor_rights 2 build/sample 312 pair wide
+build/check_rights 2 build/sample wide flags=build/sample.flags
+build/right_proof 2 build/sample build/sample.flags make build/sample.points
+build/right_proof 2 build/sample build/sample.flags verify build/sample.points
+```
+
+For verification use **new flags from the independent scan of the same grid**. The sparse checker only sees the listed decisions. A truncated list of entire records could omit a required comparison. The audit regenerating the flags is an essential part of the certificate. A known point list can replace the make step.
+
+Write \(D=36^{12}\), \(S=2^{56}\). Check single-value clips first. If the roller has borne off, its lower price can be raised to −1. If the opponent has borne off, its upper can be lowered to 1. To see this by Bellman inequalities, an immediate loss on a voluntary roll is impossible, a terminal win against a player who has borne off pays just one, and the two off counts cannot decrease. Every roll thus preserves the clips under exchange of the sides. The pass option makes the offer worth at most one, and a roll is always available. Intersecting the original invariant box with these clips retains invariance, so the unique solution belongs to the intersection whenever it is nonempty. Equivalently, use the no-offer and pass strategy on the relevant side. In the alternating computation the stronger bounds can already be exact on some rows.
+
+The point file is text with one nonnegative key and one decimal offset per line. A key is four times the raw row index plus 0 for A or 1 for B. An offset is in units of \(1/(SD)\) above the clipped lower endpoint. In file order the verifier recomputes the entire row, with earlier points substituted and the other rows still intervals. Both bounds after rolling and applying the cube must equal the given point exactly. Only then can that point be used for later rows. The procedure does not rely on any cyclic point inference. Signed 128-bit arithmetic suffices, since \(216 SD < 2^{126}\) bounds the largest magnitude in the roll and doubled-price calculations.
+
+For an observed roll choose a successor minimizing the tuple of corrected upper, clipped upper and key. All unflagged comparisons remain valid after narrowing. For a flagged choice verify that the chosen upper is no larger than every rival lower. When that fails compare affine forms for the two values in units of \(1/(36SD)\). For a roll every selected endpoint must be individually justified by its bounds, and all nonsingleton children retain their own variable. A known optimal offer is the pass constant or twice the corresponding A variable when the take side is proved. The affine check requires identical coefficient maps and constants. It does not re-use pending equalities to justify choices. For flagged offers use the corrected A interval for the offer and exact interval summation for the voluntary roll. Flagged replies compare the corrected doubled A interval to one. The tests also corrupt an in-range point, repeat a key and damage flag records to check rejection.
+
+The small replay uses native code. Combining it with a global enclosure and the weight conditions is necessary for an unrestricted normalized-equation certificate. It is not on its own a theorem about the expectation of arbitrary unlimited play.

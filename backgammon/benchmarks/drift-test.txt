@@ -1,0 +1,10 @@
+python3 scripts/drift_test.py
+n 1 late False cutoff=60 boards=601 prefixes=18612 spread=14 margin=512 peak=19 potentialTakes=40 excess=14194,2897,0 errors=0
+two thread counts and negative checks passed
+n 1 late True cutoff=60 boards=601 prefixes=18612 spread=12 margin=512 peak=17 potentialTakes=81 excess=14135,19257,0 errors=0
+two thread counts and negative checks passed
+n 2 late False cutoff=132 boards=106552 prefixes=9824600 spread=36 margin=512 peak=47 potentialTakes=9248 excess=1004,1794,0 errors=0
+two thread counts and negative checks passed
+n 2 late True cutoff=132 boards=106552 prefixes=9824600 spread=34 margin=512 peak=39 potentialTakes=10832 excess=247,4782,0 errors=0
+two thread counts and negative checks passed
+['make', 'test-drift'] status=0 wall=17.321s cpu=14.225s rss=13784KiB

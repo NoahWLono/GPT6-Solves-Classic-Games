@@ -713,7 +713,7 @@ generate-corridor: build/corridor build/check_corridor
 	python3 scripts/corridor_files.py generate
 test: check-corridor
 
-build/factor_rights: src/factor_rights.cpp src/factor_graph.hpp src/factor_ops.hpp | build
+build/factor_rights: src/factor_rights.cpp src/factor_grid.hpp src/factor_graph.hpp src/factor_ops.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
 build/factor_plan: src/factor_plan.cpp src/factor_graph.hpp src/factor_ops.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
@@ -727,3 +727,15 @@ build/check_rights: src/check_rights.cpp src/factor_scan.hpp src/factor_prices.h
 .PHONY: test-rights
 test-rights: build/factor_rights build/check_rights build/factor_wide
 	python3 scripts/rights_test.py
+build/factor_drift: src/factor_drift.cpp src/factor_grid.hpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+build/check_drift: src/check_drift.cpp src/factor_prices.hpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+.PHONY: test-drift
+test-drift: build/factor_rights build/check_rights build/factor_drift build/check_drift
+	python3 scripts/drift_test.py
+build/right_proof: src/right_proof.cpp src/factor_proof.hpp src/factor_prices.hpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+.PHONY: test-right-proof
+test-right-proof: build/factor_rights build/check_rights build/right_proof
+	python3 scripts/right_proof_test.py
