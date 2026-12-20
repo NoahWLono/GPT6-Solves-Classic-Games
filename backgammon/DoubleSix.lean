@@ -18,3 +18,4 @@ import DoubleSix.Transport
 import DoubleSix.Personal
 import DoubleSix.Germ
 import DoubleSix.LastSeries
+import DoubleSix.Compact
