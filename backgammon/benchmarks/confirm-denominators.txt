@@ -1,0 +1,10 @@
+core 4362 digits 38400
+projection 0 bits 149758 lcm 149758 time 0.515
+projection 1 bits 149757 lcm 149758 time 0.927
+projection 2 bits 149753 lcm 149758 time 1.346
+unchanged 149758
+core 4344 digits 38400
+projection 0 bits 148842 lcm 148842 time 0.424
+projection 1 bits 148838 lcm 148842 time 0.824
+projection 2 bits 148835 lcm 148842 time 1.236
+unchanged 148842

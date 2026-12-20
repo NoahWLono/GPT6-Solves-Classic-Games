@@ -370,3 +370,13 @@ The previous Python constructor allowed inconsistent caller-supplied boards and 
 ## 05:48 · Exact standard endgames
 
 [Standard last-two audit](../benchmarks/check-system-single2.txt) also passed. The common scale has 148,842 bits, 4,344 of the 106,552 numerators suffice and 168,274 of 3,835,872 ordered rolls have distinct tied optima. Endgame signed equity can be transformed to win probability by adding one and dividing by two. Including previously audited interval data for proposals does not make these new exact checks depend on its validity. The on-demand extractor for the ordinary 23,24 position with 3-1 matched the full verification export byte for byte, but required expanding 67,779 dependencies.
+
+## 05:53 · Stronger forcing bound and a home-board storage experiment
+
+[Stride](../DoubleSix/Stride.lean), [Tempo](../DoubleSix/Tempo.lean) and [Rapid](../DoubleSix/Rapid.lean) compiled directly. From any valid unlocked board with n ≤ 15 there is a contingent dice prescription guaranteeing completion in 92n turns. The prescription adapts to observed play. Adopt 1,380 as the full-game block size after integrated checks. Both 38,400-digit [extended projections](../benchmarks/confirm-denominators.txt) matched the certified denominators exactly.
+
+A possible route to exact, full cubeless homes uses a cut in the checker dependency graph. In increasing side order i, compute values with i on roll against j≥i, then the reverse orientation for j>i. Keep only values of larger rollers against smaller opponents. When the largest parent of a smaller side has been processed, its whole column can be discarded. Estimate widths with the maximum possible remaining turns and powers of 2 and 3, plus sign and gammon. Profiling the 9.2 million edges and 54,264 sides should fit 500 MiB in 20 CPU seconds. A separate exact solve is conditional on the profile.
+
+## 05:56 · Integrated 1,380-turn bound
+
+The [integrated build](../benchmarks/lean.txt) passed the improved survival, contraction, saddle, approximation and exact-search development. The previous bound remains in the historical record. The [profile](../benchmarks/frontier.txt) estimates 14,825,356,452 data bytes for home values in pip order using variable numbers of 32-bit base-36⁶ limbs. Expect at most about 15.6 GB including graphs, page rounding and blocked work. Pilot n=6, 8, 10 before larger runs, with peaks below 600 MiB and 1–3 minutes for n=10 depending on limb comparisons. Collect every close comparison of distinct values before selecting an exception format. The MIT repository contains the exact feedback tables and the lifts are now fully reproducible, so discard only the redundant 669 MB modular scratch streams and their completion files.

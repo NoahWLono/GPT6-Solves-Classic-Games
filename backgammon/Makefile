@@ -277,3 +277,5 @@ rebuild-system: system-policy build/feedback build/lift_system
 	build/lift_system build/chosen$(PFX)2.bin build/feedback$(PFX)2.txt build/$(SYS) $(DIGITS) $(RESUME) $(SCORING)
 	python3 src/reconstruct.py build/$(SYS) --digits $(DIGITS) --out build/points-$(SYS).bin
 	sha256sum -c certs/$(SYS).sha256
+build/frontier: src/frontier.cpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@

@@ -44,7 +44,25 @@ For each pair of consecutive turns require both rolls to be drawn from {3,6}², 
  δ=36^{-9}108^{-1320}.
 \]
 
-An adaptive prescription that exits early uses fewer factors ≤1. All strategies, even cooperating to delay, have tail at kB bounded by (1−δ)^k by conditional induction. The mean number of ordinary turns is at most B/δ. A pending fixed Move may first require one extra turn. Opening ties have geometric tail (1/6)^n and are eliminated in the equations. The [Lean proof](../DoubleSix/Tail.lean) uses a simpler bound B=2,651 and δ=36^−2651. It prescribes only doubles and allows two spare turns for the last descent. These bounds are deliberately conservative. They use the mutual-lock exclusion and require no test of opening reachability.
+An adaptive prescription that exits early uses fewer factors ≤1. All strategies, even cooperating to delay, have tail at kB bounded by (1−δ)^k by conditional induction. The mean number of ordinary turns is at most B/δ. A pending fixed Move may first require one extra turn. Opening ties have geometric tail (1/6)^n and are eliminated in the equations. The earlier formal proof obtained B=2,651 with only doubles. The stronger kernel-checked result below supersedes both bounds. These bounds are deliberately conservative. They use the mutual-lock exclusion and require no test of opening reachability.
+
+## Faster forced completion
+
+**Theorem.** For 1 ≤ n ≤ 15 checkers per side, every unlocked live state has a contingent prescription of doublets forcing completion in at most 92n ordinary turns. Thus for the full game use B = 1,380 and δ = 36^−1380 in the survival and contraction estimates. The prescribed dice depend on the observed board. No single predetermined sequence is claimed to work for all choices.
+
+Add one to the preceding weight for each active checker, one more for each checker on 24, and a point per side having at least one checker on the bar. The resulting height is at most 46 per checker including the bar indicators. For steps of 3 and 6, [finite inequalities](../DoubleSix/Stride.lean) imply the following.
+
+* A six drops the height by at least two, even after a hit creates a new bar.
+* A three drops the height excluding both bar indicators by at least one. Including the indicators still gives one when the opponent is already barred. It also gives one if the mover is unbarred and the opponent has no blot on 7 through 24. In the latter case all possible hits are on 1 through 6. Either condition is preserved through further threes.
+* If a double three clears a bar and either the opponent is barred or the first entry cannot hit, the turn drops the height by at least two. With one step the bar bonus suffices. With two or more steps it pays for any new opposing bar. If the bar remains occupied after a legal first entry, four entries are mandatory, also sufficient.
+
+From a good board, play a six doublet if either player can. When this requires waiting for the second player, choose a six doublet first to force a dance. Suppose neither player can play a six.
+
+1. With both barred, goodness gives a legal three for at least one. Use the entry case.
+2. If only A is barred, B has a made point on 6. If B has a checker on 3, the two checkers on 6 can both advance there on threes. Otherwise A can enter without hitting.
+3. When neither player is barred, each checker at p > 6 faces a made point on 31−p in the other frame, since six is blocked. The same argument in reverse shows p is made. Each side has at least one such point or could play six. For a pair of opposing made points p and 31−p, the three targets coincide in absolute coordinates. If one side is blocked the other can move both checkers onto its own point. Regardless of the maximizing dice order, a legal double three therefore uses at least two steps. The no-blot condition applies.
+
+Thus within at most two turns a doublet can be prescribed giving two units of progress. [Tempo](../DoubleSix/Tempo.lean) and [Rapid](../DoubleSix/Rapid.lean) formalize the cases and induction. Even a bad board fits this bound. On becoming good in the escape procedure the waiting side still has a barred checker. This reduces the maximum height by 35, paying for the at most nine escape turns and any rounding. [Tail](../DoubleSix/Tail.lean) applies conditional induction and [Depth](../DoubleSix/Depth.lean) propagates the bound to the precision budget. The new exponent remains much too large for general numerical approximation by this bound alone.
 
 ## Consequences and certificates
 
