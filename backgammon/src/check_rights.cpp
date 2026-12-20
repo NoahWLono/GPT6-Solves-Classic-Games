@@ -27,6 +27,7 @@ template<class T>struct Inspector:Scan{
     vector<uint8_t> spread;
     vector<vector<Flag>> flags;
     int right;
+    W ownerStep=0;
     explicit Inspector(int n,bool late,bool naked,bool one):Scan(n,late),unit(W(1)<<(wide?56:late?28:27)),
         plain(naked),step(one),stride((m+63)/64){
         bias=(single?1:3)*unit+1;
@@ -56,14 +57,14 @@ template<class T>struct Inspector:Scan{
     // Source at swapped right from the old and new grids. Target at
     // current right, in row order. For a one-step check the old source
     // and new target suffice except at an offer, which needs fresh A too.
-    W load(const string &file,bool before){
+    W load(const string &file,bool before,bool onlyOwner=false){
         ifstream f(file,ios::binary);
         Header h{};
         f.read((char*)h.data(),sizeof h);
         Header want{0x31525344,W(n),single,h[3],unit,W(m),live,plain};
         need(f&&h==want,"header");
         vector<T> row(m);
-        for(int r=0;r<(plain?1:2);r++){
+        for(int r=0;r<(plain||onlyOwner?1:2);r++){
             U j=0;
             for(int x=1;x<m;x++){
                 int len=0;
@@ -94,14 +95,39 @@ template<class T>struct Inspector:Scan{
             }
             need(j==live,"count");
         }
+        if(onlyOwner){
+            f.seekg(0,ios::end);
+            need(f&&f.tellg()==streamoff(64+2*live*sizeof(T)),"owner length");
+        }
         need(f.peek()==EOF,"length");
+        return h[3];
+    }
+    W center(const string& file){
+        ifstream f(file,ios::binary);
+        Header h{};f.read((char*)h.data(),64);
+        Header want{0x31435344,W(n),single,h[3],unit,W(m),live,W(right)};
+        need(f&&h==want,"center header");
+        vector<T> row(m);
+        for(int x=1;x<m;x++){
+            int len=0;
+            for(int i=0;i<stride;i++)len+=popcount(map[x*stride+i].mask);
+            f.read((char*)row.data(),len*sizeof(T));need(bool(f),"center data");
+            int ptr=0;
+            for(int y=1;y<m;y++)if(legal(x,y)){
+                W z=row[ptr++];need(z>0&&z<2*bias,"center range");
+                auto& v=table[x*m+y];
+                (h[3]%2?v.r:v.l)=z;
+            }
+            need(ptr==len,"rank");
+        }
+        need(f.peek()==EOF,"center length");
         return h[3];
     }
     Interval target(int x,int y)const{
         U j=dense(x,y);W z=value[j];
         if(step)return {z,z};
         if constexpr(wide)return {z,z+spread[j]};
-        else return last%2?Interval{z,other[j]}:Interval{other[j],z};
+        else return (right>=2?ownerStep:last)%2?Interval{z,other[j]}:Interval{other[j],z};
     }
     W offer(W v)const{
         if(2*v<=bias)return 1;
@@ -129,7 +155,8 @@ template<class T>struct Inspector:Scan{
             for(int d=0;d<6;d++)include(four[d].best==no?two[d]:four[d],d,d);
             W lo=72*bias-high,hi=72*bias-low;
             if(right){
-                auto a=db[x*m+y];
+                auto a=right>=2?target(x,y):db[x*m+y];
+                if(right>=2)need(a.l<=a.r,"owner crossed");
                 W floor=36*offer(a.l),ceil=36*offer(a.r);
                 if(!step){
                     if(2*a.r<=2*bias+unit)s.takes++;
@@ -141,7 +168,7 @@ template<class T>struct Inspector:Scan{
                 }
                 lo=max(lo,floor);hi=max(hi,ceil);
             }
-            auto v=target(x,y);
+            auto v=right>=2?db[x*m+y]:target(x,y);
             s.updates+=last%2?v.r!=(hi+35)/36:v.l!=lo/36;
             if(!step){
                 s.crossed+=v.l>v.r;
@@ -153,10 +180,22 @@ template<class T>struct Inspector:Scan{
         });
         return s;
     }
-    void run(const string &path,int r,const string &dest){
+    void run(const string &path,int r,const string &dest,const string& owner=""){
         auto start=Clock::now();
-        right=r;
-        W k=load(path+".prev",true);last=load(path+".last",false);
+        W k;
+        if(r>=2){
+            right=0;
+            W u=load(owner+".prev",true,true);
+            ownerStep=load(owner+".last",false,true);
+            need(ownerStep>0&&ownerStep==u+1&&ownerStep%2==0,"owner parity");
+            right=r;
+            if(r==3)for(int i=0;i<3;i++)table[i]={bias-unit,bias-unit};
+            k=center(path+".prev");last=center(path+".last");
+            cout<<"ownerStep="<<ownerStep<<endl;
+        }else{
+            right=r;
+            k=load(path+".prev",true);last=load(path+".last",false);
+        }
         need(last&&last==k+1,"nonconsecutive");
         if(!pool)prepare();
         if(!dest.empty())flags.assign(m,{});
@@ -192,23 +231,27 @@ template<class T>struct Inspector:Scan{
 };
 }
 int main(int argc,char** argv)try{
-    need(argc>=3,"check_rights N base [late] [wide] [plain] [step] [flags=FILE] [right=0|1]");
+    need(argc>=3,"check_rights N base [late] [wide] [plain] [step] [flags=FILE] [right=0|1] [owner=BASE [jacoby]]");
     int n=stoi(argv[1]),which=-1;
-    string base=argv[2],flags;
-    bool late=false,wide=false,plain=false,step=false;
+    string base=argv[2],flags,owner;
+    bool late=false,wide=false,plain=false,step=false,jac=false;
     for(int i=3;i<argc;i++){
         string t=argv[i];
         if(t=="late")late=true;
         else if(t=="wide")wide=true;
         else if(t=="plain")plain=true;
         else if(t=="step")step=true;
+        else if(t=="jacoby")jac=true;
+        else if(t.starts_with("owner="))owner=t.substr(6);
         else if(t.starts_with("flags="))flags=t.substr(6);
         else if(t=="right=0"||t=="right=1")which=t.back()-'0';
         else throw runtime_error("option");
     }
     need((!step||flags.empty())&&(!plain||which!=1),"incompatible options");
+    need(owner.empty()?!jac:(!plain&&!step&&which<0),"center options");
     auto go=[&]<class T>(){
         Inspector<T> z(n,late,plain,step);
+        if(!owner.empty()){z.run(base,jac?3:2,flags,owner);return;}
         for(int i=0;i<(plain?1:2);i++)if(which<0||which==i)z.run(base,i,flags);
     };
     if(wide)go.template operator()<W>();else go.template operator()<U>();

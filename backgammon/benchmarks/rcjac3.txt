@@ -1,0 +1,268 @@
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=139581/147420 grids=63626824 working=239947816 scale=72057594037927936 workers=1 late=0 plain=1
+ownerExtra=71580177 jacoby=1
+ownerStep=380 ownerWidth=59
+step=1 diagonalWidth=432345564227567616 elapsed=0.699648 total=2.25109
+step=2 diagonalWidth=432345564227567616 elapsed=0.711215 total=2.96241
+step=3 diagonalWidth=144974784408132441 elapsed=0.651162 total=3.61362
+step=4 diagonalWidth=139203855148888048 elapsed=0.761535 total=4.37521
+step=5 diagonalWidth=136899247427941801 elapsed=0.650236 total=5.0255
+step=6 diagonalWidth=117214435492992415 elapsed=0.68116 total=5.70672
+step=7 diagonalWidth=109565436924542764 elapsed=0.682894 total=6.38966
+step=8 diagonalWidth=109565436924542764 elapsed=0.71062 total=7.10034
+step=9 diagonalWidth=97471572020477129 elapsed=0.674949 total=7.77534
+step=10 diagonalWidth=97471572020477129 elapsed=0.69421 total=8.46961
+step=11 diagonalWidth=81709768546553658 elapsed=0.649902 total=9.11957
+step=12 diagonalWidth=75974049573784925 elapsed=0.703444 total=9.82306
+step=13 diagonalWidth=60409071241070079 elapsed=0.647736 total=10.4709
+step=14 diagonalWidth=46215921441522036 elapsed=0.722488 total=11.1934
+step=15 diagonalWidth=33549566692631837 elapsed=0.805896 total=11.9994
+step=16 diagonalWidth=29083400490152230 elapsed=0.770932 total=12.7709
+step=17 diagonalWidth=22742284741915581 elapsed=0.686932 total=13.4579
+step=18 diagonalWidth=19027842959590056 elapsed=0.860689 total=14.3186
+step=19 diagonalWidth=14011146771672717 elapsed=0.669342 total=14.9885
+step=20 diagonalWidth=11045560075933382 elapsed=0.684274 total=15.6729
+step=21 diagonalWidth=8119258823770416 elapsed=0.788947 total=16.4619
+step=22 diagonalWidth=6279784370029389 elapsed=0.698944 total=17.1608
+step=23 diagonalWidth=4662797147217491 elapsed=0.698243 total=17.8591
+step=24 diagonalWidth=3588648253756752 elapsed=0.841652 total=18.7009
+step=25 diagonalWidth=2677136656778659 elapsed=0.664597 total=19.3659
+step=26 diagonalWidth=2054573686826297 elapsed=0.714662 total=20.0806
+step=27 diagonalWidth=1542301836246034 elapsed=0.635424 total=20.7161
+step=28 diagonalWidth=1182761487948538 elapsed=0.696854 total=21.4131
+step=29 diagonalWidth=892648702904120 elapsed=0.73811 total=22.1512
+step=30 diagonalWidth=684564107086798 elapsed=0.645392 total=22.7967
+step=31 diagonalWidth=518929376856703 elapsed=0.607372 total=23.4041
+step=32 diagonalWidth=397737297661908 elapsed=0.702858 total=24.107
+step=33 diagonalWidth=302370711021613 elapsed=0.66621 total=24.7733
+step=34 diagonalWidth=231587772864442 elapsed=0.730503 total=25.5039
+step=35 diagonalWidth=176352910796796 elapsed=0.756019 total=26.2599
+step=36 diagonalWidth=134966693420704 elapsed=0.699846 total=26.9599
+step=37 diagonalWidth=102870879700866 elapsed=0.691425 total=27.6513
+step=38 diagonalWidth=78671206692727 elapsed=0.743297 total=28.3947
+step=39 diagonalWidth=59998165827909 elapsed=0.655865 total=29.0506
+step=40 diagonalWidth=45858292803495 elapsed=0.705233 total=29.7559
+step=41 diagonalWidth=34983467494528 elapsed=0.795928 total=30.5519
+step=42 diagonalWidth=26725212886851 elapsed=0.755672 total=31.3077
+step=43 diagonalWidth=20390400329083 elapsed=0.738502 total=32.0462
+step=44 diagonalWidth=15572231006234 elapsed=0.762403 total=32.8087
+step=45 diagonalWidth=11882474731868 elapsed=1.52312 total=34.3319
+step=46 diagonalWidth=9072929236776 elapsed=1.87283 total=36.2048
+step=47 diagonalWidth=6923720133805 elapsed=1.09313 total=37.2979
+step=48 diagonalWidth=5286107200514 elapsed=0.677025 total=37.975
+step=49 diagonalWidth=4034272698047 elapsed=0.741956 total=38.717
+step=50 diagonalWidth=3079851537880 elapsed=0.687265 total=39.4044
+step=51 diagonalWidth=2350628699811 elapsed=0.715419 total=40.1198
+step=52 diagonalWidth=1794448142968 elapsed=0.687572 total=40.8074
+step=53 diagonalWidth=1369629006329 elapsed=0.671459 total=41.479
+step=54 diagonalWidth=1045543980791 elapsed=0.695976 total=42.175
+step=55 diagonalWidth=798046942814 elapsed=0.596936 total=42.772
+step=56 diagonalWidth=609199943334 elapsed=0.62129 total=43.3933
+step=57 diagonalWidth=465000634028 elapsed=0.62575 total=44.0191
+step=58 diagonalWidth=354960020852 elapsed=0.745181 total=44.7645
+step=59 diagonalWidth=270943042529 elapsed=0.734347 total=45.4989
+step=60 diagonalWidth=206823285199 elapsed=0.746606 total=46.2456
+step=61 diagonalWidth=157870679584 elapsed=0.750409 total=46.996
+step=62 diagonalWidth=120509059149 elapsed=0.685611 total=47.6817
+step=63 diagonalWidth=91986501968 elapsed=0.689377 total=48.3712
+step=64 diagonalWidth=70216622500 elapsed=0.749665 total=49.1209
+step=65 diagonalWidth=53597651208 elapsed=0.648567 total=49.7695
+step=66 diagonalWidth=40912845590 elapsed=0.719121 total=50.4887
+step=67 diagonalWidth=31229612136 elapsed=0.610494 total=51.0992
+step=68 diagonalWidth=23838511078 elapsed=0.62427 total=51.7235
+step=69 diagonalWidth=18196457220 elapsed=0.661642 total=52.3852
+step=70 diagonalWidth=13889883375 elapsed=0.629783 total=53.0151
+step=71 diagonalWidth=10602465975 elapsed=0.636572 total=53.6517
+step=72 diagonalWidth=8093158067 elapsed=0.697157 total=54.3489
+step=73 diagonalWidth=6177698185 elapsed=0.773639 total=55.1226
+step=74 diagonalWidth=4715604840 elapsed=0.834793 total=55.9575
+step=75 diagonalWidth=3628279714 elapsed=0.727782 total=56.6853
+step=76 diagonalWidth=2824688378 elapsed=0.661727 total=57.3471
+step=77 diagonalWidth=2199076439 elapsed=0.656911 total=58.0041
+step=78 diagonalWidth=1712025022 elapsed=0.68151 total=58.6856
+step=79 diagonalWidth=1332845746 elapsed=0.699389 total=59.3851
+step=80 diagonalWidth=1037647092 elapsed=0.703225 total=60.0884
+step=81 diagonalWidth=807829032 elapsed=0.690797 total=60.7792
+step=82 diagonalWidth=628911073 elapsed=0.692943 total=61.4723
+step=83 diagonalWidth=489619861 elapsed=0.678359 total=62.1507
+step=84 diagonalWidth=381178865 elapsed=0.768278 total=62.919
+step=85 diagonalWidth=296755379 elapsed=0.584676 total=63.5038
+step=86 diagonalWidth=231030006 elapsed=0.643695 total=64.1475
+step=87 diagonalWidth=179861488 elapsed=0.608057 total=64.7556
+step=88 diagonalWidth=140025772 elapsed=0.639486 total=65.3952
+step=89 diagonalWidth=109012870 elapsed=0.675523 total=66.0708
+step=90 diagonalWidth=84868705 elapsed=0.623956 total=66.6948
+step=91 diagonalWidth=66071990 elapsed=0.662162 total=67.357
+step=92 diagonalWidth=51438371 elapsed=0.701541 total=68.0586
+step=93 diagonalWidth=40045805 elapsed=0.641452 total=68.7001
+step=94 diagonalWidth=31176465 elapsed=0.777032 total=69.4772
+step=95 diagonalWidth=24271506 elapsed=0.640068 total=70.1173
+step=96 diagonalWidth=18895857 elapsed=0.671003 total=70.7884
+step=97 diagonalWidth=14710808 elapsed=0.706611 total=71.4951
+step=98 diagonalWidth=11452663 elapsed=0.67967 total=72.1748
+step=99 diagonalWidth=8916131 elapsed=0.637132 total=72.812
+step=100 diagonalWidth=6941391 elapsed=0.707473 total=73.5195
+step=101 diagonalWidth=5404016 elapsed=0.693623 total=74.2132
+step=102 diagonalWidth=4207139 elapsed=0.698353 total=74.9116
+step=103 diagonalWidth=3275346 elapsed=0.688309 total=75.6
+step=104 diagonalWidth=2549926 elapsed=0.768024 total=76.3681
+step=105 diagonalWidth=1985173 elapsed=0.611671 total=76.9798
+step=106 diagonalWidth=1545501 elapsed=0.631748 total=77.6116
+step=107 diagonalWidth=1203207 elapsed=0.652455 total=78.2641
+step=108 diagonalWidth=936725 elapsed=0.697353 total=78.9615
+step=109 diagonalWidth=729264 elapsed=0.608857 total=79.5704
+step=110 diagonalWidth=567751 elapsed=0.630447 total=80.2009
+step=111 diagonalWidth=442010 elapsed=0.597222 total=80.7982
+step=112 diagonalWidth=344118 elapsed=0.656185 total=81.4545
+step=113 diagonalWidth=267907 elapsed=0.645576 total=82.1001
+step=114 diagonalWidth=208575 elapsed=0.809637 total=82.9098
+step=115 diagonalWidth=162384 elapsed=0.693546 total=83.6034
+step=116 diagonalWidth=126424 elapsed=0.71584 total=84.3193
+step=117 diagonalWidth=98428 elapsed=0.66546 total=84.9849
+step=118 diagonalWidth=76632 elapsed=0.719901 total=85.7048
+step=119 diagonalWidth=59664 elapsed=0.775873 total=86.4807
+step=120 diagonalWidth=46454 elapsed=0.777922 total=87.2587
+step=121 diagonalWidth=36169 elapsed=1.31116 total=88.5699
+step=122 diagonalWidth=28163 elapsed=0.654056 total=89.2241
+step=123 diagonalWidth=21930 elapsed=0.661463 total=89.8856
+step=124 diagonalWidth=17077 elapsed=0.681604 total=90.5673
+step=125 diagonalWidth=13299 elapsed=0.717145 total=91.2845
+step=126 diagonalWidth=10358 elapsed=0.63159 total=91.9161
+step=127 diagonalWidth=8068 elapsed=0.600465 total=92.5166
+step=128 diagonalWidth=6285 elapsed=0.687993 total=93.2047
+step=129 diagonalWidth=4898 elapsed=0.659057 total=93.8638
+step=130 diagonalWidth=3818 elapsed=0.642056 total=94.5059
+step=131 diagonalWidth=2976 elapsed=0.688877 total=95.1948
+step=132 diagonalWidth=2321 elapsed=0.689518 total=95.8844
+step=133 diagonalWidth=1812 elapsed=0.622701 total=96.5072
+step=134 diagonalWidth=1415 elapsed=0.700402 total=97.2077
+step=135 diagonalWidth=1106 elapsed=0.794929 total=98.0026
+step=136 diagonalWidth=865 elapsed=1.40998 total=99.4127
+step=137 diagonalWidth=677 elapsed=0.677369 total=100.09
+step=138 diagonalWidth=532 elapsed=0.711812 total=100.802
+step=139 diagonalWidth=419 elapsed=0.682792 total=101.485
+step=140 diagonalWidth=330 elapsed=0.775719 total=102.261
+step=141 diagonalWidth=261 elapsed=0.615445 total=102.876
+step=142 diagonalWidth=208 elapsed=0.640559 total=103.517
+step=143 diagonalWidth=166 elapsed=0.593997 total=104.111
+step=144 diagonalWidth=133 elapsed=0.689889 total=104.801
+step=145 diagonalWidth=108 elapsed=0.872104 total=105.673
+step=146 diagonalWidth=89 elapsed=0.682208 total=106.355
+step=147 diagonalWidth=74 elapsed=0.630546 total=106.986
+step=148 diagonalWidth=62 elapsed=0.639678 total=107.625
+step=149 diagonalWidth=62 elapsed=0.632947 total=108.258
+step=150 diagonalWidth=62 elapsed=0.645034 total=108.904
+step=151 diagonalWidth=62 elapsed=0.699499 total=109.603
+step=152 diagonalWidth=62 elapsed=0.80699 total=110.41
+step=153 diagonalWidth=62 elapsed=0.710447 total=111.121
+step=154 diagonalWidth=62 elapsed=0.748275 total=111.869
+step=155 diagonalWidth=62 elapsed=0.681022 total=112.55
+step=156 diagonalWidth=62 elapsed=0.704587 total=113.255
+step=157 diagonalWidth=62 elapsed=0.671567 total=113.926
+step=158 diagonalWidth=62 elapsed=0.665245 total=114.592
+step=159 diagonalWidth=62 elapsed=0.656635 total=115.248
+step=160 diagonalWidth=62 elapsed=0.763322 total=116.012
+step=161 diagonalWidth=62 elapsed=0.64214 total=116.654
+step=162 diagonalWidth=62 elapsed=0.665778 total=117.32
+step=163 diagonalWidth=62 elapsed=0.649795 total=117.97
+step=164 diagonalWidth=62 elapsed=0.692794 total=118.662
+step=165 diagonalWidth=62 elapsed=0.694273 total=119.357
+step=166 diagonalWidth=62 elapsed=0.706544 total=120.063
+step=167 diagonalWidth=62 elapsed=0.646061 total=120.71
+step=168 diagonalWidth=62 elapsed=0.678449 total=121.388
+step=169 diagonalWidth=62 elapsed=0.682416 total=122.071
+step=170 diagonalWidth=62 elapsed=0.717325 total=122.788
+step=171 diagonalWidth=62 elapsed=0.68825 total=123.476
+step=172 diagonalWidth=62 elapsed=0.719108 total=124.195
+step=173 diagonalWidth=62 elapsed=0.691921 total=124.887
+step=174 diagonalWidth=62 elapsed=0.76552 total=125.653
+step=175 diagonalWidth=62 elapsed=0.668161 total=126.321
+step=176 diagonalWidth=62 elapsed=0.798489 total=127.12
+step=177 diagonalWidth=62 elapsed=0.636983 total=127.757
+step=178 diagonalWidth=62 elapsed=0.688835 total=128.446
+step=179 diagonalWidth=62 elapsed=0.63498 total=129.081
+step=180 diagonalWidth=62 elapsed=0.667862 total=129.749
+step=181 diagonalWidth=62 elapsed=0.644327 total=130.393
+step=182 diagonalWidth=62 elapsed=0.70491 total=131.098
+step=183 diagonalWidth=62 elapsed=0.653082 total=131.751
+step=184 diagonalWidth=62 elapsed=0.731044 total=132.482
+step=185 diagonalWidth=62 elapsed=0.667276 total=133.15
+step=186 diagonalWidth=62 elapsed=0.66932 total=133.819
+step=187 diagonalWidth=62 elapsed=0.735217 total=134.554
+step=188 diagonalWidth=62 elapsed=0.696936 total=135.251
+step=189 diagonalWidth=62 elapsed=0.628599 total=135.88
+step=190 diagonalWidth=62 elapsed=0.716825 total=136.597
+step=191 diagonalWidth=62 elapsed=0.705021 total=137.302
+step=192 diagonalWidth=62 elapsed=0.69368 total=137.996
+step=193 diagonalWidth=62 elapsed=0.763054 total=138.759
+step=194 diagonalWidth=62 elapsed=0.699532 total=139.458
+step=195 diagonalWidth=62 elapsed=0.648507 total=140.107
+step=196 diagonalWidth=62 elapsed=0.713807 total=140.821
+step=197 diagonalWidth=62 elapsed=0.652588 total=141.473
+step=198 diagonalWidth=62 elapsed=0.713665 total=142.187
+step=199 diagonalWidth=62 elapsed=0.673988 total=142.861
+step=200 diagonalWidth=62 elapsed=0.688365 total=143.55
+step=201 diagonalWidth=62 elapsed=0.638485 total=144.188
+step=202 diagonalWidth=62 elapsed=0.678677 total=144.867
+step=203 diagonalWidth=62 elapsed=0.634395 total=145.501
+step=204 diagonalWidth=62 elapsed=0.662163 total=146.163
+step=205 diagonalWidth=62 elapsed=0.631937 total=146.795
+step=206 diagonalWidth=62 elapsed=0.692527 total=147.488
+step=207 diagonalWidth=62 elapsed=0.639429 total=148.128
+step=208 diagonalWidth=62 elapsed=0.682625 total=148.81
+step=209 diagonalWidth=62 elapsed=0.65836 total=149.469
+step=210 diagonalWidth=62 elapsed=0.686464 total=150.155
+step=211 diagonalWidth=62 elapsed=1.49414 total=151.649
+step=212 diagonalWidth=62 elapsed=1.70566 total=153.355
+step=213 diagonalWidth=62 elapsed=1.23448 total=154.59
+step=214 diagonalWidth=62 elapsed=1.4226 total=156.012
+step=215 diagonalWidth=62 elapsed=1.29988 total=157.312
+step=216 diagonalWidth=62 elapsed=0.740764 total=158.053
+step=217 diagonalWidth=62 elapsed=0.704382 total=158.757
+step=218 diagonalWidth=62 elapsed=0.890671 total=159.648
+step=219 diagonalWidth=62 elapsed=0.651638 total=160.3
+step=220 diagonalWidth=62 elapsed=0.685647 total=160.986
+step=221 diagonalWidth=62 elapsed=0.698742 total=161.685
+step=222 diagonalWidth=62 elapsed=0.715688 total=162.4
+step=223 diagonalWidth=62 elapsed=0.661507 total=163.062
+step=224 diagonalWidth=62 elapsed=0.704442 total=163.766
+step=225 diagonalWidth=62 elapsed=0.712042 total=164.479
+step=226 diagonalWidth=62 elapsed=0.717609 total=165.196
+step=227 diagonalWidth=62 elapsed=0.70898 total=165.905
+step=228 diagonalWidth=62 elapsed=0.689158 total=166.595
+step=229 diagonalWidth=62 elapsed=0.667531 total=167.262
+step=230 diagonalWidth=62 elapsed=0.753711 total=168.016
+step=231 diagonalWidth=62 elapsed=0.604577 total=168.621
+step=232 diagonalWidth=62 elapsed=0.75913 total=169.38
+step=233 diagonalWidth=62 elapsed=0.684927 total=170.065
+step=234 diagonalWidth=62 elapsed=0.706015 total=170.771
+step=235 diagonalWidth=62 elapsed=0.62752 total=171.398
+step=236 diagonalWidth=62 elapsed=0.682626 total=172.081
+step=237 diagonalWidth=62 elapsed=0.696242 total=172.777
+step=238 diagonalWidth=62 elapsed=0.723189 total=173.501
+step=239 diagonalWidth=62 elapsed=0.75417 total=174.255
+step=240 diagonalWidth=62 elapsed=0.699594 total=175.002
+['build/factor_center', '3', 'build/rwlive3', 'build/rcjac3', '240', 'wide', 'pair', 'jacoby'] status=0 wall=175.156s cpu=135.630s rss=307088KiB
+ownerStep=380
+grid=171714816 suffix=55351296 iteration=240
+bars=3 live=3275 elapsed=0.303404
+bars=2 live=76726 elapsed=0.51197
+bars=1 live=937677 elapsed=2.79153
+bars=0 live=7953353 elapsed=20.1441
+right=3 plain=0 stepOnly=0 k=240 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0 crossed=0 barrierErrors=0 width=68/72057594037927936 zeroWidth=2917494 overlaps=3974725 orderedOverlaps=6746528 offerUnsettled=0 answerUnsettled=0 offers=3472801 takes=5081042
+['build/check_rights', '3', 'build/rcjac3', 'wide', 'owner=build/rwlive3', 'flags=build/rcjac3.flags', 'jacoby'] status=0 wall=20.214s cpu=16.351s rss=307772KiB
+population=3 late=0 cutoff=380 live=7953353 clipped=25
+center=3 step=240 totalClipped=256096
+derived=25470 maxDepth=32 notPoint=5896 cycles=28 offGrid=0
+right=3 overlaps=3974725 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=880 affine=880 unsettled=0
+['build/right_proof', '3', 'build/rwlive3', 'build/rcjac3.flags', 'make', 'build/rcjac3.points', 'center=build/rcjac3', 'jacoby'] status=0 wall=4.872s cpu=3.992s rss=282496KiB
+population=3 late=0 cutoff=380 live=7953353 clipped=25
+center=3 step=240 totalClipped=256096
+replayedPoints=25470
+right=3 overlaps=3974725 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=880 affine=880 unsettled=0
+['build/right_proof', '3', 'build/rwlive3', 'build/rcjac3.flags', 'verify', 'build/rcjac3.points', 'center=build/rcjac3', 'jacoby'] status=0 wall=2.549s cpu=2.059s rss=240520KiB
+464a61c6d5a1ec1c8432d6abf995a6f69aa7712f30a8f2791bc7a13dfdb73319  build/rcjac3.last
+f3f53281d337486d55dae29b308bb270ba18b21b890055e1f642f4eb487b4a90  build/rcjac3.prev
+fb352c174790a39caeafb32d67e8598090c4da971e8e5f6d044c16b136bceedd  build/rcjac3.flags.3
+22569beb9771b60874f7b72f767e56c3244176f1d07e6cd756e2af172c244a60  build/rcjac3.points

@@ -804,3 +804,9 @@ The [sparse exact proof](rights.md#exact-comparisons-inside-a-narrow-table) also
 ## 16:19 · Five-checker home proof
 
 [Kernel-verified home positions](parallel-home.md#five-checker-example) now cover 212,521 live pairs, 7,650,756 ordered decisions per phase in the decisive and centered post-Crawford two-away against one settings. The 22 blocks and final theorem passed using 2,318 CPU seconds. Regeneration and all win6 comparisons matched. Integrated build passed at 2,386 tasks. Started the six-checker extension with 923 live sides, 77 blocks, two rows per theorem, a pilot estimate of 2.5–3.5 hours at one core and up to 6 GB RAM. It uses a proved direct high-index packing recurrence.
+
+## 16:36 · Owned and centered Hypergammon replay
+
+[Centered calculations](center-rights.md) cover all seven distinct rights over the two scoring populations. The 7,953,353-board audits found no residual action comparisons. A 63,626,824-endpoint test verified that the fine owned boxes are contained in the coarse ones. The sparse native replay and a rank-based Python reader handle Jacoby and ordinary center, including the opening. The reader supplies the normalized policy, while the earlier safe player implements a switch after deviations.
+
+Launched the four-original owned sweeps with a planned 8.86 GB working set, up to 8.14 GB of checkpoint space and an initial budget of 210 steps. Retired the hash-checked local 15-home scratch grids to make room. The commitments and reconstruction commands remain versioned. Current throughput suggests around 75 to 100 minutes with a simultaneous Lean calculation. This is a price search, with the independent barrier, weight and comparison checks still to do.

@@ -22,7 +22,32 @@ def priority(corrected,raw,index):
     return corrected,raw,index
 
 
-class PackedPolicy(Policy):
+class RowIndex(Policy):
+    def make_index(self,live):
+        n,m=self.n,self.m
+        self.sides=sorted(combinations_with_replacement(range(26),n),key=lambda a:a[::-1])
+        self.offset=[0]*m
+        self.blocked=[()]*m
+        total=0
+        for i,row in enumerate(self.sides):
+            if not i:continue
+            bad=tuple(sorted({25-p for p in row if 0<p<25}))
+            self.blocked[i]=bad
+            self.offset[i]=total
+            total+=comb(n+25-len(bad),n)-1
+        if total!=live:raise ValueError('coverage')
+
+    def location(self,i):
+        a,b=divmod(i,self.m)
+        if not (0<a<self.m and b):raise ValueError('unindexed side')
+        bad=self.blocked[a]
+        y=self.sides[b]
+        if any(p in bad for p in y):raise ValueError('occupied point')
+        rel=tuple(p-bisect_left(bad,p) for p in y)
+        return self.offset[a]+encode(rel,self.n)-1
+
+
+class PackedPolicy(RowIndex):
     def __init__(self,base,proof=None):
         self.db=[]
         try:
@@ -46,17 +71,7 @@ class PackedPolicy(Policy):
             self.m=m
             self.bias=bias
             self.mode='single' if late else 'contact'
-            self.sides=sorted(combinations_with_replacement(range(26),n),key=lambda a:a[::-1])
-            self.offset=[0]*m
-            self.blocked=[()]*m
-            total=0
-            for i,row in enumerate(self.sides):
-                if not i:continue
-                bad=tuple(sorted({25-p for p in row if 0<p<25}))
-                self.blocked[i]=bad
-                self.offset[i]=total
-                total+=comb(n+25-len(bad),n)-1
-            if total!=live:raise ValueError('coverage')
+            self.make_index(live)
             self.refined={}
             proof=Path(str(base)+'.delta') if proof is None else Path(proof)
             with (lzma.open if proof.suffix=='.xz' else open)(proof,'rt') as f:
@@ -74,15 +89,6 @@ class PackedPolicy(Policy):
     def close(self):
         for src in self.db:src.close()
         self.base.cache_clear()
-
-    def location(self,i):
-        a,b=divmod(i,self.m)
-        if not (0<a<self.m and b):raise ValueError('unindexed side')
-        bad=self.blocked[a]
-        y=self.sides[b]
-        if any(p in bad for p in y):raise ValueError('occupied point')
-        rel=tuple(p-bisect_left(bad,p) for p in y)
-        return self.offset[a]+encode(rel,self.n)-1
 
     @lru_cache(maxsize=4096)
     def base(self,i):

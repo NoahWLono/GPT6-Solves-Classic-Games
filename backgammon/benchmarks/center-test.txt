@@ -1,0 +1,72 @@
+python3 scripts/center_test.py
+right=2 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=30/72057594037927936 zeroWidth=16281 overlaps=26311 orderedOverlaps=49260 offerUnsettled=0 answerUnsettled=0 offers=26522 takes=61917
+right=3 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=30/72057594037927936 zeroWidth=47379 overlaps=29058 orderedOverlaps=53957 offerUnsettled=6 answerUnsettled=0 offers=53464 takes=61917
+late False restart, scoring and proof checks passed
+right=2 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=26/72057594037927936 zeroWidth=27407 overlaps=27738 orderedOverlaps=51268 offerUnsettled=0 answerUnsettled=0 offers=35988 takes=81040
+right=3 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=26/72057594037927936 zeroWidth=27407 overlaps=27738 orderedOverlaps=51268 offerUnsettled=0 answerUnsettled=0 offers=35988 takes=81040
+late True restart, scoring and proof checks passed
+python3 scripts/rights_test.py
+late False wide False plain and 2 rights, both parities, threads, restart OK
+late False wide True plain and 2 rights, both parities, threads, restart OK
+right=0 plain=0 stepOnly=0 k=132 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=30/134217728 zeroWidth=2215 overlaps=26286 orderedOverlaps=49174 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=132 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=36/134217728 zeroWidth=14447 overlaps=26676 orderedOverlaps=49962 offerUnsettled=0 answerUnsettled=0 offers=21485 takes=61917
+right=0 plain=0 stepOnly=0 k=316 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=25/72057594037927936 zeroWidth=2215 overlaps=26286 orderedOverlaps=49174 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=316 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=30/72057594037927936 zeroWidth=14447 overlaps=26676 orderedOverlaps=49962 offerUnsettled=0 answerUnsettled=0 offers=21485 takes=61917
+late False scale lift, both barriers and negative checks passed
+late True wide False plain and 2 rights, both parities, threads, restart OK
+late True wide True plain and 2 rights, both parities, threads, restart OK
+right=0 plain=0 stepOnly=0 k=132 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=28/268435456 zeroWidth=4593 overlaps=23699 orderedOverlaps=43892 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=132 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=34/268435456 zeroWidth=26268 overlaps=43081 orderedOverlaps=78201 offerUnsettled=0 answerUnsettled=0 offers=32620 takes=81040
+right=0 plain=0 stepOnly=0 k=316 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=21/72057594037927936 zeroWidth=4593 overlaps=23699 orderedOverlaps=43892 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=316 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=24/72057594037927936 zeroWidth=26268 overlaps=43081 orderedOverlaps=78201 offerUnsettled=0 answerUnsettled=0 offers=32620 takes=81040
+late True scale lift, both barriers and negative checks passed
+python3 scripts/drift_test.py
+n 1 late False cutoff=60 boards=601 prefixes=18612 spread=14 margin=512 peak=19 potentialTakes=40 excess=14194,2897,0 errors=0
+two thread counts and negative checks passed
+n 1 late True cutoff=60 boards=601 prefixes=18612 spread=12 margin=512 peak=17 potentialTakes=81 excess=14135,19257,0 errors=0
+two thread counts and negative checks passed
+n 2 late False cutoff=132 boards=106552 prefixes=9824600 spread=36 margin=512 peak=47 potentialTakes=9248 excess=1004,1794,0 errors=0
+two thread counts and negative checks passed
+n 2 late True cutoff=132 boards=106552 prefixes=9824600 spread=34 margin=512 peak=39 potentialTakes=10832 excess=247,4782,0 errors=0
+two thread counts and negative checks passed
+python3 scripts/right_proof_test.py
+right=0 plain=0 stepOnly=0 k=312 live=601 ordered=21636 prefixes=18612 updateErrors=0 crossed=0 barrierErrors=0 width=7/72057594037927936 zeroWidth=78 overlaps=0 orderedOverlaps=0 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=312 live=601 ordered=21636 prefixes=18612 updateErrors=0 crossed=0 barrierErrors=0 width=12/72057594037927936 zeroWidth=136 overlaps=0 orderedOverlaps=0 offerUnsettled=0 answerUnsettled=0 offers=100 takes=258
+population=1 late=0 cutoff=312 live=601 clipped=0
+derived=0 maxDepth=0 notPoint=0 cycles=0 offGrid=0
+right=0 overlaps=0 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=0 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=0 affine=0 unsettled=0
+n 1 late False replay and negative checks passed
+right=0 plain=0 stepOnly=0 k=312 live=601 ordered=21636 prefixes=18612 updateErrors=0 crossed=0 barrierErrors=0 width=8/72057594037927936 zeroWidth=78 overlaps=0 orderedOverlaps=0 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=312 live=601 ordered=21636 prefixes=18612 updateErrors=0 crossed=0 barrierErrors=0 width=12/72057594037927936 zeroWidth=258 overlaps=0 orderedOverlaps=0 offerUnsettled=0 answerUnsettled=0 offers=260 takes=350
+population=1 late=1 cutoff=312 live=601 clipped=0
+derived=0 maxDepth=0 notPoint=0 cycles=0 offGrid=0
+right=0 overlaps=0 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=0 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=0 affine=0 unsettled=0
+n 1 late True replay and negative checks passed
+right=0 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=25/72057594037927936 zeroWidth=2215 overlaps=26286 orderedOverlaps=49174 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=30/72057594037927936 zeroWidth=14447 overlaps=26676 orderedOverlaps=49962 offerUnsettled=0 answerUnsettled=0 offers=21485 takes=61917
+population=2 late=0 cutoff=312 live=106552 clipped=0
+derived=5667 maxDepth=4 notPoint=0 cycles=0 offGrid=0
+right=0 overlaps=26286 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=26676 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=0 affine=0 unsettled=0
+n 2 late False replay and negative checks passed
+right=0 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=21/72057594037927936 zeroWidth=4593 overlaps=23699 orderedOverlaps=43892 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+right=1 plain=0 stepOnly=0 k=312 live=106552 ordered=3835872 prefixes=9824600 updateErrors=0 crossed=0 barrierErrors=0 width=24/72057594037927936 zeroWidth=26268 overlaps=43081 orderedOverlaps=78201 offerUnsettled=0 answerUnsettled=0 offers=32620 takes=81040
+population=2 late=1 cutoff=312 live=106552 clipped=0
+derived=5148 maxDepth=32 notPoint=34 cycles=0 offGrid=0
+right=0 overlaps=23699 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=43081 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=1 affine=1 unsettled=0
+n 2 late True replay and negative checks passed
+python3 scripts/factor_gap_test.py
+gap streams, both parities, widths 0..255 and malformed inputs passed
+build/factor_divide
+3200000 integer divisions agreed
+python3 scripts/factor_test.py
+contact 106552 prices, ranks, paths, both restart parities, threads and negative tests passed
+single 106552 prices, ranks, paths, both restart parities, threads and negative tests passed
+['make', 'test-center', 'test-rights', 'test-drift', 'test-right-proof', 'test-factor'] status=0 wall=72.866s cpu=45.304s rss=31124KiB

@@ -87,6 +87,16 @@ struct Database:Prices{
         cout<<"population="<<n<<" late="<<single<<" cutoff="<<k<<" live="<<live
             <<" clipped="<<clipped<<endl;
     }
+    void openCenter(const string& path,int r){
+        ifstream l(path+".last",ios::binary),u(path+".prev",ios::binary);
+        Header low{},high{};l.read((char*)low.data(),64);u.read((char*)high.data(),64);
+        W k=low[3];Header target{0x31435344,W(n),single,k,scale,W(m),live,W(r)};
+        need(l&&k&&k%2==0&&low==target,"lower center");
+        target[3]--;need(u&&high==target,"upper center");
+        loadLane(l,u,r,bias);
+        need(l.peek()==EOF&&u.peek()==EOF,"excess center bytes");
+        cout<<"center="<<r<<" step="<<k<<" totalClipped="<<clipped<<endl;
+    }
     bool valid(U b)const{
         U a=b/4;
         return a>=U(m)&&a<U(m*m)&&a%m&&legal(a/m,a%m)&&!prices[b%4].low.empty();
@@ -349,12 +359,26 @@ struct Exact:Database{
 };
 }
 int main(int argc,char** argv)try{
-    need(argc==6||(argc==7&&string(argv[6])=="late"),
-        "right_proof N base flags make|verify points [late]");
-    Exact t(stoi(argv[1]),argc==7);
+    need(argc>=6,"right_proof N base flags make|verify points [late] [center=BASE [jacoby]]");
+    string center;
+    bool late=false,jac=false;
+    for(int i=6;i<argc;i++){
+        string s=argv[i];
+        if(s=="late")late=true;
+        else if(s=="jacoby")jac=true;
+        else if(s.starts_with("center="))center=s.substr(7);
+        else throw runtime_error("unknown option");
+    }
+    need(!jac||!center.empty(),"jacoby needs center");
+    Exact t(stoi(argv[1]),late);
     t.openPair(argv[2]);
+    int first=0,end=2;
+    if(!center.empty()){
+        first=jac?3:2;end=first+1;
+        t.openCenter(center,first);
+    }
     string mode=argv[4];
-    if(mode=="make"){t.build(argv[3],0,2);t.saveProof(argv[5]);}
+    if(mode=="make"){t.build(argv[3],first,end);t.saveProof(argv[5]);}
     else{need(mode=="verify","mode");t.readProof(argv[5]);}
-    t.prove(argv[3],0,2);
+    t.prove(argv[3],first,end);
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

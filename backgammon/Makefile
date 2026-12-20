@@ -739,3 +739,8 @@ build/right_proof: src/right_proof.cpp src/factor_proof.hpp src/factor_prices.hp
 .PHONY: test-right-proof
 test-right-proof: build/factor_rights build/check_rights build/right_proof
 	python3 scripts/right_proof_test.py
+build/factor_center: src/factor_center.cpp src/factor_grid.hpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+.PHONY: test-center
+test-center: build/factor_center build/factor_rights build/check_rights build/right_proof
+	python3 scripts/center_test.py

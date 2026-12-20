@@ -1,0 +1,6 @@
+build/dr3 build/rwlive3 (186, 380) last compared 15906706 minSlack 0 violations 0
+build/dr3 build/rwlive3 (186, 380) prev compared 15906706 minSlack 0 violations 0
+['python3', 'scripts/right_inclusion.py', 'build/dr3', 'build/rwlive3'] status=0 wall=1.971s cpu=0.767s rss=219972KiB
+build/drl3 build/rwlate3 (186, 380) last compared 15906706 minSlack 0 violations 0
+build/drl3 build/rwlate3 (186, 380) prev compared 15906706 minSlack 0 violations 0
+['python3', 'scripts/right_inclusion.py', 'build/drl3', 'build/rwlate3'] status=0 wall=1.599s cpu=0.727s rss=220056KiB

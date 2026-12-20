@@ -1,0 +1,13 @@
+population=3 late=1 cutoff=380 live=7953353 clipped=0
+derived=77663 maxDepth=32 notPoint=1074 cycles=9 offGrid=0
+right=0 overlaps=307603 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=438914 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=104 affine=104 unsettled=0
+['build/right_proof', '3', 'build/rwlate3', 'build/rwlate3.flags', 'make', 'build/rwlate3.points', 'late'] status=0 wall=5.550s cpu=2.318s rss=208444KiB
+population=3 late=1 cutoff=380 live=7953353 clipped=0
+replayedPoints=77663
+right=0 overlaps=307603 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=438914 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=104 affine=104 unsettled=0
+['build/right_proof', '3', 'build/rwlate3', 'build/rwlate3.flags', 'verify', 'build/rwlate3.points', 'late'] status=0 wall=2.677s cpu=1.085s rss=166588KiB
+11354b8181d0c5cee4d6131ce5dd370745889cf1a0ec3c37fb16ca7f05a65e7e  build/rwlate3.points

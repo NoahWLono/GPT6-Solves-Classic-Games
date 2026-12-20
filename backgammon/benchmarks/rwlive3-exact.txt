@@ -1,0 +1,13 @@
+population=3 late=0 cutoff=380 live=7953353 clipped=25
+derived=126322 maxDepth=32 notPoint=57 cycles=1 offGrid=0
+right=0 overlaps=701194 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=735367 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=2 affine=2 unsettled=0
+['build/right_proof', '3', 'build/rwlive3', 'build/rwlive3.flags', 'make', 'build/rwlive3.points'] status=0 wall=7.697s cpu=3.284s rss=212324KiB
+population=3 late=0 cutoff=380 live=7953353 clipped=25
+replayedPoints=126322
+right=0 overlaps=701194 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+right=1 overlaps=735367 changed=0 offerFlags=0 additionalOffers=0 replyFlags=0 additionalTakes=0
+distinctPairs=2 affine=2 unsettled=0
+['build/right_proof', '3', 'build/rwlive3', 'build/rwlive3.flags', 'verify', 'build/rwlive3.points'] status=0 wall=1.638s cpu=1.332s rss=170504KiB
+3425260ee3e744ba68a25634b6a3ffbc30ce91d47e3ba94d37651fd34fe8b0fe  build/rwlive3.points
