@@ -1,6 +1,6 @@
 # A critical ratio for standard matches
 
-**Research note.** This page develops a reduction to one-game questions. It does not report a numerical solution of the full board. Lean verifies the existence and the two score bounds, including the quadratic upper bound on \(\rho\). The last section on rationality and computation is a mathematical argument pending formalization.
+**Research note.** This page develops a reduction to one-game questions. It does not report a numerical solution of the full board. Lean proves the existence and the two score bounds, the finite characterization, rationality of \(\rho\) and strict separation from the paired-comparison threshold. The computational interpretation by linear programming is mathematical.
 
 At a fresh standard game write \(F_k(n,m)\) for the probability the first player wins the match, with \(n,m\) points respectively to go, before using Crawford, and cube exponents at most \(k\ge1\). Write \(A,B\) for the first and second players. The ordinary match value is obtained whenever \(2^k\ge\max(n,m)\).
 
@@ -97,4 +97,20 @@ For a practical upper certificate it suffices to prove \(W_h(r)\le0\) at a singl
 * [Common and personal caps](../DoubleSix/TiltBridge.lean), [the one-game upper comparison](../DoubleSix/TiltLift.lean), [the interior induction](../DoubleSix/TiltOdds.lean) and [all scores](../DoubleSix/TiltUpper.lean).
 * [Contradiction on a rational ray](../DoubleSix/TiltThreshold.lean) and [the phase theorem](../DoubleSix/TiltPhase.lean).
 
-The [kernel run](../benchmarks/tilt-phase.txt) includes theorem dependencies. Run `lake build DoubleSix.TiltPhase`. In particular `Tilt.quadratic` proves \(\rho<11/10\) and \(176\rho-40\rho^2-145\le0\). The elementary quadratic formula gives the non-strict upper bound in item 3. The direct machine-checked decimal implication is \(\rho<109773/100000\).
+The [kernel run](../benchmarks/tilt-phase.txt) includes theorem dependencies. Run `lake build DoubleSix.TiltPhase`. In particular `Tilt.quadratic` proves \(\rho<11/10\) and \(176\rho-40\rho^2-145\le0\). [TiltStrict](../DoubleSix/TiltStrict.lean) excludes equality by proving that no rational has square six. The elementary quadratic formula gives the strict upper bound in item 3. The direct machine-checked decimal implication is \(\rho<109773/100000\).
+
+
+### Rationality by a perturbation
+
+For a separate proof in Lean, fix a rational-linear projection \(P:\mathbb R\to\mathbb Q\subset\mathbb R\) which fixes every rational. Such projections exist by linear algebra and need not be computable. Simultaneously replace the multiplier and every coordinate of a feasible vector by
+\[
+             z(t)=z+t(Pz-z).
+\]
+There is an open neighborhood of zero on which every strict gate comparison retains its sign. Equal real numbers have identical perturbations. Every rational multiplier, sum and ordered choice therefore produces exactly the perturbation of its original result in this neighborhood. This argument works for losses \(-rj\) because \(j\) is rational. There are only finitely many states and comparisons.
+
+At \(r=\rho\) feasibility persists on both sides of zero, so \(r(t)\le r\) for positive and negative sufficiently small \(t\). The slope must vanish and \(r=Pr\). At fixed rational \(r\), the same argument at the greatest fixed point, using the upper barrier 6, shows that each coordinate is rational. In particular there exists a rational certificate of feasibility at the exact endpoint. A feasible table alone certifies a lower bound. Proving it is the largest feasible ratio requires an upper argument too.
+
+* [Normalized game](../DoubleSix/TiltUnit.lean) and [bounded fixed point](../DoubleSix/TiltBox.lean).
+* [Stake scaling](../DoubleSix/TiltTransport.lean), [personal-limit inequalities](../DoubleSix/TiltLimits.lean), [opening limit and finite tests](../DoubleSix/TiltTests.lean).
+* [Perturbation of every gate](../DoubleSix/TiltSegment.lean), [rational threshold and state table](../DoubleSix/TiltRational.lean) and [strict comparison](../DoubleSix/TiltStrict.lean).
+* [Kernel run](../benchmarks/tilt-rational.txt). Build with `lake build DoubleSix.TiltStrict`.

@@ -1,0 +1,21 @@
+'DoubleSix.Tilt.continuous_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltUnit.olean', 'DoubleSix/TiltUnit.lean'] status=0 wall=4.525s cpu=2.736s rss=1867556KiB
+'DoubleSix.Tilt.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltBox.olean', 'DoubleSix/TiltBox.lean'] status=0 wall=3.632s cpu=2.862s rss=1865604KiB
+'DoubleSix.Tilt.stake_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltTransport.olean', 'DoubleSix/TiltTransport.lean'] status=0 wall=10.091s cpu=7.937s rss=1852980KiB
+'DoubleSix.Tilt.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltLimits.olean', 'DoubleSix/TiltLimits.lean'] status=0 wall=3.490s cpu=2.844s rss=1856620KiB
+'DoubleSix.Tilt.squeeze_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltTests.olean', 'DoubleSix/TiltTests.lean'] status=0 wall=4.824s cpu=3.889s rss=1871048KiB
+'DoubleSix.Tilt.stable_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.stable_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltSegment.olean', 'DoubleSix/TiltSegment.lean'] status=0 wall=3.337s cpu=2.666s rss=1858452KiB
+'DoubleSix.Tilt.critical_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.critical_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltRational.olean', 'DoubleSix/TiltRational.lean'] status=0 wall=4.736s cpu=3.721s rss=1882800KiB
+'DoubleSix.Tilt.strictly_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltStrict.olean', 'DoubleSix/TiltStrict.lean'] status=0 wall=3.667s cpu=2.980s rss=1877272KiB
