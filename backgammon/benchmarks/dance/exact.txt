@@ -1,0 +1,11 @@
+test_detection (test_dance.DanceTests.test_detection) ... ok
+test_enclosing (test_dance.DanceTests.test_enclosing) ... ok
+test_exact_tie_and_split (test_dance.DanceTests.test_exact_tie_and_split) ... ok
+test_grid (test_dance.DanceTests.test_grid) ... ok
+test_inputs (test_dance.DanceTests.test_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.340s
+
+OK
+['python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_dance.py', '-v'] status=0 wall=0.582s cpu=0.235s rss=13696KiB

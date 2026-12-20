@@ -128,3 +128,4 @@ import DoubleSix.CashCapSpeed
 import DoubleSix.CenterTest
 import DoubleSix.CenterGrid
 import DoubleSix.CenterBoth
+import DoubleSix.DanceTake

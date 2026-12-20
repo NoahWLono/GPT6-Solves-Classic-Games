@@ -762,3 +762,8 @@ build/factor_center: src/factor_center.cpp src/factor_grid.hpp src/factor_graph.
 .PHONY: test-center
 test-center: build/factor_center build/factor_rights build/check_rights build/right_proof
 	python3 scripts/center_test.py
+
+.PHONY: dance
+dance:
+	python3 -m unittest discover -s tests -p test_dance.py -v
+	python3 scripts/dance_census.py

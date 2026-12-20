@@ -1,5 +1,7 @@
 # Testing uniqueness by a reachable bar position
 
+**Update.** [Exact local elimination](dance.md) gives a necessary and sufficient condition for saddle existence at this board, a quantitative bound on the security gap and an unconditional choice with the owned cube. The numerical test here remains unresolved.
+
 The [unrestricted game](unlimited.md) has strategies for which the ordinary expectation does not exist. A distinct question is whether the normalized equations have only one real solution. This page develops **necessary conditions** for uniqueness. None of the experiments below proves or refutes uniqueness.
 
 ## A bound on the value of cube ownership

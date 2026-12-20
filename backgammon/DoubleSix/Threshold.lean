@@ -39,15 +39,15 @@ theorem advance (b : Position) (d : Roll) :
 
 theorem mean (b : Position) :
     5*exit j x (ours b false) ≤ 4*exit j x (theirs b false) + 3 := by
-  let g (s : Node) (r : Roll) := if fired r then eval j x s r else 0
+  let g (s : Node) (r : Roll) := if fired b r then eval j x s r else 0
   have sum (l : List Roll) :
       5*(l.map (g (ours b false))).sum ≤
-        4*(l.map (g (theirs b false))).sum + 3*((l.length:ℝ)-waitCount l) := by
+        4*(l.map (g (theirs b false))).sum + 3*((l.length:ℝ)-waitCount b l) := by
     induction l with
     | nil => simp [waitCount]
     | cons d l ih =>
       have t := advance j fx b d
-      cases e : fired d <;>
+      cases e : fired b d <;>
         simp only [List.map_cons,List.sum_cons,List.length_cons,g,e,if_true,if_false,
           Bool.false_eq_true,waitCount,Nat.cast_add,Nat.cast_one,Nat.cast_zero] at ih ⊢ <;>
         linarith
