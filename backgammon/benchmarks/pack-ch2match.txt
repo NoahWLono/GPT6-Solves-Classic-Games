@@ -1,0 +1,2 @@
+pack build/ch2match certs/ch2match 73 tables
+['python3', 'scripts/chapter_files.py', 'pack', 'build/ch2match', 'certs/ch2match'] status=0 wall=22.961s cpu=22.791s rss=42184KiB

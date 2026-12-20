@@ -1,0 +1,17 @@
+mode=money limit=64 n=1 contexts=26 fields=13 unit=72057594037927936
+table=1 toss=0,0 width=81 point=76 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=2 toss=-10582726444595718,-10582726444595679 width=74 point=78 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=3 toss=10582726444595679,10582726444595718 width=128 point=140 double=114 roll=487 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=4 toss=-7408432077497021,-7408432077496974 width=101 point=78 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=5 toss=7408432077496974,7408432077497021 width=104 point=134 double=96 roll=505 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=6 toss=-7931704427835941,-7931704427835917 width=69 point=78 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=7 toss=7931704427835917,7931704427835941 width=148 point=136 double=103 roll=498 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=8 toss=-7826705496556099,-7826705496556073 width=53 point=78 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=9 toss=7826705496556073,7826705496556099 width=116 point=136 double=103 roll=498 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=10 toss=-7843936070109135,-7843936070109107 width=53 point=78 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=11 toss=7843936070109107,7843936070109135 width=74 point=136 double=103 roll=498 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=12 toss=0,0 width=102 point=142 double=113 roll=488 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+table=13 toss=0,0 width=92 point=344 double=398 roll=203 cubeOverlap=0 replyOverlap=0 moveOverlap=0 failed=0
+live=601 uniqueEntries=7813 contextualEntries=15626 orderedMoves=281268 contextualMoves=562536 moveOverlap=0 cubeOverlap=0 replyOverlap=0 maxWidth=148 failed=0
+expanded=0 identities=0 unsettled=0 unexpanded=0
+['build/check_chapters', 'build/ch1money', 'exact'] status=0 wall=0.005s cpu=0.004s rss=8448KiB

@@ -1,0 +1,3 @@
+mode=match size=5 contexts=104 tables=73 positions=62504 maxWidth=122/2^56 disjoint=0
+mode=money size=64 contexts=26 tables=13 positions=15626 maxWidth=148/2^56 disjoint=0
+['python3', 'scripts/chapters_oracle.py', 'build/ch1match', 'build/ch1money'] status=0 wall=0.899s cpu=0.881s rss=46620KiB

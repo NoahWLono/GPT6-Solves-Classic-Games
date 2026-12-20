@@ -1,0 +1,15 @@
+mode=late limit=64 n=2 contexts=26 fields=12 unit=72057594037927936
+table=1 toss=0,0 width=102 point=3448 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=76769 failed=0
+table=2 toss=-15324566254312170,-15324566254312129 width=132 point=4709 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=43878 failed=0
+table=3 toss=15324566254312129,15324566254312170 width=158 point=29394 double=44903 roll=61649 cubeOverlap=0 replyOverlap=0 moveOverlap=78852 failed=0
+table=4 toss=-10593607336428934,-10593607336428862 width=97 point=4582 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=43892 failed=0
+table=5 toss=10593607336428862,10593607336428934 width=95 point=25574 double=34616 roll=71936 cubeOverlap=0 replyOverlap=0 moveOverlap=78179 failed=0
+table=6 toss=-11546800136068732,-11546800136068705 width=102 point=4595 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=43892 failed=0
+table=7 toss=11546800136068705,11546800136068732 width=140 point=26413 double=36673 roll=69879 cubeOverlap=0 replyOverlap=0 moveOverlap=78201 failed=0
+table=8 toss=-11365160773841663,-11365160773841584 width=109 point=4593 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=43892 failed=0
+table=9 toss=11365160773841584,11365160773841663 width=106 point=26251 double=36287 roll=70265 cubeOverlap=0 replyOverlap=0 moveOverlap=78201 failed=0
+table=10 toss=-11397607454687624,-11397607454687595 width=108 point=4593 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=43892 failed=0
+table=11 toss=11397607454687595,11397607454687624 width=158 point=26280 double=36357 roll=70195 cubeOverlap=0 replyOverlap=0 moveOverlap=78201 failed=0
+table=12 toss=0,0 width=115 point=27407 double=39707 roll=66845 cubeOverlap=0 replyOverlap=0 moveOverlap=51268 failed=0
+live=106552 uniqueEntries=1278624 contextualEntries=2770352 orderedMoves=46030464 contextualMoves=99732672 moveOverlap=739117 cubeOverlap=0 replyOverlap=0 maxWidth=158 failed=0
+['build/check_chapters', 'build/ch2late'] status=0 wall=0.703s cpu=0.700s rss=28852KiB

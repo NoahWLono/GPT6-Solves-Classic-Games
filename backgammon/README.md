@@ -21,6 +21,8 @@
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
+| [Two-original-checker matches through five](docs/chapters.md) | Exactly optimal checker, offer and response policies across 104 score and cube contexts. Signed widths ≤127/2⁵⁶ | [Compressed tables](certs/ch2match/), [all-deviations replay](benchmarks/sharp-ch2match.txt) |
+| [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
 | Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
 | Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
 | Up to three original or three left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
@@ -55,6 +57,9 @@ make verify-fine VARIANT=late N=3 # last three of fifteen
 make verify-one-live      # exact unlimited money and unilateral stake bound
 make verify-weights N=3   # unconditional cutoffs and uniqueness
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
+make verify-chapters CHART=ch2match # two-original matches through five
+make verify-chapters CHART=ch2money # two-original, cap 64
+make verify-chapters CHART=ch2late  # last two, cap 64
 make renew                # generate exact cubeless one-man values again
 make verify-live N=3      # cube bounds, expected stake and win ranks
 make verify-single        # up to three active per side of the standard fifteen
@@ -82,6 +87,8 @@ Enter distances from **each player's own bear-off**, with 25 for the bar. A slas
 ```sh
 python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
 python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
+# After make verify-chapters CHART=ch2match
+python3 src/score_query.py build/ch2match --away 3 1 --post --opening --dice 6 3
 # After make verify-system
 python3 src/exact_query.py contact --opening --export build/rational.txt
 # After make verify-policy N=3

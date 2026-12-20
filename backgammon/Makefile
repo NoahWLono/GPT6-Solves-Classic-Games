@@ -367,3 +367,25 @@ check-ranking: build/static_rank
 	python3 scripts/counts.py >build/counts.csv
 	cmp build/counts.csv benchmarks/counts.csv
 test: check-ranking test-sweep
+
+build/chapters: src/chapters.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/check_chapters: src/check_chapters.cpp src/score_rules.hpp src/score_proof.hpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+CHART ?= ch2match
+CHAPTER_MODE ?= match
+LIMIT ?= 5
+.PHONY: test-chapters unpack-chapters verify-chapters rebuild-chapters
+test-chapters: build/chapters build/check_chapters
+	python3 scripts/chapter_test.py
+test: test-chapters
+unpack-chapters:
+	python3 scripts/chapter_files.py unpack build/$(CHART) certs/$(CHART)
+verify-chapters: build/check_chapters unpack-chapters
+	build/check_chapters build/$(CHART) exact
+rebuild-chapters: build/chapters build/check_chapters
+	python3 src/chapters.py $(N) $(CHAPTER_MODE) $(LIMIT) build/$(CHART)/plan
+	build/chapters build/$(CHART)
+	python3 scripts/chapter_files.py check build/$(CHART) certs/$(CHART)
+	build/check_chapters build/$(CHART) exact
