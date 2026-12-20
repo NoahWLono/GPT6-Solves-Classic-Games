@@ -1,0 +1,11 @@
+g++ -O3 -std=c++20 -Wall -Wextra -fopenmp -march=native -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized src/check_hit_cache.cpp -o build/check_hit_cache
+python3 scripts/measure.py build/check_hit_cache
+sides=26 live=601 lanes=8 tiles=4 barCache=26/26 grids=9616 working=167992 scale=72057594037927936 workers=4 late=0 plain=0
+n=1 live=601 targetSides=24 omittedSides=1 hits=129 blocks=26
+sides=351 live=106552 lanes=8 tiles=44 barCache=1229/1404 grids=1704832 working=4935408 scale=72057594037927936 workers=4 late=0 plain=0
+n=2 live=106552 targetSides=306 omittedSides=44 hits=71754 blocks=1229
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=128178/147420 grids=127253648 working=301659440 scale=72057594037927936 workers=4 late=0 plain=0
+n=3 live=7953353 targetSides=3011 omittedSides=264 hits=10088775 blocks=128178
+sides=23751 live=339136154 lanes=8 tiles=2969 barCache=7409535/9737910 grids=5426178464 working=14696429060 scale=72057594037927936 workers=4 late=0 plain=0
+n=4 live=339136154 targetSides=21736 omittedSides=2014 hits=641812092 blocks=7409535
+['build/check_hit_cache'] status=0 wall=6.767s cpu=5.254s rss=45796KiB

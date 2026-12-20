@@ -1,0 +1,4 @@
+'DoubleSix.Rules.hit_necessary' depends on axioms: [propext, Quot.sound]
+'DoubleSix.Rules.hit_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Rules.hit_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+status=0 wall=1.50 cpu=1.12 rss=453188 anonPeak=15938920448

@@ -735,6 +735,18 @@ build/factor_rights: src/factor_rights.cpp src/factor_grid.hpp src/factor_graph.
 	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
 build/factor_plan: src/factor_plan.cpp src/factor_graph.hpp src/factor_ops.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+build/check_hit_cache: src/check_hit_cache.cpp src/factor_grid.hpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+.PHONY: check-hit-cache
+check-hit-cache: build/check_hit_cache
+	python3 scripts/measure.py build/check_hit_cache
+build/hit_unfiltered: src/factor_rights.cpp src/factor_grid.hpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized -DDOUBLE_SIX_UNFILTERED $< -o $@
+build/hit_lanes: src/factor_rights.cpp src/factor_grid.hpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized -DDOUBLE_SIX_CHECK_HITS $< -o $@
+.PHONY: test-hit-cache
+test-hit-cache: check-hit-cache build/hit_unfiltered build/hit_lanes
+	python3 scripts/hit_test.py build/hit_unfiltered build/hit_lanes
 .PHONY: plan-rights
 plan-rights: build/factor_rights build/factor_plan
 	build/factor_plan

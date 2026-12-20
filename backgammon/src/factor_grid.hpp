@@ -71,12 +71,16 @@ template<class T>struct Coupled:Domain{
         insist(live<UINT32_MAX&&(numBars-1)*19*N+N-1<INT32_MAX,"index limit");
         Size regular=numBars;
         if constexpr(sparse){
+            auto need=after_hit();
+#ifdef DOUBLE_SIX_UNFILTERED
+            fill(need.begin(),need.end(),1);
+#endif
             directory.resize(numBars);
             U p=1;  // Never write to the inactive sentinel.
             Block leaf;
             for(int g=first;g<groups;++g){
                 Kernel kernel(*this,g,late,bias,S,nullptr,&leaf);
-                for(int a=0;a<m;a++)if(kernel.valid(turn[a]))
+                for(int a=0;a<m;a++)if(need[a]&&kernel.valid(turn[a]))
                     directory[Size(g-first)*m+a]=p++;
             }
             numBars=p;
@@ -231,8 +235,7 @@ template<class T>struct Coupled:Domain{
                 if(!valid)continue;
                 V old=sub(lit(2*bias),x[i]);
                 V v=calc.eval(a,turn[a],old,up,valid);
-                if constexpr(sparse)if(slice){
-                    insist(slice[a]>0,"missing block");
+                if constexpr(sparse)if(slice&&slice[a]){
                     all[slice[a]]=local[a];
                 }
                 // B update reads A' in its new orientation.

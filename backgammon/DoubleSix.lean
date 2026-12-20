@@ -135,3 +135,4 @@ import DoubleSix.ConeIntervals
 import DoubleSix.Parallel6Final
 import DoubleSix.UniformNumbers
 import DoubleSix.SoftFinite
+import DoubleSix.HitTarget

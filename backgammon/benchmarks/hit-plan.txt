@@ -1,0 +1,1 @@
+sides=23751 live=339136154 lanes=8 tiles=2969 barCache=7409535/9737910 grids=5426178464 working=14696429060 scale=72057594037927936 workers=4 late=0 plain=0

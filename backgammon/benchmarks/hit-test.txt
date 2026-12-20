@@ -1,0 +1,129 @@
+sides=26 live=601 lanes=8 tiles=4 barCache=27/26 grids=9616 working=74360 scale=72057594037927936 workers=1 late=0 plain=0
+step=1 time=4.5598e-05 total=0.000171758
+step=2 time=3.355e-05 total=0.00023298
+step=3 time=3.2008e-05 total=0.000268603
+step=4 time=3.2299e-05 total=0.000304107
+step=5 time=3.2208e-05 total=0.00033949
+step=6 time=3.2899e-05 total=0.000375584
+step=7 time=3.306e-05 total=0.000411869
+step=8 time=3.2238e-05 total=0.000447051
+step=9 time=3.2028e-05 total=0.000482224
+step=10 time=3.1938e-05 total=0.000517407
+step=11 time=3.1968e-05 total=0.000552269
+step=12 time=3.1687e-05 total=0.000586881
+step=13 time=3.1888e-05 total=0.000621874
+step=14 time=3.7306e-05 total=0.000824999
+sides=26 live=601 lanes=8 tiles=4 barCache=26/26 grids=9616 working=104760 scale=72057594037927936 workers=2 late=0 plain=0
+step=1 time=0.000251818 total=0.0029647
+step=2 time=8.5388e-05 total=0.00307987
+step=3 time=8.4557e-05 total=0.00316834
+step=4 time=8.4577e-05 total=0.00325627
+step=5 time=8.5078e-05 total=0.00334463
+step=6 time=8.5529e-05 total=0.00343346
+step=7 time=8.3356e-05 total=0.00351982
+step=8 time=8.4497e-05 total=0.00360753
+step=9 time=8.3696e-05 total=0.00369445
+step=10 time=8.663e-05 total=0.00378457
+step=11 time=0.000100571 total=0.00388924
+step=12 time=8.4237e-05 total=0.00397694
+step=13 time=8.633e-05 total=0.00406681
+step=14 time=0.000108193 total=0.00438725
+matches 1 False prev a9d613ed5c51d8c1f31ab31108e7bc2a30fcdc7f0a4e1860de6ff9556143f530
+matches 1 False last 5d1c6213114e6aa6bfe818e043b2823b13d802241765571adcdb2b323a70223f
+sides=26 live=601 lanes=8 tiles=4 barCache=27/26 grids=9616 working=74360 scale=72057594037927936 workers=1 late=1 plain=0
+step=1 time=4.676e-05 total=0.000158007
+step=2 time=3.5433e-05 total=0.000222404
+step=3 time=3.3511e-05 total=0.00025957
+step=4 time=3.2899e-05 total=0.000295744
+step=5 time=3.2689e-05 total=0.000331538
+step=6 time=3.2409e-05 total=0.000367392
+step=7 time=3.2388e-05 total=0.000403696
+step=8 time=3.2329e-05 total=0.00043927
+step=9 time=3.2499e-05 total=0.000475224
+step=10 time=3.2469e-05 total=0.000510927
+step=11 time=3.342e-05 total=0.000547582
+step=12 time=3.347e-05 total=0.000584247
+step=13 time=3.2649e-05 total=0.000620021
+step=14 time=4.2344e-05 total=0.00102731
+sides=26 live=601 lanes=8 tiles=4 barCache=26/26 grids=9616 working=104760 scale=72057594037927936 workers=2 late=1 plain=0
+step=1 time=9.1197e-05 total=0.000275354
+step=2 time=4.9174e-05 total=0.000345709
+step=3 time=4.9975e-05 total=0.00039976
+step=4 time=4.9985e-05 total=0.000453371
+step=5 time=4.8973e-05 total=0.00050615
+step=6 time=4.8202e-05 total=0.000558058
+step=7 time=4.8994e-05 total=0.000610447
+step=8 time=4.9364e-05 total=0.000663266
+step=9 time=4.7421e-05 total=0.000714483
+step=10 time=4.8623e-05 total=0.000766521
+step=11 time=4.8784e-05 total=0.00081879
+step=12 time=4.9143e-05 total=0.000871338
+step=13 time=4.8342e-05 total=0.000923126
+step=14 time=0.000158137 total=0.00135274
+matches 1 True prev ebd7e3a914a97081f35d2888c353b09d3ac4dc1dfa2e69d78d90d8d62df0ab39
+matches 1 True last a2af19091df5f9a06c6a9f8eb9f82d21a3d7eb14583361644258aea63021c04f
+sides=351 live=106552 lanes=8 tiles=44 barCache=1405/1404 grids=1704832 working=3868976 scale=72057594037927936 workers=1 late=0 plain=0
+step=1 time=0.028858 total=0.0304595
+step=2 time=0.00725135 total=0.0378107
+step=3 time=0.00662878 total=0.0444669
+step=4 time=0.00719247 total=0.0516913
+step=5 time=0.00699359 total=0.0587083
+step=6 time=0.00746242 total=0.0662161
+step=7 time=0.00649163 total=0.0727473
+step=8 time=0.0074707 total=0.080249
+step=9 time=0.00769665 total=0.0903898
+sides=351 live=106552 lanes=8 tiles=44 barCache=1229/1404 grids=1704832 working=4081776 scale=72057594037927936 workers=2 late=0 plain=0
+step=1 time=0.0300425 total=0.0317584
+step=2 time=0.00830906 total=0.040152
+step=3 time=0.00749414 total=0.0476741
+step=4 time=0.0084788 total=0.0561924
+step=5 time=0.0076239 total=0.0638563
+step=6 time=0.00869268 total=0.072591
+step=7 time=0.00774571 total=0.0803766
+step=8 time=0.00875169 total=0.0891601
+step=9 time=0.00935503 total=0.100375
+matches 2 False prev faa2da4017ff90716bd1b7111be5c84eb97ff7a89004f0824134c7e62ebde633
+matches 2 False last 91194a9e25aa69d96df690d48f8d4f7c24774f9d3a39796c1114ad97ab479188
+sides=351 live=106552 lanes=8 tiles=44 barCache=1405/1404 grids=1704832 working=3868976 scale=72057594037927936 workers=1 late=1 plain=0
+step=1 time=0.00786412 total=0.00936651
+step=2 time=0.00777381 total=0.0172438
+step=3 time=0.00692558 total=0.0242004
+step=4 time=0.00776037 total=0.0320056
+step=5 time=0.00683254 total=0.0388705
+step=6 time=0.00767743 total=0.0465813
+step=7 time=0.00665283 total=0.053261
+step=8 time=0.00764924 total=0.0609333
+step=9 time=0.00761297 total=0.0704416
+sides=351 live=106552 lanes=8 tiles=44 barCache=1229/1404 grids=1704832 working=4081776 scale=72057594037927936 workers=2 late=1 plain=0
+step=1 time=0.00852442 total=0.0101021
+step=2 time=0.00922636 total=0.0194129
+step=3 time=0.00816856 total=0.0276254
+step=4 time=0.00894303 total=0.0366132
+step=5 time=0.00776926 total=0.0444257
+step=6 time=0.00838203 total=0.0528409
+step=7 time=0.00773643 total=0.0606017
+step=8 time=0.00860895 total=0.0692518
+step=9 time=0.0330548 total=0.104063
+matches 2 True prev a264ed897cf67cd59811d90efaac0028caebaf3ed1a65b0174a8947634de1795
+matches 2 True last 6cb22d28de4c547e6eaea1ecdb45b98471db3fd6f050edc735e36fae1810a5f3
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=139581/147420 grids=127253648 working=303574640 scale=72057594037927936 workers=1 late=0 plain=0
+step=1 time=1.79585 total=1.92734
+step=2 time=1.97317 total=3.90062
+step=3 time=1.83759 total=5.89882
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=128178/147420 grids=127253648 working=293692208 scale=72057594037927936 workers=2 late=0 plain=0
+step=1 time=2.37577 total=2.49172
+step=2 time=2.4167 total=4.90854
+step=3 time=1.75109 total=6.7663
+matches 3 False prev 95fe9adb608ab722d533ea48d1f77cf35e2c60bd74291428cba56d74123e9724
+matches 3 False last d02420bb1dfd2be61545f5fc96f69b5c6967ac0fc707e358b31d5dd50c35bc1c
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=139581/147420 grids=127253648 working=303574640 scale=72057594037927936 workers=1 late=1 plain=0
+step=1 time=2.64492 total=3.04521
+step=2 time=3.32219 total=6.36751
+step=3 time=2.573 total=9.42046
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=128178/147420 grids=127253648 working=293692208 scale=72057594037927936 workers=2 late=1 plain=0
+step=1 time=1.88718 total=1.99863
+step=2 time=2.15835 total=4.15723
+step=3 time=2.11329 total=6.4115
+matches 3 True prev bf28f61fd62a3969f90a53d5283e363a4c264e56ae4d00b705d568967378664d
+matches 3 True last 04248474758ad944ac83a1c13ab3a302492ffaf812d35d887e147a3b35b62836
+['python3', 'scripts/hit_test.py', 'build/factor_rights', 'build/hit_lanes'] status=0 wall=31.021s cpu=23.148s rss=299508KiB

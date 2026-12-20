@@ -234,7 +234,21 @@ template<class T,bool sparse=false> struct Ops {
                         else if(z.first>=0)best.template take<permute>(local[u],bar,z,d);
                         else best.template take<gather>(local[u],bar,z,d);
                     };
-                    if constexpr(sparse)addHit(all,remap(p,u));
+                    if constexpr(sparse){
+#ifdef DOUBLE_SIX_CHECK_HITS
+                        // Check the directory for every actual hit,
+                        // excluding impossible lanes and blocked moves.
+                        for(unsigned bits=p.hit&live;bits;bits&=bits-1){
+                            int j=countr_zero(bits);
+                            Row data;
+                            _mm512_store_si512(data.x,p.offset);
+                            U group=p.first<0?U(data.x[j])/(19*slots):
+                                (data.x[j]>=slots?U(p.second):U(p.first));
+                            insist(directory[group+u]!=0,"missing live hit target");
+                        }
+#endif
+                        addHit(all,remap(p,u));
+                    }
                     else addHit(all+u,p);
                 }
                 own.one[d]=extend(x,best.z);

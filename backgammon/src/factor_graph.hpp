@@ -90,5 +90,18 @@ struct Domain{
     int award(int b,bool late)const{
         return late||!side[b][4-n]?1:side[b][3]>=19?3:2;
     }
+    // A remote cache read always follows a hit. In the moving side's
+    // old row the landing point must have been empty, since the
+    // opponent occupied its reflection. Keep the terminal sentinel too.
+    vector<uint8_t> after_hit()const{
+        vector<uint8_t> need(m);
+        need[0]=1;
+        for(int a=1;a<m;a++)for(const auto &l:turn[a].play)
+            for(int z=0;z<l.count;z++){
+                auto [u,p]=l.a[z];
+                if(p && next[a][25-p]==a)need[u]=1;
+            }
+        return need;
+    }
 };
 }
