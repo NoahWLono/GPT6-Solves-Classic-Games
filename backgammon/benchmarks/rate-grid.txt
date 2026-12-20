@@ -1,0 +1,15 @@
+'DoubleSix.MatchRate.Mesh.snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateMesh.olean', 'DoubleSix/RateMesh.lean'] status=0 wall=4.068s cpu=3.209s rss=1965024KiB
+'DoubleSix.MatchRate.Mesh.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateAccuracy.olean', 'DoubleSix/RateAccuracy.lean'] status=0 wall=4.768s cpu=3.770s rss=1954716KiB
+'DoubleSix.MatchRate.oracle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.certifiedList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateOracle.olean', 'DoubleSix/RateOracle.lean'] status=0 wall=4.294s cpu=3.380s rss=1921032KiB
+'DoubleSix.MatchRate.exact_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateInteger.olean', 'DoubleSix/RateInteger.lean'] status=0 wall=4.271s cpu=3.285s rss=1944064KiB
+'DoubleSix.MatchRate.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateSolve.olean', 'DoubleSix/RateSolve.lean'] status=0 wall=6.447s cpu=5.102s rss=1963956KiB

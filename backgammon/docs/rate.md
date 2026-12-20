@@ -15,6 +15,8 @@ In particular \(n_m/m\to x\) gives rate \(S(x,1)\). The theorem allows arbitrary
 
 The function \(S\) is continuous, convex and positively homogeneous. It vanishes exactly for \(x\le\rho y\), for the [rational critical ratio](frontier.md) of the **standard game**. Its increase per unit of \(x\) is at most \(\log t\), where \(t\) is the [post-Crawford root](series.md). In fact \(S(x,0)=x\log t\). The formula reduces the rate to security prices in single games. Full-board prices and numerical values of \(\rho,t\) have not been computed.
 
+The [finite grid algorithm](rate-grid.md) approximates this rate with rational endpoints of any requested precision. Its Lean implementation is proved correct.
+
 ## Finite-score comparison
 
 For \(0<\epsilon\le1\) there is a nonnegative \(K\) independent of both scores such that

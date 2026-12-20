@@ -78,3 +78,4 @@ import DoubleSix.ExpStable
 import DoubleSix.ExpCard
 import DoubleSix.RateLimit
 import DoubleSix.ExpRound
+import DoubleSix.RateSolve
