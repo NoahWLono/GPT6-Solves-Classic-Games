@@ -690,3 +690,9 @@ The [single-win computation](../benchmarks/factor-late4.txt) used 1,416.548 seco
 ## 13:43 · A sharp obstruction from a symmetric stochastic game
 
 [Comparison game](toy.md). Built a three-stage alternating game with the ordinary cube that keeps a uniform positive win probability on every rational score ray strictly below the split threshold. A finite strategy with \(O(\log N)\) lottery visits per game suffices, even with the match forfeited on timeout. Thus lowering this universal threshold requires additional game structure. This says nothing new about the precise standard critical ratio. Lean proved the explicit finite guarantee, odds, and the two-state cyclic closure formula. The [integrated verification](../benchmarks/lean.txt) passed 2,070 tasks. For a rational member, [exact generation](../benchmarks/toy12.txt) took 1.160 seconds, 26,624 KiB peak. The independent [rational verifier](../benchmarks/check-toy12.txt) replayed 22,860 values, found 5,114 optimal offers including 2,684 ties, and the corruption test passed.
+
+## 13:53 · Locally neutral quadratic point payments
+
+[Fixed-cap response](heat.md). Generalized the full-game finite label proof to all segment weights. Proved the exact recursion for fresh scores exceeding the maximum award, continuity of the opening price, affine behaviour along every sufficiently short ray from every schedule, and existence, uniqueness and rationality of a common neutral slope on a two-sided interval. The interval size and the standard slope have no practical numerical evaluation yet. Next test is a uniform Gaussian comparison for long fixed-cap matches.
+
+The last-four 56-bit run resumed from the audited coarse result. After checking the new checkpoint header and dimensions at step 280 and rechecking the coarse last-vector SHA-256, retired that roughly 2.2 GiB temporary to reserve space for the fine pair. Reproducible hashes remain in the repository.

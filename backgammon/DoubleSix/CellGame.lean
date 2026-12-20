@@ -5,7 +5,7 @@ import DoubleSix.Match
 of all terminal rewards. The label includes one choice pattern for
 the opening and one for each full-board Bellman row. -/
 namespace DoubleSix.Cell
-open DoubleSix.Full DoubleSix.Arena DoubleSix.Rules
+open DoubleSix.Segment DoubleSix.Full DoubleSix.Arena DoubleSix.Rules
 open DoubleSix.Bear (rolls)
 noncomputable section
 
@@ -14,7 +14,8 @@ abbrev Grid (k : ℕ) := Prize × (State (Capped k) → ℝ)
 def half (u v : Prize) : Prize := fun p j => (u p j + v p j)/2
 
 variable {k : ℕ}
-def mid (x y : Grid k) : Grid k := (half x.1 y.1,fun s => (x.2 s + y.2 s)/2)
+def combine (t : ℝ) (u v : Prize) : Prize := fun p j => mix t (u p j) (v p j)
+def mid (t : ℝ) (x y : Grid k) : Grid k := (combine t x.1 y.1,fun s => mix t (x.2 s) (y.2 s))
 variable (live : Bool → ℕ → Bool)
 
 def terms (x : Grid k) := layer k false live x.1
@@ -23,7 +24,7 @@ def row (x : Grid k) := T _ (game (terms live x)) x.2
 theorem played (s : State (Capped k)) (c : Capped k) (d : Roll) (t : Plays s d) :
     Pieces mid (fun x : Grid k => pay _ x.2 (next (terms live x) s c d t)) := by
   apply single
-  intro a b
+  intro a b z p h
   by_cases e : finished t.val.2.swap
   · simp only [next,dif_pos e,pay,Sum.elim_inl,id]
     rfl
@@ -65,23 +66,34 @@ theorem opening (k : ℕ) : Pieces mid (total (k:=k) live) :=
   (sum Cube.opening (start (k:=k) live) (fun d =>
     checker live (initial,decide (d.1<d.2),none) none d)).div 30
 
-theorem price (k : ℕ) : Pieces half (fun f => openingValue (layer k false live f)) := by
+theorem price (k : ℕ) : Pieces combine (fun f => openingValue (layer k false live f)) := by
   obtain ⟨I,fi,t,l⟩ := together (row (k:=k) live) (decision live)
   obtain ⟨J,fj,q,r⟩ := opening live k
   refine ⟨I × J,inferInstance,fun a => (t (solve live k a),q (solve live k a)),?_⟩
-  intro a b e
+  intro a b e z p h
   simp only [Prod.mk.injEq] at e
   have fix (u : Prize) : row live (solve live k u) = (solve live k u).2 := equation _ _
-  have eq : mid (solve live k a) (solve live k b) = solve live k (half a b) := by
+  have eq : mid z (solve live k a) (solve live k b) = solve live k (combine z a b) := by
     refine Prod.ext rfl ?_
-    refine (Arena.unique _ (game (layer k false live (half a b)))).unique ?_ (equation _ _)
+    refine (Arena.unique _ (game (layer k false live (combine z a b)))).unique ?_ (equation _ _)
     funext s
-    have w := l _ _ e.1 s
+    have w := l _ _ e.1 z p h s
     rw [fix,fix] at w
     exact w
-  have w := r _ _ e.2
+  have w := r _ _ e.2 z p h
   rw [eq] at w
   exact w
+
+theorem half_price (k : ℕ) :
+    ∃ I : Type, Finite I ∧ ∃ tag : Prize → I, ∀ a b, tag a = tag b →
+      openingValue (layer k false live (half a b)) =
+      (openingValue (layer k false live a) + openingValue (layer k false live b))/2 := by
+  obtain ⟨I,fi,t,e⟩ := price live k
+  refine ⟨I,fi,t,fun a b h => ?_⟩
+  have w := e a b h (1/2) (by norm_num) (by norm_num)
+  have eq : combine (1/2) a b = half a b := by funext p j; unfold combine mix half; ring
+  rw [eq,mix] at w
+  linarith only [w]
 
 #print axioms price
 end

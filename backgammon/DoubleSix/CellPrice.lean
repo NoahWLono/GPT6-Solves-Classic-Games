@@ -47,7 +47,7 @@ theorem group (h : ℕ) :
     ∃ I : Type, Finite I ∧ ∃ tag : Bases → I, ∀ u v, tag u = tag v →
       Test u.1 u.2 → Test v.1 v.2 → J h u.1 u.2 ≤ 1 → J h v.1 v.2 ≤ 1 →
       Test (midpoint u v).1 (midpoint u v).2 := by
-  obtain ⟨I,fin,t,ok⟩ := price (permission h) (h+2)
+  obtain ⟨I,fin,t,ok⟩ := half_price (permission h) (h+2)
   refine ⟨I,fin,fun u => t (prize u.1 u.2),?_⟩
   rintro ⟨A,L⟩ ⟨B,M⟩ eq p q le ge
   change Test A L at p
