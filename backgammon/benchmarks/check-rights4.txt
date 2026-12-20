@@ -1,0 +1,14 @@
+grid=9025760016 suffix=3739357440 iteration=210
+bars=4 live=23750 elapsed=23.0646
+bars=3 live=538876 elapsed=23.478
+bars=2 live=6388902 elapsed=27.958
+bars=1 live=52674128 elapsed=62.9224
+bars=0 live=339136154 elapsed=291.97
+right=0 plain=0 stepOnly=0 k=210 live=339136154 ordered=12208901544 prefixes=90564708531 updateErrors=0 crossed=0 barrierErrors=0 width=56/134217728 zeroWidth=444835 overlaps=7653635 orderedOverlaps=14014035 offerUnsettled=0 answerUnsettled=0 offers=0 takes=0
+bars=4 live=23750 elapsed=8.01198
+bars=3 live=538876 elapsed=8.48076
+bars=2 live=6388902 elapsed=14.1567
+bars=1 live=52674128 elapsed=64.2215
+bars=0 live=339136154 elapsed=334.133
+right=1 plain=0 stepOnly=0 k=210 live=339136154 ordered=12208901544 prefixes=90564708531 updateErrors=0 crossed=0 barrierErrors=0 width=62/134217728 zeroWidth=31030750 overlaps=7911104 orderedOverlaps=14436355 offerUnsettled=115 answerUnsettled=40 offers=54190607 takes=222879795
+['build/check_rights', '4', 'build/ro4'] status=0 wall=633.667s cpu=2213.290s rss=14381500KiB

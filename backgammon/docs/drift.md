@@ -90,3 +90,37 @@ lake build DoubleSix.DriftSafe
 [Hypergammon](../benchmarks/drift-live3.txt) needed 121 weight updates. The peak was 79, so the certified contraction factor in the weighted maximum norm is at most \(78/79\). All 7,953,353 boards passed. The largest stationary width was \(56/2^{27}\). The weight verifier considered 1,391,541,950 two-step prefixes and 593,455 potential offer-take pairs in 5.38 CPU seconds. Generating the box took 109.7 CPU seconds, its independent last-step and stationary check took 32.0, and searching for weights took 82.5. Reproducing the directed trajectory uses the stated native producer. The independent price checker does not replay every intermediate update. The previous [full exact policy certificate](safe-money.md) remains independently available.
 
 [Last three of fifteen](../benchmarks/drift-late3.txt) gave peak 69 after 131 weight updates, contraction factor at most \(68/69\), largest stationary width \(46/2^{28}\) and 625,523 potential offer-take pairs. To reproduce, add `late` to each of the four native commands, use the same cutoff 186 and substitute [late3.h.zst](../certs/drift/late3.h.zst) for the weights. Both raw weight digests appear at the end of the corresponding log. The archives here are supplementary certificates for the owned equations, independent of the earlier exact policy archives.
+
+## Four original checkers
+
+The same test now covers all **339,136,154** live contact and non-contact boards of the four-original-checker game, allowing every possible prior bear-off count. Scoring includes gammons and backgammons. This is the two owned rights of a live cube. All computations use a unit starting stake. A physical stake multiplies these numbers.
+
+| Computation | Result | Wall seconds | Peak RSS in KiB |
+|---|---|---:|---:|
+| [Directed price calculation](../benchmarks/rights4.txt) | 210 sweeps | 4,716.7 | 8,658,936 |
+| [Independent price replay](../benchmarks/check-rights4.txt) | 678,272,308 prices, zero update, order or barrier failures | 633.7 | 14,381,500 |
+| [Weight search](../benchmarks/rights4-drift.txt) | 164 sweeps, A peak 92, B peak 101 | 4,208.5 | 11,308,516 |
+| [Independent weight replay](../benchmarks/check-drift4.txt) | 90,564,708,531 prefixes, 23,616,546 possible double and take branches, zero errors | 108.9 | 10,272,016 |
+
+The largest widths are \(56/2^{27}\) and \(62/2^{27}\), both below the required \(256/2^{27}\). The minimum excesses for rolling are 3 and 2 in the checker's integer units. The minimum excess for an accepted double is zero. Thus **the weighted contraction factor is at most \(100/101\)** inside the checked box. Together with the finite directed trajectory this isolates the same two owned prices for every normalized solution. It supplies the stake bound needed to play exact maximizers safely with a fallback. Identifying those maximizers requires a separate calculation.
+
+There is also a simple pair of finite strategies at this precision. At a pre-roll root, play the maximizers underlying the lower end of the 210-step calculation for the roller and the minimizers underlying the 209-step upper end for the other side. Each player follows their own countdown in complete checker turns. At expiration decline to offer and pass all offers. Against arbitrary opposition this bounds the additional stake by a finite power of two. At expiration the guarantee is the trivial three-stake bound. Rolling gives the dice average of the individual one-turn guarantees. Doubling takes the smaller of the pass and doubled guarantees, using the A checker action on a take. Backward induction, with outward rounding and swapped signs at each turn, gives the two endpoints. Their gap bounds loss from optimal play by \(62/2^{27}<4.62\cdot10^{-7}\) per unit stake. These finite strategies can be obtained by recomputation of the relevant endpoint at each step. They do not require a tie-breaking theorem.
+
+At this precision the checker sees 14,014,035 and 14,436,355 ordered-roll overlaps. It does certify a response on all but 40 boards and an offer or roll on all but 115. These counts refer to allowed comparisons, including exact equalities. They do not count mistakes.
+
+### Reproduce
+
+Budget at least 16 GiB RAM, using a single large verifier at a time, and 7 GB disk for the three final working files, with extra temporary space for checkpoint replacements. The price and weight outputs occupy 6,782,723,272 bytes together. The linked logs record raw SHA-256 digests. Reconstruct in an empty working directory under `build`, keeping the exact filenames below for direct digest comparison. NumPy is used by the optional width check only.
+
+```sh
+make build/factor_rights build/check_rights build/factor_drift build/check_drift
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE
+build/factor_rights 4 build/ro4 210 pair every=50
+python3 scripts/right_width.py build/ro4 --limit 256
+build/check_rights 4 build/ro4
+build/factor_drift 4 build/ro4.last build/ro4.h 256
+build/check_drift 4 build/ro4 build/ro4.h
+grep -hE '^[0-9a-f]{64}  build/ro4\.' benchmarks/rights4{,-drift}.txt | sha256sum -c -
+```
+
+The independent price checker verifies the last update and both stationary inequalities. Earlier directed steps use deterministic regeneration by the producer. The arrays are native computation with digests and reproduction commands. No direct Lean evaluation of the four-checker data is claimed.

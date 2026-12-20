@@ -1,0 +1,8 @@
+grid=6769320012 cache=3739357440 unit=134217728
+bars=4 live=23750 elapsed=9.90781
+bars=3 live=538876 elapsed=10.0216
+bars=2 live=6388902 elapsed=11.2637
+bars=1 live=52674128 elapsed=23.0416
+bars=0 live=339136154 elapsed=97.6152
+cutoff=210 boards=339136154 prefixes=90564708531 spread=62 margin=512 peak=101 potentialTakes=23616546 excess=3,2,0 errors=0
+['build/check_drift', '4', 'build/ro4', 'build/ro4.h'] status=0 wall=108.884s cpu=334.154s rss=10272016KiB
