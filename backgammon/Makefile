@@ -172,6 +172,7 @@ one-live: | build
 	xz -dc certs/one-live.xz | cmp build/one-live.json -
 verify-one-live:
 	python3 src/check_one_live.py certs/one-live.xz
+paper: export SOURCE_DATE_EPOCH ?= 1797724800
 paper:
 	cd paper && pdflatex -halt-on-error -interaction=batchmode main.tex
 	cd paper && pdflatex -halt-on-error -interaction=batchmode main.tex
