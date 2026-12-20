@@ -81,3 +81,4 @@ import DoubleSix.ExpRound
 import DoubleSix.RateSolve
 import DoubleSix.RateEntropy
 import DoubleSix.LoneRank
+import DoubleSix.LoneSolution

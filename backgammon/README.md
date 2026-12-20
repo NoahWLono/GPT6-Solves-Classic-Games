@@ -22,6 +22,7 @@
 | [Full six-point homes, centered cube](docs/vault.md#all-standard-six-point-homes) | 5,888,946,338 exact ordinary and Jacoby prices. They differ on 69,929,968 pairs | [Independent replay](benchmarks/audit15-center.txt), [stage commitments](certs/vault15.center.rows), [exact query](src/vault_query.py) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to five **left** per player in standard non-contact play | 130,890,631 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
+| [One active checker each, including contact](docs/lone.md) | Exact cyclic solution in Lean on 601 boards for the last of fifteen and the one-original variant. Same policy on a sharp range of prizes | [Value and strategy proofs](DoubleSix/LoneSolution.lean), [independent replay](benchmarks/lone-extremes.txt) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | [Standard post-Crawford play at every score](docs/series.md#standard-fifteen-checker-theorems) | Exponential bounds with an algebraic rate of degree ≤6, [limiting periods 1, 2, 3, 4 or 6](docs/periods.md). Optimal trailer double after the leader bears off any checker | [Opening law](DoubleSix/PostScores.lean), [polynomial](DoubleSix/Sextic.lean), [limit theorem](DoubleSix/PostLimit.lean), [threshold and price](DoubleSix/Leader.lean). No numerical opening solution |
 | [Standard opening scores through 25-away](docs/envelope.md) | All 625 positive pairs in Lean, 63,001 through 251-away by integer replay. Score monotonicity and half the fair one-point series as a universal lower bound | [Kernel replay](DoubleSix/ScoreTable.lean), [all scores](DoubleSix/EqualSteps.lean), [larger table](certs/envelope251.txt.xz) |
@@ -112,6 +113,7 @@ sha256sum -c certs/home.sha256
 Enter distances from **each player's own bear-off**, with 25 for the bar. A slash in the returned trace separates source and target, and 0 means off. For the exact race below the optimal centered-cube action is double/take. The roll argument also shows how to play after a roll.
 
 ```sh
+python3 src/lone.py 13 13 --dice 1 6  # last checker on each side
 make score-table         # 625 score pairs and rejection tests
 python3 src/envelope.py 17 2
 python3 src/match_bounds.py 17 2 --combine --exact  # standard, both scores are points to go
