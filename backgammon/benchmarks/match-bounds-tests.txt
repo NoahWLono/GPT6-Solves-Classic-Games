@@ -1,0 +1,6 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.191s
+
+OK
+['env', 'PYTHONPATH=src', 'python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_match_bounds.py'] status=0 wall=0.386s cpu=0.372s rss=14592KiB

@@ -55,3 +55,5 @@ import DoubleSix.LowerScore
 import DoubleSix.Forced
 import DoubleSix.Coupled
 import DoubleSix.Fourth
+import DoubleSix.RaceFloor
+import DoubleSix.FairCount

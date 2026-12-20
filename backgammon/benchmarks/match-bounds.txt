@@ -1,0 +1,21 @@
+standard fresh match probability, first side 7 away against 6 away
+unconditional [7.81250000000000000e-3, 9.37500000000000000e-1]
+exact endpoints 0x1/2^7 0x78/2^7
+standard fresh match probability, first side 4 away against 4 away
+unconditional [5e-1, 5e-1]
+exact endpoints 0x1/2^1 0x1/2^1
+standard fresh match probability, first side 17 away against 2 away
+unconditional [7.62939453125000000e-6, 3.12500000000000000e-1]
+exact endpoints 0x1/2^17 0x5/2^4
+standard fresh match probability, first side 100 away against 3 away
+unconditional [7.88860905221011805e-31, 3.64303588867187500e-4]
+exact endpoints 0x1/2^100 0xbf/2^19
+standard fresh match probability, first side 1000000 away against 3 away
+unconditional [1.01003405919803022e-301030, 5.94750682940154339e-50163]
+standard fresh match probability, first side 10000000000000000000000 away against 4 away
+unconditional [4.08368989141316248e-3010299956639811952138, 2.08514921437645299e-501716659439968658628]
+standard fresh match probability, first side 100000000000000000000 away against 1000000000000000000 away
+unconditional [9.13201234833254983e-29617703325098737652, 2.00784888953096828e-3649277554103037161]
+standard fresh match probability, first side 1000 away against 8 away
+unconditional [4.67565072870112658e-299, 3.69384491895196044e-41]
+conditional on 7/10 <= 1/t <= 71/100 [7.69475534056731875e-155, 6.49105284462542157e-136]

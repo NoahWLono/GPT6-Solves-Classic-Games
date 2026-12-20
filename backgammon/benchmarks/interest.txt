@@ -1,0 +1,4 @@
+'DoubleSix.Contest.incline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Contest.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Contest.insurance' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Interest.olean', 'DoubleSix/Interest.lean'] status=0 wall=8.399s cpu=5.340s rss=1110544KiB

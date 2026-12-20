@@ -15,6 +15,8 @@ follow by playing for wins with no cube (at least \(P_{n-1}/2\)), allowing the t
 
 ## Standard game, all scores
 
+[Further all-score bounds](point-prices.md) give a point-by-point lower increment and a different upper bound at the exact exponential rate. They also give parameter-free integer bounds.
+
 Define
 \[
  B_a(k,b)=\sum_{i=0}^b {k\choose i} a^i,\qquad
@@ -62,7 +64,7 @@ The left side is minimized at \(p=1/t\) since \(Y\le D\).
 
 For \(k=\lfloor n/12\rfloor,\ b=\lfloor(m-1)/6\rfloor\), induct with \(D=L B_a(k-1,b)\) and \(Y=L B_a(k-1,b-1)\). The base \(k=0\) or \(b=0\) uses the elementary bound. Both arguments of \(B_a\) are monotone, and \(B_a(k,b)=B_a(k-1,b)+a B_a(k-1,b-1)\) for positive arguments, as required.
 
-[UpperScore](../DoubleSix/UpperScore.lean) and [LowerScore](../DoubleSix/LowerScore.lean) prove the scalar inductions, including truncated binomial increments. The strategy comparisons supplying their hypotheses are mathematical arguments on this page. The full opening law for \(P\) has its own [Lean proof](../DoubleSix/PostScores.lean).
+[UpperScore](../DoubleSix/UpperScore.lean) and [LowerScore](../DoubleSix/LowerScore.lean) prove the scalar inductions, including truncated binomial increments. The full game comparisons are now proved in [ScoreCeiling](../DoubleSix/ScoreCeiling.lean) and [ScoreFloor](../DoubleSix/ScoreFloor.lean) for every positive exponent cap. The Lean proof uses the affine comparison explained [here](point-prices.md) to absorb the redouble. The full opening law for \(P\) has its own [Lean proof](../DoubleSix/PostScores.lean).
 
 ## One original checker each, all scores
 

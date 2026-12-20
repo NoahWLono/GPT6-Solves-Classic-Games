@@ -22,7 +22,7 @@
 | Up to five **left** per player in standard non-contact play | 130,890,631 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | [Standard post-Crawford play at every score](docs/series.md#standard-fifteen-checker-theorems) | Exponential bounds with an algebraic rate of degree ≤6, [limiting periods 1, 2, 3, 4 or 6](docs/periods.md). Optimal trailer double after the leader bears off any checker | [Opening law](DoubleSix/PostScores.lean), [polynomial](DoubleSix/Sextic.lean), [limit theorem](DoubleSix/PostLimit.lean), [threshold and price](DoubleSix/Leader.lean). No numerical opening solution |
-| [All standard match scores](docs/strips.md) | Explicit binomial bounds relative to the post-Crawford opening. Same exponential rate when the opposing distance grows sublinearly | [Scalar upper induction](DoubleSix/UpperScore.lean), [lower induction](DoubleSix/LowerScore.lean), strategy argument on paper |
+| [All standard match scores](docs/point-prices.md) | Integer dyadic bounds without parameters, sharper comparison at the post-Crawford rate. [Common rate for sublinear opposing scores](docs/strips.md) | [Integer endpoints](DoubleSix/FairCount.lean), [simultaneous score bounds](DoubleSix/RaceFloor.lean), [reader](src/match_bounds.py) |
 | [One original checker, any fixed opposing score](docs/strip-limits.md) | Exact leading coefficient, eventual optimal policies for all boards and stakes. [Finite bounds](docs/strips.md#one-original-checker-each-all-scores) apply even before stability | [Policy charts](certs/profiles/), [checks](benchmarks/check-strips.txt), [reader](src/strip_query.py) |
 | [One original checker, any one- or two-away score](docs/series.md) | Exact match values, checker and cube actions on all 601 boards. One common policy from 33-away, with a strict switch at 32 | [Finite replay](benchmarks/post-replay.txt), [Lean propagation](DoubleSix/Stationary.lean), [query](src/post_query.py) |
 | [One original checker, all three-away scores](docs/third.md) | Complete checker and cube policies. Last strict switch at 173,637 on a reachable board | [75,806-byte trace](certs/three.plan), [all-score replay](benchmarks/check-three.txt), [Lean induction](DoubleSix/Forced.lean) |
@@ -99,6 +99,7 @@ sha256sum -c certs/home.sha256
 Enter distances from **each player's own bear-off**, with 25 for the bar. A slash in the returned trace separates source and target, and 0 means off. For the exact race below the optimal centered-cube action is double/take. The roll argument also shows how to play after a roll.
 
 ```sh
+python3 src/match_bounds.py 17 2 --exact  # standard, both scores are points to go
 python3 src/third_query.py 173637 --board 9 10 --dice 2 1
 python3 src/third_query.py 134525 --four --board 9 10 --dice 2 1
 python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
