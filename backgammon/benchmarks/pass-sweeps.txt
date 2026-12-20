@@ -1,0 +1,421 @@
++ python3 scripts/measure.py build/block_sweep 1 build/pass-live1-plain.raw plain 480
+n=1 late=0 method=plain scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000347151
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=0 max=0 withPass=0 sec=0.000117847
+sweep=10 widths=17138939633937395,29939576208959625,33688272113275948,33688272113275948 correcting=0 max=0 withPass=0 sec=0.000904938
+sweep=20 widths=43094171048289,80818939772962,80818939772962,86188342096578 correcting=0 max=0 withPass=0 sec=0.00586739
+sweep=30 widths=93160775715,174842625410,174842625410,186321551430 correcting=0 max=0 withPass=0 sec=0.00678056
+sweep=40 widths=198030508,371104336,371104336,396061016 correcting=0 max=0 withPass=0 sec=0.00765644
+sweep=50 widths=421820,790628,790628,843640 correcting=0 max=0 withPass=0 sec=0.00853153
+sweep=60 widths=906,1696,1696,1812 correcting=0 max=0 withPass=0 sec=0.00940543
+sweep=65 widths=48,90,90,96 correcting=0 max=0 withPass=0 sec=0.0339249
+['build/block_sweep', '1', 'build/pass-live1-plain.raw', 'plain', '480'] status=0 wall=0.040s cpu=0.009s rss=8448KiB
+b442ea405f697305a42ac77a7d3e2a4623a81e23c2d7dfe9a73a337ed338bf19 build/pass-live1-plain.raw 43264
++ build/cube_lift 1 build/pass-live1-plain.raw build/pass-live1-plain.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 1 build/pass-live1-plain.raw build/pass-live1-plain.txt
+boards=601 width=96/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=535 distinctResponses=601 takes=258
+errors box=0 checker=0 offer=0 response=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 build/pass-live1-plain.txt 0
++ python3 scripts/measure.py build/block_sweep 1 build/pass-live1-block.raw block 480
+n=1 late=0 method=block scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000342815
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=0 max=0 withPass=0 sec=8.8723e-05
+sweep=10 widths=17138939633937395,29939576208959625,33688272113275948,33688272113275948 correcting=0 max=0 withPass=0 sec=0.000883296
+sweep=20 widths=43094171048289,80818939772962,80818939772962,86188342096578 correcting=0 max=0 withPass=0 sec=0.00174785
+sweep=30 widths=93160775715,174842625410,174842625410,186321551430 correcting=0 max=0 withPass=0 sec=0.00678171
+sweep=40 widths=198030508,371104336,371104336,396061016 correcting=0 max=0 withPass=0 sec=0.00768341
+sweep=50 widths=421820,790628,790628,843640 correcting=0 max=0 withPass=0 sec=0.00862116
+sweep=60 widths=906,1696,1696,1812 correcting=0 max=0 withPass=0 sec=0.00949436
+sweep=65 widths=48,90,90,96 correcting=0 max=0 withPass=0 sec=0.0140049
+['build/block_sweep', '1', 'build/pass-live1-block.raw', 'block', '480'] status=0 wall=0.018s cpu=0.009s rss=8448KiB
+b442ea405f697305a42ac77a7d3e2a4623a81e23c2d7dfe9a73a337ed338bf19 build/pass-live1-block.raw 43264
++ build/cube_lift 1 build/pass-live1-block.raw build/pass-live1-block.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 1 build/pass-live1-block.raw build/pass-live1-block.txt
+boards=601 width=96/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=535 distinctResponses=601 takes=258
+errors box=0 checker=0 offer=0 response=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 build/pass-live1-block.txt 0
++ python3 scripts/measure.py build/block_sweep 1 build/pass-live1-rank.raw rank 480
+n=1 late=0 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000374943
+sweep=1 widths=127791813377452138,152578084955939361,158309448725826552,150228637263766340 correcting=0 max=0 withPass=0 sec=8.9004e-05
+sweep=10 widths=443819196,742869060,790591212,790591212 correcting=0 max=0 withPass=0 sec=0.000994763
+sweep=18 widths=15,26,26,26 correcting=0 max=0 withPass=0 sec=0.00604868
+['build/block_sweep', '1', 'build/pass-live1-rank.raw', 'rank', '480'] status=0 wall=0.011s cpu=0.005s rss=8448KiB
+b79354827e4737a54ac8dd3953083e9911296a0f4ab3f86a9c9e8cfffdf21616 build/pass-live1-rank.raw 43264
++ build/cube_lift 1 build/pass-live1-rank.raw build/pass-live1-rank.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 1 build/pass-live1-rank.raw build/pass-live1-rank.txt
+boards=601 width=26/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=535 distinctResponses=601 takes=258
+errors box=0 checker=0 offer=0 response=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 build/pass-live1-rank.txt 0
+f1e08fd8631a1f3b41ba7fcf3b020107ff7c9f36f7671a098f293c49b22285ee build/pass-live1-rank.raw.seed 864
++ python3 scripts/measure.py build/block_sweep 1 build/pass-live1-rank.raw rank 5
+n=1 late=0 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000350617
+sweep=1 widths=127791813377452138,152578084955939361,158309448725826552,150228637263766340 correcting=0 max=0 withPass=0 sec=8.9835e-05
+sweep=5 widths=28774296486807,47430244536852,50528856155376,50528856155376 correcting=0 max=0 withPass=0 sec=0.00607404
+['build/block_sweep', '1', 'build/pass-live1-rank.raw', 'rank', '5'] status=0 wall=0.011s cpu=0.004s rss=8448KiB
++ python3 scripts/measure.py build/block_sweep 1 build/pass-live1-rank.raw rank 475 resume
+n=1 late=0 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000345168
+sweep=6 widths=3117847535181,5240847490096,5576772104574,5576772104574 correcting=0 max=0 withPass=0 sec=0.000108593
+sweep=10 widths=443819196,742869060,790591212,790591212 correcting=0 max=0 withPass=0 sec=0.000651939
+sweep=18 widths=15,26,26,26 correcting=0 max=0 withPass=0 sec=0.00142977
+['build/block_sweep', '1', 'build/pass-live1-rank.raw', 'rank', '475', 'resume'] status=0 wall=0.008s cpu=0.004s rss=8448KiB
+b79354827e4737a54ac8dd3953083e9911296a0f4ab3f86a9c9e8cfffdf21616 build/pass-live1-rank.raw 43264
+f1e08fd8631a1f3b41ba7fcf3b020107ff7c9f36f7671a098f293c49b22285ee build/pass-live1-rank.raw.seed 864
+resumed prices and checkpoint agree at convergence
++ python3 scripts/measure.py build/block_sweep 1 build/pass-late1-plain.raw plain 480 late
+n=1 late=1 method=plain scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000342755
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=0 max=0 withPass=0 sec=9.0265e-05
+sweep=10 widths=13696356107176349,19871665518641899,21113229058642918,21113229058642918 correcting=0 max=0 withPass=0 sec=0.000894042
+sweep=20 widths=68473219699020,101745622926246,105591026826830,105591026826830 correcting=0 max=0 withPass=0 sec=0.00176909
+sweep=30 widths=316248446047,493626914348,512202561344,512202561344 correcting=0 max=0 withPass=0 sec=0.00672783
+sweep=40 widths=1510139407,2322981924,2411732266,2411732266 correcting=0 max=0 withPass=0 sec=0.00771104
+sweep=50 widths=7198349,11054194,11476522,11476522 correcting=0 max=0 withPass=0 sec=0.00859869
+sweep=60 widths=34170,52612,54616,54616 correcting=0 max=0 withPass=0 sec=0.00947485
+sweep=70 widths=171,260,270,270 correcting=0 max=0 withPass=0 sec=0.0145524
+sweep=72 widths=65,98,100,100 correcting=0 max=0 withPass=0 sec=0.0147952
+['build/block_sweep', '1', 'build/pass-late1-plain.raw', 'plain', '480', 'late'] status=0 wall=0.020s cpu=0.009s rss=8448KiB
+5237a96ac479725a2d2d2cc9402759052ce31c4a381c33fe57cbcfe202805a43 build/pass-late1-plain.raw 43264
++ build/cube_lift 1 build/pass-late1-plain.raw build/pass-late1-plain.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 1 build/pass-late1-plain.raw build/pass-late1-plain.txt single
+boards=601 width=100/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=798 distinctResponses=601 takes=350
+errors box=0 checker=0 offer=0 response=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 build/pass-late1-plain.txt 0
++ python3 scripts/measure.py build/block_sweep 1 build/pass-late1-block.raw block 480 late
+n=1 late=1 method=block scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000340781
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=0 max=0 withPass=0 sec=8.8903e-05
+sweep=10 widths=13696356107176349,19871665518641899,21113229058642918,21113229058642918 correcting=0 max=0 withPass=0 sec=0.000877367
+sweep=20 widths=68473219699020,101745622926246,105591026826830,105591026826830 correcting=0 max=0 withPass=0 sec=0.00174235
+sweep=30 widths=316248446047,493626914348,512202561344,512202561344 correcting=0 max=0 withPass=0 sec=0.00668396
+sweep=40 widths=1510139407,2322981924,2411732266,2411732266 correcting=0 max=0 withPass=0 sec=0.00756308
+sweep=50 widths=7198349,11054194,11476522,11476522 correcting=0 max=0 withPass=0 sec=0.00842516
+sweep=60 widths=34170,52612,54616,54616 correcting=0 max=0 withPass=0 sec=0.00928853
+sweep=70 widths=171,260,270,270 correcting=0 max=0 withPass=0 sec=0.0142257
+sweep=72 widths=65,98,100,100 correcting=0 max=0 withPass=0 sec=0.0144297
+['build/block_sweep', '1', 'build/pass-late1-block.raw', 'block', '480', 'late'] status=0 wall=0.019s cpu=0.009s rss=8448KiB
+5237a96ac479725a2d2d2cc9402759052ce31c4a381c33fe57cbcfe202805a43 build/pass-late1-block.raw 43264
++ build/cube_lift 1 build/pass-late1-block.raw build/pass-late1-block.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 1 build/pass-late1-block.raw build/pass-late1-block.txt single
+boards=601 width=100/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=798 distinctResponses=601 takes=350
+errors box=0 checker=0 offer=0 response=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 build/pass-late1-block.txt 0
++ python3 scripts/measure.py build/block_sweep 1 build/pass-late1-rank.raw rank 480 late
+n=1 late=1 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000459189
+sweep=1 widths=87892688378783820,103882890857103631,121177318247062735,121177318247062735 correcting=0 max=0 withPass=0 sec=8.9805e-05
+sweep=10 widths=1019985314,1615660216,1615660216,1615660216 correcting=0 max=0 withPass=0 sec=0.00506373
+sweep=18 widths=62,94,94,94 correcting=0 max=0 withPass=0 sec=0.00608333
+['build/block_sweep', '1', 'build/pass-late1-rank.raw', 'rank', '480', 'late'] status=0 wall=0.030s cpu=0.005s rss=8448KiB
+6ffca894558ea51b34cf1a209313eefe941d6110935f5249414582f0991cb60e build/pass-late1-rank.raw 43264
++ build/cube_lift 1 build/pass-late1-rank.raw build/pass-late1-rank.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 1 build/pass-late1-rank.raw build/pass-late1-rank.txt single
+boards=601 width=94/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=798 distinctResponses=601 takes=350
+errors box=0 checker=0 offer=0 response=0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 build/pass-late1-rank.txt 0
+e179d32909f98abb5ac2cd91b19a88204df1b7b8fcf89466b7d29bbc527a4440 build/pass-late1-rank.raw.seed 864
++ python3 scripts/measure.py build/block_sweep 1 build/pass-late1-rank.raw rank 5 late
+n=1 late=1 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000367702
+sweep=1 widths=87892688378783820,103882890857103631,121177318247062735,121177318247062735 correcting=0 max=0 withPass=0 sec=8.9414e-05
+sweep=5 widths=35818758906497,57228751378112,57228751378112,57228751378112 correcting=0 max=0 withPass=0 sec=0.00601173
+['build/block_sweep', '1', 'build/pass-late1-rank.raw', 'rank', '5', 'late'] status=0 wall=0.010s cpu=0.004s rss=8448KiB
++ python3 scripts/measure.py build/block_sweep 1 build/pass-late1-rank.raw rank 475 late resume
+n=1 late=1 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000344947
+sweep=6 widths=4430229996894,6995889616580,6995889616580,6995889616580 correcting=0 max=0 withPass=0 sec=0.000110836
+sweep=10 widths=1019985314,1615660216,1615660216,1615660216 correcting=0 max=0 withPass=0 sec=0.00589865
+sweep=18 widths=62,94,94,94 correcting=0 max=0 withPass=0 sec=0.00701687
+['build/block_sweep', '1', 'build/pass-late1-rank.raw', 'rank', '475', 'late', 'resume'] status=0 wall=0.011s cpu=0.004s rss=8448KiB
+6ffca894558ea51b34cf1a209313eefe941d6110935f5249414582f0991cb60e build/pass-late1-rank.raw 43264
+e179d32909f98abb5ac2cd91b19a88204df1b7b8fcf89466b7d29bbc527a4440 build/pass-late1-rank.raw.seed 864
+resumed prices and checkpoint agree at convergence
++ python3 scripts/measure.py build/block_sweep 2 build/pass-live2-plain.raw plain 480
+n=2 late=0 method=plain scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.494074
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=0 max=0 withPass=1429 sec=0.223386
+sweep=10 widths=370281819783567377,370103752758441327,370719542902551618,360938295795703407 correcting=0 max=0 withPass=1429 sec=3.20696
+sweep=20 widths=92251364279767002,98498545256504313,125501906128040343,125643926869458093 correcting=0 max=0 withPass=1429 sec=6.72359
+sweep=30 widths=21367073917960587,26498476148054932,28603547767437000,29238499407723430 correcting=0 max=0 withPass=1429 sec=7.91768
+sweep=40 widths=4857491700174493,5881012346178268,6106618102688236,6249483329335500 correcting=0 max=0 withPass=1429 sec=8.7953
+sweep=50 widths=1002678916115290,1237331731532306,1285568636933962,1294070984255960 correcting=0 max=0 withPass=1429 sec=9.8454
+sweep=60 widths=207871305400595,256273488504366,266557074067720,268061066780418 correcting=0 max=0 withPass=1429 sec=10.9017
+sweep=70 widths=43118965673760,53129855860594,55264562177788,55576753395214 correcting=0 max=0 withPass=1429 sec=11.9834
+sweep=80 widths=8942843115383,11019266548728,11462205810792,11526936148860 correcting=0 max=0 withPass=1429 sec=13.0328
+sweep=90 widths=1854559394109,2285118671756,2376979730124,2390403485114 correcting=0 max=0 withPass=1429 sec=14.1401
+sweep=100 widths=384602437496,473891521374,492941900250,495725807542 correcting=0 max=0 withPass=1429 sec=15.2559
+sweep=110 widths=79759535179,98276442976,102227143328,102804474930 correcting=0 max=0 withPass=1429 sec=16.4322
+sweep=120 widths=16540672392,20380740822,21200044002,21319772040 correcting=0 max=0 withPass=1429 sec=17.6876
+sweep=130 widths=3430233646,4226593762,4396502292,4421331704 correcting=0 max=0 withPass=1429 sec=18.9254
+sweep=140 widths=711367883,876518442,911754372,916903540 correcting=0 max=0 withPass=1429 sec=20.3505
+sweep=150 widths=147524736,181773954,189081244,190149086 correcting=0 max=0 withPass=1429 sec=21.9949
+sweep=160 widths=30593958,37696626,39212022,39433474 correcting=0 max=0 withPass=1429 sec=23.4251
+sweep=170 widths=6344647,7817616,8131882,8177806 correcting=0 max=0 withPass=1429 sec=24.9137
+sweep=180 widths=1315783,1621254,1686428,1695952 correcting=0 max=0 withPass=1429 sec=26.3959
+sweep=190 widths=272889,336242,349758,351734 correcting=0 max=0 withPass=1429 sec=27.8455
+sweep=200 widths=56611,69754,72556,72966 correcting=0 max=0 withPass=1429 sec=29.0239
+sweep=210 widths=11759,14488,15070,15156 correcting=0 max=0 withPass=1429 sec=30.9339
+sweep=220 widths=2457,3028,3150,3168 correcting=0 max=0 withPass=1429 sec=32.2397
+sweep=230 widths=528,652,676,682 correcting=0 max=0 withPass=1429 sec=34.7622
+sweep=240 widths=129,158,164,164 correcting=0 max=0 withPass=1429 sec=37.7727
+sweep=242 widths=101,124,128,128 correcting=0 max=0 withPass=1429 sec=37.9573
+['build/block_sweep', '2', 'build/pass-live2-plain.raw', 'plain', '480'] status=0 wall=38.496s cpu=25.561s rss=44104KiB
+073de3db1fbc1635d76fb09f55548557e62181a31bb15f6c6bed37bd089d0211 build/pass-live2-plain.raw 7884864
++ build/cube_lift 2 build/pass-live2-plain.raw build/pass-live2-plain.txt
+r=0 closeChoice=26286 closeOffer=0
+r=1 closeChoice=26676 closeOffer=0
+r=2 closeChoice=26311 closeOffer=0
+r=3 closeChoice=27221 closeOffer=6
+closeTake=0 exact=10044 maxDepth=4 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 2 build/pass-live2-plain.raw build/pass-live2-plain.txt
+boards=106552 width=128/72057594037927936 corrections=10044 overlaps=106494 identities=0
+orderedChoices=15343488 offerDecisions=319656 offers=101471 distinctResponses=106552 takes=61917
+errors box=0 checker=0 offer=0 response=0
+8eb9a91077fe47e09c6b53490ee7227895ad3cb8003bf2ed497bce28c9a7c7b1 build/pass-live2-plain.txt 232631
++ python3 scripts/measure.py build/block_sweep 2 build/pass-live2-block.raw block 480
+n=2 late=0 method=block scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.411807
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=5 max=1 withPass=1429 sec=0.361078
+sweep=10 widths=370227469925542169,370050461202564493,370664691871004920,360887229131716723 correcting=97 max=2 withPass=1429 sec=3.21599
+sweep=20 widths=92209340848807580,98446609217436836,125441391097584027,125583724266811101 correcting=89 max=2 withPass=1429 sec=6.61312
+sweep=30 widths=21360353336864792,26481450287843366,28588518976022305,29223152791121990 correcting=76 max=2 withPass=1429 sec=10.5042
+sweep=40 widths=4853644932535134,5876215332053792,6101656852633358,6244365681518018 correcting=82 max=2 withPass=1429 sec=13.7788
+sweep=50 widths=1001702832655372,1236116884643264,1284303685303796,1292797195107226 correcting=91 max=2 withPass=1429 sec=17.0614
+sweep=60 widths=207635291347330,255980570455764,266252404248860,267754075420820 correcting=78 max=2 withPass=1429 sec=20.8655
+sweep=70 widths=43063015283855,53060390441816,55192341596148,55503971358678 correcting=72 max=1 withPass=1429 sec=24.3968
+sweep=80 widths=8929787962956,11003074166630,11445369750500,11509973435276 correcting=71 max=2 withPass=1429 sec=26.3095
+sweep=90 widths=1851551378439,2281390814062,2373103471432,2386498792104 correcting=75 max=2 withPass=1429 sec=27.8043
+sweep=100 widths=383916309847,473041661560,492058179794,494835737522 correcting=71 max=2 withPass=1429 sec=28.8096
+sweep=110 widths=79604323582,98084276948,102027315204,102603236544 correcting=78 max=2 withPass=1429 sec=30.0054
+sweep=120 widths=16505805165,20337587962,21155169458,21274585650 correcting=84 max=2 withPass=1429 sec=31.2345
+sweep=130 widths=3422447299,4216960164,4386484132,4411244850 correcting=87 max=2 withPass=1429 sec=32.5354
+sweep=140 widths=709637950,874378684,909529158,914663246 correcting=79 max=2 withPass=1429 sec=34.238
+sweep=150 widths=147142097,181300778,188589164,189653706 correcting=80 max=2 withPass=1429 sec=35.8699
+sweep=160 widths=30509652,37592396,39103628,39324358 correcting=76 max=2 withPass=1429 sec=37.473
+sweep=170 widths=6326137,7794734,8108086,8153854 correcting=78 max=2 withPass=1429 sec=38.8772
+sweep=180 widths=1311731,1616248,1681220,1690710 correcting=75 max=2 withPass=1429 sec=40.319
+sweep=190 widths=272004,335150,348622,350588 correcting=76 max=2 withPass=1429 sec=41.5625
+sweep=200 widths=56419,69514,72310,72718 correcting=77 max=2 withPass=1429 sec=42.4093
+sweep=210 widths=11717,14438,15018,15102 correcting=86 max=2 withPass=1429 sec=43.1142
+sweep=220 widths=2448,3016,3138,3156 correcting=75 max=2 withPass=1429 sec=43.8368
+sweep=230 widths=527,648,676,678 correcting=65 max=2 withPass=1429 sec=44.624
+sweep=240 widths=128,158,164,164 correcting=79 max=2 withPass=1429 sec=45.9806
+sweep=242 widths=101,124,128,128 correcting=79 max=1 withPass=1429 sec=46.3179
+['build/block_sweep', '2', 'build/pass-live2-block.raw', 'block', '480'] status=0 wall=46.787s cpu=27.132s rss=44100KiB
+f4c48407cbb1a0f06b4b2e1defd10c215b62246d85d6cef518d6391fc59ffcb3 build/pass-live2-block.raw 7884864
++ build/cube_lift 2 build/pass-live2-block.raw build/pass-live2-block.txt
+r=0 closeChoice=26286 closeOffer=0
+r=1 closeChoice=26676 closeOffer=0
+r=2 closeChoice=26311 closeOffer=0
+r=3 closeChoice=27221 closeOffer=6
+closeTake=0 exact=10044 maxDepth=4 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 2 build/pass-live2-block.raw build/pass-live2-block.txt
+boards=106552 width=128/72057594037927936 corrections=10044 overlaps=106494 identities=0
+orderedChoices=15343488 offerDecisions=319656 offers=101471 distinctResponses=106552 takes=61917
+errors box=0 checker=0 offer=0 response=0
+8eb9a91077fe47e09c6b53490ee7227895ad3cb8003bf2ed497bce28c9a7c7b1 build/pass-live2-block.txt 232631
++ python3 scripts/measure.py build/block_sweep 2 build/pass-live2-rank.raw rank 480
+n=2 late=0 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.351424
+sweep=1 widths=312513532782631041,306663327545410093,311943533775511296,224389116613343267 correcting=102 max=2 withPass=1429 sec=0.18841
+sweep=10 widths=1659579148442973,2252029922402618,2255298514049972,2295190186221690 correcting=79 max=2 withPass=1429 sec=1.62296
+sweep=20 widths=3370544289942,4538397126334,4543385893098,4682757615658 correcting=73 max=1 withPass=1429 sec=4.18565
+sweep=30 widths=6814772979,9175566210,9185684700,9467652882 correcting=85 max=2 withPass=1429 sec=5.08677
+sweep=40 widths=13778279,18551382,18571840,19141932 correcting=82 max=2 withPass=1429 sec=5.87846
+sweep=50 widths=27881,37532,37576,38728 correcting=75 max=1 withPass=1429 sec=6.48311
+sweep=60 widths=81,102,104,106 correcting=76 max=2 withPass=1429 sec=7.20189
+['build/block_sweep', '2', 'build/pass-live2-rank.raw', 'rank', '480'] status=0 wall=7.583s cpu=5.104s rss=44100KiB
+62207d5b089e64363bdfc7cc37c910cf13385f71029dd822b55d2e7e308b6f04 build/pass-live2-rank.raw 7884864
++ build/cube_lift 2 build/pass-live2-rank.raw build/pass-live2-rank.txt
+r=0 closeChoice=26286 closeOffer=0
+r=1 closeChoice=26676 closeOffer=0
+r=2 closeChoice=26311 closeOffer=0
+r=3 closeChoice=27221 closeOffer=6
+closeTake=0 exact=10044 maxDepth=4 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/check_fine 2 build/pass-live2-rank.raw build/pass-live2-rank.txt
+boards=106552 width=106/72057594037927936 corrections=10044 overlaps=106494 identities=0
+orderedChoices=15343488 offerDecisions=319656 offers=101471 distinctResponses=106552 takes=61917
+errors box=0 checker=0 offer=0 response=0
+8eb9a91077fe47e09c6b53490ee7227895ad3cb8003bf2ed497bce28c9a7c7b1 build/pass-live2-rank.txt 232631
+5b9561288f249be601eecc5d9dc3882955ebacfa03186ec40f7c1cc08ef55790 build/pass-live2-rank.raw.seed 271296
++ python3 scripts/measure.py build/block_sweep 2 build/pass-live2-rank.raw rank 5
+n=2 late=0 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.20607
+sweep=1 widths=312513532782631041,306663327545410093,311943533775511296,224389116613343267 correcting=102 max=2 withPass=1429 sec=0.100013
+sweep=5 widths=33941203226535309,37784960028408384,45512561844053086,47062198180797444 correcting=81 max=2 withPass=1429 sec=0.698254
+['build/block_sweep', '2', 'build/pass-live2-rank.raw', 'rank', '5'] status=0 wall=0.932s cpu=0.549s rss=44104KiB
++ python3 scripts/measure.py build/block_sweep 2 build/pass-live2-rank.raw rank 475 resume
+n=2 late=0 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.182439
+sweep=6 widths=18737606738307836,25295385487663356,26854785152663266,26854785152663266 correcting=62 max=1 withPass=1429 sec=0.0759493
+sweep=10 widths=1659579148442973,2252029922402618,2255298514049972,2295190186221690 correcting=79 max=2 withPass=1429 sec=0.41235
+sweep=20 widths=3370544289942,4538397126334,4543385893098,4682757615658 correcting=73 max=1 withPass=1429 sec=1.18534
+sweep=30 widths=6814772979,9175566210,9185684700,9467652882 correcting=85 max=2 withPass=1429 sec=3.26843
+sweep=40 widths=13778279,18551382,18571840,19141932 correcting=82 max=2 withPass=1429 sec=6.31281
+sweep=50 widths=27881,37532,37576,38728 correcting=75 max=1 withPass=1429 sec=9.27053
+sweep=60 widths=81,102,104,106 correcting=76 max=2 withPass=1429 sec=11.9009
+['build/block_sweep', '2', 'build/pass-live2-rank.raw', 'rank', '475', 'resume'] status=0 wall=12.148s cpu=5.472s rss=44100KiB
+62207d5b089e64363bdfc7cc37c910cf13385f71029dd822b55d2e7e308b6f04 build/pass-live2-rank.raw 7884864
+5b9561288f249be601eecc5d9dc3882955ebacfa03186ec40f7c1cc08ef55790 build/pass-live2-rank.raw.seed 271296
+resumed prices and checkpoint agree at convergence
++ python3 scripts/measure.py build/block_sweep 2 build/pass-late2-plain.raw plain 480 late
+n=2 late=1 method=plain scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.402437
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=0 max=0 withPass=1429 sec=0.118397
+sweep=10 widths=364169355740902491,364217666319511122,364609539790755799,364609539790755799 correcting=0 max=0 withPass=1429 sec=1.61003
+sweep=20 widths=68900712318069538,72828902504705421,93657797655374593,93657797655374593 correcting=0 max=0 withPass=1429 sec=3.21726
+sweep=30 widths=15017160384908882,16640722750714516,20833315392303381,20833315392303381 correcting=0 max=0 withPass=1429 sec=4.91786
+sweep=40 widths=3352775081197548,3762076328645840,4745024479930587,4745024479930587 correcting=0 max=0 withPass=1429 sec=6.5043
+sweep=50 widths=745907628158968,857262768435322,1063592659251958,1063592659251958 correcting=0 max=0 withPass=1429 sec=7.60341
+sweep=60 widths=165864993919041,190682924832088,237133237454396,237133237454396 correcting=0 max=0 withPass=1429 sec=8.42662
+sweep=70 widths=36874364598653,42396341245944,52778538984595,52778538984595 correcting=0 max=0 withPass=1429 sec=9.74228
+sweep=80 widths=8199772793539,9427026307030,11739129061664,11739129061664 correcting=0 max=0 withPass=1429 sec=11.5567
+sweep=90 widths=1823443159598,2096323171682,2610697533698,2610697533698 correcting=0 max=0 withPass=1429 sec=12.8917
+sweep=100 widths=405499748529,466180788508,580583240325,580583240325 correcting=0 max=0 withPass=1429 sec=14.3469
+sweep=110 widths=90174567634,103668691644,129110611967,129110611967 correcting=0 max=0 withPass=1429 sec=16.0852
+sweep=120 widths=20052893818,23053700334,28711534456,28711534456 correcting=0 max=0 withPass=1429 sec=17.2617
+sweep=130 widths=4459334490,5126649680,6384838872,6384838872 correcting=0 max=0 withPass=1429 sec=19.009
+sweep=140 widths=991660558,1140057182,1419852176,1419852176 correcting=0 max=0 withPass=1429 sec=21.6855
+sweep=150 widths=220524094,253524332,315744800,315744800 correcting=0 max=0 withPass=1429 sec=24.3976
+sweep=160 widths=49039851,56378402,70214904,70214904 correcting=0 max=0 withPass=1429 sec=25.1919
+sweep=170 widths=10905426,12537370,15614307,15614307 correcting=0 max=0 withPass=1429 sec=26.199
+sweep=180 widths=2425146,2788060,3472302,3472302 correcting=0 max=0 withPass=1429 sec=28.5221
+sweep=190 widths=539314,620024,772181,772181 correcting=0 max=0 withPass=1429 sec=31.8945
+sweep=200 widths=119944,137900,171732,171732 correcting=0 max=0 withPass=1429 sec=34.928
+sweep=210 widths=26686,30684,38205,38205 correcting=0 max=0 withPass=1429 sec=37.5275
+sweep=220 widths=5947,6842,8510,8510 correcting=0 max=0 withPass=1429 sec=38.5173
+sweep=230 widths=1335,1540,1907,1907 correcting=0 max=0 withPass=1429 sec=39.3087
+sweep=240 widths=310,360,439,439 correcting=0 max=0 withPass=1429 sec=40.4272
+sweep=249 widths=93,112,128,128 correcting=0 max=0 withPass=1429 sec=41.1962
+['build/block_sweep', '2', 'build/pass-late2-plain.raw', 'plain', '480', 'late'] status=0 wall=41.668s cpu=27.790s rss=43976KiB
+5c46bd831810f8efc7e9dfe0470fdcc62bd9086aa52ea78dc4235b8114e00289 build/pass-late2-plain.raw 7884864
++ build/cube_lift 2 build/pass-late2-plain.raw build/pass-late2-plain.txt
+r=0 closeChoice=23699 closeOffer=0
+r=1 closeChoice=43081 closeOffer=0
+r=2 closeChoice=27738 closeOffer=0
+r=3 closeChoice=27738 closeOffer=0
+closeTake=0 exact=8430 maxDepth=32 unequal=0 offerStrict=0
+unresolved choice=3 offer=0 take=0
++ build/check_fine 2 build/pass-late2-plain.raw build/pass-late2-plain.txt single
+boards=106552 width=128/72057594037927936 corrections=8430 overlaps=122256 identities=3
+orderedChoices=15343488 offerDecisions=319656 offers=104596 distinctResponses=106552 takes=81040
+errors box=0 checker=0 offer=0 response=0
+bed2eda8b58785b418022fc52bfc796392a649bbd4d6b6e8903dcc08b88cac89 build/pass-late2-plain.txt 195667
++ python3 scripts/measure.py build/block_sweep 2 build/pass-late2-block.raw block 480 late
+n=2 late=1 method=block scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.349963
+sweep=1 widths=432345564227567616,432345564227567616,432345564227567616,432345564227567616 correcting=2 max=1 withPass=1429 sec=0.101757
+sweep=10 widths=364128324396873560,364175102564341491,364567873792757657,364567873792757657 correcting=142 max=2 withPass=1429 sec=0.909667
+sweep=20 widths=68868121993424366,72793078439810308,93613220188355864,93613220188355864 correcting=156 max=2 withPass=1429 sec=2.11155
+sweep=30 widths=15008025250693276,16630779319425516,20820924861218571,20820924861218571 correcting=135 max=2 withPass=1429 sec=3.09841
+sweep=40 widths=3350166029582814,3759175872685450,4741328677764719,4741328677764719 correcting=132 max=2 withPass=1429 sec=4.29727
+sweep=50 widths=745204836311059,856471970896224,1062586431011517,1062586431011517 correcting=141 max=2 withPass=1429 sec=5.12804
+sweep=60 widths=165681703522930,190476053766396,236869418622721,236869418622721 correcting=133 max=2 withPass=1429 sec=5.91022
+sweep=70 widths=36827669590857,42343528693410,52711275533425,52711275533425 correcting=141 max=2 withPass=1429 sec=6.66211
+sweep=80 widths=8188063347438,9413755555082,11722271610612,11722271610612 correcting=123 max=1 withPass=1429 sec=7.84208
+sweep=90 widths=1820544326064,2093033198118,2606526846878,2606526846878 correcting=139 max=2 withPass=1429 sec=9.34249
+sweep=100 widths=404789550687,465373803304,579561922426,579561922426 correcting=144 max=2 withPass=1429 sec=10.8497
+sweep=110 widths=90002061160,103472480868,128862627047,128862627047 correcting=124 max=2 withPass=1429 sec=12.0668
+sweep=120 widths=20011291962,23006342194,28651748821,28651748821 correcting=139 max=2 withPass=1429 sec=13.202
+sweep=130 widths=4449362719,5115290012,6370512361,6370512361 correcting=140 max=2 withPass=1429 sec=14.4407
+sweep=140 widths=989282872,1137346884,1416436928,1416436928 correcting=134 max=2 withPass=1429 sec=15.5033
+sweep=150 widths=219959734,252880676,314934330,314934330 correcting=143 max=2 withPass=1429 sec=16.1546
+sweep=160 widths=48906431,56226164,70023335,70023335 correcting=143 max=2 withPass=1429 sec=16.8715
+sweep=170 widths=10873996,12501490,15569185,15569185 correcting=135 max=2 withPass=1429 sec=17.745
+sweep=180 widths=2417765,2779632,3461708,3461708 correcting=145 max=2 withPass=1429 sec=18.6458
+sweep=190 widths=537585,618050,769700,769700 correcting=147 max=2 withPass=1429 sec=19.5518
+sweep=200 widths=119541,137438,171153,171153 correcting=139 max=2 withPass=1429 sec=20.598
+sweep=210 widths=26592,30576,38069,38069 correcting=137 max=2 withPass=1429 sec=21.659
+sweep=220 widths=5925,6818,8480,8480 correcting=148 max=2 withPass=1429 sec=22.8367
+sweep=230 widths=1331,1534,1900,1900 correcting=141 max=2 withPass=1429 sec=24.078
+sweep=240 widths=309,360,438,438 correcting=136 max=2 withPass=1429 sec=25.5707
+sweep=249 widths=92,112,128,128 correcting=146 max=2 withPass=1429 sec=26.8567
+['build/block_sweep', '2', 'build/pass-late2-block.raw', 'block', '480', 'late'] status=0 wall=27.258s cpu=21.755s rss=44044KiB
+15aa05973267f16ab69f7614c2ba40a862bff600593b743d8fc0d73aba2b9d88 build/pass-late2-block.raw 7884864
++ build/cube_lift 2 build/pass-late2-block.raw build/pass-late2-block.txt
+r=0 closeChoice=23699 closeOffer=0
+r=1 closeChoice=43081 closeOffer=0
+r=2 closeChoice=27738 closeOffer=0
+r=3 closeChoice=27738 closeOffer=0
+closeTake=0 exact=8430 maxDepth=32 unequal=0 offerStrict=0
+unresolved choice=3 offer=0 take=0
++ build/check_fine 2 build/pass-late2-block.raw build/pass-late2-block.txt single
+boards=106552 width=128/72057594037927936 corrections=8430 overlaps=122256 identities=3
+orderedChoices=15343488 offerDecisions=319656 offers=104596 distinctResponses=106552 takes=81040
+errors box=0 checker=0 offer=0 response=0
+bed2eda8b58785b418022fc52bfc796392a649bbd4d6b6e8903dcc08b88cac89 build/pass-late2-block.txt 195667
++ python3 scripts/measure.py build/block_sweep 2 build/pass-late2-rank.raw rank 480 late
+n=2 late=1 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.229237
+sweep=1 widths=229869524310592530,236981160402401368,236989776553368242,236989776553368242 correcting=148 max=2 withPass=1429 sec=0.0984817
+sweep=10 widths=1151742932512117,1418236386335106,1500886388078516,1500886388078516 correcting=142 max=2 withPass=1429 sec=1.33376
+sweep=20 widths=2899672140214,3583980847776,3817205548088,3817205548088 correcting=146 max=2 withPass=1429 sec=2.48865
+sweep=30 widths=7292508358,9015566554,9602661435,9602661435 correcting=152 max=2 withPass=1429 sec=4.31288
+sweep=40 widths=18338968,22672236,24148658,24148658 correcting=134 max=2 withPass=1429 sec=5.09279
+sweep=50 widths=46137,57040,60747,60747 correcting=145 max=2 withPass=1429 sec=5.9049
+sweep=60 widths=135,166,172,172 correcting=155 max=2 withPass=1429 sec=6.72486
+sweep=61 widths=82,102,106,106 correcting=135 max=2 withPass=1429 sec=6.80961
+['build/block_sweep', '2', 'build/pass-late2-rank.raw', 'rank', '480', 'late'] status=0 wall=7.054s cpu=5.189s rss=44104KiB
+6a63893bc89f1851349ab6831d31886ea7b3f3c66165dbbe9081d5c2eef7f1be build/pass-late2-rank.raw 7884864
++ build/cube_lift 2 build/pass-late2-rank.raw build/pass-late2-rank.txt
+r=0 closeChoice=23699 closeOffer=0
+r=1 closeChoice=43081 closeOffer=0
+r=2 closeChoice=27738 closeOffer=0
+r=3 closeChoice=27738 closeOffer=0
+closeTake=0 exact=8430 maxDepth=32 unequal=0 offerStrict=0
+unresolved choice=3 offer=0 take=0
++ build/check_fine 2 build/pass-late2-rank.raw build/pass-late2-rank.txt single
+boards=106552 width=106/72057594037927936 corrections=8430 overlaps=122256 identities=3
+orderedChoices=15343488 offerDecisions=319656 offers=104596 distinctResponses=106552 takes=81040
+errors box=0 checker=0 offer=0 response=0
+bed2eda8b58785b418022fc52bfc796392a649bbd4d6b6e8903dcc08b88cac89 build/pass-late2-rank.txt 195667
+62295b55cc9c62f444c5d616f5ade71b30335f11605039e3b7d709aba71fc20c build/pass-late2-rank.raw.seed 271296
++ python3 scripts/measure.py build/block_sweep 2 build/pass-late2-rank.raw rank 5 late
+n=2 late=1 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.29297
+sweep=1 widths=229869524310592530,236981160402401368,236989776553368242,236989776553368242 correcting=148 max=2 withPass=1429 sec=0.113562
+sweep=5 widths=22739785445442595,27915476535428846,28893566035869977,28893566035869977 correcting=155 max=2 withPass=1429 sec=0.635082
+['build/block_sweep', '2', 'build/pass-late2-rank.raw', 'rank', '5', 'late'] status=0 wall=0.976s cpu=0.780s rss=44104KiB
++ python3 scripts/measure.py build/block_sweep 2 build/pass-late2-rank.raw rank 475 late resume
+n=2 late=1 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.192047
+sweep=6 widths=12633678671541426,15188882891051430,16001655177580189,16001655177580189 correcting=127 max=2 withPass=1429 sec=0.120376
+sweep=10 widths=1151742932512117,1418236386335106,1500886388078516,1500886388078516 correcting=142 max=2 withPass=1429 sec=0.625359
+sweep=20 widths=2899672140214,3583980847776,3817205548088,3817205548088 correcting=146 max=2 withPass=1429 sec=1.91863
+sweep=30 widths=7292508358,9015566554,9602661435,9602661435 correcting=152 max=2 withPass=1429 sec=3.67364
+sweep=40 widths=18338968,22672236,24148658,24148658 correcting=134 max=2 withPass=1429 sec=4.52968
+sweep=50 widths=46137,57040,60747,60747 correcting=145 max=2 withPass=1429 sec=5.62048
+sweep=60 widths=135,166,172,172 correcting=155 max=2 withPass=1429 sec=6.79356
+sweep=61 widths=82,102,106,106 correcting=135 max=2 withPass=1429 sec=6.91374
+['build/block_sweep', '2', 'build/pass-late2-rank.raw', 'rank', '475', 'late', 'resume'] status=0 wall=7.117s cpu=5.599s rss=44104KiB
+6a63893bc89f1851349ab6831d31886ea7b3f3c66165dbbe9081d5c2eef7f1be build/pass-late2-rank.raw 7884864
+62295b55cc9c62f444c5d616f5ade71b30335f11605039e3b7d709aba71fc20c build/pass-late2-rank.raw.seed 271296
+resumed prices and checkpoint agree at convergence
+['python3', 'scripts/bench_blocks.py'] status=0 wall=203.043s cpu=133.346s rss=44104KiB

@@ -767,3 +767,24 @@ test-center: build/factor_center build/factor_rights build/check_rights build/ri
 dance:
 	python3 -m unittest discover -s tests -p test_dance.py -v
 	python3 scripts/dance_census.py
+
+build/block_probe: src/block_probe.cpp src/pass_block.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/block_sweep: src/block_sweep.cpp src/pass_block.hpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+.PHONY: test-blocks bench-blocks
+test-blocks: build/block_probe
+	python3 scripts/static_count.py
+	python3 scripts/test_blocks.py
+bench-blocks: build/block_sweep build/cube_lift build/check_fine
+	python3 scripts/bench_blocks.py
+
+.PHONY: test-pass unpack-pass pack-pass
+PASSTOOLS = build/block_sweep build/cube_lift build/cutoff build/weights
+unpack-pass: $(PASSTOOLS)
+	python3 scripts/pass_archive.py unpack
+test-pass: $(PASSTOOLS) build/check_fine build/check_weights
+	python3 scripts/measure.py python3 scripts/pass_archive.py verify
+	python3 scripts/pass_test.py
+pack-pass: bench-blocks build/cutoff build/weights build/check_weights
+	python3 scripts/pass_archive.py pack

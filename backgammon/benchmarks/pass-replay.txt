@@ -1,0 +1,221 @@
+python3 scripts/measure.py python3 scripts/pass_archive.py verify
+live1 saved at 18 rows 601 kept 25 seed bytes 864 xz bytes 860
++ build/block_sweep 1 build/decoded-live1.raw rank 1 resume
+n=1 late=0 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000348222
+sweep=19 widths=8,14,14,16 correcting=0 max=0 withPass=0 sec=9.0005e-05
++ build/cube_lift 1 build/decoded-live1.raw build/decoded-live1.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/cutoff 1 - 34 out=build/decoded-live1.guard
+positions=601 actions=13161 graphSeconds=0.000527532
+turns=1 width=1610612736/268435456 elapsed=0.00059963
+turns=10 width=125498606/268435456 elapsed=0.000874052
+turns=20 width=321090/268435456 elapsed=0.00115963
+turns=30 width=708/268435456 elapsed=0.00170202
+turns=34 width=72/268435456 elapsed=0.00181975
+previous horizon=33 file=build/decoded-live1.guard
+horizon 33 coarse width 124
++ build/weights 1 build/decoded-live1.guard build/decoded-live1.weight 300 256
+retained=25242 elapsed=0.000643566
+iteration=1 max=1 increment=1 elapsed=0.000702014
+iteration=5 max=12 increment=4 elapsed=0.000795164
+iteration=10 max=17 increment=1 elapsed=0.000909716
+iteration=13 max=17 increment=0 elapsed=0.000980502
++ build/check_weights 1 build/decoded-live1.guard build/decoded-live1.weight 256
+margin=256 positions=601 retainedBranches=1142 offers=103 takes=40 minSlack=36/36 maxWeight=17 errors=0
++ build/check_fine 1 build/decoded-live1.raw build/decoded-live1.txt
+boards=601 width=16/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=535 distinctResponses=601 takes=258
+errors box=0 checker=0 offer=0 response=0
+late1 saved at 18 rows 601 kept 25 seed bytes 864 xz bytes 696
++ build/block_sweep 1 build/decoded-late1.raw rank 1 resume late
+n=1 late=1 method=rank scale=72057594037927936 pairs=601 seeds=25 edges=13161 graphSec=0.000463396
+sweep=19 widths=16,20,20,20 correcting=0 max=0 withPass=0 sec=0.000107982
++ build/cube_lift 1 build/decoded-late1.raw build/decoded-late1.txt
+r=0 closeChoice=0 closeOffer=0
+r=1 closeChoice=0 closeOffer=0
+r=2 closeChoice=0 closeOffer=0
+r=3 closeChoice=0 closeOffer=0
+closeTake=0 exact=0 maxDepth=0 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/cutoff 1 - 37 single out=build/decoded-late1.guard
+positions=601 actions=13161 graphSeconds=0.000524167
+turns=1 width=1610612736/268435456 elapsed=0.000597477
+turns=10 width=78652918/268435456 elapsed=0.00087266
+turns=20 width=393368/268435456 elapsed=0.00115839
+turns=30 width=1918/268435456 elapsed=0.00144259
+turns=37 width=54/268435456 elapsed=0.00165432
+previous horizon=36 file=build/decoded-late1.guard
+horizon 36 coarse width 88
++ build/weights 1 build/decoded-late1.guard build/decoded-late1.weight 300 256
+retained=25242 elapsed=0.000598339
+iteration=1 max=1 increment=1 elapsed=0.000662825
+iteration=5 max=10 increment=3 elapsed=0.000756176
+iteration=10 max=15 increment=1 elapsed=0.000871288
+iteration=15 max=15 increment=0 elapsed=0.00098548
++ build/check_weights 1 build/decoded-late1.guard build/decoded-late1.weight 256
+margin=256 positions=601 retainedBranches=1023 offers=332 takes=81 minSlack=36/36 maxWeight=15 errors=0
++ build/check_fine 1 build/decoded-late1.raw build/decoded-late1.txt single
+boards=601 width=20/72057594037927936 corrections=0 overlaps=0 identities=0
+orderedChoices=86544 offerDecisions=1803 offers=798 distinctResponses=601 takes=350
+errors box=0 checker=0 offer=0 response=0
+live2 saved at 60 rows 106552 kept 8476 seed bytes 271296 xz bytes 235600
++ build/block_sweep 2 build/decoded-live2.raw rank 1 resume
+n=2 late=0 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.50827
+sweep=61 widths=55,68,68,68 correcting=81 max=2 withPass=1429 sec=0.328995
++ build/cube_lift 2 build/decoded-live2.raw build/decoded-live2.txt
+r=0 closeChoice=26286 closeOffer=0
+r=1 closeChoice=26676 closeOffer=0
+r=2 closeChoice=26311 closeOffer=0
+r=3 closeChoice=27221 closeOffer=6
+closeTake=0 exact=10044 maxDepth=4 unequal=0 offerStrict=0
+unresolved choice=0 offer=0 take=0
++ build/cutoff 2 - 120 out=build/decoded-live2.guard
+positions=106552 actions=5966773 graphSeconds=0.85714
+turns=1 width=1610612736/268435456 elapsed=0.934938
+turns=10 width=1381037925/268435456 elapsed=1.51543
+turns=20 width=468060124/268435456 elapsed=1.81519
+turns=30 width=108921922/268435456 elapsed=2.04734
+turns=40 width=23281170/268435456 elapsed=2.30396
+turns=50 width=4820820/268435456 elapsed=2.52625
+turns=60 width=998636/268435456 elapsed=2.80741
+turns=70 width=207070/268435456 elapsed=3.12125
+turns=80 width=42970/268435456 elapsed=3.52502
+turns=90 width=8934/268435456 elapsed=3.79855
+turns=100 width=1878/268435456 elapsed=4.03267
+turns=110 width=412/268435456 elapsed=4.29933
+turns=120 width=110/268435456 elapsed=4.58789
+previous horizon=119 file=build/decoded-live2.guard
+horizon 119 coarse width 122
++ build/weights 2 build/decoded-live2.guard build/decoded-live2.weight 300 256
+retained=4734211 elapsed=0.835279
+iteration=1 max=1 increment=1 elapsed=0.852017
+iteration=5 max=13 increment=4 elapsed=0.922694
+iteration=10 max=26 increment=3 elapsed=0.993913
+iteration=15 max=35 increment=2 elapsed=1.05609
+iteration=20 max=39 increment=2 elapsed=1.13578
+iteration=25 max=42 increment=1 elapsed=1.21326
+iteration=30 max=43 increment=1 elapsed=1.29063
+iteration=35 max=43 increment=1 elapsed=1.34719
+iteration=40 max=43 increment=1 elapsed=1.42352
+iteration=45 max=43 increment=1 elapsed=1.49373
+iteration=50 max=43 increment=1 elapsed=1.55529
+iteration=55 max=43 increment=1 elapsed=1.62971
+iteration=60 max=43 increment=1 elapsed=1.70741
+iteration=65 max=43 increment=1 elapsed=1.7647
+iteration=70 max=43 increment=0 elapsed=1.84429
++ build/check_weights 2 build/decoded-live2.guard build/decoded-live2.weight 256
+margin=256 positions=106552 retainedBranches=200867 offers=21609 takes=9248 minSlack=36/36 maxWeight=43 errors=0
++ build/check_fine 2 build/decoded-live2.raw build/decoded-live2.txt
+boards=106552 width=68/72057594037927936 corrections=10044 overlaps=106494 identities=0
+orderedChoices=15343488 offerDecisions=319656 offers=101471 distinctResponses=106552 takes=61917
+errors box=0 checker=0 offer=0 response=0
+late2 saved at 61 rows 106552 kept 8476 seed bytes 271296 xz bytes 188332
++ build/block_sweep 2 build/decoded-late2.raw rank 1 resume late
+n=2 late=1 method=rank scale=72057594037927936 pairs=106552 seeds=8476 edges=5966773 graphSec=0.543619
+sweep=62 widths=54,68,70,70 correcting=149 max=2 withPass=1429 sec=0.381707
++ build/cube_lift 2 build/decoded-late2.raw build/decoded-late2.txt
+r=0 closeChoice=23699 closeOffer=0
+r=1 closeChoice=43081 closeOffer=0
+r=2 closeChoice=27738 closeOffer=0
+r=3 closeChoice=27738 closeOffer=0
+closeTake=0 exact=8430 maxDepth=32 unequal=0 offerStrict=0
+unresolved choice=3 offer=0 take=0
++ build/cutoff 2 - 121 single out=build/decoded-late2.guard
+positions=106552 actions=5966773 graphSeconds=1.21011
+turns=1 width=1610612736/268435456 elapsed=1.29507
+turns=10 width=1358276390/268435456 elapsed=1.95206
+turns=20 width=348902503/268435456 elapsed=2.59621
+turns=30 width=77610166/268435456 elapsed=2.84014
+turns=40 width=17676613/268435456 elapsed=3.09417
+turns=50 width=3962211/268435456 elapsed=3.34517
+turns=60 width=883409/268435456 elapsed=3.60576
+turns=70 width=196635/268435456 elapsed=3.83842
+turns=80 width=43751/268435456 elapsed=4.05598
+turns=90 width=9745/268435456 elapsed=4.31087
+turns=100 width=2182/268435456 elapsed=4.58685
+turns=110 width=501/268435456 elapsed=4.8158
+turns=120 width=126/268435456 elapsed=5.04776
+turns=121 width=111/268435456 elapsed=5.06638
+previous horizon=120 file=build/decoded-late2.guard
+horizon 120 coarse width 126
++ build/weights 2 build/decoded-late2.guard build/decoded-late2.weight 300 256
+retained=5155554 elapsed=0.23841
+iteration=1 max=1 increment=1 elapsed=0.264686
+iteration=5 max=11 increment=4 elapsed=0.28974
+iteration=10 max=22 increment=3 elapsed=0.320019
+iteration=15 max=30 increment=2 elapsed=0.376403
+iteration=20 max=33 increment=1 elapsed=0.407077
+iteration=25 max=35 increment=1 elapsed=0.437499
+iteration=30 max=36 increment=1 elapsed=0.493523
+iteration=35 max=36 increment=1 elapsed=0.529442
+iteration=40 max=36 increment=1 elapsed=0.581114
+iteration=45 max=36 increment=1 elapsed=0.611479
+iteration=50 max=36 increment=1 elapsed=0.663665
+iteration=55 max=36 increment=1 elapsed=0.693914
+iteration=60 max=36 increment=1 elapsed=0.724426
+iteration=65 max=36 increment=1 elapsed=0.777009
+iteration=69 max=36 increment=0 elapsed=0.801553
++ build/check_weights 2 build/decoded-late2.guard build/decoded-late2.weight 256
+margin=256 positions=106552 retainedBranches=191316 offers=36344 takes=10832 minSlack=36/36 maxWeight=36 errors=0
++ build/check_fine 2 build/decoded-late2.raw build/decoded-late2.txt single
+boards=106552 width=70/72057594037927936 corrections=8430 overlaps=122256 identities=3
+orderedChoices=15343488 offerDecisions=319656 offers=104596 distinctResponses=106552 takes=81040
+errors box=0 checker=0 offer=0 response=0
+f1e08fd8631a1f3b41ba7fcf3b020107ff7c9f36f7671a098f293c49b22285ee  build/decoded-live1.raw.seed
+bc0658de1dbf6069bdac12d9ecb7686b9da843dee5421fc3ec58695ea5632b00  build/decoded-live1.raw
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/decoded-live1.txt
+0cf082840fcbd56942a5edd0a18dd2fef712a2db7955288779eadfa4ffb030ab  build/decoded-live1.guard
+3b429f02fb1e816ccb6604dffa6f81395aee713c4e3240d7ec6d2b41aedefbc4  build/decoded-live1.weight
+e179d32909f98abb5ac2cd91b19a88204df1b7b8fcf89466b7d29bbc527a4440  build/decoded-late1.raw.seed
+ce785e49ca33fe26b36ecbe30a52104e476e084aca5e6a42b70d14a81845f9d0  build/decoded-late1.raw
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  build/decoded-late1.txt
+4aa490b84f05a04656232b86416b33fcb809bdb4370043453f0d5c61748a1d05  build/decoded-late1.guard
+7081487c975de9d73b5f479cb2facbe9a5ff48bc4580a6a64bbc8122ed322d60  build/decoded-late1.weight
+5b9561288f249be601eecc5d9dc3882955ebacfa03186ec40f7c1cc08ef55790  build/decoded-live2.raw.seed
+89f8586d68044a5b2a8674a998008000e79dd663208a37fe531ace053ce2f593  build/decoded-live2.raw
+8eb9a91077fe47e09c6b53490ee7227895ad3cb8003bf2ed497bce28c9a7c7b1  build/decoded-live2.txt
+6400ec602675cc5a5a1ed9bb5759da996b84d5688c91055bbff96c5523b8df55  build/decoded-live2.guard
+b1ef6bb39e56eb4c542835142b0d2e77ad1366aac9788c5b2404701e6aa4dd80  build/decoded-live2.weight
+62295b55cc9c62f444c5d616f5ade71b30335f11605039e3b7d709aba71fc20c  build/decoded-late2.raw.seed
+91f3aee3e4b798675c6a583f477a5008bc005bda5204276fa3140d163f792032  build/decoded-late2.raw
+bed2eda8b58785b418022fc52bfc796392a649bbd4d6b6e8903dcc08b88cac89  build/decoded-late2.txt
+19cc209beecdbaad777fe1116cf509906f4295526cd0300e6ce7107a93ca81a2  build/decoded-late2.guard
+512882809ea55b173f12983eae74b1ead50062747b2246f209b0d945c59d2351  build/decoded-late2.weight
+['python3', 'scripts/pass_archive.py', 'verify'] status=0 wall=22.126s cpu=12.189s rss=44104KiB
+python3 scripts/pass_test.py
+rejected block_sweep checkpoint header
+rejected block_sweep checkpoint range
+rejected block_sweep checkpoint length
+rejected block_sweep checkpoint range
+rejected check_fine unreachable offset
+rejected check_fine incomplete proof
+rejected check_weights no contraction
+live (1,) (1,) 0 roll None (1, 2) 1 (Step(die=2, source=1),)
+live (1,) (1,) 1 roll pass (1, 2) 1 (Step(die=2, source=1),)
+live (1,) (1,) 2 roll pass (1, 2) 1 (Step(die=2, source=1),)
+live (1,) (1,) 3 roll pass (1, 2) 1 (Step(die=2, source=1),)
+late (1,) (1,) 0 roll None (1, 2) 1 (Step(die=2, source=1),)
+late (1,) (1,) 1 roll pass (1, 2) 1 (Step(die=2, source=1),)
+late (1,) (1,) 2 roll pass (1, 2) 1 (Step(die=2, source=1),)
+late (1,) (1,) 3 roll pass (1, 2) 1 (Step(die=2, source=1),)
+live (21, 23) (20, 24) 0 roll None (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+live (21, 23) (20, 24) 1 roll take (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+live (21, 23) (20, 24) 2 roll take (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+live (21, 23) (20, 24) 3 roll take (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+late (21, 23) (20, 24) 0 roll None (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+late (21, 23) (20, 24) 1 roll take (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+late (21, 23) (20, 24) 2 roll take (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+late (21, 23) (20, 24) 3 roll take (6, 5) 112506 (Step(die=6, source=21), Step(die=5, source=23))
+live (21, 25) (3,) 0 roll None (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))
+live (21, 25) (3,) 1 roll take (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))
+live (21, 25) (3,) 2 roll take (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))
+live (21, 25) (3,) 3 roll take (3, 3) 114262 (Step(die=3, source=25), Step(die=3, source=21), Step(die=3, source=22), Step(die=3, source=19))
+late (21, 25) (3,) 0 roll None (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))
+late (21, 25) (3,) 1 roll take (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))
+late (21, 25) (3,) 2 roll take (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))
+late (21, 25) (3,) 3 roll take (3, 3) 114319 (Step(die=3, source=25), Step(die=3, source=22), Step(die=3, source=19), Step(die=3, source=16))

@@ -43,19 +43,15 @@ theorem one_roll (j : Bool) (x : Node → ℝ) {s : Node} (h : single s) :
   change (Bear.rolls.map z).sum /36 ≤ 1
   linarith only [q,m]
 
-theorem post_single {j : Bool} {x : Node → ℝ} (hx : x ≤ F j x) : x ≤ ceilingAt x := by
-  let y := ceilingAt x
+theorem violations {j : Bool} {x y : Node → ℝ} (hx : ∀ s, y s < x s → x s ≤ F j x s)
+    (bound : ∀ s, y s < x s → 1 ≤ y s ∧ R j y s ≤ y s) : x ≤ y := by
   let cut : Game (layout Rights) := fun s =>
     if y s < x s then game (terms (unitRoll j)) s else .leaf (.inl (x s))
   have low : x ≤ T _ cut x := by
     intro s
     by_cases w : y s < x s
-    · have a : 1 < x s := by
-        unfold y ceilingAt at w
-        split at w
-        · exact w
-        exact (lt_irrefl _ w).elim
-      have u := hx s
+    · have a : 1 < x s := (bound s w).1.trans_lt w
+      have u := hx s w
       simp only [T,cut,if_pos w]
       change x s ≤ R j x s
       rw [F] at u
@@ -68,16 +64,29 @@ theorem post_single {j : Bool} {x : Node → ℝ} (hx : x ≤ F j x) : x ≤ cei
   have high : T _ cut y ≤ y := by
     intro s
     by_cases w : y s < x s
-    · have a : single s := by
-        unfold y ceilingAt at w
-        split at w
-        · assumption
-        exact (lt_irrefl _ w).elim
-      simp only [T,cut,if_pos w]
-      exact (one_roll j x a).trans_eq (if_pos a : ceilingAt x s = 1).symm
+    · simp only [T,cut,if_pos w]
+      exact (bound s w).2
     · simp [T,cut,w,fold,post]
       exact not_lt.mp w
   exact (enclose _ cut x y low high).1.trans (enclose _ cut x y low high).2
+
+theorem post_bound {j : Bool} {x y : Node → ℝ} (hx : x ≤ F j x)
+    (bound : ∀ s, y s < x s → 1 ≤ y s ∧ R j y s ≤ y s) : x ≤ y :=
+  violations (fun s _ => hx s) bound
+
+theorem post_single {j : Bool} {x : Node → ℝ} (hx : x ≤ F j x) : x ≤ ceilingAt x := by
+  apply post_bound hx
+  intro s w
+  unfold ceilingAt at w
+  split at w
+  next ok =>
+    have a : ceilingAt x s = 1 := if_pos ok
+    rw [a]
+    exact ⟨le_rfl,one_roll j x ok⟩
+  exact (lt_irrefl _ w).elim
+
+theorem post_cap {j : Bool} {x : Node → ℝ} (hx : x ≤ F j x) : x ≤ fun _ => 3 :=
+  post_bound hx fun s _ => ⟨by norm_num,ceiling j _ le_rfl s⟩
 
 theorem singles_exit {j : Bool} (v : Cash.Board.Solution j) {b : Position} (f : Five b)
     (off : 0 ∈ b.val.2) : mPlus v b ≤ 1 := by

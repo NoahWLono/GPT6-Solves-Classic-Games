@@ -29,7 +29,7 @@ SWAP=(1,0,2,3)
 
 
 class Money:
-    def __init__(self,n,variant='live',build='build'):
+    def __init__(self,n,variant='live',build='build',*,bar=False):
         if n not in (1,2,3) or variant not in LIMITS:
             raise ValueError("unsupported")
         self.n=n
@@ -37,13 +37,16 @@ class Money:
         self.dir=Path(build)
         self.name=variant+str(n)
         self.horizon=LIMITS[variant][n]
-        self.coarse=Live(n,self.dir/f'{self.name}.audit')
+        stem=self.dir/f'decoded-{self.name}'
+        self.coarse=Live(n,stem.with_suffix('.guard') if bar else self.dir/f'{self.name}.audit')
         self.m=self.coarse.m
-        with (self.dir/f'fine-{self.name}.audit').open('rb') as f:
+        fine=stem.with_suffix('.raw') if bar else self.dir/f'fine-{self.name}.audit'
+        with fine.open('rb') as f:
             self.data=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
         if len(self.data)!=64*self.m*self.m:
             raise ValueError('wrong matrix size')
-        with lzma.open(f'certs/points-{self.name}.xz','rt') as f:
+        points=stem.with_suffix('.txt').open() if bar else lzma.open(f'certs/points-{self.name}.xz','rt')
+        with points as f:
             self.correction=dict(tuple(map(int,s.split())) for s in f)
         self.fallback=None
         self.at=None
@@ -188,6 +191,7 @@ if __name__=='__main__':
     p.add_argument('--cube',choices=RIGHTS,default='center')
     p.add_argument('--dice',nargs=2,type=int)
     p.add_argument('--accepted',action='store_true',help='double offered and accepted this turn')
+    p.add_argument('--bar',action='store_true',help='use the checkpoint restored by make test-pass')
     p.add_argument('--observed',type=int,help='actual successor ID after the dice')
     p.add_argument('--remaining',type=int,help='fallback turns left, omit for exact mode')
     a=p.parse_args()
@@ -195,7 +199,7 @@ if __name__=='__main__':
     r=RIGHTS.index(a.cube)
     if a.accepted and r==0:p.error("roller could not offer")
     if a.observed is not None and not a.dice:p.error("observation requires dice")
-    with closing(Money(a.n,a.variant)) as db:
+    with closing(Money(a.n,a.variant,bar=a.bar)) as db:
         if a.remaining is None:print('equilibrium per stake',*db.value(x,y,r))
         elif not 0<=a.remaining<=db.horizon:p.error('bad remaining horizon')
         print('cube',*db.decide(x,y,r,a.remaining))
