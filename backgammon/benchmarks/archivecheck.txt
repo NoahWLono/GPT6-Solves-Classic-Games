@@ -1,0 +1,12 @@
+certs/race4.00.xz 1048576 2278824
+certs/race4.01.xz 1048576 10038536
+certs/race4.02.xz 1048576 15251528
+certs/race4.03.xz 1048576 20586760
+certs/race4.04.xz 1048576 25368756
+certs/race4.05.xz 1048576 28111932
+certs/race4.06.xz 1048576 32502228
+certs/race4.07.xz 1048576 30896512
+certs/race4.08.xz 1048576 24173016
+certs/race4.09.xz 1040167 10362696
+1426169ae82f0ca9e3eca4d4726fa3c9554ed6bb26e39b8bfa13e81278b98dbf build/race4.replay
+['python3', 'scripts/race_archive.py', 'unpack', 'build/race4.replay'] status=0 wall=33.362s cpu=28.246s rss=356320KiB

@@ -1,0 +1,4 @@
+exact races 924 sides 851929 live pairs 192 bits
+['python3', 'src/races.py', '--home-six', 'build/home6.bin'] status=0 wall=21.623s cpu=20.602s rss=249344KiB
+verified 851929 pairs, 3407716 exact values
+['build/check_races6', 'build/home6.bin'] status=0 wall=4.485s cpu=4.180s rss=108928KiB

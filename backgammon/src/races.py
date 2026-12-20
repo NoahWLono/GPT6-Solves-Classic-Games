@@ -5,10 +5,12 @@ from pathlib import Path
 import sys
 from verify import require, ROLLS
 
-N = 4 if __name__=="__main__" and sys.argv[1:2]==["--four"] else 3
-S = 36**(12*N+1)
-BYTES = 8*N
-SIDES = sorted((t for k in range(N+1) for t in combinations_with_replacement(range(1,24),k)),
+FLAG = sys.argv[1:2] if __name__=="__main__" else []
+HOME = FLAG==["--home-six"]
+N = 6 if HOME else 4 if FLAG==["--four"] else 3
+S = 36**(49 if N==4 else 37)
+BYTES = 32 if N==4 else 24
+SIDES = sorted((t for k in range(N+1) for t in combinations_with_replacement(range(1,7 if HOME else 24),k)),
                key=lambda t:t[::-1])
 RANK = {x:i for i,x in enumerate(SIDES)}
 
@@ -45,7 +47,7 @@ def graph():
 
 
 def size(i):
-    return comb(24-SIDES[i][-1]+N,N)
+    return len(SIDES) if HOME else comb(24-SIDES[i][-1]+N,N)
 
 
 def limits():
@@ -89,10 +91,12 @@ def solve(path):
         for r in v[1:]:
             for rec in r[1:]:
                 f.write(b''.join(x.to_bytes(BYTES,'little') for x in rec))
-    n={3:587926,4:10477351}[N]
+    n={3:587926,4:10477351,6:851929}[N]
     require(Path(path).stat().st_size==n*BYTES*4,'size')
     print('exact races',len(SIDES),'sides',limits()[-1],'live pairs',S.bit_length(),'bits')
 
 
 if __name__=='__main__':
+    if len(sys.argv) not in (2,3) or (len(sys.argv)==3 and FLAG not in (["--four"],["--home-six"])):
+        raise SystemExit("races.py [--four | --home-six] output")
     solve(sys.argv[-1])

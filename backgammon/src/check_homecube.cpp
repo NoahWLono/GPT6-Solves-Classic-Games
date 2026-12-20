@@ -30,10 +30,12 @@ struct Row {
 struct Verify {
     int n;
     const Item *db;
+    const int16_t *center=nullptr;
     vector<Slack> width;
+    vector<uint8_t> span;
     vector<Row> moves;
     vector<int> men;
-    Verify(const char *game,const char *file) {
+    Verify(const char *game,const char *file,const char *extra,bool jacoby) {
         ifstream f(game,ios::binary);
         demand(get<uint32_t>(f)==0x78695344);
         n=get<uint32_t>(f);
@@ -62,14 +64,25 @@ struct Verify {
         db=(const Item*)mmap(nullptr,size*4,PROT_READ,MAP_SHARED,fd,0);
         close(fd);
         demand(db!=MAP_FAILED);
-        width.resize(size);
+        if(extra) {
+            int c=open(extra,O_RDONLY);
+            demand(c>=0 && lseek(c,0,SEEK_END)==off_t(size*2));
+            center=(const int16_t*)mmap(nullptr,size*2,PROT_READ,MAP_SHARED,c,0);
+            close(c);
+            demand(center!=MAP_FAILED);
+            span.resize(size);
+        } else width.resize(size);
         for(int i=0;i<n;++i) {
             int value=!i?0:men[i]==15?-2*S:-S;
             demand(db[i].theirs==value && db[i].ours==value);
             demand(db[size_t(i)*n].theirs==0 && db[size_t(i)*n].ours==0);
+            if(extra) demand(center[i]==(jacoby && i?-S:value) && center[size_t(i)*n]==0);
         }
     }
-    ~Verify(){munmap(const_cast<Item*>(db),size_t(n)*n*4);}
+    ~Verify(){
+        munmap(const_cast<Item*>(db),size_t(n)*n*4);
+        if(center)munmap(const_cast<int16_t*>(center),size_t(n)*n*2);
+    }
     template<bool second> void pass() {
         int bad=0,wide=0;
         int64_t seen=0,errors=0;
@@ -128,10 +141,73 @@ struct Verify {
         cout<<endl;
         demand(!bad && !errors && seen==int64_t(n-1)*(n-1));
     }
+    // Assumes the ownership file is independently certified in the
+    // preceding two-pass test. No ownership gap is read from disk.
+    template<bool second> void middle(){
+        int errors=0,maxSpan=0;
+        int64_t entries=0;
+        #pragma omp parallel for reduction(max:maxSpan,errors) reduction(+:entries) schedule(dynamic)
+        for(int first=1;first<n;first+=TILE) {
+            int len=min(TILE,n-first);
+            for(int a=1;a<n;++a) {
+                alignas(64) int roll[TILE]{},accept[TILE]{};
+                alignas(64) int16_t best[TILE],owner[TILE];
+                for(int j=0;j<21;++j) {
+                    fill_n(best,len,INT16_MAX);
+                    fill_n(owner,len,INT16_MAX);
+                    for(int c:moves[a].options[j]) {
+                        size_t pos=size_t(c)*n+first;
+                        auto known=center+pos;
+                        auto diff=span.data()+pos;
+                        auto cubes=db+pos;
+                        #pragma omp simd
+                        for(int i=0;i<len;++i) {
+                            int16_t x=known[i];
+                            if constexpr(second)x-=diff[i];
+                            else owner[i]=min(owner[i],cubes[i].ours);
+                            best[i]=min(best[i],x);
+                        }
+                    }
+                    int wt=moves[a].weight[j];
+                    #pragma omp simd
+                    for(int i=0;i<len;i++) {
+                        roll[i]-=wt*best[i];
+                        if constexpr(!second)accept[i]-=wt*owner[i];
+                    }
+                }
+                for(int i=0;i<len;++i) {
+                    size_t key=size_t(first+i)*n+a;
+                    int x=center[key];
+                    ++entries;
+                    if constexpr(second) {
+                        errors|=int(36*x<roll[i] || x<min(S,2*db[key].theirs));
+                    } else {
+                        int take=(accept[i]+36*65536)/36-65536;
+                        int lo=max((roll[i]+36*65536)/36-65536,min(S,2*take));
+                        int d=x-lo;
+                        errors|=int(lo< -2*S || x>2*S || d<0 || d>255);
+                        maxSpan=max(maxSpan,d);
+                        span[key]=uint8_t(d);
+                    }
+                }
+            }
+        }
+        cout<<"center pass="<<(second?2:1)<<" pairs="<<entries<<" error_flag="<<errors;
+        if constexpr(!second)cout<<" maxWidth="<<maxSpan<<"/"<<S;
+        cout<<endl;
+        demand(!errors && entries==int64_t(n-1)*(n-1));
+    }
 };
 int main(int argc,char **argv) try {
-    if(argc!=3)throw invalid_argument("check_homecube graph raw");
-    Verify checker(argv[1],argv[2]);
-    checker.pass<false>();
-    checker.pass<true>();
+    if(argc!=3 && argc!=5)throw invalid_argument("check_homecube graph owned [center|jacoby file]");
+    bool jacoby=argc==5 && string(argv[3])=="jacoby";
+    demand(argc==3 || jacoby || string(argv[3])=="center");
+    Verify checker(argv[1],argv[2],argc==5?argv[4]:nullptr,jacoby);
+    if(argc==5){
+        checker.middle<false>();
+        checker.middle<true>();
+    } else {
+        checker.pass<false>();
+        checker.pass<true>();
+    }
 } catch(const exception& e){cerr<<e.what()<<'\n';return 1;}

@@ -132,3 +132,23 @@ To make space for the later centered runs, compress the 1,341,100,928-byte race4
 ## 03:38 · Release asset upload unavailable
 
 Git push and the release metadata API succeeded. GitHub's separate asset host rejected the first data part and a small checksum file with HTTP 401. The main API URL does not implement the binary upload endpoint (404). No assets were attached. Changed the prerelease description to a source checkpoint and corrected the storage instructions. Keep large checked raw data or its verified lossless encoding locally. Publish smaller archives and full regeneration and replay steps directly in Git.
+
+## 03:40 · Lossless exact value compression
+
+Direct XZ of the four-left exact table took 206.218 s and about 558 MiB, with byte comparison and SHA-256 replay. A pilot using divisibility by powers of 36, equality to a previous field, and the explicit take/pass expression reduced a systematic 1-in-193 sample to about 1.13 MB. Estimated full 218 MB. Allow ten minutes and 512 MiB peak for encoding, then test independent decoding against the published raw digest. Retain the more compact version in Git after successful full validation.
+
+## 03:42 · External baseline
+
+Use GNU Backgammon 1.08.003 (Debian 13 packages, standalone outside this repository) strictly as an optional benchmark. Its own makebearoff for 6×6 is expected to generate 924² ×8 bytes plus header, under 8 MB on disk. Budget 3 minutes, 256 MiB. No engine sources, weights, tables or linked libraries from GNU Backgammon are incorporated. Compare measured outputs with independently certified exact rational values.
+
+## 03:43 · Exact six-by-six cube benchmark plan
+
+The official GNU Backgammon makebearoff run completed in 22.160 s, 227,764 KiB peak, 853,776 records including absorbed states. The independent comparison needs exact four-field data on the same 851,929 live pairs, including the pairs with more than four active checkers. Specialize the verified race arithmetic to six points and six active checkers. Bound remaining duration by 37 turns (72 total pips). Use 24-byte fields, 81,785,184 bytes total. Budget three minutes under 600 MiB plus 50 MB archive. Recheck all of the cubeless components against the earlier exact win6 probabilities.
+
+## 03:44 · Optional table-based opponent
+
+Compare 3,407,716 GNU table entries with exact cubeful fields and all 851,929 cubeless entries against win6. Then compute exact best responses to a fixed proxy that minimizes the GNU cubeless successor value on every checker decision and breaks ties by the local pip ranking. Evaluate 17,890,509 unordered decisions via paired DAG dynamic programming. Budget five minutes and 700 MiB. This is a proxy policy benchmark. Full GNU search behavior can differ.
+
+## 03:45 · Race archiving and six-by-six verification
+
+All 10,477,351 four-left records round-tripped. The archive is 199,570,788 bytes in ten Git parts, down from 1,341,100,928 bytes. Encoder 143.216 s, decoder 33.362 s. Replay digest and direct comparison succeeded. Independently checked all 3,407,716 exact fields for six left at home in 4.485 s following a 21.623 s solve. All 851,929 cubeless values equal the earlier win6 table after conversion. GNU table comparison under review. The 10-left centered home pilot also passed (width 26/16,383).

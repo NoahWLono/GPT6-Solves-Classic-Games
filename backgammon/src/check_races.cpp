@@ -1,4 +1,4 @@
-// Check the 3- or 4-left race matrix with checked wide integer identities. No division
+// Check a single-win race matrix with checked wide integer identities. No division
 // except exact halving of S. All chance weights are enumerated in both orders.
 #include <algorithm>
 #include <array>
@@ -15,18 +15,19 @@ void need(bool b){if(!b) throw runtime_error("certificate failure");}
 #define CHECKERS 3
 #endif
 constexpr int N = CHECKERS;
-static_assert(N==3 || N==4);
-constexpr int HEIGHT = 12*N + 1;
+static_assert(N==3 || N==4 || N==6);
+constexpr int HEIGHT = N==4 ? 49 : 37;
+constexpr int WORDS = N==4 ? 4 : 3;
 struct U {
-    array<uint64_t,N+1> a{}; // little endian
+    array<uint64_t,WORDS+1> a{}; // little endian
     bool operator==(const U&) const=default;
     bool operator<(const U& o) const {
-        for(int i=N;i>=0;--i) if(a[i]!=o.a[i]) return a[i]<o.a[i];
+        for(int i=WORDS;i>=0;--i) if(a[i]!=o.a[i]) return a[i]<o.a[i];
         return false;
     }
     U& add(const U& o,unsigned k=1) {
         __uint128_t r=0;
-        for(int i=0;i<=N;++i) {
+        for(int i=0;i<=WORDS;++i) {
             r+=__uint128_t(o.a[i])*k+a[i];
             a[i]=r;r>>=64;
         }
@@ -88,8 +89,8 @@ int main(int argc,char **argv) try {
     for(int i=0;i<HEIGHT;++i) S=S.times(36);
     for(int i=1;i<HEIGHT;++i) half=half.times(36);
     vector<Side> sides;
-    enumerate(sides,Side{},N-1,23);
-    need(sides.size()==(N==3 ? 2600 : 17550));
+    enumerate(sides,Side{},N-1,N==6 ? 6 : 23);
+    need(sides.size()==(N==3 ? 2600 : N==4 ? 17550 : 924));
     vector<vector<Row>> v(sides.size());
     ifstream f(argv[1],ios::binary);
     size_t pairs=0;
@@ -98,12 +99,12 @@ int main(int argc,char **argv) try {
         v[i].push_back({});
         for(size_t j=1;j<sides.size() && sides[i].back()+sides[j].back()<=24;++j) {
             Row r{};
-            for(U &z:r) {need(bool(f.read(reinterpret_cast<char*>(z.a.data()),8*N)));need(!(S<z));}
+            for(U &z:r) {need(bool(f.read(reinterpret_cast<char*>(z.a.data()),8*WORDS)));need(!(S<z));}
             v[i].push_back(r);
             ++pairs;
         }
     }
-    need(f.peek()==EOF && pairs==(N==3 ? 587926 : 10477351));
+    need(f.peek()==EOF && pairs==(N==3 ? 587926 : N==4 ? 10477351 : 851929));
     U target=S.times(36);
     // Instead of subtracting, write R + sum opp = 36S, all in grid units.
     // Compare V to max(R, D) by inequalities plus one tight equality.

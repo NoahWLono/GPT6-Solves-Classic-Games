@@ -14,12 +14,25 @@ Even a negative offer is harmless. All stored values are in [0,S] by induction. 
 
 The n=3 XZ payload has 587,926 records. Rank each side as for three checkers with zeros padded left. Iterate roller IDs 1…2599, then opponent IDs 1…binomial(24−farthest+3,3)−1. Each record has four little-endian 24-byte unsigned integers in the order off, theirs, center, ours. The query tool takes comma-separated distances and includes tied optimal traces. Example from the six-point pair on both sides, centered, cubeful, before rolling, gives **double/take**, equity 605455/629856 and roll-only equity 2279287/3779136.
 
-The four-left variant has 17,550 side IDs. The file is 10,477,351 × 128 bytes, with the analogous rank formula and 32-byte fields. The independently checked records include all 2,351,704 smaller fields at the larger scale. Regenerate locally and check the published digest. The example is double/take, equity 416167673780431483/666334875701477376.
+The four-left variant has 17,550 side IDs. The file is 10,477,351 × 128 bytes, with the analogous rank formula and 32-byte fields. The independently checked records include all 2,351,704 smaller fields at the larger scale. Unpack the ten lossless Git parts, or regenerate locally with `make races4`. Check the raw digest and replay every identity. The example is double/take, equity 416167673780431483/666334875701477376.
 
 ```sh
-make races4
+make unpack-races4
 make verify-races4
 python3 src/race_query.py 6,6,6,6 6,6,6,6 --four build/race4.bin --dice 1 2
+```
+
+### Four-left encoding
+
+`scripts/race_archive.py` parses 1,048,576 whole records per XZ part, except for the final short part. Within each record each of the four fields starts with a byte. The codes 0 and 1 mean 0 and S. Code 2 repeats the cubeless field, 3 means the offer expression computed from field two, and 4 repeats the center value. A literal has tag 5+h where 1≤h≤49. Its unsigned little-endian payload occupies the byte length of 36^h and is multiplied by 36^(49−h) on recovery. The encoder extracts the largest possible factor. Every field is reconstructed exactly. The decoder checks total length and SHA-256 and the C++ verifier recomputes the game equations.
+
+### Six-point extension
+
+For up to six active checkers in each six-point home both players have borne off, so the same equations apply. The total of at most 72 pips gives a 37-turn bound. Use 36^37 and four 24-byte fields. Both side IDs run from 1 to 923 in six-slot colex order. This separate table includes 851,929 live pairs. Every cubeless field also agrees with the earlier win6 certificate at a different scale and in a different row order.
+
+```sh
+make verify-cube6
+python3 src/race_query.py 6,6 6,6 --home-six --dice 2 1
 ```
 
 ## One checker per player including contact

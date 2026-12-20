@@ -122,3 +122,22 @@ owned-home: build/homecube
 verify-owned-home: build/check_homecube
 	python3 src/verify.py time 15 certs/time15.txt.xz --graph build/g15
 	python3 scripts/measure.py build/check_homecube build/g15 build/c15.bin
+.PHONY: center-home verify-center-home
+KIND ?= center
+center-home: build/homecube
+	python3 scripts/measure.py build/homecube 15 build/$(KIND)15.bin $(KIND) build/c15.bin
+verify-center-home: build/check_homecube
+	python3 scripts/measure.py build/check_homecube build/g15 build/c15.bin $(KIND) build/$(KIND)15.bin
+.PHONY: exact-cube6 verify-cube6
+build/check_races6: src/check_races.cpp | build
+	$(CXX) $(CXXFLAGS) -DCHECKERS=6 $< -o $@
+exact-cube6: build/check_races6
+	python3 scripts/measure.py python3 src/races.py --home-six build/home6.bin
+	build/check_races6 build/home6.bin
+	xz -dc certs/home6.xz | cmp build/home6.bin -
+verify-cube6: build/check_races6
+	xz -dc certs/home6.xz >build/home6.audit
+	build/check_races6 build/home6.audit
+.PHONY: unpack-races4
+unpack-races4: | build
+	python3 scripts/race_archive.py unpack build/race4.bin

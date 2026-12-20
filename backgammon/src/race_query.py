@@ -12,11 +12,11 @@ from rules import side,plays
 
 class Race:
     def __init__(self,path,n=3):
-        if n not in (3,4):
-            raise ValueError('the race certificates support three or four left')
+        if n not in (3,4,6):
+            raise ValueError('the race certificates support three or four left, or six at home')
         self.n=n
-        self.scale=36**(12*n+1)
-        self.field=8*n
+        self.scale=36**(49 if n==4 else 37)
+        self.field=32 if n==4 else 24
         if str(path).endswith('.xz'):
             with lzma.open(path) as f:
                 self.data=f.read()
@@ -26,6 +26,7 @@ class Race:
         self.first=[0]
         for p in range(1,24):
             self.first.append(self.first[-1]+comb(p+n-1,n-1)*(comb(24-p+n,n)-1))
+        if n==6:self.first=[0,923**2]
         if len(self.data)!=self.first[-1]*4*self.field:
             raise ValueError("bad size")
 
@@ -42,7 +43,11 @@ class Race:
             raise ValueError("need a live non-contact pair in the database")
         p=max(x)
         row=encode(x,n)-comb(p-1+n,n)
-        off=4*self.field*(self.first[p-1]+row*(comb(24-p+n,n)-1)+encode(y,n)-1)
+        if n==6:
+            if max(x+y)>6:raise ValueError("six-checker file requires both sides home")
+            off=4*self.field*((encode(x,n)-1)*923+encode(y,n)-1)
+        else:
+            off=4*self.field*(self.first[p-1]+row*(comb(24-p+n,n)-1)+encode(y,n)-1)
         return tuple(Q(2*int.from_bytes(self.data[k:k+self.field],'little'),self.scale)-1
                      for k in range(off,off+4*self.field,self.field))
 
@@ -70,11 +75,13 @@ if __name__=='__main__':
     ap.add_argument('y')
     ap.add_argument('--cube',choices=['off','theirs','center','ours'],default='center')
     ap.add_argument('--dice',type=int,nargs=2)
-    ap.add_argument('--four',help='path to raw exact 4-left file')
+    modes=ap.add_mutually_exclusive_group()
+    modes.add_argument('--home-six',action='store_true')
+    modes.add_argument('--four',help='path to raw exact 4-left file')
     args=ap.parse_args()
     x,y=map(parse,(args.x,args.y))
     r=['off','theirs','center','ours'].index(args.cube)
-    race=Race(args.four,4) if args.four else Race('certs/races.xz')
+    race=Race('certs/home6.xz',6) if args.home_six else Race(args.four,4) if args.four else Race('certs/races.xz')
     v,roll,act,response=race.decision(x,y,r)
     print('pre-roll equity',v,'roll equity',roll,'choose',act,'response if offered',response)
     if args.dice:
