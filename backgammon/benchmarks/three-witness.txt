@@ -1,0 +1,10 @@
+173636 trailer (9, 10) roll, pass if offered scaled roll, pass and take 485.67605158917564 485.6760512531198 699.081321881625
+winning margin in trillionths of r^-n 336055
+173637 trailer (9, 10) double, pass if offered scaled roll, pass and take 485.6788188977003 485.6788190446082 699.0853059044953
+winning margin in trillionths of r^-n 146907
+30087 leader (4, 17) double, take if offered scaled roll, pass and take 0.9828900999391454 0.7374414870951493 0.9828780507857682
+30088 leader (4, 17) roll, take if offered scaled roll, pass and take 0.9829049590186288 0.7374414870951493 0.9829090497892343
+45960 leader (4, 22) roll, pass if offered scaled roll, pass and take 0.35351216061768254 0.7374414870951493 0.737434849563904
+45961 leader (4, 22) roll, take if offered scaled roll, pass and take 0.35351958848034887 0.7374414870951493 0.7374503455669233
+strict transitions confirmed
+['python3', 'scripts/three_witness.py'] status=0 wall=2.949s cpu=2.920s rss=95596KiB

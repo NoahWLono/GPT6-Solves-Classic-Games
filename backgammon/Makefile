@@ -472,3 +472,19 @@ reproduce-strips: | build
 	python3 src/strip_profiles.py build/profiles
 	for f in certs/profiles/*.xz; do xz -dc $$f >build/strip.data && xz -dc build/profiles/$$(basename $$f) | cmp - build/strip.data || exit 1; done
 	$(MAKE) check-strips
+
+.PHONY: check-third reproduce-third
+build/three: src/three.cpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+check-third: check-second check-post
+	python3 src/check_three.py certs/three.plan --out build/third.index.xz
+	xz -dc certs/third.index.xz >build/third.index
+	xz -dc build/third.index.xz | cmp - build/third.index
+	python3 scripts/three_witness.py
+	python3 -m unittest discover -s tests -p test_third.py
+
+reproduce-third: build/three
+	python3 src/score_basis.py 176000 build/basis
+	build/three build/basis build/three.plan 176000
+	cmp build/three.plan certs/three.plan
+	$(MAKE) check-third

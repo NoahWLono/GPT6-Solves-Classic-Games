@@ -1,6 +1,6 @@
 # Exact play across infinitely many scores
 
-For both players multiple points from winning see the [general bounds](strips.md) and the [one-original-checker limit theorem](strip-limits.md).
+For [three-away play](third.md) a forced recurrence handles the extra continuation. For both players multiple points from winning see the [general bounds](strips.md) and the [one-original-checker limit theorem](strip-limits.md).
 
 The [period theorem](periods.md) applies directly to the full standard opening and does not require policy stability.
 

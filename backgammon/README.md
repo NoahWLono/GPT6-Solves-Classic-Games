@@ -25,6 +25,7 @@
 | [All standard match scores](docs/strips.md) | Explicit binomial bounds relative to the post-Crawford opening. Same exponential rate when the opposing distance grows sublinearly | [Scalar upper induction](DoubleSix/UpperScore.lean), [lower induction](DoubleSix/LowerScore.lean), strategy argument on paper |
 | [One original checker, any fixed opposing score](docs/strip-limits.md) | Exact leading coefficient, eventual optimal policies for all boards and stakes. [Finite bounds](docs/strips.md#one-original-checker-each-all-scores) apply even before stability | [Policy charts](certs/profiles/), [checks](benchmarks/check-strips.txt), [reader](src/strip_query.py) |
 | [One original checker, any one- or two-away score](docs/series.md) | Exact match values, checker and cube actions on all 601 boards. One common policy from 33-away, with a strict switch at 32 | [Finite replay](benchmarks/post-replay.txt), [Lean propagation](DoubleSix/Stationary.lean), [query](src/post_query.py) |
+| [One original checker, all three-away scores](docs/third.md) | Complete checker and cube policies. Last strict switch at 173,637 on a reachable board | [75,806-byte trace](certs/three.plan), [all-score replay](benchmarks/check-three.txt), [Lean induction](DoubleSix/Forced.lean) |
 | [Two-original-checker matches through eleven](docs/chapters.md) | Exactly optimal checker, offer and response policies across 710 score and cube contexts. Signed widths ≤132/2⁵⁶ | [Openings](certs/ch2eleven/openings.csv), [replay](benchmarks/sharp-ch2eleven.txt), [compressed through five](certs/ch2match/) |
 | [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
 | Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
@@ -62,6 +63,7 @@ make verify-fine VARIANT=late N=2 # last two of fifteen
 make verify-fine VARIANT=late N=3 # last three of fifteen
 make verify-one-live      # exact unlimited money and unilateral stake bound
 make verify-weights N=3   # unconditional cutoffs and uniqueness
+make check-third          # three-away, every opposing distance
 make check-strips         # all fixed opposing scores, eventual play
 make check-second         # infinite two-away family including redoubles
 make check-post           # infinite one-away family, including Crawford
@@ -95,6 +97,7 @@ sha256sum -c certs/home.sha256
 Enter distances from **each player's own bear-off**, with 25 for the bar. A slash in the returned trace separates source and target, and 0 means off. For the exact race below the optimal centered-cube action is double/take. The roll argument also shows how to play after a roll.
 
 ```sh
+python3 src/third_query.py 173637 --board 9 10 --dice 2 1
 python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
 python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
 # After make verify-chapters CHART=ch2match

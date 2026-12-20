@@ -1,0 +1,1 @@
+['python3', 'src/score_basis.py', '176000', 'build/basis'] status=0 wall=1.850s cpu=1.824s rss=31492KiB

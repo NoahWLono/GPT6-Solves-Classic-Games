@@ -1,0 +1,6 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 3.615s
+
+OK
+['python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_third.py'] status=0 wall=3.729s cpu=3.716s rss=119912KiB
