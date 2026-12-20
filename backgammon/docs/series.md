@@ -1,5 +1,7 @@
 # Exact play across infinitely many scores
 
+The [period theorem](periods.md) applies directly to the full standard opening and does not require policy stability.
+
 For **one original checker per side** on all 24 points, a finite certificate gives optimal decisions for every score with one player one point from winning. It covers the opening, every one of the 601 relative live boards in either orientation (including bars), conditional checker moves after declining a chance to offer, takes, passes, Crawford play and post-Crawford play. With just one original checker a board win is always a gammon or a backgammon. This scoring distinction matters. For the last checker of a standard side, a board win is a single.
 
 Run from the backgammon directory with Python 3.11 or newer.

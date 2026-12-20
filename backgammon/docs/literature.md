@@ -52,3 +52,7 @@ make verify-cube6
 makebearoff -t 6x6 -f build/external.bd
 PYTHONPATH=src python3 scripts/compare_gnu.py build/external.bd --bearoffdump bearoffdump
 ```
+
+## Periods in match play
+
+The theory of order-preserving homogeneous maps gives bounds on possible limiting behaviors of rescaled match prices. [Lemmens and Scheutzow (2005)](https://kent.ac.uk/smsas/personal/bl81/topical2.pdf) derive the binomial bound on interior periods by assigning an antichain of binary labels to the orbit. [Akian, Gaubert, Lemmens and Nussbaum](https://arxiv.org/abs/math/0410084) analyze convergence for bounded orbits in polyhedral cones. The additional structure of a scalar recurrence with the five actual post-Crawford award sizes yields a [stronger period restriction](periods.md) than the dimension-six bound of 20 alone. Our proof uses a compact version of the first paper's argument and a second six-entry observation set.

@@ -1,5 +1,7 @@
 # A root test for a common post-Crawford policy
 
+The [period theorem](periods.md) applies directly to the full standard opening and does not require policy stability.
+
 Can a finite score search be guaranteed to find a policy that works forever? Here is one sufficient condition. It uses a single one-game problem with exponential rewards and does not assume convergence of a neural or iterative approximation. See [the series calculation](series.md) for definitions and the independently certified one-checker solution.
 
 ## Theorem

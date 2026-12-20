@@ -430,6 +430,7 @@ compare-factor:
 
 .PHONY: check-post reproduce-post
 check-post: | build
+	python3 scripts/phase_masks.py
 	python3 scripts/degree.py certs/post1.poly
 	python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
 	cmp build/post1.poly certs/post1.poly
