@@ -1,0 +1,26 @@
+'DoubleSix.Tilt.match_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltGame.olean', 'DoubleSix/TiltGame.lean'] status=0 wall=2.272s cpu=2.222s rss=1872284KiB
+'DoubleSix.Tilt.Joint.maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.Joint.minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltRights.olean', 'DoubleSix/TiltRights.lean'] status=0 wall=2.524s cpu=2.512s rss=1850296KiB
+'DoubleSix.Tilt.Floor.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.match_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltLower.olean', 'DoubleSix/TiltLower.lean'] status=0 wall=4.393s cpu=4.365s rss=1891420KiB
+'DoubleSix.Tilt.trial_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.trial_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltBridge.olean', 'DoubleSix/TiltBridge.lean'] status=0 wall=2.951s cpu=2.908s rss=1866312KiB
+'DoubleSix.Tilt.Awards.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltLift.olean', 'DoubleSix/TiltLift.lean'] status=0 wall=2.613s cpu=2.544s rss=1841548KiB
+'DoubleSix.Tilt.Geo.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltOdds.olean', 'DoubleSix/TiltOdds.lean'] status=0 wall=3.400s cpu=3.379s rss=1872236KiB
+'DoubleSix.Tilt.match_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltUpper.olean', 'DoubleSix/TiltUpper.lean'] status=0 wall=4.944s cpu=4.930s rss=1890864KiB
+'DoubleSix.Tilt.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltAxis.olean', 'DoubleSix/TiltAxis.lean'] status=0 wall=4.821s cpu=4.764s rss=1880512KiB
+'DoubleSix.Tilt.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltThreshold.olean', 'DoubleSix/TiltThreshold.lean'] status=0 wall=3.271s cpu=3.237s rss=1880328KiB
+'DoubleSix.Tilt.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.honest_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltPhase.olean', 'DoubleSix/TiltPhase.lean'] status=0 wall=5.693s cpu=5.571s rss=1886876KiB
