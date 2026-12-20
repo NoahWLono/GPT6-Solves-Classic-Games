@@ -67,3 +67,17 @@ build/cutoff 2 - 118 out=build/previous2.raw
 On each checker decision choose the successor minimizing the previous horizon's U. On each cube decision compare the two lower bounds and take if 2B₀≤S. Use the current horizon for the whole turn, including any actions after a take. At horizon zero follow the no-offer, pass-all fallback, and use any legal checker plays. The optional previous-horizon output is scratch. To recover any later decision it is sufficient (though costly) to regenerate that prefix. In contrast, the [stationary extractor](../src/live_query.py) keeps using the same values.
 
 The [one-checker replay](../benchmarks/cut1.txt) matched at 33 turns and the [two-checker replay](../benchmarks/cut2.txt) at 119 turns. Thus for these two domains the indicated widths bound the gap U−L, and there are time-dependent policies securing the corresponding lower and upper guarantees against every opposing strategy.
+
+## Rationality without assuming nonsingularity
+
+Choose a ℚ-linear map P from ℝ to ℚ that fixes ℚ, meaning a linear left inverse of the scalar inclusion. Interpret its output in ℝ. It need not respect any order relation. For a real t set
+
+    Dₜ(x) = x + t(P(x)−x).
+
+Dₜ fixes rational constants, distributes over addition and commutes with rational scaling. Any particular comparison of two real numbers is respected for every sufficiently small |t|. Strict comparisons persist by continuity at zero. Equality is respected for all t since the same function acts on both sides. There are finitely many states and finitely many decisions. By structural induction over each turn and intersection of finitely many neighborhoods, for any fixed vector v,
+
+    F(Dₜ(v)) = Dₜ(F(v))
+
+for all t in some open interval around zero. The radius can depend on v. No continuity of P as a function of its input is used. If v is the least or greatest fixed point, both perturbation directions are now fixed points whenever t is sufficiently small. Unless P(v)=v, one sign of t contradicts that extremal order in a changed coordinate. Thus both extreme vectors are rational. [Lean proof](../DoubleSix/Germ.lean).
+
+For an exact finite algorithm on paper one can enumerate the regions given by all weak branch comparisons in F. On each region impose F(x)=x and −3≤x≤3. This gives a bounded rational polytope, possibly empty. Enumerate all full-rank square subsystems of active constraints, solve them exactly, then reject any candidate violating the remaining conditions. A nonempty compact polytope has vertices, and any coordinate minimum and maximum are attained at vertices. Equivalently a least point minimizes the sum of coordinates uniquely, hence is a vertex in every containing region. The two extremal vectors are therefore recovered by the coordinate extrema across all surviving vertices. No claim is made that this avoids exponential work. This vertex-enumeration argument is separate from the formal perturbation proof.

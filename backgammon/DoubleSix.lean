@@ -16,3 +16,4 @@ import DoubleSix.Exact
 import DoubleSix.Strategy
 import DoubleSix.Transport
 import DoubleSix.Personal
+import DoubleSix.Germ

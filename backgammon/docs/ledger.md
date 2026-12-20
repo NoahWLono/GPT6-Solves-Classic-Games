@@ -196,3 +196,7 @@ The independent finite-cutoff pilots matched all four fields for every position 
 [Unlimited cube analysis](unlimited.md) and Lean union_values establish that the least and greatest normalized fixed points equal the supremum and infimum respectively over games in which only one player is subject to an offer limit. The identification with strategy classes is a mathematical argument using the proved finite-game statements. This is a distinct criterion from assigning a real expectation to all strategies, which is impossible under the ordinary money rule. Equality of these two extrema in full backgammon is unknown. A three-solution coin example demonstrates that uniform stopping alone does not guarantee equality.
 
 Next test rationality of both extrema without assuming a nonsingular frozen pair. Perturb a fixed point towards and away from its ℚ-linear projection for arbitrarily small real step sizes. All finitely many order comparisons should be unchanged near zero, including ties. Any nonzero perturbation is incompatible with extremality.
+
+## 04:12 · Rational extrema
+
+Lean accepted [Germ.rational_extrema](../DoubleSix/Germ.lean). An ℚ-linear projection F does not preserve order, but the line from each number towards its projection preserves each of finitely many comparisons near parameter zero. Both signs of that parameter are allowed. This proves rationality of each extremal solution without a global contraction or an invertible frozen policy. The [paper algorithm](unlimited.md) based on rational polytope vertices is separate.
