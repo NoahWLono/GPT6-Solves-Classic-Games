@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from fractions import Fraction as Q
 from check_rates import read, require
+from check_split import read as read_split
 from match_bounds import Directed, combined, smaller
 from post_query import decimal
 
@@ -25,7 +26,7 @@ def candidates(n, m, digits, plans):
 
 def best(n, m, digits=18, plans=None):
     if plans is None:
-        plans = read()
+        plans = sorted(read().keys() | read_split().keys())
     return min(candidates(n, m, digits, plans), key=lambda z: order(z[0]))
 
 

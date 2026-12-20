@@ -1,0 +1,1 @@
+['python3', 'scripts/split_search.py'] status=0 wall=18.244s cpu=18.199s rss=146056KiB

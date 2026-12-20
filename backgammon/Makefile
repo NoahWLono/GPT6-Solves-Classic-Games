@@ -516,6 +516,10 @@ score-table: | build
 .PHONY: rates search-rates
 rates: | build
 	python3 src/check_rates.py
+	python3 src/check_split.py
+	python3 scripts/split_lean.py build/split-lean
+	for f in build/split-lean/StakeBatch*.lean; do cmp $$f DoubleSix/$$(basename $$f) || exit 1; done
+	python3 -m unittest discover -s tests -p test_split.py -v
 	python3 scripts/rate_lean.py >build/StakeCatalog.lean
 	cmp build/StakeCatalog.lean DoubleSix/StakeCatalog.lean
 	python3 -m unittest discover -s tests -p test_rates.py -v
@@ -523,6 +527,8 @@ rates: | build
 search-rates: | build
 	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/rate_search.py >build/proposed-rates.txt
 	python3 src/check_rates.py build/proposed-rates.txt
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/split_search.py >build/proposed-split.txt
+	python3 src/check_split.py build/proposed-split.txt
 
 .PHONY: probe-factor
 build/factor_probe: src/factor_probe.cpp src/factor_ops.hpp src/factor_graph.hpp | build

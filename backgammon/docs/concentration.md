@@ -1,5 +1,7 @@
 # A geometric bound when both scores grow
 
+A [stronger comparison and sharp threshold](split.md) lower the sufficient ratio to approximately 1.09773. This page explains the first construction and the common single-game argument.
+
 Write \(F(n,m)\) for the first player's match-winning probability at a new standard game, with \(n,m>0\) points still needed, before using Crawford. A common exponent cap \(k\ge1\) can be chosen separately for each match. In particular, take it large enough to include all effective redoubles.
 
 Let \(R_*=(1+\sqrt{17})/4\), approximately 1.2807764. For **each rational** \(U/V>R_*\) there is a real \(q>1\), independent of both scores and the cap, such that

@@ -62,3 +62,5 @@ import DoubleSix.Envelope
 import DoubleSix.EqualSteps
 import DoubleSix.ScoreTable
 import DoubleSix.StakeNumbers
+import DoubleSix.StakeSharp
+import DoubleSix.StakeGate

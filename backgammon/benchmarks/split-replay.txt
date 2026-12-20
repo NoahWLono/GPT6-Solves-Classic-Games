@@ -1,0 +1,28 @@
+python3 src/check_rates.py
+verified 68 plans, 204 stake levels, largest final stake 1024
+python3 src/check_split.py
+verified 87 integer plans, 1494 levels, maximum depth 184
+python3 scripts/split_lean.py build/split-lean
+StakeBatch1 StakeBatch2 StakeBatch3 StakeBatch4 StakeBatch5 StakeBatch6 StakeBatch
+for f in build/split-lean/StakeBatch*.lean; do cmp $f DoubleSix/$(basename $f) || exit 1; done
+python3 -m unittest discover -s tests -p test_split.py -v
+test_combined_query (test_split.Split.test_combined_query) ... ok
+test_count (test_split.Split.test_count) ... ok
+test_rejections (test_split.Split.test_rejections) ... ok
+test_small_fractional_powers (test_split.Split.test_small_fractional_powers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.410s
+
+OK
+python3 scripts/rate_lean.py >build/StakeCatalog.lean
+cmp build/StakeCatalog.lean DoubleSix/StakeCatalog.lean
+python3 -m unittest discover -s tests -p test_rates.py -v
+test_decimal (test_rates.Rates.test_decimal) ... ok
+test_failed (test_rates.Rates.test_failed) ... ok
+test_integer_crosscheck (test_rates.Rates.test_integer_crosscheck) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.399s
+
+OK

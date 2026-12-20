@@ -32,12 +32,22 @@ inductive Plan (g l : Curve) : ℕ → ℝ → ℝ → ℝ → Prop
       (paid : Range g l s (2*s) x t (z - (y-t)*g s)) :
       Plan g l s x y z
 
+  /-- Allocate part of the coefficients to an unequal-stake comparison
+  and carry the remainder to the next matched stake. At center the
+  first cube would not be frozen. -/
+  | blend {s : ℕ} {x y z a b u v : ℝ} (live : 1 < s)
+      (now : Range g l s s x y z) (dead : Range g (fun _ => 0) s (2*s) x y z)
+      (left : Range g l s (2*s) (x-b) (y-a) u)
+      (right : Plan g l (2*s) a b v) (cost : u+v ≤ z) :
+      Plan g l s x y z
+
 variable {g l u v : Curve} {s r : ℕ} {x y z t h b : ℝ}
 
 theorem Plan.here (p : Plan g l s x y z) : Range g l s s x y z := by
   cases p with
   | rise a _ _ _ => exact a
   | stop _ a _ _ => exact a
+  | blend _ a _ _ _ _ => exact a
 
 theorem Range.scale (a : Range g l s r x y z) (pos : 0 < s) (pr : 0 < r)
     (hp : 0 ≤ h) (gb : ∀ j, 0 < j → u j ≤ h*g j) (lb : ∀ j, 0 < j → v j ≤ h*l j)
@@ -74,6 +84,43 @@ theorem Plan.scale (a : Plan g l s x y z) (pos : 0 < s)
     exact Plan.stop live (now.scale pos pos hp gb lb e) share
       (paid.scale pos (by omega) hp gb lb (step _ pos _ _ _ _ share e))
 
+  | @blend s x y z a c i j live now dead left right cost ih =>
+    refine Plan.blend live (now.scale pos pos hp gb lb e)
+      (dead.scale pos (by omega) hp gb (by intros; simp) e)
+      (left.scale pos (by omega) hp gb lb le_rfl) (ih (by omega) le_rfl) ?_
+    rw [← mul_add]
+    exact (mul_le_mul_of_nonneg_left cost hp).trans e
+
+theorem Range.times (r0 : Range g l s r x y z) (pos : 0 ≤ h) :
+    Range g l s r (h*x) (h*y) (h*z) := by
+  refine ⟨mul_nonneg pos r0.left,mul_nonneg pos r0.right,mul_nonneg pos r0.bound,?_⟩
+  intro f lo hi
+  obtain ⟨a,b⟩ := r0.points f lo hi
+  constructor <;> rw [mul_assoc,mul_assoc,← mul_add]
+  · exact mul_le_mul_of_nonneg_left a pos
+  exact mul_le_mul_of_nonneg_left b pos
+
+theorem Plan.times (p : Plan g l s x y z) (pos : 0 ≤ h) :
+    Plan g l s (h*x) (h*y) (h*z) := by
+  induction p with
+  | rise now share dead paid ih =>
+    refine Plan.rise (now.times pos) (mul_le_mul_of_nonneg_left share pos)
+      (fun a => (dead a).times pos) ?_
+    rwa [← mul_sub,mul_assoc,← mul_sub]
+  | stop live now share paid =>
+    refine Plan.stop live (now.times pos) (mul_le_mul_of_nonneg_left share pos) ?_
+    rw [← mul_sub,mul_assoc,← mul_sub]
+    exact paid.times pos
+  | blend live now dead left right cost ih =>
+    have q := left.times pos
+    rw [mul_sub,mul_sub] at q
+    exact Plan.blend live (now.times pos) (dead.times pos) q ih
+      (by rw [← mul_add]; exact mul_le_mul_of_nonneg_left cost pos)
+
+theorem Plan.weaken (p : Plan g l s x y z) (pos : 0 < s) (e : z ≤ b) :
+    Plan g l s x y b :=
+  p.scale pos zero_le_one (by intros; simp) (by intros; simp) (by simpa using e)
+
 theorem average_response {a g p d : ℝ} (ht : 0 ≤ t) (share : t ≤ y)
     (pay : a + t*d ≤ z - (y-t)*g) (replies : p ≤ g ∧ p ≤ d) :
     a + y*p ≤ z := by
@@ -100,5 +147,6 @@ theorem both_offer {a b c d e f : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
   exact le_trans (add_le_add_left (mul_le_mul_of_nonneg_left (min_le_left _ _) hy) _) drop
 
 #print axioms Plan.scale
+#print axioms Plan.times
 #print axioms both_offer
 end DoubleSix.Stakes

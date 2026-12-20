@@ -91,16 +91,8 @@ theorem divide_range {g l : Curve} {x y z w : ℝ} (pos : 0 < w)
 
 theorem divide_plan {g l : Curve} {x y z w : ℝ} (pos : 0 < w)
     (h : Plan g l s x y z) : Plan g l s (x/w) (y/w) (z/w) := by
-  induction h with
-  | rise now share dead paid ih =>
-    refine Plan.rise (divide_range pos now) (div_le_div_of_nonneg_right share pos.le)
-      (fun a => divide_range pos (dead a)) ?_
-    rw [← sub_div,div_mul_eq_mul_div,← sub_div]
-    exact ih
-  | stop live now share paid =>
-    refine Plan.stop live (divide_range pos now) (div_le_div_of_nonneg_right share pos.le) ?_
-    rw [← sub_div,div_mul_eq_mul_div,← sub_div]
-    exact divide_range pos paid
+  rw [div_eq_inv_mul,div_eq_inv_mul,div_eq_inv_mul]
+  exact h.times (inv_nonneg.mpr pos.le)
 
 def verified (A B w : ℕ) (l : List (ℕ × ℕ)) : Bool :=
   decide (0<A ∧ 0<B ∧ 0<w ∧ (A+1)^6 ≤ 2*A^6) && audit A B 1 w w (2*w) l

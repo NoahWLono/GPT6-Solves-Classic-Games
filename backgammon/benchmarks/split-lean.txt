@@ -1,0 +1,64 @@
+'DoubleSix.Stakes.Plan.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Plan.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.both_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakePlan.olean', 'DoubleSix/StakePlan.lean'] status=0 wall=9.239s cpu=5.646s rss=1106312KiB
+'DoubleSix.Stakes.Slope.now' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Slope.dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Slope.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeSlope.olean', 'DoubleSix/StakeSlope.lean'] status=0 wall=5.626s cpu=5.030s rss=1228648KiB
+'DoubleSix.Stakes.Slope.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeClimb.olean', 'DoubleSix/StakeClimb.lean'] status=0 wall=5.253s cpu=3.541s rss=1207988KiB
+'DoubleSix.Stakes.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeGrowth.olean', 'DoubleSix/StakeGrowth.lean'] status=0 wall=4.061s cpu=3.002s rss=1139844KiB
+'DoubleSix.Stakes.possibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.example_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeRate.olean', 'DoubleSix/StakeRate.lean'] status=0 wall=4.087s cpu=3.417s rss=1193548KiB
+'DoubleSix.Stakes.Digits.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Digits.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeDigits.olean', 'DoubleSix/StakeDigits.lean'] status=0 wall=6.880s cpu=4.841s rss=1139168KiB
+'DoubleSix.Stakes.CurvePair.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Principle.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBound.olean', 'DoubleSix/StakeBound.lean'] status=0 wall=6.315s cpu=4.308s rss=1136416KiB
+'DoubleSix.Stakes.Digits.all_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeCatalog.olean', 'DoubleSix/StakeCatalog.lean'] status=0 wall=5.393s cpu=4.019s rss=1148372KiB
+'DoubleSix.Stakes.Digits.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Digits.thousand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Digits.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Digits.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeNumbers.olean', 'DoubleSix/StakeNumbers.lean'] status=0 wall=3.506s cpu=2.605s rss=1204452KiB
+'DoubleSix.Stakes.Split.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeSplit.olean', 'DoubleSix/StakeSplit.lean'] status=0 wall=6.774s cpu=5.175s rss=1130344KiB
+'DoubleSix.Stakes.Split.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeGap.olean', 'DoubleSix/StakeGap.lean'] status=0 wall=6.248s cpu=4.340s rss=1192992KiB
+'DoubleSix.Stakes.Split.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeChain.olean', 'DoubleSix/StakeChain.lean'] status=0 wall=2.615s cpu=2.187s rss=1302172KiB
+'DoubleSix.Stakes.Split.advanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Split.example_1098' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Split.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeAdvance.olean', 'DoubleSix/StakeAdvance.lean'] status=0 wall=9.099s cpu=5.793s rss=1072884KiB
+'DoubleSix.Stakes.Split.Low.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeDual.olean', 'DoubleSix/StakeDual.lean'] status=0 wall=6.295s cpu=4.568s rss=1148576KiB
+'DoubleSix.Stakes.Split.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBlock.olean', 'DoubleSix/StakeBlock.lean'] status=0 wall=2.466s cpu=2.123s rss=1303964KiB
+'DoubleSix.Stakes.Split.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Split.no_1097' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeSharp.olean', 'DoubleSix/StakeSharp.lean'] status=0 wall=2.152s cpu=2.058s rss=1285156KiB
+'DoubleSix.Stakes.Limb.Tops.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Limb.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeLimb.olean', 'DoubleSix/StakeLimb.lean'] status=0 wall=6.791s cpu=4.301s rss=1051228KiB
+'DoubleSix.Stakes.Limb.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.Limb.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeRows.olean', 'DoubleSix/StakeRows.lean'] status=0 wall=11.597s cpu=6.417s rss=990664KiB
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch1.olean', 'DoubleSix/StakeBatch1.lean'] status=0 wall=4.426s cpu=3.970s rss=1305908KiB
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch2.olean', 'DoubleSix/StakeBatch2.lean'] status=0 wall=3.934s cpu=3.306s rss=1384476KiB
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch3.olean', 'DoubleSix/StakeBatch3.lean'] status=0 wall=3.430s cpu=3.089s rss=1379176KiB
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch4.olean', 'DoubleSix/StakeBatch4.lean'] status=0 wall=3.740s cpu=3.487s rss=1420040KiB
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch5.olean', 'DoubleSix/StakeBatch5.lean'] status=0 wall=4.429s cpu=4.340s rss=1393596KiB
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch6.olean', 'DoubleSix/StakeBatch6.lean'] status=0 wall=4.583s cpu=3.754s rss=1195972KiB
+'DoubleSix.Stakes.Limb.all_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeBatch.olean', 'DoubleSix/StakeBatch.lean'] status=0 wall=2.388s cpu=2.158s rss=1183556KiB
+'DoubleSix.Stakes.blend_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.close_race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.mid_race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.far_race' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeGate.olean', 'DoubleSix/StakeGate.lean'] status=0 wall=5.448s cpu=3.605s rss=1141196KiB
