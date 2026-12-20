@@ -39,3 +39,5 @@ To see the mechanism, [compare](../DoubleSix/CapPartners.lean) the symmetric gam
 ```sh
 lake build DoubleSix.CapStabilize
 ```
+
+[Growing caps](growing-caps.md) strengthens the estimate to a single explicit additive error for all k, proves \(C=2^{66}\) sufficient and removes the fixed-k hypothesis from the comparison with ordinary play.
