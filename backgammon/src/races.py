@@ -1,12 +1,14 @@
-"""Exact single-win races on all 24 points, up to three left per side."""
+"""Exact single-win races on all 24 points, up to three or four left per side."""
 from itertools import combinations_with_replacement
 from math import comb
 from pathlib import Path
 import sys
 from verify import require, ROLLS
 
-S = 36**37
-SIDES = sorted((t for k in range(4) for t in combinations_with_replacement(range(1,24),k)),
+N = 4 if __name__=="__main__" and sys.argv[1:2]==["--four"] else 3
+S = 36**(12*N+1)
+BYTES = 8*N
+SIDES = sorted((t for k in range(N+1) for t in combinations_with_replacement(range(1,24),k)),
                key=lambda t:t[::-1])
 RANK = {x:i for i,x in enumerate(SIDES)}
 
@@ -43,7 +45,7 @@ def graph():
 
 
 def size(i):
-    return comb(24-SIDES[i][-1]+3,3)
+    return comb(24-SIDES[i][-1]+N,N)
 
 
 def limits():
@@ -86,10 +88,11 @@ def solve(path):
     with open(path,'wb') as f:
         for r in v[1:]:
             for rec in r[1:]:
-                f.write(b''.join(x.to_bytes(24,'little') for x in rec))
-    require(Path(path).stat().st_size==587926*96,'size')
+                f.write(b''.join(x.to_bytes(BYTES,'little') for x in rec))
+    n={3:587926,4:10477351}[N]
+    require(Path(path).stat().st_size==n*BYTES*4,'size')
     print('exact races',len(SIDES),'sides',limits()[-1],'live pairs',S.bit_length(),'bits')
 
 
 if __name__=='__main__':
-    solve(sys.argv[1])
+    solve(sys.argv[-1])

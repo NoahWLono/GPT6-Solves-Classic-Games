@@ -1,0 +1,5 @@
+python3 scripts/measure.py build/check_races4 build/race4.bin
+verified 10477351 pairs, 41909404 exact values
+['build/check_races4', 'build/race4.bin'] status=0 wall=84.730s cpu=84.279s rss=1687156KiB
+sha256sum -c certs/race4.sha256
+build/race4.bin: OK

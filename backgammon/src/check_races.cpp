@@ -1,4 +1,4 @@
-// Check the 3-left race matrix with 256-bit integer identities. No division
+// Check the 3- or 4-left race matrix with checked wide integer identities. No division
 // except exact halving of S. All chance weights are enumerated in both orders.
 #include <algorithm>
 #include <array>
@@ -11,16 +11,22 @@
 #include <vector>
 using namespace std;
 void need(bool b){if(!b) throw runtime_error("certificate failure");}
+#ifndef CHECKERS
+#define CHECKERS 3
+#endif
+constexpr int N = CHECKERS;
+static_assert(N==3 || N==4);
+constexpr int HEIGHT = 12*N + 1;
 struct U {
-    array<uint64_t,4> a{}; // little endian
+    array<uint64_t,N+1> a{}; // little endian
     bool operator==(const U&) const=default;
     bool operator<(const U& o) const {
-        for(int i=3;i>=0;--i) if(a[i]!=o.a[i]) return a[i]<o.a[i];
+        for(int i=N;i>=0;--i) if(a[i]!=o.a[i]) return a[i]<o.a[i];
         return false;
     }
     U& add(const U& o,unsigned k=1) {
         __uint128_t r=0;
-        for(int i=0;i<=3;++i) {
+        for(int i=0;i<=N;++i) {
             r+=__uint128_t(o.a[i])*k+a[i];
             a[i]=r;r>>=64;
         }
@@ -28,23 +34,36 @@ struct U {
     }
     U times(unsigned k) const { U u;u.add(*this,k);return u; }
 };
-using Side=array<int,3>;
+using Side=array<int,N>;
 using Row=array<U,4>;
 
 int rankSide(Side x) {
     sort(x.begin(),x.end());
-    return x[0]+x[1]*(x[1]+1)/2+x[2]*(x[2]+1)*(x[2]+2)/6;
+    int r=0;
+    for(int i=0;i<N;++i) {
+        int z=1;
+        for(int j=1;j<=i+1;++j) z=z*(x[i]+j-1)/j;
+        r+=z;
+    }
+    return r;
+}
+void enumerate(vector<Side>& out, Side cur, int i, int upper) {
+    if(i<0){out.push_back(cur);return;}
+    for(int p=0;p<=upper;++p) {
+        cur[i]=p;
+        enumerate(out,cur,i-1,p);
+    }
 }
 struct Plays {
     int len=-1,high=-1;
     set<int> ends;
     void extend(Side x,int d,int e,int left,int used,int first) {
-        if(left && x[2]) {
+        if(left && x.back()) {
             bool found=false;
-            for(int i=0;i<3;++i) {
+            for(int i=0;i<N;++i) {
                 if(!x[i] || (i>0 && x[i]==x[i-1])) continue;
                 int p=x[i];
-                if(p<=d && (x[2]>6 || (p<d && x[2]!=p))) continue;
+                if(p<=d && (x.back()>6 || (p<d && x.back()!=p))) continue;
                 Side t=x;
                 t[i]=max(0,p-d);sort(t.begin(),t.end());
                 found=true;
@@ -66,26 +85,25 @@ int main(int argc,char **argv) try {
     if(argc!=2) throw invalid_argument("check_races file");
     static_assert(endian::native==endian::little);
     U S{{1}},half{{18}};
-    for(int i=0;i<37;++i) S=S.times(36);
-    for(int i=1;i<37;++i) half=half.times(36);
+    for(int i=0;i<HEIGHT;++i) S=S.times(36);
+    for(int i=1;i<HEIGHT;++i) half=half.times(36);
     vector<Side> sides;
-    for(int k=0;k<=23;++k) for(int j=0;j<=k;++j) for(int i=0;i<=j;++i)
-        sides.push_back({i,j,k});
-    need(sides.size()==2600);
+    enumerate(sides,Side{},N-1,23);
+    need(sides.size()==(N==3 ? 2600 : 17550));
     vector<vector<Row>> v(sides.size());
     ifstream f(argv[1],ios::binary);
     size_t pairs=0;
     for(size_t i=1;i<sides.size();++i) {
         need(rankSide(sides[i])==int(i));
         v[i].push_back({});
-        for(size_t j=1;j<sides.size() && sides[i][2]+sides[j][2]<=24;++j) {
+        for(size_t j=1;j<sides.size() && sides[i].back()+sides[j].back()<=24;++j) {
             Row r{};
-            for(U &z:r) {need(bool(f.read(reinterpret_cast<char*>(z.a.data()),24)));need(!(S<z));}
+            for(U &z:r) {need(bool(f.read(reinterpret_cast<char*>(z.a.data()),8*N)));need(!(S<z));}
             v[i].push_back(r);
             ++pairs;
         }
     }
-    need(f.peek()==EOF && pairs==587926);
+    need(f.peek()==EOF && pairs==(N==3 ? 587926 : 10477351));
     U target=S.times(36);
     // Instead of subtracting, write R + sum opp = 36S, all in grid units.
     // Compare V to max(R, D) by inequalities plus one tight equality.

@@ -3,27 +3,48 @@ import argparse
 from fractions import Fraction as Q
 from functools import lru_cache
 import lzma
-from query import parse, active
-from races import S,RANK,limits,ROLLS
+from math import comb
+import mmap
+from query import parse, active, encode
+from verify import ROLLS
 from rules import side,plays
 
 
 class Race:
-    def __init__(self,path):
-        with lzma.open(path) as f:
-            self.data=f.read()
-        self.offset=limits()
-        if len(self.data)!=self.offset[-1]*96:
+    def __init__(self,path,n=3):
+        if n not in (3,4):
+            raise ValueError('the race certificates support three or four left')
+        self.n=n
+        self.scale=36**(12*n+1)
+        self.field=8*n
+        if str(path).endswith('.xz'):
+            with lzma.open(path) as f:
+                self.data=f.read()
+        else:
+            with open(path,'rb') as f:
+                self.data=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
+        self.first=[0]
+        for p in range(1,24):
+            self.first.append(self.first[-1]+comb(p+n-1,n-1)*(comb(24-p+n,n)-1))
+        if len(self.data)!=self.first[-1]*4*self.field:
             raise ValueError("bad size")
 
-    @lru_cache(None)
+    def close(self):
+        self.row.cache_clear()
+        if isinstance(self.data,mmap.mmap):
+            self.data.close()
+
+    @lru_cache(4096)
     def row(self,x,y):
-        if not x or not y or max(x)+max(y)>24:
-            raise ValueError("need a live non-contact pair")
-        i,j=RANK[x],RANK[y]
-        off=96*(self.offset[i-1]+j-1)
-        return tuple(Q(2*int.from_bytes(self.data[k:k+24],'little'),S)-1
-                     for k in range(off,off+96,24))
+        n=self.n
+        if (not x or not y or len(x)>n or len(y)>n or min(x+y)<1 or
+            max(x)+max(y)>24):
+            raise ValueError("need a live non-contact pair in the database")
+        p=max(x)
+        row=encode(x,n)-comb(p-1+n,n)
+        off=4*self.field*(self.first[p-1]+row*(comb(24-p+n,n)-1)+encode(y,n)-1)
+        return tuple(Q(2*int.from_bytes(self.data[k:k+self.field],'little'),self.scale)-1
+                     for k in range(off,off+4*self.field,self.field))
 
     def choices(self,x,y,roll,r):
         self.row(x,y)
@@ -49,12 +70,14 @@ if __name__=='__main__':
     ap.add_argument('y')
     ap.add_argument('--cube',choices=['off','theirs','center','ours'],default='center')
     ap.add_argument('--dice',type=int,nargs=2)
+    ap.add_argument('--four',help='path to raw exact 4-left file')
     args=ap.parse_args()
     x,y=map(parse,(args.x,args.y))
     r=['off','theirs','center','ours'].index(args.cube)
-    race=Race('certs/races.xz')
+    race=Race(args.four,4) if args.four else Race('certs/races.xz')
     v,roll,act,response=race.decision(x,y,r)
     print('pre-roll equity',v,'roll equity',roll,'choose',act,'response if offered',response)
     if args.dice:
         vals=race.choices(x,y,tuple(args.dice),r)
         print('best traces',*[tr for tr in vals if vals[tr]==max(vals.values())])
+    race.close()

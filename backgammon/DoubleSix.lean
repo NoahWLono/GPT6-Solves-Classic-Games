@@ -11,3 +11,4 @@ import DoubleSix.Full
 import DoubleSix.Match
 import DoubleSix.EscapeLimit
 import DoubleSix.Approx
+import DoubleSix.Depth

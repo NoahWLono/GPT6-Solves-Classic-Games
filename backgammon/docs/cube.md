@@ -2,9 +2,9 @@
 
 ## Single-win non-contact races
 
-In the ordinary game with fifteen original checkers, consider every position with one to three left per side and the sum of the two farthest own distances ≤24. Players can never meet again, since the roller always moves to lower own distances. Each has borne off at least twelve, so all wins are singles. No turn can dance. The maximum remaining duration is bounded by the sum of the two half-pip ceilings, at most 37. Every profile therefore has bounded monetary payoffs **even without a cube cap**.
+In the ordinary game with fifteen original checkers, consider every position with one to n left per side, for n=3 and n=4, and the sum of the two farthest own distances ≤24. Players can never meet again, since the roller always moves to lower own distances. Each has borne off at least eleven, so all wins are singles. No turn can dance. The maximum remaining duration is bounded by the sum of the two half-pip ceilings, at most 12n+1. Indeed the total pip sum is at most 24n. Every nonfinal turn removes at least two pips. The two individual ceilings sum to at most 12n+1. Every profile therefore has bounded monetary payoffs **even without a cube cap**.
 
-Divide equity by the current stake. Scaling every future award by the same positive constant preserves all optimal choices. Each unit-equity field E is stored as P=(E+1)S/2 where S=36^37. At the chance node, for each roll minimize the opponent's successor P in swapped ownership and subtract the weighted average from S. Use zero for the opponent on immediate finish. Call the results Rₓ for x in {off, theirs, center, ours}. The cube-free and opponent-owned pre-roll values equal their Rₓ. A take at twice the stake gives the original roller twice the unit equity with opponent ownership. In P units, use
+Divide equity by the current stake. Scaling every future award by the same positive constant preserves all optimal choices. Each unit-equity field E is stored as P=(E+1)S/2 where S=36^(12n+1). At the chance node, for each roll minimize the opponent's successor P in swapped ownership and subtract the weighted average from S. Use zero for the opponent on immediate finish. Call the results Rₓ for x in {off, theirs, center, ours}. The cube-free and opponent-owned pre-roll values equal their Rₓ. A take at twice the stake gives the original roller twice the unit equity with opponent ownership. In P units, use
 
     offer = min(S, 2 R_theirs − S/2)
     P_center = max(R_center, offer)
@@ -12,7 +12,15 @@ Divide equity by the current stake. Scaling every future award by the same posit
 
 Even a negative offer is harmless. All stored values are in [0,S] by induction. In unscaled equity the only probabilities introduced are averages over 36. Equivalently work with P/S and note that the half-unit at a double already divides 36, and any nonterminal state has a remaining move. More explicitly at height h≥1 the denominator divides 36^h because both averaging one further layer and introducing 1/2 divide that power. Independent C++ replay checks all identities without division, with traversals of all 36 ordered dice and explicit maximum-use filtering. Thus the implicit checker and cube policies attain exact optima by backward induction.
 
-XZ payload has 587,926 records. Rank each side as for three checkers with zeros padded left. Iterate roller IDs 1…2599, then opponent IDs 1…binomial(24−farthest+3,3)−1. Each record has four little-endian 24-byte unsigned integers in the order off, theirs, center, ours. The query tool takes comma-separated distances and includes tied optimal traces. Example from the six-point pair on both sides, centered, cubeful, before rolling, gives **double/take**, equity 605455/629856 and roll-only equity 2279287/3779136.
+The n=3 XZ payload has 587,926 records. Rank each side as for three checkers with zeros padded left. Iterate roller IDs 1…2599, then opponent IDs 1…binomial(24−farthest+3,3)−1. Each record has four little-endian 24-byte unsigned integers in the order off, theirs, center, ours. The query tool takes comma-separated distances and includes tied optimal traces. Example from the six-point pair on both sides, centered, cubeful, before rolling, gives **double/take**, equity 605455/629856 and roll-only equity 2279287/3779136.
+
+The four-left variant has 17,550 side IDs. The file is 10,477,351 × 128 bytes, with the analogous rank formula and 32-byte fields. The independently checked records include all 2,351,704 smaller fields at the larger scale. Regenerate locally and check the published digest. The example is double/take, equity 416167673780431483/666334875701477376.
+
+```sh
+make races4
+make verify-races4
+python3 src/race_query.py 6,6,6,6 6,6,6,6 --four build/race4.bin --dice 1 2
+```
 
 ## One checker per player including contact
 

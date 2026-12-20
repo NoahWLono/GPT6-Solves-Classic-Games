@@ -8,12 +8,12 @@
 
 | Domain | Result | Evidence |
 |---|---|---|
-| Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, positional saddle inequalities and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Noncomputable existence results |
+| Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, [security against mixed deviations](DoubleSix/History.lean), [computable depth for capped money](DoubleSix/Depth.lean) and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Theoretical bounds, no feasible full enumeration |
 | One and two left in each home | 36 and 729 exact live win values | [Kernel replay](DoubleSix/Replay.lean), [security](DoubleSix/Security.lean), exact text policies |
 | One-sided home | 54,264 exact minimum-mean times counting the empty board | [C++ and separate Python replay](docs/certificates.md) |
 | Up to six left each in home | 851,929 exact win probabilities and roll policies | [XZ certificate](certs/win6.txt.xz) |
 | Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
-| Up to three **left** per player in standard non-contact play | 587,926 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
+| Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. Finite expected stake for the policy pair. Security against deviations with defined payoff | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
@@ -30,6 +30,7 @@ make test                 # rules, small certificates, restart and corruption ch
 make proof                # lake build, may compile Mathlib from source
 make exact                # regenerate and independently replay time15 and win1,2,6
 make verify-races         # all 2,351,704 exact race values
+make races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
 make renew                # generate exact cubeless one-man values again
 make verify-live N=3      # cube bounds, expected stake and win ranks

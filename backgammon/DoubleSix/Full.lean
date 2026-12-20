@@ -115,8 +115,15 @@ theorem tree_spec {X : Type} (f : X → ℝ) (p : Bool) (x : X) (l : List X) :
         · subst b; exact min_le_left _ _
         · exact min_le_of_right_le (opt b (by simpa [e] using hb))
 
-noncomputable def base (s : State C) (r : Roll) : Plays s r :=
-  ⟨_,Classical.choose_spec (moves_exist s.1.val r.1 r.2)⟩
+def base (s : State C) (r : Roll) : Plays s r :=
+  let l := moves s.1.val r.1 r.2
+  have ne : l ≠ [] := by
+    intro h
+    obtain ⟨x,hx⟩ := moves_exist s.1.val r.1 r.2
+    change x ∈ l at hx
+    rw [h] at hx
+    contradiction
+  ⟨l.head ne,List.head_mem ne⟩
 
 noncomputable def choices (s : State C) (c : C) (r : Roll) : Choice (Leaf (layout C) s r) :=
   tree s.2.1 (next terms s c r (base s r))

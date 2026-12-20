@@ -102,3 +102,11 @@ The next closed slice has 17,550 one-side IDs, 10,477,351 live pairs and 41,909,
 ## 03:25 · Mixed deviations and certified approximation
 
 Lean History proves security at every finite horizon for mixed trees with fresh choices at each turn history, passes and legal post-roll selections. History_saddle covers every convergent sequence of block-horizon rewards of such deviations. Greedy_reward proves the greedy pair actually has the claimed limit. This finite-tree limit formalization does not construct a probability measure on infinite histories. Approx.certified gives policy security for any pair of verified barriers. Finite_certificate proves existence of a finite common iteration depth for every positive tolerance given initial barriers. The bound is uniform and far too pessimistic for actual full-board computation.
+
+## 03:28 · Four-left race verified
+
+Computed 10,477,351 pairs with 41,909,404 exact fields, using 3,031,900 KiB peak RSS and 328.310 s wall. The C++ verifier with 320-bit accumulators and explicit 36-roll replay passed in 84.730 s, peak 1,687,156 KiB. Every 3-left race field agreed exactly after rescaling. The complete four-left home overlap (43,681) lies inside the earlier 15-checker home bounds. See scripts/overlap.py. The 1.34 GB raw file is reproducible from source.
+
+## 03:29 · Constructive finite-depth theorem
+
+Lean Executable proves an equality between running the rational evaluator on 15-checker boards at any requested depth and the corresponding real Bellman iterate. Initial proves sufficient bounds from cash rewards. Depth.capped provides a computable common depth for absolute tolerance 2^−b for cap 2^k, using a geometric tail bound. This is an algorithmic theorem, not a claim that evaluation at that depth is feasible. Even its turn count involves 36^5411. No numerical equilibrium from the full standard opening was obtained.
