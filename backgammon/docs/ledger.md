@@ -626,3 +626,7 @@ The [kernel run](../benchmarks/lean.txt) covered all new results including [the 
 ## 12:17 · One-game exponential tests
 
 [Local and global comparisons](moments.md). Each pair \(A>1,0<L\le1\) passing a finite exponential test satisfies \(F(n,m)A^n L^m\le2\) and \(\rho(A-1)\le1-L\). Its admissible win bases are exactly \(1<A<t\) for the post-Crawford root. For \(A\) bounded away from one, a single finite exponent limit suffices for both local directions. The proof of that cutoff uses the smallest strictly positive cubeless win probability on a finite set and does not evaluate it. [Component builds](../benchmarks/exponential.txt) passed. Investigating whether these tests characterize the full decay rate at every ratio. The imported real logarithm dependency is building from source, with one process at a time, after the public cache host returned HTTP 403.
+
+## 12:21 · Stabilization of the standard exponential tests
+
+[Finite comparison](moments.md#stabilization). The whole sequence of personal-limit prices is nonincreasing in the limit. Past the large-cube threshold all prices are equal. The same threshold works uniformly over loss bases and over all larger win bases. Lean checked all three results with the standard kernel axioms, 3.855 s wall in the [local build](../benchmarks/exponential.txt). The current cutoff uses the unknown smallest positive cubeless win chance on a live board. The next task is a bound independent of that table.

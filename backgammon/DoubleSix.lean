@@ -74,3 +74,4 @@ import DoubleSix.TiltAtom
 import DoubleSix.TiltNecessary
 import DoubleSix.AddMatch
 import DoubleSix.ExpBound
+import DoubleSix.ExpStable

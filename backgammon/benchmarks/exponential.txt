@@ -20,3 +20,7 @@
 'DoubleSix.Exponential.Test.all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DoubleSix.Exponential.Test.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
 ['lean', '-j1', '-o', 'build/DoubleSix/ExpBound.olean', 'DoubleSix/ExpBound.lean'] status=0 wall=4.607s cpu=3.509s rss=1840312KiB
+'DoubleSix.Exponential.antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.Big.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.Big.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpStable.olean', 'DoubleSix/ExpStable.lean'] status=0 wall=3.855s cpu=2.949s rss=1851636KiB

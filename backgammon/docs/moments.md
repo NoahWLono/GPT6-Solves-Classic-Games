@@ -65,3 +65,13 @@ LEAN_NUM_THREADS=1 lake build DoubleSix.ExpBound
 ```
 
 The [component logs](../benchmarks/exponential.txt) record kernel results and resource use. No numerical full-board execution of the one-game price is claimed.
+
+## Stabilization
+
+There is a single finite test for each pair. For all integers \(k\ge h\),
+\[
+ J_k(A,L)\le J_h(A,L).
+\]
+Track the cubes through the larger game's maximizing offers and the smaller game's minimizing offers. At exponent \(h+1\) only one can own in a matched history, so the larger maximizing limit never matters. Here and above “one” means player one. Conversely match the maximizing offers in the **extended** game against the minimizing offers in the larger game. At exponent \(h+2\) only zero can own. This bounds the extended opening price by \(J_k(A,L)\).
+
+When \(h\) satisfies the large-cube condition and \(0\le L\le 1\), extension preserves the opening price. Therefore \(J_k=J_h\) for every \(k\ge h\). In particular for a given \(A>1\), one sufficiently large \(h\) tests all positive loss prices at once. [Lean proof](../DoubleSix/ExpStable.lean).
