@@ -1,0 +1,32 @@
+step=360 diagonalWidth=16 time=0.00276922 total=1.05628
+['build/factor_wide', '2', 'build/fws2test', '360', 'late'] status=0 wall=1.062s cpu=1.060s rss=8448KiB
+grid=1971216 suffix=454896 iteration=360
+bars=2 live=350 overlaps=0 elapsed=0.000358578
+bars=1 live=8476 overlaps=0 elapsed=0.00741676
+bars=0 live=106552 overlaps=42468 elapsed=0.0940762
+live=106552 ordered=3835872 prefixes=9824600 maxWidth=16/72057594037927936 affected=14104 overlap=42468 orderedOverlap=76769 errors=0 updateErrors=0
+verified both barriers and final update
+['build/check_factor_wide', '2', 'build/fws2test', 'late', 'flags=build/fws2test.flags'] status=0 wall=0.100s cpu=0.100s rss=8448KiB
+flagged=42468 unequalTraces=0 unresolved=0 corrections=4395 depth=3 cycles=0 offGrid=0
+['build/factor_refine', '2', 'build/fws2test', 'build/fws2test.flags', 'build/fws2test.delta', 'late'] status=0 wall=0.015s cpu=0.014s rss=8448KiB
+grid=1971216 suffix=454896 iteration=360
+bars=2 live=350 overlaps=0 elapsed=0.000372809
+bars=1 live=8476 overlaps=0 elapsed=0.00754425
+bars=0 live=106552 overlaps=42468 elapsed=0.0983065
+live=106552 ordered=3835872 prefixes=9824600 maxWidth=16/72057594037927936 affected=14104 overlap=42468 orderedOverlap=76769 errors=0 updateErrors=0
+verified both barriers and final update
+refined=4395 decisions=42468 changed=0 unsettled=0 pointErrors=0
+certified optimal actions
+['build/check_factor_wide', '2', 'build/fws2test', 'late', 'proof=build/fws2test.delta'] status=0 wall=0.120s cpu=0.120s rss=8448KiB
+grid=1971216 suffix=454896 iteration=360
+leader bars=2 live=350 overlap=0 elapsed=0.00037926
+leader bars=1 live=8476 overlap=0 elapsed=0.00786391
+leader bars=0 live=106552 overlap=0 elapsed=0.097893
+leaderPoints=9987 numeratorWidth=513 denominator=36*72057594037927936 rawZero=0 prefixes=9824600
+declined bars=2 live=350 overlap=0 elapsed=0.000335574
+declined bars=1 live=8476 overlap=0 elapsed=0.00757223
+declined bars=0 live=106552 overlap=19538 elapsed=0.106941
+ordered=3835872 overlaps=19538 prefixes=9824600 conditionalWidth=14700/(1296*72057594037927936)
+boards=106552 take=36060 pass=70492 signOpen=0 pairs=2238 affine=7 unsettled=0
+post-Crawford replay passed subject to the matching single policy proof
+['build/factor_post', '2', 'build/fws2test', 'build/fws2test.delta', 'build/fws2test.open'] status=0 wall=0.221s cpu=0.519s rss=8576KiB

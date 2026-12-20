@@ -402,7 +402,7 @@ build/factor_divide: src/factor_divide.cpp src/factor_ops.hpp src/factor_graph.h
 	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
 build/factor_wide: src/factor_wide.cpp src/factor_ops.hpp src/factor_graph.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
-build/check_factor_wide: src/check_factor_wide.cpp src/factor_proof.hpp src/factor_prices.hpp src/factor_men.hpp | build
+build/check_factor_wide: src/check_factor_wide.cpp src/factor_scan.hpp src/factor_proof.hpp src/factor_prices.hpp src/factor_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 build/factor_refine: src/factor_refine.cpp src/factor_graph.hpp src/factor_prices.hpp src/factor_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
@@ -579,3 +579,23 @@ verify-factor4: build/check_factor_wide
 
 build/factor_gap: src/factor_gap.cpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/factor_post: src/factor_post.cpp src/factor_scan.hpp src/factor_proof.hpp src/factor_prices.hpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+.PHONY: test-factor-post coarse-late4
+test-factor-post: $(FACTORTOOLS) build/factor_post
+	set -e; for n in 2 3; do \
+		b=build/fws"$$n"test; k=360; if test "$$n" = 3; then k=430; fi; \
+		build/factor_wide $$n $$b $$k late; \
+		build/check_factor_wide $$n $$b late flags=$$b.flags; \
+		build/factor_refine $$n $$b $$b.flags $$b.delta late; \
+		build/check_factor_wide $$n $$b late proof=$$b.delta; \
+		build/factor_post $$n $$b $$b.delta $$b.open; \
+		python3 scripts/late_match_test.py $$b; \
+	done
+
+coarse-late4: build/factor build/check_factor
+	build/factor 4 build/fs4full 182 late
+	sha256sum -c certs/fs4.sha256
+	build/check_factor 4 build/fs4full late

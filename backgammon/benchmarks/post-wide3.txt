@@ -1,0 +1,36 @@
+step=430 diagonalWidth=25 time=0.581799 total=267.392
+['build/factor_wide', '3', 'build/fws3test', '430', 'late'] status=0 wall=267.438s cpu=211.533s rss=246564KiB
+grid=171714816 suffix=55351296 iteration=430
+bars=3 live=3275 overlaps=0 elapsed=0.00563646
+bars=2 live=76726 overlaps=0 elapsed=0.181483
+bars=1 live=937677 overlaps=0 elapsed=2.50305
+bars=0 live=7953353 overlaps=522944 elapsed=20.7679
+live=7953353 ordered=286320708 prefixes=1391541950 maxWidth=25/72057594037927936 affected=228814 overlap=522944 orderedOverlap=932185 errors=0 updateErrors=0
+verified both barriers and final update
+['build/check_factor_wide', '3', 'build/fws3test', 'late', 'flags=build/fws3test.flags'] status=0 wall=20.914s cpu=16.573s rss=225964KiB
+flagged=522944 unequalTraces=0 unresolved=0 corrections=63559 depth=4 cycles=0 offGrid=0
+['build/factor_refine', '3', 'build/fws3test', 'build/fws3test.flags', 'build/fws3test.delta', 'late'] status=0 wall=0.528s cpu=0.422s rss=184972KiB
+grid=171714816 suffix=55351296 iteration=430
+bars=3 live=3275 overlaps=0 elapsed=0.00567593
+bars=2 live=76726 overlaps=0 elapsed=0.179806
+bars=1 live=937677 overlaps=0 elapsed=2.16602
+bars=0 live=7953353 overlaps=522944 elapsed=25.3761
+live=7953353 ordered=286320708 prefixes=1391541950 maxWidth=25/72057594037927936 affected=228814 overlap=522944 orderedOverlap=932185 errors=0 updateErrors=0
+verified both barriers and final update
+refined=63559 decisions=522944 changed=0 unsettled=0 pointErrors=0
+certified optimal actions
+['build/check_factor_wide', '3', 'build/fws3test', 'late', 'proof=build/fws3test.delta'] status=0 wall=26.436s cpu=18.005s rss=225964KiB
+grid=171714816 suffix=55351296 iteration=430
+leader bars=3 live=3275 overlap=0 elapsed=0.0790848
+leader bars=2 live=76726 overlap=0 elapsed=0.260509
+leader bars=1 live=937677 overlap=0 elapsed=2.6596
+leader bars=0 live=7953353 overlap=0 elapsed=22.4556
+leaderPoints=685223 numeratorWidth=855 denominator=36*72057594037927936 rawZero=0 prefixes=1391541950
+declined bars=3 live=3275 overlap=0 elapsed=0.00380691
+declined bars=2 live=76726 overlap=0 elapsed=0.173954
+declined bars=1 live=937677 overlap=613 elapsed=2.22857
+declined bars=0 live=7953353 overlap=382971 elapsed=19.0779
+ordered=286320708 overlaps=382971 prefixes=1391541950 conditionalWidth=27431/(1296*72057594037927936)
+boards=7953353 take=2581210 pass=5372143 signOpen=0 pairs=52674 affine=831 unsettled=0
+post-Crawford replay passed subject to the matching single policy proof
+['build/factor_post', '3', 'build/fws3test', 'build/fws3test.delta', 'build/fws3test.open'] status=0 wall=42.602s cpu=69.345s rss=301368KiB

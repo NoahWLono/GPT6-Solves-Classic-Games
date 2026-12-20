@@ -45,3 +45,27 @@ The new reduction needs **only the leader** to have borne off at least one check
 A leader win ends the match regardless of its multiplier. A trailer win is always a single at the current stake once the leader has a checker off. Those facts persist after every checker play. [Leader.lean](../DoubleSix/Leader.lean) proves the first two identities by positive affine transport. At the post-Crawford center the trailer may optimally offer immediately, with ties allowed. Passing gives the trailer \(P_{n-1}\), and accepting gives \(P_{n-2}w\), so the leader takes optimally when \(w\le P_{n-1}/P_{n-2}\) and passes optimally for the reverse inequality. The ratio belongs to \([1/2,1]\).
 
 [PostOffer.lean](../DoubleSix/PostOffer.lean) also gives a rule even when the leader has **no** checkers off. Whenever accepting is an optimal response, an offer is an optimal action. Always accepting bounds the centered trailer price above by the two-cube price, since every trailer award can only improve with a larger stake. Offering attains that bound in this case. With a leader checker off, always passing gives a second upper bound of \(P_{n-1}\), so an offer attains the minimum in all cases. Without that condition a trailer may play on for a gammon. These formulas do not by themselves evaluate the probabilities \(P_m\) or \(w\) on arbitrary full-sized boards.
+
+## Packed checker replay
+
+A second [independent replay of the score reduction](../src/factor_post.cpp) works from the wide interval files. It shares the mandatory-prefix audit routine with the wide proof checker. First run `check_factor_wide` with **late and the matching correction proof** on the same two input files. These steps are both required.
+
+For each possible leader move let the next signed value be in \([\ell_i,u_i]\) in units of \(2^{-56}\). Form the clipped interval
+\[
+ \left[\max(0,-\min_i u_i),\ \max(0,-\min_i \ell_i)\right].
+\]
+Sum over all 36 rolls. Intersect with the two bounds above, using \(Z=s\) if the minimum upper endpoint is nonpositive on every roll. Each resulting interval for \(36Z\) fits in a 64-bit lower field and 16-bit width. Only legal positions need storage. After computing this table, overwrite the working table with those columns and three zero terminal prices for the tied opening.
+
+Now scan the same boards treating the roller as a trailer who declined to offer. Pick the least uncorrected upper endpoint of \(36Z\) with ties ordered by successor ID. If its interval meets another with the wrong strict order, generate that complete roll separately and record every competitor whose lower endpoint is below the chosen upper. For each such ordered pair reconstruct both exact affine representations of each price using the **refined** checker choice. Use refined disjoint bounds or an exact identity. The code also verifies every cube response. It fails if there is any undecided action.
+
+```sh
+make test-factor-post
+python3 src/late_match.py post trailer 6,6 6,6 --packed build/fws2test --declined --dice 2 1
+```
+
+| Active checkers at most | Ordered decisions | Take | Pass | Comparisons requiring affine cancellation |
+|---|---:|---:|---:|---:|
+| [2](../benchmarks/post-wide2.txt) | 3,835,872 | 36,060 | 70,492 | 7 |
+| [3](../benchmarks/post-wide3.txt) | 286,320,708 | 2,581,210 | 5,372,143 | 831 |
+
+The 3-checker replay recovers the same responses as the earlier implementation. Its initial wider intervals lead to more comparisons. An [additional rational test](../scripts/late_match_test.py) computes 729 home-board pairs directly from a separate non-contact move graph and checks both kinds of checker decisions and the cube rule on each pair.

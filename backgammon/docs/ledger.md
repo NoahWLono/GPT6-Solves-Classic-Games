@@ -678,3 +678,11 @@ Next run covers up to four **left** of fifteen each with single wins. Plan is 10
 ## 13:27 · Paired grid storage
 
 Added a [lossless format](storage.md#paired-wide-contact-grids) for the second large snapshot when widths fit in a byte. Recovered and compared every byte at N=2,3,4. The four-original second snapshot fell from 2.71 GB to 112.3 MB. The verified first snapshot and compressed companion remain local. Rechecked hashes before retiring the redundant raw copy. The last-four-of-fifteen computation reached width 64 at step 182. The independent integer check is running.
+
+## 13:29 · Coarse last-four grid
+
+The [single-win computation](../benchmarks/factor-late4.txt) used 1,416.548 seconds elapsed, 5,073.660 CPU seconds, and 10,338,792 KiB peak. Its [independent check](../benchmarks/check-factor-late4.txt) examined 90,564,708,531 legal two-step prefixes. No barrier errors or last-update errors. The maximum width is 64 units of \(2^{-28}\). Verified both hashes and retained the input needed for wide calculation. Started 230 more passes at \(2^{-56}\) with rolling backups.
+
+## 13:36 · Reusing the wide grids for match play
+
+[Post-Crawford replay](late-match.md#packed-checker-replay) for 2-away versus 1-away. Rechecked the original two- and three-checker action certificates after extracting the shared prefix search. All 7,953,353 last-three boards independently matched the earlier take/pass totals. Of 52,674 candidate ordered pairs, 831 require an affine identity. No unresolved responses or declined-offer decisions. The new reader also passed exact rational comparisons on [729 pairs with two slots](../benchmarks/late-match-test2.txt) and [with three](../benchmarks/late-match-test3.txt). Expected peak allocation for the four-left replay is 9.03 GB for the grid, 3.74 GB for the doublet cache and 3.40 GB for compact leader prices, plus overhead. Budget 20 minutes, four CPU threads. Awaiting the wide checker proof.
