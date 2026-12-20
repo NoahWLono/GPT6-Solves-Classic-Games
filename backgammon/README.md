@@ -19,7 +19,7 @@
 | [Up to ten left in each home](docs/precise.md) | Exact cubeless equity for 64,112,049 live pairs by streamed replay | [Arithmetic and policy margin audit](benchmarks/check-precise10.txt) |
 | [Full six-point homes, up to 15 each](docs/precise.md) | Exact cubeless equity and optimal play at all 2,944,473,169 live pairs, including gammons. A 48-bit fractional grid suffices for optimal play | [Independent exact replay](benchmarks/check-precise15.txt), [closest projected gap](benchmarks/price-gap15.txt), [conditional Lean theorem](DoubleSix/Grid48.lean) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
-| Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
+| Up to five **left** per player in standard non-contact play | 130,890,631 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | [Two-original-checker matches through eleven](docs/chapters.md) | Exactly optimal checker, offer and response policies across 710 score and cube contexts. Signed widths ≤132/2⁵⁶ | [Openings](certs/ch2eleven/openings.csv), [replay](benchmarks/sharp-ch2eleven.txt), [compressed through five](certs/ch2match/) |
 | [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
@@ -42,7 +42,7 @@ Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a
 ```sh
 make test                 # rules, small certificates, restart and corruption checks
 make static-rank          # numerical ranking, both domains
-make verify-sweep N=4     # 41,909,404 exact race fields
+make verify-sweep N=5     # 523,562,524 exact race fields
 make reduced              # regenerate and compare both reduced contact games
 LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6

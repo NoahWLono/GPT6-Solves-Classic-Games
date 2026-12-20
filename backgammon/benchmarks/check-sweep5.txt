@@ -1,0 +1,28 @@
+verified graph sides=98280 stages=6187 edges=29808333
+verified=256 pairs=26428950 seconds=41.4109
+verified=512 pairs=42713988 seconds=68.4467
+verified=768 pairs=55868804 seconds=94.4252
+verified=1024 pairs=66103538 seconds=114.352
+verified=1280 pairs=75931890 seconds=141.108
+verified=1536 pairs=83206670 seconds=153.176
+verified=1792 pairs=90292238 seconds=167.09
+verified=2048 pairs=96882390 seconds=178.603
+verified=2304 pairs=101721302 seconds=187.32
+verified=2560 pairs=106429142 seconds=197.692
+verified=2816 pairs=111005910 seconds=209.772
+verified=3072 pairs=115023206 seconds=220.05
+verified=3328 pairs=117771110 seconds=226.144
+verified=3584 pairs=120387942 seconds=233.503
+verified=3840 pairs=122873702 seconds=242.652
+verified=4096 pairs=125228390 seconds=253.625
+verified=4352 pairs=127452006 seconds=264.956
+verified=4608 pairs=128397390 seconds=267.43
+verified=4864 pairs=129140302 seconds=270.235
+verified=5120 pairs=129752142 seconds=272.938
+verified=5376 pairs=130232910 seconds=275.57
+verified=5632 pairs=130582606 seconds=278.607
+verified=5888 pairs=130801230 seconds=280.946
+verified=6144 pairs=130888782 seconds=281.849
+verified=6187 pairs=130890631 seconds=281.864
+pairs=130890631 ordered=4712062716 fields=523562524 strict_center_doubles=36761871 strict_redoubles=35264496 strict_pass=58159957 marginal_reply=31 verified
+['build/check_race_sweep', '5', 'certs/sweep5.rows'] status=0 wall=281.875s cpu=382.840s rss=1337260KiB

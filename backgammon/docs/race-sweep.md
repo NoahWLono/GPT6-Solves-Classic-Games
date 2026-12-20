@@ -39,6 +39,9 @@ The optional raw dump writes 144 bytes per pair, in the two groups of each stage
 |---|---:|---|---|---|
 | 3 | 587,926 | [Log](../benchmarks/sweep3.txt) | [2,351,704 fields](../benchmarks/check-sweep3.txt) | [All agree](../benchmarks/compare-sweep3.txt) |
 | 4 | 10,477,351 | [Log](../benchmarks/sweep4.txt) | [41,909,404 fields](../benchmarks/check-sweep4.txt) | [All agree](../benchmarks/compare-sweep4.txt) |
+| 5 | 130,890,631 | [Log](../benchmarks/sweep5.txt) | [523,562,524 fields](../benchmarks/check-sweep5.txt) | [Stage commitments](../certs/sweep5.rows) |
+
+At five left, 36,761,871 strict centered doubles, 35,264,496 strict redoubles and 31 exactly marginal replies were found. In [one query](../benchmarks/sweep5-example.txt), 1,3,5,6,9 versus 1,4,5,7,11, double/pass earns one stake. The roll value is 5127811536938777593/5997013881313296384.
 
 The [memory planner](../benchmarks/race-plan.txt) omits graph, scratch and page granularity. At n=6, all four active fields peak at 13.58 GB, reduced from 15.36 GB before suffix pruning, and 14.17 GB for the separate loss-based verifier. For n=7 the first implementation would need about 118 GB, before any overhead.
 
@@ -50,6 +53,8 @@ make sweep N=3 DUMP=dump
 make verify-sweep N=3
 make sweep N=4
 make verify-sweep N=4
+make sweep N=5
+make verify-sweep N=5
 make compare-sweep
 make build/race_plan
 build/race_plan 6 12 16

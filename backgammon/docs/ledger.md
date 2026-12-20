@@ -462,3 +462,9 @@ An attempt to express each ambiguous continuation as a polynomial in fresh value
 ## 07:51 · Owned price journal
 
 [Ownership generation](../benchmarks/vault15-owned.txt) completed. The price journal uses 6,587,941,500 bytes, with 260,646,753 literal prices, 1,088,727,802 cash prices, 1,418,847,363 proposed skips and 176,251,251 lower clamps. Peak packed stripe spill was 10,429,861,664 bytes. Independent replay pending. Launch ordinary and Jacoby centers at 15.1 GB payload, expecting roughly 6 GB of additional temporary storage if equal-price packing resembles the stress run. Three temporary decompression copies and an uninterrupted-run replica were removed after SHA checks. Keep the score, race and vault commitments.
+
+## 07:54 · Five left on 24 points
+
+The [exact sweep](../benchmarks/sweep5.txt) and [independent loss-price replay](../benchmarks/check-sweep5.txt) matched all 523,562,524 fields at 130,890,631 separated live boards. Two threads each under other load, wall times 279.449 and 281.875 seconds respectively. Peak RSS 1,249,808 and 1,337,260 KiB. [Cone example](../benchmarks/sweep5-example.txt) returns double/pass and two equivalent plays on 6–3. Six left requires exclusive access to memory and is queued behind the exact cube stages.
+
+For four-checker contact there are 339,136,154 live boards among 23,751² indexed pairs. A direct graph with one 32-bit child for each of only 21 dice classes would need at least 28.49 GB. Pilot an alternative that stores partial turns for the 3,276 opposing sides on the bar plus small tiles. Target working set 10,579,645,440 bytes for two 32-bit grids and 19 intermediate fields on 206 bar tiles and four work tiles. Check n=2,3 against exhaustive turn evaluation first. At n=5 this approach would exceed 420 GB. CPU vectorization only, no GPU.

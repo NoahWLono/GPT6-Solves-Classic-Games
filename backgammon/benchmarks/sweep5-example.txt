@@ -1,0 +1,11 @@
+query stages=482
+sides=599 stages=598 edges=39425 uses=26189
+right center equity 1 roll equity 5127811536938777593/5997013881313296384
+offer 1 optimal double response pass take equity 1829981638942988899/1499253470328324096
+conditional on rolling without an offer
+dice 3 6 equity 39616120321/44079842304 optimal traces 2
+  9/6(3) 6/0(6)
+conditional on an accepted double, in units of the new stake
+dice 3 6 equity 765020386777/1057916215296 optimal traces 2
+  9/6(3) 6/0(6)
+['python3', 'src/sweep_query.py', '1,3,5,6,9', '1,4,5,7,11', '--dice', '6', '3'] status=0 wall=0.421s cpu=0.404s rss=13056KiB
