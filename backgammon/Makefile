@@ -458,3 +458,17 @@ reproduce-second: | build
 	cmp build/second/plan certs/second/plan
 	for f in certs/second/*.xz; do xz -dc $$f >build/second.data && xz -dc build/second/$$(basename $$f) | cmp - build/second.data || exit 1; done
 	$(MAKE) check-second
+
+.PHONY: check-strips reproduce-strips
+check-strips: check-post check-second
+	python3 scripts/strip_gate.py
+	python3 src/check_strip_profiles.py certs/profiles --out build/strip.weights
+	cmp build/strip.weights certs/strip.weights
+	python3 src/strip_constants.py certs/profiles build/strip.weights build/strip.csv
+	cmp build/strip.csv certs/strip.csv
+	python3 -m unittest discover -s tests -p test_strips.py
+
+reproduce-strips: | build
+	python3 src/strip_profiles.py build/profiles
+	for f in certs/profiles/*.xz; do xz -dc $$f >build/strip.data && xz -dc build/profiles/$$(basename $$f) | cmp - build/strip.data || exit 1; done
+	$(MAKE) check-strips

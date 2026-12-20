@@ -1,0 +1,10 @@
+first side match probability, score 1000000 3 away
+[7.912012716803834e-79837, 8.264015663385563e-79834]
+eventual policy as n tends to infinity with m fixed at 778
+leading multiple of P(n) is (1 + 388 B C) (A n)^388/388!
+leader roll, trailer would pass if offered
+if rolling (opponent,mover) (22, 1)
+after take (opponent,mover) (22, 1)
+eventual policy as n tends to infinity with m fixed at 780
+leading multiple of P(n) is (1 + 389 B C) (A n)^389/389!
+leader roll, trailer would take if offered

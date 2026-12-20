@@ -22,6 +22,8 @@
 | Up to five **left** per player in standard non-contact play | 130,890,631 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | [Standard post-Crawford play at every score](docs/series.md#standard-fifteen-checker-theorems) | Exponential bounds with an algebraic rate of degree ≤6, [limiting periods 1, 2, 3, 4 or 6](docs/periods.md). Optimal trailer double after the leader bears off any checker | [Opening law](DoubleSix/PostScores.lean), [polynomial](DoubleSix/Sextic.lean), [limit theorem](DoubleSix/PostLimit.lean), [threshold and price](DoubleSix/Leader.lean). No numerical opening solution |
+| [All standard match scores](docs/strips.md) | Explicit binomial bounds relative to the post-Crawford opening. Same exponential rate when the opposing distance grows sublinearly | [Scalar upper induction](DoubleSix/UpperScore.lean), [lower induction](DoubleSix/LowerScore.lean), strategy argument on paper |
+| [One original checker, any fixed opposing score](docs/strip-limits.md) | Exact leading coefficient, eventual optimal policies for all boards and stakes. [Finite bounds](docs/strips.md#one-original-checker-each-all-scores) apply even before stability | [Policy charts](certs/profiles/), [checks](benchmarks/check-strips.txt), [reader](src/strip_query.py) |
 | [One original checker, any one- or two-away score](docs/series.md) | Exact match values, checker and cube actions on all 601 boards. One common policy from 33-away, with a strict switch at 32 | [Finite replay](benchmarks/post-replay.txt), [Lean propagation](DoubleSix/Stationary.lean), [query](src/post_query.py) |
 | [Two-original-checker matches through eleven](docs/chapters.md) | Exactly optimal checker, offer and response policies across 710 score and cube contexts. Signed widths ≤132/2⁵⁶ | [Openings](certs/ch2eleven/openings.csv), [replay](benchmarks/sharp-ch2eleven.txt), [compressed through five](certs/ch2match/) |
 | [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
@@ -60,6 +62,7 @@ make verify-fine VARIANT=late N=2 # last two of fifteen
 make verify-fine VARIANT=late N=3 # last three of fifteen
 make verify-one-live      # exact unlimited money and unilateral stake bound
 make verify-weights N=3   # unconditional cutoffs and uniqueness
+make check-strips         # all fixed opposing scores, eventual play
 make check-second         # infinite two-away family including redoubles
 make check-post           # infinite one-away family, including Crawford
 make verify-mini          # money through 64, Jacoby through 64 and matches through five

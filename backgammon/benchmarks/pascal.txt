@@ -1,0 +1,5 @@
+'DoubleSix.Strips.Majorant.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/UpperScore.olean', 'DoubleSix/UpperScore.lean'] status=0 wall=1.726s cpu=1.649s rss=1299428KiB
+'DoubleSix.Strips.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Strips.Minorant.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/LowerScore.olean', 'DoubleSix/LowerScore.lean'] status=0 wall=1.823s cpu=1.767s rss=1259220KiB

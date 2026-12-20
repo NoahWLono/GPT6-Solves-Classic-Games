@@ -1,0 +1,8 @@
+stake 1 bytes 604500 scale bits 910
+stake 2 bytes 912676 scale bits 1003
+stake 4 bytes 1355056 scale bits 1377
+stake 8 bytes 1441924 scale bits 1718
+stake 16 bytes 1454836 scale bits 1749
+stake 32 bytes 366428 scale bits 912
+stake 64 bytes 366428 scale bits 912
+['python3', 'src/strip_profiles.py', 'build/profiles'] status=0 wall=26.591s cpu=26.301s rss=62612KiB

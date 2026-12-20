@@ -1,0 +1,15 @@
+states 2404 ordered checker decisions 86544 policies {'roll/pass': 249, 'double/pass': 129, 'double/take': 223, 'roll': 1803}
+comparisons {'strict comparisons': 5522, 'polynomial ties': 560}
+positive root between 214411617516969877348538804739125386016699741/178405961588244985132285746181186892047843328 6861171760543036075153241751652012352534391713/5708990770823839524233143877797980545530986496
+decay factor between 5708990770823839524233143877797980545530986496/6861171760543036075153241751652012352534391713 178405961588244985132285746181186892047843328/214411617516969877348538804739125386016699741
+reciprocal midpoint about 0.832072271336345945632296976381043759
+stake 1 ray from - unique tests 1304 actions {'strict': 5522, 'roll/pass': 249, 'double/pass': 129, 'double/take': 223, 'identical': 560, 'roll': 1803}
+stake 2 ray from - unique tests 1301 actions {'strict': 5522, 'roll/pass': 368, 'double/pass': 114, 'double/take': 119, 'identical': 560, 'roll': 1803}
+stake 4 ray from - unique tests 1317 actions {'strict': 5322, 'roll/pass': 465, 'double/pass': 97, 'double/take': 39, 'identical': 760, 'roll': 1803, 'live_identity': 200}
+stake 8 ray from - unique tests 1332 actions {'strict': 5442, 'roll/pass': 535, 'double/pass': 66, 'identical': 640, 'roll': 1803, 'live_identity': 80}
+stake 16 ray from - unique tests 1353 actions {'strict': 5522, 'roll/pass': 595, 'double/pass': 6, 'identical': 560, 'roll': 1803}
+stake 32 ray from - unique tests 1356 actions {'strict': 5522, 'roll/pass': 601, 'identical': 560, 'roll': 1803}
+stake 64 ray from 128733 unique tests 1356 actions {'strict': 5522, 'roll/pass': 601, 'identical': 560, 'roll': 1803}
+h and b in award order (1, 2, 3, 4, 6, -2, -3, -4, -6)
+opening, approximate [0.32685754980327075, 0.024574637417769125, 0.0028174079095137274, 0.2429943105163889, 0.01986448192110492, 0.012179717027916813, 0.004629629629629629, 0.3355436642551554, 0.03053860151925071]
+['python3', 'src/check_strip_profiles.py', 'build/profiles', '--out', 'build/strip.weights'] status=0 wall=1.467s cpu=1.456s rss=44524KiB
