@@ -1,0 +1,4 @@
+boards 262 maxTurnsBound 14 driftSteps 22
+single False bits 57 conditionalOpening 448530899/698475375 {'products': 81, 'maxfill': 3, 'rounds': 20, 'proposals': 2}
+single True bits 60 conditionalOpening 298454531/1396950750 {'products': 82, 'maxfill': 3, 'rounds': 14, 'proposals': 3}
+['python3', 'src/reduced.py', '1', '2', 'build/reduced1.txt'] status=0 wall=0.085s cpu=0.085s rss=11264KiB

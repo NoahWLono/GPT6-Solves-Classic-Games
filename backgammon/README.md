@@ -9,6 +9,7 @@
 | Domain | Result | Evidence |
 |---|---|---|
 | Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, [security against mixed deviations](DoubleSix/History.lean), [computable depth for capped money](DoubleSix/Depth.lean) and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Theoretical bounds, no feasible full enumeration |
+| [Four- and eight-point contact games](docs/reduced.md), two checkers each, two-sided dice | Exact strong solutions for all 262 and 2,144 live boards, with both ordinary and singles-only scoring | [Lean rules, table replay, stopping, optimal play and opening](DoubleSix/ReducedResult.lean) |
 | One and two left in each home | 36 and 729 exact live win values | [Kernel replay](DoubleSix/Replay.lean), [security](DoubleSix/Security.lean), exact text policies |
 | One-sided home | 54,264 exact minimum-mean times counting the empty board | [C++ and separate Python replay](docs/certificates.md) |
 | Up to six left each in home | 851,929 pairs with exact win probabilities and three unlimited-cube equities | [Win certificate](certs/win6.txt.xz), [cube fields](certs/home6.xz) |
@@ -32,7 +33,8 @@ Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a
 
 ```sh
 make test                 # rules, small certificates, restart and corruption checks
-make proof                # lake build, may compile Mathlib from source
+make reduced              # regenerate and compare both reduced contact games
+LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6
 make verify-races         # all 2,351,704 exact race values
 make verify-cube6         # 3,407,716 exact six-point race fields

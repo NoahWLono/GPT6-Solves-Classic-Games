@@ -1,0 +1,3 @@
+'DoubleSix.Reduced.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Reduced.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Reduced.start8_normal' does not depend on any axioms

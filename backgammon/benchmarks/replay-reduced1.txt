@@ -1,0 +1,2 @@
+'DoubleSix.Reduced.H1.replay' depends on axioms: [propext, Quot.sound]
+['lean', '-o', 'build/DoubleSix/Reduced1.olean', 'DoubleSix/Reduced1.lean'] status=0 wall=23.126s cpu=23.220s rss=1600212KiB

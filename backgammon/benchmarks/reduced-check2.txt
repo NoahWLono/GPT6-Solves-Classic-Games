@@ -1,0 +1,2 @@
+boards 2144 worst expected turns <= 200 {'rolls': 8576, 'traces': 31556, 'choices': 4497, 'barred': 60}
+['python3', 'src/check_reduced.py', 'certs/reduced2.txt'] status=0 wall=0.225s cpu=0.224s rss=11808KiB

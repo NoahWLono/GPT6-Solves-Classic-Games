@@ -246,3 +246,10 @@ build/post: src/post.cpp src/audit_turns.hpp src/check_men.hpp | build
 verify-post: build/post
 	$(MAKE) verify-policy N=3 MODE=single
 	python3 scripts/measure.py build/post build/single3.audit build/refined-single3.txt build/post.open
+
+.PHONY: reduced verify-reduced
+reduced: | build
+	for i in 1 2; do python3 src/reduced.py $$i 2 build/reduced$$i.txt && cmp build/reduced$$i.txt certs/reduced$$i.txt || exit 1; done
+verify-reduced: | build
+	for i in 1 2; do python3 src/check_reduced.py certs/reduced$$i.txt && python3 scripts/reduced_fixture.py $$i >build/Reduced$$i.lean && cmp build/Reduced$$i.lean DoubleSix/Reduced$$i.lean || exit 1; done
+test: verify-reduced
