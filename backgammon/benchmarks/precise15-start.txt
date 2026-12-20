@@ -1,0 +1,4 @@
+boards=54264 edges=9208660 height=33
+row=512 pairs=55303168 marked=0 tiny=0 seconds=9.0623
+checkpoint written
+['build/precise', '15', 'build/precise15', 'stop=512'] status=0 wall=9.986s cpu=28.469s rss=386000KiB

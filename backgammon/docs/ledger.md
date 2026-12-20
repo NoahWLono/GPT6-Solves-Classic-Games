@@ -394,3 +394,9 @@ All [separated races](separated.md), including non-home checker positions. Lean 
 The [exact checker](precise.md) passed every position at N=6,8,10. All strict child gaps in the projection at 36^11 were at least 1,451,188,224, 432,769,529 and 44,001,088 respectively. The [Lean residual and gap theorem](../DoubleSix/Grid.lean) establishes the sufficient precision criterion. Tests regenerate and restore two checkpoints, reject a damaged snapshot, row and extra ticket, compare cone queries with direct random-access values and test the higher-die rule on a gammon.
 
 The full cubeless run is past its memory peak. On successful completion replay independently on four cores from the Python graph, hash f6b21bf3340360bdb5d07742846b49737cdb9021157b983ffccb66f070c7b128. Estimated 13.96 GB peak for 16-bit-digit columns plus about 1.3 GB for page tails, structures and working rows. Budget 25–60 minutes. Retain all commitments and query tools, without a raw full dump. No GPU.
+
+## 06:17 · Cubeless all-home generation complete, replay pending
+
+[Stage 1](../benchmarks/precise15-start.txt) and [restore through completion](../benchmarks/precise15.txt) computed 2,944,473,169 exact fields, 61,833,936,549 unordered checker decisions or 106,001,034,084 ordered decisions. No exceptional tickets. Wall 9.986 + 1,032.478 s, peak RSS 14,774,272 KiB. The [row digests](../certs/precise15.rows) are 1,736,416 bytes. Independent opposite-price replay started.
+
+Next test exact cube compression rather than allocating a naive 59 GB four-field frontier. Plan N=6,8,10 using at most 1.6 GB RAM and two cores away from the audit peak. Measure the actual number of surviving radix digits, equalities and cash values. Allow up to 5 minutes at N=10, tens of MB of sample data. Also plan a streaming sweep for separated 24-point races at N=5 and N=6, budget to be estimated before full runs.
