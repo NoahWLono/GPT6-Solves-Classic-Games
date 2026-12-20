@@ -152,3 +152,17 @@ Compare 3,407,716 GNU table entries with exact cubeful fields and all 851,929 cu
 ## 03:45 · Race archiving and six-by-six verification
 
 All 10,477,351 four-left records round-tripped. The archive is 199,570,788 bytes in ten Git parts, down from 1,341,100,928 bytes. Encoder 143.216 s, decoder 33.362 s. Replay digest and direct comparison succeeded. Independently checked all 3,407,716 exact fields for six left at home in 4.485 s following a 21.623 s solve. All 851,929 cubeless values equal the earlier win6 table after conversion. GNU table comparison under review. The 10-left centered home pilot also passed (width 26/16,383).
+
+## 03:46 · All owned home contexts independently checked
+
+2,944,473,169 live pairs and 5,888,946,338 owned fields. Both verifier passes succeeded with upper-minus-lower at most 40/16,383. Solver wall 324.105 s, CPU 904.483 s, 14,746,176 KiB peak. Replay wall 308.416 s, CPU 688.745 s, 14,637,728 KiB peak. On the DAG each pre-roll interval directly certifies policies, including redoubles. No offer is allowed when the opponent owns the cube.
+
+Use the verified ownership matrix as a boundary for a centered ordinary pass and then a separate Jacoby pass. 5,889,163,392 bytes for a temporary upper array in shared RAM and 2.95 GB anonymous gap space, with file-backed ownership data. Keep only a checked lossless copy in persistent storage. At most 3 threads, allow an hour for generation and checking per variant, accounting for paging. At n=10 a 128 MB ordinary center matrix compressed to 69,708,306 bytes, projecting about 3.2 GB compressed at n=15.
+
+## 03:48 · GNU external baseline
+
+Two independent side orderings agreed with GNU's own bearoffdump on 923 sample pairs. Comparing the raw centered field directly to the optimal pre-roll value initially produced a spurious half-point discrepancy. Applying the current offer at comparison time resolves it. Largest empirical discrepancy across fields 0.00019820 signed points. The defined table-only proxy disagrees strictly with exact checker play on seven unordered decisions out of 17,890,509, all involving the same two successor comparisons. The worst exact best-response loss with the proxy on roll is 2035/816293376 in win probability. The repeated decision and conventions are detailed in [literature.md](literature.md). This is an external benchmark and does not adjudicate GNU's full search.
+
+## 03:51 · Modulo-three potential
+
+Instead of even moves use threes and sixes. The bar belongs to residue class one. Opponents hit from that class are in class zero. A class-zero checker needs an increasing margin against hits resetting a class-one checker. Class two is complementary to itself. A new table of integer weights has maximum 44 per checker, down from 90. Lean verified the decreases (including hits) and forcing in 2,651 turns. This supersedes the earlier 5,411 figure. Rebuild the full contraction, policy and approximation chain next.

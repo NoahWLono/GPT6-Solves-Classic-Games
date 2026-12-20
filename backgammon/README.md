@@ -2,7 +2,7 @@
 
 **Standard backgammon remains unsolved here.** This directory contains proofs of well-posedness for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
 
-[Rules](docs/rules.md) · [Theory](docs/theory.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
+[Rules](docs/rules.md) · [Theory](docs/theory.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
 
 ## What has been checked
 
@@ -13,6 +13,7 @@
 | One-sided home | 54,264 exact minimum-mean times counting the empty board | [C++ and separate Python replay](docs/certificates.md) |
 | Up to six left each in home | 851,929 pairs with exact win probabilities and three unlimited-cube equities | [Win certificate](certs/win6.txt.xz), [cube fields](certs/home6.xz) |
 | Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
+| Full six-point homes, owned cube | 5,888,946,338 bounded fields including redoubles, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [two-pass audit](benchmarks/check-c15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |

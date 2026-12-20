@@ -155,6 +155,29 @@ struct Source {
         }
         check(!fflush(stdout),"flush");
     }
+    template<class T> void stream(){
+        // Fixed-size direct-mapped cache. Cold and evicted tiles decode
+        // independently from their absolute offsets.
+        array<vector<T>,64> cache;
+        array<unsigned,64> tags{};
+        unsigned a,b;
+        while(cin>>a>>b){
+            check(a<h.n && b<h.n,"out of range");
+            unsigned j=b/H*H,i=a/W*W;
+            unsigned tag=j/H*h.cols()+i/W+1;
+            size_t slot=tag%64;
+            int m=min(H,int(h.n-j)),k=min(W,int(h.n-i));
+            auto &data=cache[slot];
+            if(tags[slot]!=tag) {
+                data.resize(m*k*h.fields);
+                decode(tile(j,i),data.data(),m,k,k,h.fields);
+                tags[slot]=tag;
+            }
+            for(unsigned r=0;r<h.fields;r++)
+                cout<<bit_cast<make_signed_t<T>>(data[((b-j)*k+a-i)*h.fields+r])<<(r+1==h.fields?'\n':' ');
+            cout.flush();
+        }
+    }
     template<class T> void get(unsigned a,unsigned b){
         check(a<h.n && b<h.n,"out of range");
         unsigned j=b/H*H,i=a/W*W;
@@ -173,9 +196,12 @@ int main(int argc,char **argv) try {
     } else if(argc==3 && string(argv[1])=="unpack") {
         Source s(argv[2]);
         if(s.h.word==2)s.unpack<uint16_t>();else s.unpack<uint32_t>();
+    } else if(argc==3 && string(argv[1])=="stream") {
+        Source s(argv[2]);
+        if(s.h.word==2)s.stream<uint16_t>();else s.stream<uint32_t>();
     } else if(argc==5 && string(argv[1])=="get") {
         Source s(argv[2]);
         unsigned a=stoul(argv[3]),b=stoul(argv[4]);
         if(s.h.word==2)s.get<uint16_t>(a,b);else s.get<uint32_t>(a,b);
-    } else throw invalid_argument("codec pack N word fields raw file | unpack file | get file column row");
+    } else throw invalid_argument("codec pack N word fields raw file | unpack file | get file column row | stream file");
 } catch(const exception &e){cerr<<e.what()<<'\n';return 1;}

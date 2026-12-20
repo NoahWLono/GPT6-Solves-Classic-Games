@@ -1,0 +1,3 @@
+pass=1 pairs=2944473169 errors=0 invalid_width=0 maxWidth=40/16383
+pass=2 pairs=2944473169 errors=0 invalid_width=0
+['build/check_homecube', 'build/g15', 'build/c15.bin'] status=0 wall=308.416s cpu=688.745s rss=14637728KiB
