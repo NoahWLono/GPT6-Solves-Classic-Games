@@ -5,13 +5,15 @@ These certificates describe standard fifteen-checker positions. Every checker is
 | Active at most | Live sides | Live ordered pairs | Ordered decisions per phase | Evidence |
 |---|---:|---:|---:|---|
 | 4 | 209 | 43,681 | 1,572,516 | [Lean](../DoubleSix/Parallel4Final.lean), [win6 and trace check](../benchmarks/parallel4.txt) |
+| 5 | 461 | 212,521 | 7,650,756 | [Lean](../DoubleSix/Parallel5Final.lean), [win6 and trace check](../benchmarks/parallel5.txt) |
 
 ~~~sh
 LEAN_NUM_THREADS=1 make check-parallel N=4
+LEAN_NUM_THREADS=1 make check-parallel N=5
 PYTHONPATH=src python3 scripts/parallel_home.py 4 3,3,3,3 1,1,1,4 --dice 1 1
 ~~~
 
-The first command regenerates every data and proof module, compares it with the supplied source, checks each decisive price against the separately stored six-checker database and builds the theorem in Lean. The second [reads the packed data](../scripts/parallel_home.py) and prints optimal endpoints with one legal trace per endpoint. Coordinates count down to zero. The reader checks the endpoint set using the full 15-checker [rules](../src/rules.py). The [generator](../scripts/sheet.py) and reader are external programs. Neither is part of the proof. Price verification uses `decide +kernel`, with no native evaluation oracle.
+Each make command regenerates every data and proof module, compares it with the supplied source, checks each decisive price against the separately stored six-checker database and builds the theorem in Lean. The Python command [reads the packed data](../scripts/parallel_home.py) and prints optimal endpoints with one legal trace per endpoint. Coordinates count down to zero. The reader checks the endpoint set using the full 15-checker [rules](../src/rules.py). The [generator](../scripts/sheet.py) and reader are external programs. Neither is part of the proof. Price verification uses `decide +kernel`, with no native evaluation oracle.
 
 ## Reuse one-die moves
 
@@ -35,4 +37,14 @@ The digit of \(Z\) is in \([1,2g-1]\), so subtraction never borrows from the nex
 Let \(q\) be the half-scale of the supplied decisive prices. Column \(k\) contains digits
 \(2q(1-W(j,k))\) for all live \(j\), with \(k=0\) a terminal column of \(2q\). The columns are candidates. Check \(72q<g\) and check each column. For each mover \(i\), take a packed maximum of the appropriate columns for each of the 36 rolls, then add. Compare the result with 36 times the packing of the proposed probabilities \(2qW(i,j)\) obtained by reading across the columns. The size test rules out cross-digit carry, so this gives every decisive equation.
 
-The leader-at-center price is derived by clipping each input to at least \(q\) before taking the maximum. The formal book uses half-scale \(36q\). This removes all divisions in the derived field. The trailer's post-roll values then follow directly from the leader field and the terminal tie price. [ParallelHome](../DoubleSix/ParallelHome.lean), [ParallelSum](../DoubleSix/ParallelSum.lean), [ParallelReplay](../DoubleSix/ParallelReplay.lean) and [HomeSeal](../DoubleSix/HomeSeal.lean) transfer these checks to the full signed match equations. Ten ordered proof blocks cover 210 indices including the terminal index at size four. The [integrated build](../benchmarks/lean.txt) checks the final statement and dependencies. This arithmetic needs arbitrary-size integers. It reduces repeated work in the proof but does not make storage subquadratic.
+The leader-at-center price is derived by clipping each input to at least \(q\) before taking the maximum. The formal book uses half-scale \(36q\). This removes all divisions in the derived field. The trailer's post-roll values then follow directly from the leader field and the terminal tie price. [ParallelHome](../DoubleSix/ParallelHome.lean), [ParallelSum](../DoubleSix/ParallelSum.lean), [ParallelReplay](../DoubleSix/ParallelReplay.lean) and [HomeSeal](../DoubleSix/HomeSeal.lean) transfer these checks to the full signed match equations. Ten ordered proof blocks cover 210 indices including the terminal index at size four. Twenty-two cover 462 at size five. The [integrated build](../benchmarks/lean.txt) checks the final statement and dependencies. This arithmetic needs arbitrary-size integers. It reduces repeated work in the proof but does not make storage subquadratic.
+
+## Five-checker example
+
+The trailing player on roll has all five active checkers on the five point. The opponent has one each at distances 3, 5 and 6 and two at 1. Doubling is strictly best and the opponent takes. The winning chance is \(1164854318990399/4113178245070848\), compared with \(1046136485674043/4113178245070848\) if the trailer rolls. With a roll of 1-1 after a take there is only one optimal endpoint, at distances 3, 4, 4, 5 and 5. If the mover instead leads at center, all five legal endpoints on 1-1 earn one half. [Values and traces](../benchmarks/parallel5.txt).
+
+~~~sh
+PYTHONPATH=src python3 scripts/parallel_home.py 5 5,5,5,5,5 1,1,3,5,6 --dice 1 1
+~~~
+
+The [kernel build](../benchmarks/parallel5-lean.txt) took 2,318 CPU seconds with peak RSS 5,469,228 KiB. [Regeneration](../benchmarks/regenerate-parallel5.txt) of the size-four and size-five Lean inputs gave identical files. A [proved alternate packing recurrence](../DoubleSix/HomeSpeed.lean) is available for larger sizes. Its final digit uses the original index function directly. This avoids repeatedly evaluating a composition of shifted indices.
