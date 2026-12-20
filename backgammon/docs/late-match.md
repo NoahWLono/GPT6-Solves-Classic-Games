@@ -69,3 +69,39 @@ python3 src/late_match.py post trailer 6,6 6,6 --packed build/fws2test --decline
 | [3](../benchmarks/post-wide3.txt) | 286,320,708 | 2,581,210 | 5,372,143 | 831 |
 
 The 3-checker replay recovers the same responses as the earlier implementation. Its initial wider intervals lead to more comparisons. An [additional rational test](../scripts/late_match_test.py) computes 729 home-board pairs directly from a separate non-contact move graph and checks both kinds of checker decisions and the cube rule on each pair.
+
+### Last four of fifteen
+
+The [full post-Crawford scan](../benchmarks/post-wide4.txt) and the [underlying single-win proof](../benchmarks/policy-wide-late4.txt) now cover all 339,136,154 live roller-oriented boards with at most four active checkers on each side. This includes positions with hits and re-entry. At 2-away versus 1-away after Crawford, offer on every trailer turn. The checker verified 105,980,496 takes and 233,155,658 passes as optimal responses. The leader on roll is covered by the monotone clipping argument.
+
+The off-path check covered 12,208,901,544 ordered checker decisions after the trailer declined. There were 4,045,995 unordered-roll overlaps and 847,199 distinct ordered pairs to compare, of which 30,172 used exact affine cancellation. No signs or pairs were left undecided. The leader's signed value has full width at most \(1143/(36\cdot2^{56})\). The trailer's signed value before the roll conditional on declining has width at most \(37592/(1296\cdot2^{56})\). Divide by two for probability widths. This check took 641.471 seconds at 14,907,960 KiB peak resident memory in addition to the underlying replay. A [separate exact regression](../benchmarks/late-match-test4.txt) used all 729 two-checker home pairs.
+
+```sh
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE
+make build/factor_fold
+python3 scripts/fold_files.py unpack fws4
+make post-late4
+python3 src/late_match.py post trailer 4,8,18,25 3,9,13,22 --packed build/fws4full --declined --dice 5 3
+PYTHONPATH=src python3 scripts/post_switch.py --packed build/fws4full
+```
+
+[Bar-entry example](../benchmarks/post-late4-example.txt). The trailer can cash for an exact 1/2 match chance. If instead the trailer rolls 5-3, enter with the three and play 8/3.
+
+### A strict change of move
+
+With both players in their home boards there are 43,681 live positions through four checkers each. Among 1,572,516 ordered decisions, **9,160** have disjoint sets of optimal endpoints between the decisive game and play by the trailer after declining. The [exact search](../scripts/post_switch.py) uses integer numerators over a power of 36 and checks each division. It works without any contact database. The optional packed-file comparison checks the following extremal example against the full strong policy. [Output](../benchmarks/post-switch4.txt).
+
+The trailer has four on the 3-point, the leader has three on the 1-point and one on the 4-point, in their own coordinates. Roll double ones. These are all distinct results of the four moves.
+
+| Trailer checkers after moving | Win if decisive | Win match if 2-away after declining |
+|---|---:|---:|
+| 2, 2, 2, 2 | 1115/5832 | **3/16** |
+| 1, 2, 2, 3 | 1249/5832 | 1/6 |
+| 1, 1, 3, 3 | 557/2916 | 1/6 |
+| 2, 3, 3 | **1289/5832** | 1/6 |
+
+Using the decisive play after declining costs \(1/48\) in match probability. The reverse error costs \(29/972\) in the decisive game. The example maximizes the smaller of the two regrets over the tested home-board domain, allowing the best possible choice among ties in each direction. It illustrates why solving only branches reached by one optimal strategy would miss genuine checker decisions.
+
+```sh
+PYTHONPATH=src python3 scripts/post_switch.py
+```

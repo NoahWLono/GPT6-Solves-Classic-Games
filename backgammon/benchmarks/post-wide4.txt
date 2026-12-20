@@ -1,0 +1,16 @@
+grid=9025760016 suffix=3739357440 iteration=412
+leader bars=4 live=23750 overlap=0 elapsed=0.223126
+leader bars=3 live=538876 overlap=0 elapsed=0.816324
+leader bars=2 live=6388902 overlap=0 elapsed=7.46795
+leader bars=1 live=52674128 overlap=0 elapsed=46.3495
+leader bars=0 live=339136154 overlap=0 elapsed=277.213
+leaderPoints=31747148 numeratorWidth=1143 denominator=36*72057594037927936 rawZero=0 prefixes=90564708531
+declined bars=4 live=23750 overlap=0 elapsed=0.0312575
+declined bars=3 live=538876 overlap=0 elapsed=0.278684
+declined bars=2 live=6388902 overlap=0 elapsed=4.33994
+declined bars=1 live=52674128 overlap=15818 elapsed=49.685
+declined bars=0 live=339136154 overlap=4045995 elapsed=329.529
+ordered=12208901544 overlaps=4045995 prefixes=90564708531 conditionalWidth=37592/(1296*72057594037927936)
+boards=339136154 take=105980496 pass=233155658 signOpen=0 pairs=847199 affine=30172 unsettled=0
+post-Crawford replay passed subject to the matching single policy proof
+['build/factor_post', '4', 'build/fws4full', 'build/fws4full.delta', 'build/fws4full.open'] status=0 wall=641.471s cpu=2170.813s rss=14907960KiB

@@ -642,6 +642,7 @@ verify-late4: build/check_factor_wide
 post-late4: verify-late4 build/factor_post
 	build/factor_post 4 build/fws4full build/fws4full.delta build/fws4full.open
 	python3 scripts/late_match_test.py build/fws4full
+	python3 scripts/post_switch.py --packed build/fws4full
 
 build/factor_fold: src/factor_fold.cpp src/factor_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -o $@

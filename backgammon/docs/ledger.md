@@ -746,3 +746,7 @@ Hypergammon plans through three match points have 30 contexts and 19 distinct fi
 ## 14:56 · Uniform normal limit for the standard opening
 
 [Heat.central](heat.md#the-uniform-limit-for-all-fifteen-checkers). Closed the uniform single-game estimate with differentiation and a cubic Taylor bound. The exact rational response coefficient governs the limit of the full fresh-game win probability for every fixed cube cap, including no cube. Scores are positive points to go before Crawford. This does not yet give the numerical coefficient or handle caps growing with target score. Also proved a [finite exponential bound](cap-entropy.md#a-direct-exponential-form) with explicit parameters. Integrated Lake build passed all 2,289 tasks without warnings, including the four lossless recovery modules.
+
+## 14:58 · All post-Crawford branches through four remaining at 2-away against 1-away
+
+The [four-checker scan](late-match.md#last-four-of-fifteen) closed with 105,980,496 takes, 233,155,658 passes and zero unresolved comparisons. It checked all 12,208,901,544 ordered off-path decisions, including 30,172 exact cancellations among 847,199 distinct overlapping pairs. Conditional signed width ≤37592/(1296·2⁵⁶). Separate exact home dynamic programming found 9,160 decisions where the optimal play necessarily changes between a decisive game and a trailer roll without offering. The largest smaller regret in that search is 1/48. The packed policy agrees with the extremal witness.

@@ -1,0 +1,2 @@
+slots 4 positions 729 ordered DMP and declined choices each 26244 exact recursive values and optimal plays agree
+['python3', 'scripts/late_match_test.py', 'build/fws4full'] status=0 wall=4.338s cpu=4.291s rss=99312KiB
