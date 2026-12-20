@@ -1,0 +1,19 @@
+83 live sides 6889 pairs 228509902503936 denominator
+different optima with overlap 33852
+indifferent double 415
+ordered decisions per phase 248004
+strict double 6474
+strict pass 5412
+strict switch 107
+strict take 1477
+maximum unavoidable loss from sharing a move 6793/839808
+roller (5, 5, 5) opponent (1, 6, 6)
+roller match win probabilities
+accepted 115477064003/176319369216 leader at center 58641241687/88159684608 trailer after no double 77851225/181398528
+trailer at center 1/2 optimal double leader response pass
+dice 1 1
+accepted 1078906081/2448880128 optimal endpoints (2, 4, 5)
+leader 1/2 optimal endpoints (3, 4, 4) (3, 3, 5) (2, 4, 5) (1, 5, 5)
+trailer 599831/1679616 optimal endpoints (3, 3, 5)
+win6 cross-check 6889 matched
+['python3', 'scripts/home3.py', '--check'] status=0 wall=2.856s cpu=1.879s rss=17152KiB

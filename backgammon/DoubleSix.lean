@@ -103,3 +103,4 @@ import DoubleSix.HeatWindow
 import DoubleSix.HeatModerate
 import DoubleSix.FoldScore
 import DoubleSix.SwitchProof
+import DoubleSix.Home3Final

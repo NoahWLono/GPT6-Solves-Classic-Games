@@ -117,3 +117,26 @@ make check-switch
 ```
 
 This theorem uses the closed subgraph alone. The full search count, extremality over other starting boards, and the packed-grid comparison remain separate executable results.
+
+## Kernel verification for all three-left home positions
+
+The standard 15-checker position may have one, two or three active checkers per side, all within their own six points. That gives 83 live sides and 6,889 ordered pairs. The result concerns **two away against one away after Crawford**, with the first double enabled. It includes off-path moves. The paid value also gives the decisive and one-away-all values. The Crawford formula earlier on this page applies to the same boards.
+
+Use roller match win probabilities. Let \(W(i,j)\) denote the probability after a take. Let \(H(i,j)\) be the leader's probability before rolling with the cube still centered. A move sends the roller's side from \(i\) to \(k\), leaving \(j\) unchanged. Set \(W(j,0)=0\) and, only for evaluating the trailer's omitted offer, \(H(j,0)=1/2\). The trailer wins a single on bearing off at center and must still win the tied match. A legal move has these three possible prices.
+
+| On roll | Match probability |
+|---|---|
+| After a take, either player | \(1-W(j,k)\) |
+| Leader at center | \(\max(1/2,1-W(j,k))\) |
+| Trailer after rolling without an offer | \(1-H(j,k)\) |
+
+Take the maximum over legal endpoints at each roll. Averaging the first and second maxima over the 36 rolls defines \(W,H\). At center before rolling the trailer may optimally offer for \(\min(1/2,W(i,j))\). The leader takes for \(W\le1/2\) and passes for \(W\ge1/2\). Terminal value conventions are implemented by explicit cases. The marked array row and column at index zero are never treated as prices.
+
+[HomeAll](../DoubleSix/HomeAll.lean) defines a finite test including coverage of all lists of positive distances of length at most three, in arbitrary order. [HomeMoves](../DoubleSix/HomeMoves.lean) supplies the exact move formula for each legal trace and an equivalence between optimality and maximizing the integer price. [Home3Final.game](../DoubleSix/Home3Final.lean) applies the checked table to the full standard position. Starting from a legal 15-checker board, the proof deduces that both players have checkers off, erases all zeros, matches both sides up to permutation and transfers the result back. Each menu is checked in both directions against the rules. The packed prices share denominator 228,509,902,503,936. Verification uses 84 kernel reductions in six blocks and a separate coverage reduction.
+
+The [numerical summary](../benchmarks/home3.txt) counts 6,474 strictly optimal offers and 415 ties. Replies split into 1,477 strict takes and 5,412 strict passes. Of 248,004 ordered checker decisions per phase, **107** have disjoint sets of optimal endpoints after a take and after an omitted offer. For an example, play 1-1 with (5,5,5) against (1,6,6). The decisive play leaves (2,4,5). The trailer after declining should leave (3,3,5). The minimum over all moves of the worse of the two losses is 6,793/839,808. Tallying strictness and extremizing this quantity are external integer computations. The script also compares the decisive values against the distinct six-checker certificate with a different scale and indexing.
+
+~~~sh
+LEAN_NUM_THREADS=1 make check-home3
+PYTHONPATH=src python3 scripts/home3.py 5,5,5 1,6,6 --dice 1 1
+~~~

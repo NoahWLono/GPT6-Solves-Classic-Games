@@ -689,3 +689,9 @@ check-switch: | build
 	cmp build/SwitchData.lean DoubleSix/SwitchData.lean
 	python3 scripts/post_switch.py
 	lake build DoubleSix.SwitchProof
+
+.PHONY: check-home3
+check-home3: | build
+	for block in Data A B C D E F Final; do python3 scripts/home_book.py 3 --module $$block >build/Home3$$block.lean && cmp build/Home3$$block.lean DoubleSix/Home3$$block.lean || exit 1; done
+	python3 scripts/home3.py --check
+	lake build DoubleSix.Home3Final
