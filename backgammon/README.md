@@ -8,6 +8,7 @@
 
 | Domain | Result | Evidence |
 |---|---|---|
+| [Indexing all placements](docs/complexity.md) | 65 bits for arbitrary live unlocked boards, 64 suffice from the opening | [Lean capacity](DoubleSix/Capacity.lean), [previous-turn lemma](DoubleSix/Previous.lean), [cross-checks](benchmarks/ranking.txt) |
 | Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, [security against mixed deviations](DoubleSix/History.lean), [computable depth for capped money](DoubleSix/Depth.lean) and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Theoretical bounds, no feasible full enumeration |
 | [Four- and eight-point contact games](docs/reduced.md), two checkers each, two-sided dice | Exact strong solutions for all 262 and 2,144 live boards, with both ordinary and singles-only scoring | [Lean rules, table replay, stopping, optimal play and opening](DoubleSix/ReducedResult.lean) |
 | [All separated 24-point races](docs/separated.md) | Exact finite-depth algorithm for rational awards, plus [unlimited money values and strategies](DoubleSix/OpenRace.lean). At most 65 turns in six-point homes | [Lean proof](DoubleSix/RaceEval.lean), [endpoint reduction](DoubleSix/Padded.lean) |
@@ -37,6 +38,7 @@ Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a
 
 ```sh
 make test                 # rules, small certificates, restart and corruption checks
+make static-rank          # numerical ranking, both domains
 make reduced              # regenerate and compare both reduced contact games
 LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6

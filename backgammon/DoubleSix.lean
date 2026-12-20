@@ -32,3 +32,7 @@ import DoubleSix.RaceEval
 import DoubleSix.Grid
 import DoubleSix.PriceBook
 import DoubleSix.Grid48
+import DoubleSix.RankCount
+import DoubleSix.Inverse
+import DoubleSix.Capacity
+import DoubleSix.Previous

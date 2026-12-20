@@ -20,6 +20,16 @@ def locked(n):
                for i in range(min(k,12)+1))
 
 
+def no_last_turn(n):
+    # Previous roller is barred with no back checker in its entry zone.
+    # The current roller has no made home point. All such boards are live
+    # after explicitly excluding the current roller having finished.
+    return sum(comb(6,h)*comb(18,i)*comb(18-i,j)*
+               (comb(n-h+1,i+1)-(h==i==0))*comb(n,j+1)
+               for h in range(min(6,n)+1) for i in range(min(n-h,18)+1)
+               for j in range(min(n-1,18-i)+1))
+
+
 def race(n):
     return sum(comb(n-1+i,i)*(comb(24-i+n,n)-1) for i in range(1,24))
 

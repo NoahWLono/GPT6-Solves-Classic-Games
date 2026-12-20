@@ -1,0 +1,39 @@
+python3 scripts/check_rank.py
+static 1 601 601 checked
+static 2 106552 106552 checked
+static 3 7953353 259 checked
+static 4 339136154 259 checked
+static 5 9488897425 259 checked
+static 6 189970169306 259 checked
+static 7 2890479353537 259 checked
+static 8 34947472063618 259 checked
+static 9 347447308561949 259 checked
+static 10 2918355147457190 259 checked
+static 11 21166378814986561 259 checked
+static 12 134957088388530032 259 checked
+static 13 767813532161632852 259 checked
+static 14 3946990386906769536 259 checked
+static 15 18528583971150433019 262 checked
+last-turn 1 576 576 checked
+last-turn 2 100140 100140 checked
+last-turn 3 7418585 259 checked
+last-turn 4 316540410 259 checked
+last-turn 5 8903336520 259 checked
+last-turn 6 179562912098 259 checked
+last-turn 7 2753801282413 259 checked
+last-turn 8 33548082917802 259 checked
+last-turn 9 335816577698096 259 checked
+last-turn 10 2837376251980410 259 checked
+last-turn 11 20682069262092163 259 checked
+last-turn 12 132417943304414756 259 checked
+last-turn 13 755947195000997713 259 checked
+last-turn 14 3896867806112241504 259 checked
+last-turn 15 18334992034513260059 259 checked
+python3 scripts/measure.py build/static_rank 15 1000000
+15 18528583971150433019
+roundtrips=1000000 seed=0xd06b1e6 passed
+['build/static_rank', '15', '1000000'] status=0 wall=1.092s cpu=0.963s rss=9472KiB
+python3 scripts/measure.py build/static_rank 15a 1000000
+15 18334992034513260059
+roundtrips=1000000 seed=0xd06b1e6 passed
+['build/static_rank', '15a', '1000000'] status=0 wall=1.247s cpu=1.115s rss=16512KiB

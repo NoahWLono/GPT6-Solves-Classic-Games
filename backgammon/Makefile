@@ -332,3 +332,11 @@ stream-grid: build/bounds build/codec
 	bash -o pipefail -c 'build/bounds 15 - | build/codec pack 54264 4 1 - build/b15.dsc'
 	bash -o pipefail -c 'build/codec unpack build/b15.dsc | sha256sum >build/grid.raw.sha'
 	test "$$(cut -d " " -f1 build/grid.raw.sha)" = "$$(grep "build/b15.bin" certs/home.sha256 | cut -d " " -f1)"
+
+.PHONY: static-rank
+build/static_rank: src/static_rank.cpp src/static_rank.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+static-rank: build/static_rank
+	python3 scripts/check_rank.py
+	python3 scripts/measure.py build/static_rank 15 1000000
+	python3 scripts/measure.py build/static_rank 15a 1000000

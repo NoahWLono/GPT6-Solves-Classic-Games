@@ -1,0 +1,12 @@
+ℹ [488/492] Replayed DoubleSix.Language
+info: ././././DoubleSix/Language.lean:95:0: 'DoubleSix.Static.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Language.lean:96:0: 'DoubleSix.Static.length_words' depends on axioms: [propext, Quot.sound]
+ℹ [491/492] Built DoubleSix.Offset
+info: ././././DoubleSix/Offset.lean:102:0: 'DoubleSix.Static.code_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Offset.lean:103:0: 'DoubleSix.Static.code_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [492/492] Built DoubleSix.RankCount
+info: ././././DoubleSix/RankCount.lean:981:0: 'DoubleSix.Static.table15_ok' depends on axioms: [propext, Quot.sound]
+info: ././././DoubleSix/RankCount.lean:991:0: 'DoubleSix.Static.static_total' depends on axioms: [propext, Quot.sound]
+info: ././././DoubleSix/RankCount.lean:992:0: 'DoubleSix.Static.bits' depends on axioms: [propext, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.RankCount'] status=0 wall=292.892s cpu=286.280s rss=1210724KiB
