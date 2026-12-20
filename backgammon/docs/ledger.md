@@ -86,3 +86,11 @@ Force_all now proves that from any valid unlocked board the dice can force compl
 Arena.saddle proves simultaneous pre-roll saddle inequalities for all positional selectors. Full.unique_openings recursively resolves the opening values at all scores, and Full.sufficient proves that using the match length as a cube exponent cap removes no legal offer. This is a noncomputable formal construction, not a numerical evaluation. The Lean tree explicitly uses every legal turn, with an immaterial duplicate leaf.
 
 Full n=3 effort after cube iteration will use two additional independent certificate types. The fixed-pair expected-stake bound needs about 6 GiB including the graph, 172 MB raw and likely under 100 sweeps. The positive-probability win ranks against arbitrary unilateral choices need around 5 GiB, 43 MB raw and an expected 10–30 sweeps. Budget 30 minutes and allow failure, since existence of either witness is not assumed. Pilot n=2 validated both.
+
+## 03:19 · Further reduced contact work
+
+A three-checker **win-only** table also solves the closed standard cubeless slice with at most three active checkers left on each side, since both players have borne off. Reuse the ~3.6 GB graph with terminal overrides, 172 MB raw and signed 64-bit endpoint pairs. Based on the scoring Hypergammon run, budget 20 minutes with up to three CPU threads and allow an additional full residual scan. Cross-check all ≤2 pairs against the existing three-original-checker game after inserting the extra off checker. The existing three-original table agrees with ordinary single-win scoring only when both have at least one off.
+
+## 03:20 · Three-part normalized certificate passed
+
+All 7,953,353 Hypergammon positions passed the independent interval, expected-stake pair and win-rank tests. Maximum width 122/2^28 per unit, maximum owned stake bound 715/16, positive ranks ≤8. The proof is [conditional on the deviating expectation being defined](stakes.md). Pair finiteness is checked separately. Lean no_escape proves the analytic limiting implication assuming the finite-horizon and rank inequalities. The C++ instance checks are external to Lean. All three chunk archives round-tripped. Maximum widths at n=1 and n=2 were 124 and 122 grid units. At n=1 and n=2 the corresponding stake maxima were 228/16 and 430/16, ranks 3 and 6.

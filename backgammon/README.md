@@ -16,6 +16,7 @@
 | Up to three **left** per player in standard non-contact play | 587,926 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
+| One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. Finite expected stake for the policy pair. Security against deviations with defined payoff | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
 | Standard money without a cube cap | A reachable profile has no ordinary expected payoff | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
 
 Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. No neural evaluations or rollouts are used as proofs.
@@ -31,6 +32,7 @@ make exact                # regenerate and independently replay time15 and win1,
 make verify-races         # all 2,351,704 exact race values
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
 make renew                # generate exact cubeless one-man values again
+make verify-live N=3      # cube bounds, expected stake and win ranks
 make verify-contact N=3   # unpack + independently scan the Hypergammon intervals
 ```
 
@@ -53,6 +55,8 @@ python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
 python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
 # After make verify-contact N=3
 python3 src/query.py contact 3 build/contact3.audit 15,17,24 13,13,23 --dice 4 2
+# After make verify-live N=3
+python3 src/live_query.py 3 build/live3.audit 15,17,24 13,13,23 --cube jacoby --dice 4 2
 # After make matrix
 python3 src/query.py home 15 build/b15.bin 6,6 6,6 --dice 2 1
 ```
