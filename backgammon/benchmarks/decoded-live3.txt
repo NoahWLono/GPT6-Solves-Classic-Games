@@ -1,0 +1,2 @@
+live3 decoded and verified three raw digests
+['python3', 'scripts/fine_archive.py', 'unpack', 'live', '3'] status=0 wall=14.912s cpu=6.634s rss=246612KiB

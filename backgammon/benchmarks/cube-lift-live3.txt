@@ -1,0 +1,13 @@
+side=512 exact=163590 conflicts=2281
+side=1024 exact=172099 conflicts=3152
+side=1536 exact=180447 conflicts=3622
+side=2048 exact=193787 conflicts=3873
+side=2560 exact=200736 conflicts=4077
+side=3072 exact=203690 conflicts=4251
+r=0 closeChoice=701194 closeOffer=0
+r=1 closeChoice=734935 closeOffer=0
+r=2 closeChoice=709076 closeOffer=0
+r=3 closeChoice=280425 closeOffer=0
+closeTake=0 exact=204734 maxDepth=32 unequal=0 offerStrict=0
+unresolved choice=884 offer=0 take=0
+['build/cube_lift', '3', 'build/fine-live3.raw', 'build/cube-live3.txt'] status=0 wall=126.134s cpu=90.370s rss=731488KiB

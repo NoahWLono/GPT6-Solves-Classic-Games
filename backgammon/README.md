@@ -17,8 +17,8 @@
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
-| Up to two original or two left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
-| One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
+| Up to three original or two left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
+| One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2⁵⁶ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
 | Up to three **left** per side in standard play, including contact | [Exact checker choices](docs/exact-play.md) on 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
 | Standard two-away versus one-away with both sides off the gammon | [Crawford and post-Crawford formulas](docs/late-match.md) at any checker count. Every checker and cube choice with up to three left, including after a declined offer opportunity | [Lean](DoubleSix/Scores.lean), [all-roll check](benchmarks/post-certified.txt) |
 | Normalized unlimited money equations, all fifteen | [Total exact algorithm for both extremal solutions](docs/extremal.md), with and without Jacoby. Uniqueness decidable in principle, open computationally | [Lean search and decision theorem](DoubleSix/Extremal.lean) |
@@ -38,6 +38,7 @@ make verify-races         # all 2,351,704 exact race values
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
 make verify-fine N=2      # exact money decisions and safety test
+make verify-fine N=3      # Hypergammon, 1,145,282,832 ordered checker choices
 make verify-fine VARIANT=late N=2 # last two of fifteen
 make verify-one-live      # exact unlimited money and unilateral stake bound
 make verify-weights N=3   # unconditional cutoffs and uniqueness
@@ -71,6 +72,8 @@ python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --posit
 python3 src/policy.py contact 3 15,17,24 13,13,23 --dice 4 2
 # After make verify-post
 python3 src/late_match.py post trailer 6,6 6,6 --declined --dice 2 1
+# After make verify-fine N=3
+python3 src/safe_policy.py live 3 15,17,24 13,13,23 --cube jacoby --dice 4 2
 # After make verify-live N=3
 python3 src/live_query.py 3 build/live3.audit 15,17,24 13,13,23 --cube jacoby --dice 4 2
 # After make matrix

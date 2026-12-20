@@ -10,6 +10,9 @@ These results concern reduced domains with a fully live doubling cube. Neither a
 | Last one of fifteen | 601 | 80 | 36 | 15 | [decisions](../benchmarks/check-fine-late1.txt), [weight](../benchmarks/check-broad-late1.txt) |
 | Two original | 106,552 | 126 | 119 | 43 | [decisions](../benchmarks/check-fine-live2.txt), [weight](../benchmarks/check-broad-live2.txt) |
 | Last two of fifteen | 106,552 | 119 | 120 | 36 | [decisions](../benchmarks/check-fine-late2.txt), [weight](../benchmarks/check-broad-late2.txt) |
+| Three original (Hypergammon) | 7,953,353 | 122 | 172 | 72 | [decisions](../benchmarks/check-fine-live3.txt), [weight](../benchmarks/check-broad-live3.txt) |
+
+For Hypergammon the replay covered 1,145,282,832 ordered checker choices across four rights. It found 6,514,020 offers among 23,860,059 decisions and 5,081,042 takes among 7,953,353 distinct response states. The 2,425,630 overlaps are counted by unordered roll and right. Adding 204,734 exact point rows left 884 distinct successor comparisons. Each was an affine identity, including 880 at Jacoby center. The final replay took 254.9 CPU seconds and 1,008,548 KiB peak RSS, excluding coarse reconstruction and weight verification. The [compressed supplement](../benchmarks/archive-live3.txt) is 134,136,068 bytes plus hashes.
 
 The exact Bellman selectors are valid everywhere, including at checker decisions after a declined double and response nodes after an inferior offer. To obtain safety, play them until a specified departure by the opponent. The strategy then permanently uses a finite-horizon continuation. This is a guarantee from each queried root. A continuation after that switch may be suboptimal if considered as a fresh subgame. We do not claim a single safe subgame-perfect strategy on those histories.
 
@@ -60,6 +63,8 @@ The residual value on histories still being monitored is bounded in absolute exp
 ## Reproduce and use
 
     make verify-fine N=2
+    make verify-fine N=3
+    python3 src/safe_policy.py live 3 15,17,24 13,13,23 --cube jacoby --dice 4 2
     make verify-fine VARIANT=late N=2
     python3 src/safe_policy.py live 2 21,23 20,24 --cube ours --dice 6 5
     python3 src/safe_policy.py late 2 bar,21 3 --cube theirs --dice 3 3

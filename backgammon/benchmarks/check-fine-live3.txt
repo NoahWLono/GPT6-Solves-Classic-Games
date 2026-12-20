@@ -1,0 +1,4 @@
+boards=7953353 width=122/72057594037927936 corrections=204734 overlaps=2425630 identities=884
+orderedChoices=1145282832 offerDecisions=23860059 offers=6514020 distinctResponses=7953353 takes=5081042
+errors box=0 checker=0 offer=0 response=0
+['build/check_fine', '3', 'build/fine-live3.raw', 'build/cube-live3.txt'] status=0 wall=255.245s cpu=254.899s rss=1008548KiB
