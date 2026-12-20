@@ -1,0 +1,6 @@
+retained=25242 elapsed=0.00340572
+iteration=1 max=1 increment=1 elapsed=0.00346434
+iteration=5 max=12 increment=4 elapsed=0.00355759
+iteration=10 max=17 increment=1 elapsed=0.00367173
+iteration=13 max=17 increment=0 elapsed=0.00374201
+['build/weights', '1', 'build/live1.raw', 'build/weight1.raw', '120'] status=0 wall=0.006s cpu=0.003s rss=8448KiB

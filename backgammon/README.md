@@ -2,7 +2,7 @@
 
 **Standard backgammon remains unsolved here.** This directory contains a [Lean-verified exact algorithm](DoubleSix/Exact.lean) for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
 
-[Rules](docs/rules.md) · [Theory](docs/theory.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
+[Rules](docs/rules.md) · [Theory](docs/theory.md) · [Unlimited money](docs/unlimited.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
 
 ## What has been checked
 
@@ -15,7 +15,7 @@
 | Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
 | Full six-point homes, owned and centered cube | 8,833,419,507 bounded fields including redoubles, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
-| One **original** checker each, including contact | 601 exact cubeless values, capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
+| One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. Finite expected stake for the policy pair. Security against deviations with defined payoff | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
 | Up to three **left** per side in standard play, including contact | 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
@@ -34,6 +34,8 @@ make exact                # regenerate and independently replay time15 and win1,
 make verify-races         # all 2,351,704 exact race values
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
+make verify-one-live      # exact unlimited money and unilateral stake bound
+make verify-weights N=2   # unconditional cutoffs and uniqueness
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
 make renew                # generate exact cubeless one-man values again
 make verify-live N=3      # cube bounds, expected stake and win ranks

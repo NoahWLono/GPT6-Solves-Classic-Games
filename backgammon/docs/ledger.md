@@ -200,3 +200,15 @@ Next test rationality of both extrema without assuming a nonsingular frozen pair
 ## 04:12 · Rational extrema
 
 Lean accepted [Germ.rational_extrema](../DoubleSix/Germ.lean). An ℚ-linear projection F does not preserve order, but the line from each number towards its projection preserves each of finitely many comparisons near parameter zero. Both signs of that parameter are allowed. This proves rationality of each extremal solution without a global contraction or an invertible frozen policy. The [paper algorithm](unlimited.md) based on rational polytope vertices is separate.
+
+## 04:13 · Weighted norms in reduced checker games
+
+A normalized fixed point in roller-relative signs can choose only certain children given the initial-box replay. For each child still competitive take the worst possible continuation weight, allowing both roll and accepted-double comparisons wherever unresolved. Integer superharmonic weights with a strict unit margin were found and independently checked at n=1 and n=2. Peaks 17 and 43. This proves the two unilateral-limit values agree on these entire games. Plan the same test at n=3 after the big RAM job. Generic proof and verifier documentation to follow.
+
+For one checker the new uniqueness certificate makes a verified exact rational fixed vector useful. Extend renewal elimination to 100 bar variables across the four cube rights. After an accepted offer, evaluate the other-owned checker policy with twice the row weights. Allow a minute on one CPU, 0.2 GiB for solving and exact reconstruction. Neither policy iteration nor a numerical equality alone is proof.
+
+## 04:19 · Exact one-man unlimited-cube security
+
+The first proposed policy passed exact rational checking, maximum denominator 1,087 bits. Independent replay of all 2,404 values and 86,544 ordered checker decisions took 1.000 s, 33,108 KiB peak. A checked unilateral expected-final-stake barrier has maximum 30 for either owned right. Hence either prescribed policy is safe against unrestricted deviations. This statement is stronger than the conditional stationary-policy certificate for n=2 and n=3. [Details](unlimited.md).
+
+Separate inquiry into worst-case expected stake under arbitrary play showed fast growth numerically even with only one checker. A constructive explanation is underway. A small integer subsolution on a support of 305 states was found, with double ones reserved as a deterministic exit signal. Independently replayed in Python for one original checker and the last one of fifteen. A 32-turn prefix reaches (bar,6) with both having fourteen off. Lean accepted this prefix. The initial attempt to validate all rows in one kernel term used nearly 5 GiB while a large table was also being audited, so that attempt was stopped. Split into per-row theorems.

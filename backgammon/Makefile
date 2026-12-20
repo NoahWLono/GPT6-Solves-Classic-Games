@@ -151,3 +151,21 @@ HORIZON = $(word $(N),33 119 172)
 verify-cutoff: build/cutoff
 	python3 scripts/contact_files.py unpack $(N) --kind live
 	python3 scripts/measure.py build/cutoff $(N) build/live$(N).audit $(HORIZON) out=build/previous$(N).raw
+
+build/weights: src/weights.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/check_weights: src/check_weights.cpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+.PHONY: weights verify-weights one-live verify-one-live
+weights: build/weights
+	python3 scripts/measure.py build/weights $(N) build/live$(N).raw build/weight$(N).raw 180
+verify-weights: verify-cutoff build/check_weights
+	python3 scripts/contact_files.py unpack $(N) --kind weight
+	python3 scripts/measure.py build/check_weights $(N) build/live$(N).audit build/weight$(N).audit
+one-live: | build
+	python3 scripts/contact_files.py unpack 1 --kind live
+	python3 src/one_live.py build/live1.audit build/one-live.xz
+	xz -dc build/one-live.xz >build/one-live.json
+	xz -dc certs/one-live.xz | cmp build/one-live.json -
+verify-one-live:
+	python3 src/check_one_live.py certs/one-live.xz

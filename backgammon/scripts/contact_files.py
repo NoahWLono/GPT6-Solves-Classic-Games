@@ -7,9 +7,9 @@ from pathlib import Path
 ap=argparse.ArgumentParser()
 ap.add_argument("mode",choices=["pack","unpack"])
 ap.add_argument("n",type=int,choices=(1,2,3))
-ap.add_argument("--kind",choices=("contact","live","pair","wins","single"),default="contact")
+ap.add_argument("--kind",choices=("contact","live","pair","wins","single","weight"),default="contact")
 a=ap.parse_args()
-stride={"contact":16,"live":32,"pair":16,"wins":4,"single":16}[a.kind]
+stride={"contact":16,"live":32,"pair":16,"wins":4,"single":16,"weight":4}[a.kind]
 size=[0,26,351,3276][a.n]**2*stride
 raw=Path(f"build/{a.kind}{a.n}.raw")
 digest=Path(f"certs/{a.kind}{a.n}.sha256")

@@ -1,0 +1,2 @@
+positions=601 retainedBranches=1142 offers=103 takes=40 minSlack=36/36 maxWeight=17 errors=0
+['build/check_weights', '1', 'build/live1.raw', 'build/weight1.raw'] status=0 wall=0.005s cpu=0.003s rss=8448KiB

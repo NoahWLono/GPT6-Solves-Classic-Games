@@ -1,0 +1,17 @@
+retained=4734173 elapsed=0.213942
+iteration=1 max=1 increment=1 elapsed=0.220984
+iteration=5 max=13 increment=4 elapsed=0.247282
+iteration=10 max=26 increment=3 elapsed=0.284959
+iteration=15 max=35 increment=2 elapsed=0.319822
+iteration=20 max=39 increment=2 elapsed=0.36019
+iteration=25 max=42 increment=1 elapsed=0.402705
+iteration=30 max=43 increment=1 elapsed=0.442552
+iteration=35 max=43 increment=1 elapsed=0.470936
+iteration=40 max=43 increment=1 elapsed=0.49935
+iteration=45 max=43 increment=1 elapsed=0.527975
+iteration=50 max=43 increment=1 elapsed=0.55681
+iteration=55 max=43 increment=1 elapsed=0.58554
+iteration=60 max=43 increment=1 elapsed=0.614517
+iteration=65 max=43 increment=1 elapsed=0.642724
+iteration=70 max=43 increment=0 elapsed=0.671504
+['build/weights', '2', 'build/live2.raw', 'build/weight2.raw', '120'] status=0 wall=0.677s cpu=0.671s rss=27272KiB

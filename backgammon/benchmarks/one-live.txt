@@ -1,0 +1,2 @@
+trial 1 failed 0 maximum denominator bits 1087
+['python3', 'src/one_live.py', 'build/live1.raw', 'build/one-live.xz'] status=0 wall=1.139s cpu=1.132s rss=32120KiB
