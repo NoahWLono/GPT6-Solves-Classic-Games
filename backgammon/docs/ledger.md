@@ -634,3 +634,9 @@ The [kernel run](../benchmarks/lean.txt) covered all new results including [the 
 ## 12:24 · A numerical cutoff independent of the table
 
 [No gap and counting](moments.md#an-explicit-cutoff). Lean checked that a positive cubeless win probability is at least \(36^{-2\cdot 26^{30}}\) using only the locations of the individual checkers. The two component runs took 3.353 and 3.221 s. The cutoff is effective and extremely loose. Bounding the number of successive distinct probability scales directly on legal positions would improve it.
+
+## 12:31 · Exact exponential rate on every standard match ray
+
+[Large-deviation formula](rate.md). For \(n_i/i\to x,\ m_i/i\to y\) and eventually positive \(m_i\), Lean verifies that \(-\log F(n_i,m_i)/i\to S(x,y)\). The rate is the supremum of the successful one-game price lines including zero. Its zero set is exactly \(x\le\rho y\), and \(S(x,0)=x\log t\). For each \(0<\epsilon\le1\) a score-independent reserve \(K\) gives \(S-\log 2\le-\log F\le K+S+3\epsilon n\). The nonlinear part of the proof uses a quadratic penalty on supporting prices and a single shifted price that cannot be successful. This gives the reverse direction even at a corner of the envelope.
+
+[Component logs](../benchmarks/rate.txt) and [integrated build](../benchmarks/lean.txt). The new Mathlib logarithm dependency took 1,390.540 s to build from existing modules. The subsequent incremental integrated check took 93.150 s wall, 79.155 s CPU and 1,965,520 KiB peak reported by the measurement wrapper. No full-board test has been numerically solved. The next step is to replace the continuum of one-game prices with an explicitly certified finite grid.

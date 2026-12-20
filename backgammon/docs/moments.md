@@ -1,5 +1,7 @@
 # Testing a geometric bound with one standard game
 
+The [long-match rate theorem](rate.md) shows these tests recover the exact exponential rate when optimized together.
+
 The subject here is the fresh fifteen-checker opening at any pair of distances \(n,m\), with sufficient cube cap. Write \(F(n,m)\) for its match-winning probability before Crawford. [All sufficient positive caps agree](concatenation.md).
 
 For \(A>1\) and \(0<L\le1\), pay player zero \(A^j\) on winning \(j\) points and \(L^j\) on losing \(j\) points in **one** game. Player one minimizes this price, which is always positive. Use ordinary scoring with no Jacoby or beavers. In particular a pass pays for the current stake with the correct winner. All board decisions, opening rolls and cube responses are unchanged.

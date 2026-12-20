@@ -1,0 +1,39 @@
+'DoubleSix.Surface.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Surface.unit_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Surface.subadditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Surface.olean', 'DoubleSix/Surface.lean'] status=0 wall=3.292s cpu=2.611s rss=1381024KiB
+'DoubleSix.Surface.Near.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Surface.Near.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Surface.Near.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/SurfaceSmooth.olean', 'DoubleSix/SurfaceSmooth.lean'] status=0 wall=3.994s cpu=3.165s rss=1386756KiB
+'DoubleSix.Surface.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/SurfaceStep.olean', 'DoubleSix/SurfaceStep.lean'] status=0 wall=2.460s cpu=1.950s rss=1351712KiB
+'DoubleSix.Exponential.via_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpRay.olean', 'DoubleSix/ExpRay.lean'] status=0 wall=4.263s cpu=3.388s rss=1830040KiB
+'DoubleSix.Exponential.Test.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpRound.olean', 'DoubleSix/ExpRound.lean'] status=0 wall=3.453s cpu=2.623s rss=1760936KiB
+'DoubleSix.MatchRate.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.nearEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/MatchRate.olean', 'DoubleSix/MatchRate.lean'] status=0 wall=6.560s cpu=5.057s rss=1863744KiB
+'DoubleSix.MatchRate.ahead_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.win_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.loss_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateBarrier.olean', 'DoubleSix/RateBarrier.lean'] status=0 wall=5.815s cpu=4.649s rss=1923748KiB
+'DoubleSix.MatchRate.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateLower.olean', 'DoubleSix/RateLower.lean'] status=0 wall=7.916s cpu=6.319s rss=1922800KiB
+'DoubleSix.MatchRate.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateShape.olean', 'DoubleSix/RateShape.lean'] status=0 wall=5.645s cpu=4.557s rss=1921280KiB
+'DoubleSix.MatchRate.continuous_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateContinuous.olean', 'DoubleSix/RateContinuous.lean'] status=0 wall=3.904s cpu=3.102s rss=1909444KiB
+'DoubleSix.MatchRate.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateLimit.olean', 'DoubleSix/RateLimit.lean'] status=0 wall=4.200s cpu=3.404s rss=1906600KiB
