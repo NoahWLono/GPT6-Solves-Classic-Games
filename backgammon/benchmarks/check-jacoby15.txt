@@ -1,0 +1,3 @@
+center pass=1 pairs=2944473169 error_flag=0 maxWidth=40/16383
+center pass=2 pairs=2944473169 error_flag=0
+['build/check_homecube', 'build/g15', 'build/c15.bin', 'jacoby', '/dev/shm/doublesix/jacoby15.bin'] status=0 wall=608.912s cpu=899.793s rss=13820464KiB

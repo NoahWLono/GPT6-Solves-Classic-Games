@@ -46,3 +46,16 @@ After interruption, `build/homecube 15 build/c15.bin resume` restarts ownership.
 [Owned measurements](../benchmarks/c15.txt) and [both verification passes](../benchmarks/check-c15.txt) give 5,888,946,338 live owned values with maximum width 40/16,383. The terminal and padding row are excluded. The large scans are independently executable checks external to Lean.
 
 The [ordinary center scan](../benchmarks/check-center15.txt) passed both tests on 2,944,473,169 additional live entries, also with maximum width 40/16,383. The [lossless archive](../benchmarks/pack-center15.txt) occupies 3,111,536,909 bytes locally. A complete first decode matched the raw file byte for byte and a second matched its [raw-file digest](../certs/center15.sha256). Use the same ownership file as in its check.
+
+The [Jacoby center scan](../benchmarks/check-jacoby15.txt) independently checked a further 2,944,473,169 live fields, also at width ≤40/16,383. The [41,186,192-byte difference file](../certs/jacoby15.delta.dsc) is relative to the exact ordinary center matrix identified by [its raw digest](../certs/center15.sha256). It saves a full second solve. After verifying the ordinary owner and center files and building the codec, either reconstruct and scan Jacoby, or query compressed inputs directly.
+
+```sh
+build/codec pack 54264 2 1 build/center15.bin build/center15.dsc
+build/codec delta-unpack build/center15.dsc certs/jacoby15.delta.dsc >build/jacoby15.bin
+sha256sum -c certs/jacoby15.sha256
+make verify-center-home KIND=jacoby
+python3 src/home_query.py build/c15.bin 6,6 6,6 --cube jacoby \
+    --center-file build/center15.dsc --jacoby-delta certs/jacoby15.delta.dsc
+```
+
+Replacing build/c15.bin by its two-field DSC1 archive also works in the query. Verification reads raw inputs. All four fields together cover 11,777,892,676 live values. The count includes positions shared by multiple cube contexts, not that many different board layouts.

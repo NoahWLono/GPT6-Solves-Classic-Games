@@ -1,0 +1,17 @@
+row=0 bytes=620142
+row=4096 bytes=6143729
+row=8192 bytes=7667584
+row=12288 bytes=8849425
+row=16384 bytes=9951836
+row=20480 bytes=11230561
+row=24576 bytes=12663205
+row=28672 bytes=14201555
+row=32768 bytes=16079312
+row=36864 bytes=18211989
+row=40960 bytes=20750186
+row=45056 bytes=24318726
+row=49152 bytes=28868523
+row=53248 bytes=36818241
+raw=5889163392 coded=41186192 tiles=22896
+['build/codec', 'delta-pack', 'build/center15.dsc', '/dev/shm/doublesix/jacoby15.bin', 'build/jacoby15.delta.dsc'] status=0 wall=16.952s cpu=30.558s rss=30556KiB
+1633ea2e55f45e9648e0ea5ed3d599bd55ef1e138906ad4e89e2eaffa33581da  -
