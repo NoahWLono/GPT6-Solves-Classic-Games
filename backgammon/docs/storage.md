@@ -52,3 +52,7 @@ The three standalone matrices and the delta total 19,561,739,460 bytes. All four
 Use the earlier cubeless commands as well. Budget 56 GB free to retain both forms of all four outputs, plus space for lower-count databases and builds. To reduce peak disk requirements, compare each packed file with its original before retiring raw files no longer needed. The centered solver and center scans require a raw owned file.
 
 The [overlap program](../scripts/cube_overlap.py) retrieves every live six-left pair, translating independently between colexicographic and pip IDs. It reconstructs all lower bounds from the upper files by legal roll enumeration, compares each signed interval with its exact rational using integer products, and checks the Jacoby difference vanishes throughout this region. [All 4,259,645 comparisons passed](../benchmarks/cube-overlap.txt). This cross-check supplements the independent all-state scans.
+
+### Direct stream for the cubeless grid
+
+`make stream-grid` uses about 12 GB RAM and streams complete 64-row groups to the same codec, so no full uncompressed temporary file is needed. It decodes and verifies the raw digest. [Packed digests](../certs/packed.sha256) also identify the exact byte streams on the development system. Library versions can change lossless coding without changing decoded values.

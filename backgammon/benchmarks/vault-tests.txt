@@ -1,0 +1,19 @@
+python3 scripts/vault_test.py
+boards=28 edges=798 height=5
+sides=25 stages=24
+boards=28 edges=798 height=5
+sides=25 stages=24
+boards=54264 edges=9208660 height=33
+sides=10 stages=4
+boards=54264 edges=9208660 height=33
+sides=10 stages=4
+boards=28 edges=798 height=5
+sides=10 stages=4
+boards=28 edges=798 height=5
+sides=10 stages=4
+boards=54264 edges=9208660 height=33
+sides=9 stages=1
+boards=54264 edges=9208660 height=33
+sides=9 stages=1
+four exact fields over 6889 gammon positions, two spilled restores, five rejection tests
+exact cube queries, sparse filter, activation and highest die passed

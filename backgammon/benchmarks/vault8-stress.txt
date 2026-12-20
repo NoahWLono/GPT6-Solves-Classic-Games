@@ -1,0 +1,38 @@
+boards=3003 edges=298199 height=18
+row=512 pairs=2811904 ram=21672960 disk=0 book=7534866 transfers=0 seconds=1.12757
+row=1024 pairs=5099520 ram=39844832 disk=0 book=19074647 transfers=0 seconds=2.46117
+row=1536 pairs=6862848 ram=39953528 disk=8751520 book=30734993 transfers=398 seconds=3.96712
+row=2048 pairs=8101888 ram=39911044 disk=5670434 book=40797680 transfers=902 seconds=5.36306
+row=2560 pairs=8816640 ram=27616660 disk=19948 book=48213814 transfers=932 seconds=6.73225
+row=3002 pairs=9012004 ram=0 disk=0 book=50851008 transfers=932 seconds=7.06157
+full=5145768 cash=3678296 discarded=0 below=187940
+exact=18024008 disk_peak=9323844 spilled_bytes=19256032
+['build/vault', '8', '8', 'owned', 'build/stress8', 'cap=40'] status=0 wall=7.112s cpu=8.055s rss=62028KiB
+boards=3003 edges=298199 height=18
+row=512 pairs=2811904 ram=21672960 disk=0 book=7534866 transfers=0 seconds=1.1989
+row=1024 pairs=5099520 ram=39844832 disk=0 book=19074647 transfers=0 seconds=2.41509
+row=1536 pairs=6862848 ram=39953528 disk=5124242 book=30734993 transfers=398 seconds=4.22503
+row=2048 pairs=8101888 ram=39911044 disk=3360066 book=40797680 transfers=902 seconds=5.5292
+row=2560 pairs=8816640 ram=27616660 disk=11298 book=48213814 transfers=932 seconds=6.78816
+row=3002 pairs=9012004 ram=0 disk=0 book=50851008 transfers=932 seconds=7.11773
+exact=18024008 disk_peak=5482188 spilled_bytes=11332468
+['build/vault', '8', '8', 'center', 'build/stress8', 'cap=40'] status=0 wall=7.142s cpu=8.517s rss=61616KiB
+row=512 pairs=2811904 disk=0 live=21672960 checks=0 seconds=1.80375
+row=1024 pairs=5099520 disk=0 live=39844832 checks=0 seconds=3.76474
+row=1536 pairs=6862848 disk=8751520 live=39953528 checks=0 seconds=5.79118
+row=2048 pairs=8101888 disk=5670434 live=39911044 checks=0 seconds=7.6436
+row=2560 pairs=8816640 disk=19948 live=27616660 checks=0 seconds=8.72121
+row=3002 pairs=9012004 disk=0 live=0 checks=0 seconds=9.11376
+pass=3678271 equals=25
+double_strict=0,3863056 same=85805 skipped_proved=0
+fields=18024008 ordered=648864288 disk_peak=9323844 verified
+['build/check_vault', '8', '8', 'owned', 'build/stress8', 'build/sg8', 'cap=40'] status=0 wall=9.138s cpu=12.224s rss=61780KiB
+row=512 pairs=2811904 disk=0 live=21672960 checks=185948 seconds=1.65972
+row=1024 pairs=5099520 disk=0 live=39844832 checks=187878 seconds=3.30338
+row=1536 pairs=6862848 disk=5124242 live=39953528 checks=187939 seconds=5.11236
+row=2048 pairs=8101888 disk=3360066 live=39911044 checks=187940 seconds=6.86936
+row=2560 pairs=8816640 disk=11298 live=27616660 checks=187940 seconds=8.10726
+row=3002 pairs=9012004 disk=0 live=0 checks=187940 seconds=8.45361
+double_strict=4090457,4240151 same=8106389 skipped_proved=187940
+fields=18024008 ordered=648864288 disk_peak=5482188 verified
+['build/check_vault', '8', '8', 'center', 'build/stress8', 'build/sg8', 'cap=40'] status=0 wall=8.471s cpu=11.818s rss=61916KiB

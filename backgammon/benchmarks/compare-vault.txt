@@ -1,0 +1,2 @@
+compared 3,407,716 exact normalized prices, Jacoby agrees on all singles
+['python3', 'scripts/compare_vault.py'] status=0 wall=7.478s cpu=7.473s rss=175016KiB

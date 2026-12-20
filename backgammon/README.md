@@ -10,10 +10,11 @@
 |---|---|---|
 | Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, [security against mixed deviations](DoubleSix/History.lean), [computable depth for capped money](DoubleSix/Depth.lean) and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Theoretical bounds, no feasible full enumeration |
 | [Four- and eight-point contact games](docs/reduced.md), two checkers each, two-sided dice | Exact strong solutions for all 262 and 2,144 live boards, with both ordinary and singles-only scoring | [Lean rules, table replay, stopping, optimal play and opening](DoubleSix/ReducedResult.lean) |
-| [All separated 24-point races](docs/separated.md) | Exact finite-depth value algorithm for rational awards, with optimal capped-cube actions. At most 65 turns in six-point homes | [Lean proof](DoubleSix/RaceEval.lean), [endpoint reduction](DoubleSix/Padded.lean) |
+| [All separated 24-point races](docs/separated.md) | Exact finite-depth algorithm for rational awards, plus [unlimited money values and strategies](DoubleSix/OpenRace.lean). At most 65 turns in six-point homes | [Lean proof](DoubleSix/RaceEval.lean), [endpoint reduction](DoubleSix/Padded.lean) |
 | One and two left in each home | 36 and 729 exact live win values | [Kernel replay](DoubleSix/Replay.lean), [security](DoubleSix/Security.lean), exact text policies |
 | One-sided home | 54,264 exact minimum-mean times counting the empty board | [C++ and separate Python replay](docs/certificates.md) |
 | Up to six left each in home | 851,929 pairs with exact win probabilities and three unlimited-cube equities | [Win certificate](certs/win6.txt.xz), [cube fields](certs/home6.xz) |
+| [Eight original checkers in each home](docs/vault.md) | Exact ordinary and Jacoby money cube values at all four rights on 9,012,004 live pairs | [Independent arithmetic replay](benchmarks/vault8-stress.txt) |
 | [Up to ten left in each home](docs/precise.md) | Exact cubeless equity for 64,112,049 live pairs by streamed replay | [Arithmetic and policy margin audit](benchmarks/check-precise10.txt) |
 | Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
@@ -41,6 +42,7 @@ LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6
 make verify-precise N=10  # streaming exact value and comparison audit
 make verify-races         # all 2,351,704 exact race values
+make verify-vault N=6     # two-pass exact money arithmetic including Jacoby
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
 make verify-fine N=2      # exact money decisions and safety test

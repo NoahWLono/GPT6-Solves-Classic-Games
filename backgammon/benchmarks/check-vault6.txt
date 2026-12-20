@@ -1,0 +1,11 @@
+row=512 pairs=683008 disk=0 live=3657900 checks=0 seconds=0.581995
+row=923 pairs=851929 disk=0 live=0 checks=0 seconds=0.869004
+pass=373239 equals=25
+double_strict=0,438391 same=23435 skipped_proved=0
+fields=1703858 ordered=61338888 disk_peak=0 verified
+['build/check_vault', '6', '15', 'owned', 'build/vault6', 'build/sg6'] status=0 wall=0.878s cpu=0.906s rss=13160KiB
+row=512 pairs=683008 disk=0 live=3657900 checks=8360 seconds=0.504368
+row=923 pairs=851929 disk=0 live=0 checks=8360 seconds=0.699389
+double_strict=459579,459579 same=851929 skipped_proved=8360
+fields=1703858 ordered=61338888 disk_peak=0 verified
+['build/check_vault', '6', '15', 'center', 'build/vault6', 'build/sg6'] status=0 wall=0.707s cpu=0.743s rss=13184KiB

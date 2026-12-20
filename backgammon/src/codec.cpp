@@ -1,9 +1,11 @@
 #include "codec.hpp"
 template<class T> void pack(Format h,string raw,string path,Source *reference=nullptr) {
     h.validate();
-    check(filesystem::file_size(raw)==h.raw(),"raw length");
+    if(raw!="-")check(filesystem::file_size(raw)==h.raw(),"raw length");
     check(!filesystem::exists(path),"output exists");
-    ifstream in(raw,ios::binary);
+    ifstream input;
+    if(raw!="-")input.open(raw,ios::binary);
+    istream &in=raw=="-"?cin:input;
     ofstream out(path,ios::binary);
     vector<uint64_t> off(h.rows()*h.cols()+1);
     out.write((char*)&h,16);out.write((char*)off.data(),8*off.size());
@@ -29,6 +31,7 @@ template<class T> void pack(Format h,string raw,string path,Source *reference=nu
         }
         if(j%4096==0) cerr<<"row="<<j<<" bytes="<<out.tellp()<<'\n';
     }
+    if(raw=="-")check(in.peek()==EOF,"extra raw input");
     off.at(idx)=out.tellp();
     out.seekp(16);
     out.write((char*)off.data(),off.size()*8);

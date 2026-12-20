@@ -19,6 +19,14 @@ struct Matrix {
     int n, fd;
     size_t bytes;
     Matrix(const char *path,int size,bool resume):n(size),bytes(size_t(n)*n*sizeof(Int)){
+        if(std::string(path)=="-"){
+            if(resume)throw std::invalid_argument("in-memory mode cannot resume");
+            fd=-1;
+            p=static_cast<Int*>(mmap(nullptr,bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0));
+            if(p==MAP_FAILED)throw std::runtime_error("in-memory allocation");
+            madvise(p,bytes,MADV_NOHUGEPAGE);
+            return;
+        }
         fd=open(path,O_RDWR|(resume?0:O_CREAT|O_EXCL),0644);
         if (fd<0) throw std::runtime_error("file open failed (already exists?)");
         if (!resume && posix_fallocate(fd,0,bytes)) throw std::runtime_error("cannot allocate");
@@ -30,7 +38,7 @@ struct Matrix {
     void sync() const {
         if (msync(p,bytes,MS_SYNC)) throw std::runtime_error("msync");
     }
-    ~Matrix() {munmap(p,bytes);close(fd);}
+    ~Matrix() {munmap(p,bytes);if(fd>=0)close(fd);}
 };
 
 // One mover row, contiguous block of adversaries. Children read from previous strata.
@@ -94,7 +102,7 @@ int main(int argc,char **argv) try {
         rectangle(v,g,l,h,1,l);
         rectangle(v,g,1,l,l,h);
         rectangle(v,g,l,h,l,h);
-        if (pip%5==0 || h==n) {
+        if (v.fd>=0 && (pip%5==0 || h==n)) {
             v.sync();
             {
                 std::ofstream file(done+".tmp");
@@ -107,6 +115,18 @@ int main(int argc,char **argv) try {
         std::cerr<<"pips="<<pip<<" sideLimit="<<h<<" live="<<int64_t(h-1)*(h-1)
                  <<" elapsed="<<std::chrono::duration<double>(now()-begin).count()
                  <<" diagonal="<<v[h-1][h-1]<<"\n";
+    }
+    if(v.fd<0){
+        for(size_t at=0;at<v.bytes;){
+            size_t len=std::min(size_t(1)<<24,v.bytes-at);
+            auto start=(char*)v.p+at;
+            std::cout.write(start,len);
+            if(!std::cout)throw std::runtime_error("pipe write");
+            madvise(start,len,MADV_DONTNEED);
+            at+=len;
+        }
+        std::cout.flush();
+        if(!std::cout)throw std::runtime_error("pipe flush");
     }
     return 0;
 } catch(const std::exception &e) {std::cerr<<e.what()<<'\n';return 1;}

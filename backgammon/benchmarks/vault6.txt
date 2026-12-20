@@ -1,0 +1,11 @@
+boards=924 edges=69022 height=13
+row=512 pairs=683008 ram=3657900 disk=0 book=2270430 transfers=0 seconds=0.341449
+row=923 pairs=851929 ram=0 disk=0 book=3485997 transfers=0 seconds=0.514272
+full=470305 cash=373264 discarded=0 below=8360
+exact=1703858 disk_peak=0 spilled_bytes=0
+['build/vault', '6', '15', 'owned', 'build/vault6', 'dump'] status=0 wall=0.523s cpu=0.523s rss=13312KiB
+boards=924 edges=69022 height=13
+row=512 pairs=683008 ram=3657900 disk=0 book=2270430 transfers=0 seconds=0.373414
+row=923 pairs=851929 ram=0 disk=0 book=3485997 transfers=0 seconds=0.508558
+exact=1703858 disk_peak=0 spilled_bytes=0
+['build/vault', '6', '15', 'center', 'build/vault6', 'dump'] status=0 wall=0.518s cpu=0.532s rss=13184KiB

@@ -305,3 +305,30 @@ build/stripe_plan: src/stripe_plan.cpp src/stripes.hpp src/bear.hpp | build
 	$(CXX) $(CXXFLAGS) $< -lcrypto -o $@
 build/cash_mask: src/cash_mask.cpp src/codec.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -lzstd -o $@
+STRIPE_FILES = src/pricebook.hpp src/stripes.hpp src/bear.hpp
+build/vault: src/vault.cpp src/stripe_checkpoint.hpp src/cone.hpp $(STRIPE_FILES) | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -lzstd -o $@
+build/check_vault: src/check_vault.cpp $(STRIPE_FILES) | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -lzstd -o $@
+.PHONY: vault verify-vault test-vault
+VAULT_MASK = $(if $(filter 15,$(N)),mask=certs/filter15.bin)
+VAULT_MEM ?= 14900
+vault: build/vault
+	python3 scripts/measure.py build/vault $(N) 15 owned build/vault$(N) cap=$(VAULT_MEM) $(VAULT_MASK) $(DUMP)
+	cmp build/vault$(N).owned.rows certs/vault$(N).owned.rows
+	python3 scripts/measure.py build/vault $(N) 15 center build/vault$(N) cap=$(VAULT_MEM) $(DUMP)
+	cmp build/vault$(N).center.rows certs/vault$(N).center.rows
+verify-vault: build/check_vault
+	python3 -c "import verify; verify.export($(N), 'build/sg$(N)')"
+	cp certs/vault$(N).owned.rows certs/vault$(N).center.rows build/
+	python3 scripts/measure.py build/check_vault $(N) 15 owned build/vault$(N) build/sg$(N) cap=$(VAULT_MEM) $(VAULT_MASK)
+	python3 scripts/measure.py build/check_vault $(N) 15 center build/vault$(N) build/sg$(N) cap=$(VAULT_MEM)
+test-vault: build/vault build/check_vault
+	python3 scripts/vault_test.py
+test: test-vault
+
+.PHONY: stream-grid
+stream-grid: build/bounds build/codec
+	bash -o pipefail -c 'build/bounds 15 - | build/codec pack 54264 4 1 - build/b15.dsc'
+	bash -o pipefail -c 'build/codec unpack build/b15.dsc | sha256sum >build/grid.raw.sha'
+	test "$$(cut -d " " -f1 build/grid.raw.sha)" = "$$(grep "build/b15.bin" certs/home.sha256 | cut -d " " -f1)"
