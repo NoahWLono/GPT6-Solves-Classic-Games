@@ -82,7 +82,7 @@ class Policy:
 
     def opening(self):
         if self.mode!='contact':
-            raise ValueError('no fresh opening with twelve borne off')
+            raise ValueError('no fresh opening in a last-checker subgame')
         start=tuple(range(25-self.n,25))
         rows=[self.choice(start,start,r)[2] for r in ROLLS if r[0]!=r[1]]
         return tuple(sum(v[i] for v in rows)/15 for i in (0,1))
