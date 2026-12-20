@@ -1,0 +1,39 @@
+OMP_NUM_THREADS=1 build/factor 3 build/probe3 16
+sides=3276 live=7953353 groups=205 cached=23 tasks=1,1,21,182, grid=42981120 working=181569024 scale=134217728
+step=1 width=805306368 time=0.527651 total=0.689626
+step=2 width=805306368 time=0.248339 total=0.938231
+step=3 width=805306368 time=0.241897 total=1.18019
+step=4 width=805306368 time=0.244315 total=1.42455
+step=5 width=805306368 time=0.220708 total=1.64531
+step=6 width=805306368 time=0.221708 total=1.86707
+step=7 width=805305393 time=0.221213 total=2.08833
+step=8 width=805286732 time=0.226018 total=2.3144
+step=9 width=805214656 time=0.568825 total=2.8833
+step=10 width=804786236 time=0.249104 total=3.13257
+step=11 width=803960404 time=0.277991 total=3.41061
+step=12 width=801334154 time=0.240408 total=3.65107
+step=13 width=797199222 time=0.227787 total=3.8789
+step=14 width=787621650 time=0.233193 total=4.11215
+step=15 width=774321605 time=0.229888 total=4.34209
+step=16 width=751378526 time=0.230536 total=4.57267
+OMP_NUM_THREADS=1 build/factor_wide 3 build/probe3_wide 10
+sides=3276 live=7953353 groups=410 cached=45 tasks=1,3,43,363, grid=63626824 working=249562760 scale=72057594037927936
+step=1 diagonalWidth=432345564227567616 time=0.51723 total=0.861679
+step=2 diagonalWidth=432345564227567616 time=0.457073 total=1.31892
+step=3 diagonalWidth=432345564227567616 time=0.412461 total=1.73143
+step=4 diagonalWidth=432345564227567616 time=0.486269 total=2.21775
+step=5 diagonalWidth=432345564227567616 time=0.485021 total=2.70282
+step=6 diagonalWidth=432345564227567616 time=0.447669 total=3.15053
+step=7 diagonalWidth=432345040153206141 time=0.409093 total=3.55968
+step=8 diagonalWidth=432334094902289023 time=0.474117 total=4.03385
+step=9 diagonalWidth=432296324732820388 time=0.623952 total=4.65786
+step=10 diagonalWidth=432063175625915841 time=0.438447 total=5.20618
+sha256sum -c certs/factor-probe.sha256
+build/probe3.prev: OK
+build/probe3.last: OK
+build/probe3_wide.prev: OK
+build/probe3_wide.last: OK
+python3 scripts/measure.py build/factor_probe
+4 sampled=224 skipped=0 rows=50167491 check=-4168007350228083026 time=3.97728
+8 sampled=224 skipped=0 rows=25139658 check=-786141821154518158 time=3.34909
+['build/factor_probe'] status=0 wall=8.894s cpu=8.878s rss=602412KiB

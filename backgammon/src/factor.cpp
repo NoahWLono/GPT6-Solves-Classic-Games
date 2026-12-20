@@ -30,7 +30,9 @@ struct Sweep:Domain,Ops<U>{
     File header(U i)const{return {0x31465344,U(n),late,i,S,bias,U(m),U(groups)};}
     void init(string resume){
         old.reset(new Row[rows]);nextGrid.reset(new Row[rows]);
-        scratch.reset(new Block[barCells+workCells]);
+        // Some entirely invalid groups are skipped. Initialize once so
+        // even unused lanes in a blended load have defined contents.
+        scratch.reset(new Block[barCells+workCells]());
         if(resume.empty()){
             #pragma omp parallel for
             for(Size i=0;i<rows;++i)_mm512_store_si512(old[i].x,lit(1));
@@ -72,11 +74,15 @@ struct Sweep:Domain,Ops<U>{
                 const Turn &tr=turn[a];
                 Mask valid=kernel.valid(tr);
                 count+=popcount(unsigned(valid));
+                if(!valid){
+                    _mm512_store_si512(nextGrid[out+a].x,lit(bias));
+                    continue;
+                }
                 V prior=_mm512_load_si512(old[out+a].x);
                 V x=_mm512_sub_epi32(lit(2*bias),_mm512_load_si512(rev[a-a0].x));
                 // Missing lanes at the end of the final tile never feed legal lanes.
                 x=_mm512_mask_mov_epi32(lit(bias),kernel.liveB,x);
-                V result=_mm512_mask_mov_epi32(lit(bias),valid,kernel.eval(a,tr,x,up));
+                V result=_mm512_mask_mov_epi32(lit(bias),valid,kernel.eval(a,tr,x,up,valid));
                 _mm512_store_si512(nextGrid[out+a].x,result);
                 V width=up?_mm512_sub_epi32(result,prior):_mm512_sub_epi32(prior,result);
                 biggest=_mm512_mask_max_epu32(biggest,valid,biggest,width);

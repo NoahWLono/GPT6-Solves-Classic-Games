@@ -522,3 +522,16 @@ rates: | build
 search-rates: | build
 	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/rate_search.py >build/proposed-rates.txt
 	python3 src/check_rates.py build/proposed-rates.txt
+
+.PHONY: probe-factor
+build/factor_probe: src/factor_probe.cpp src/factor_ops.hpp src/factor_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+probe-factor: build/factor_probe build/factor build/factor_wide
+	OMP_NUM_THREADS=1 build/factor 3 build/probe3 16
+	OMP_NUM_THREADS=1 build/factor_wide 3 build/probe3_wide 10
+	sha256sum -c certs/factor-probe.sha256
+	python3 scripts/measure.py build/factor_probe
+
+.PHONY: reject-mix
+reject-mix: build/check_factor
+	python3 scripts/measure.py python3 scripts/reject_mix.py

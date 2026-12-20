@@ -1,0 +1,11 @@
+python3 scripts/measure.py python3 scripts/reject_mix.py
+step=148 width=25 time=0.290239 total=44.2977
+grid=85857408 suffix=55351296 iteration=148
+bars=3 live=3275 elapsed=0.00167567
+bars=2 live=76726 elapsed=0.0364825
+bars=1 live=937677 elapsed=0.688003
+bars=0 live=7953353 elapsed=4.5506
+live=7953353 ordered=286320708 prefixes=1391541950 underuse=1604217 maxWidth=25/134217728 errors=604453 updateErrors=0
+invalid bounds
+Reproduced the expected rejection.
+['python3', 'scripts/reject_mix.py'] status=0 wall=52.502s cpu=50.883s rss=307644KiB

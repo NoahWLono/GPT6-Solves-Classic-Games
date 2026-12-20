@@ -69,7 +69,9 @@ struct Packed:Domain,Ops<T>{
         for(int i=0;i<groups;i++)for(int j=0;j<i;j++)
             insist(popcount(map[i*groups+j].mask)==popcount(map[j*groups+i].mask),"block sizes");
         grid.reset(new T[live+8]);
-        scratch.reset(new Block[barCells+workCells]);
+        // Some entirely invalid groups are skipped. Initialize once so
+        // even unused lanes in a blended load have defined contents.
+        scratch.reset(new Block[barCells+workCells]());
     }
     T *loc(int i,int j)const{return grid.get()+map[k%2?j*groups+i:i*groups+j].offset;}
     // External records have one value per live pair, ordered by (roller,
@@ -158,9 +160,9 @@ struct Packed:Domain,Ops<T>{
                 int a=8*h+i;
                 if(!a||a>=m)continue;
                 Mask valid=Mask(result>>(8*i));
-                if(!valid){local[a]=Block{};continue;}
+                if(!valid)continue;
                 V old=_mm512_sub_epi64(lit(2*bias),x[i]);
-                V v=calc.eval(a,turn[a],old,up);
+                V v=calc.eval(a,turn[a],old,up,valid);
                 _mm512_mask_compressstoreu_epi64(out,valid,v);
                 if(g==h){
                     V gap=up?_mm512_sub_epi64(v,diagonal[i]):_mm512_sub_epi64(diagonal[i],v);

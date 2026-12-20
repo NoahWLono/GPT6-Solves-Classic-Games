@@ -1,0 +1,6 @@
+g++ -O3 -std=c++20 -Wall -Wextra -fopenmp -march=native -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized src/factor_divide.cpp -o build/factor_divide
+build/factor_divide
+3200000 integer divisions agreed
+python3 scripts/factor_test.py
+contact 106552 prices, ranks, paths, both restart parities, threads and negative tests passed
+single 106552 prices, ranks, paths, both restart parities, threads and negative tests passed

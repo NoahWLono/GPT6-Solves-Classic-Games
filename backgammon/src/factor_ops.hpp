@@ -15,7 +15,8 @@ template<class T> struct Ops {
     using Mask=conditional_t<wide,__mmask8,__mmask16>;
     static constexpr T tag=T(1)<<(sizeof(T)*8-2),payload=tag-1;
     struct alignas(64) Row{T x[slots];};
-    struct Block{V base,one[6],two[6],three[6];};
+    struct Repeat{V two,three;};
+    struct Block{V base,one[6];Repeat more[6];};
     static_assert(sizeof(Block)==19*64&&sizeof(Row)==64);
     static inline V lit(T x){
         if constexpr(wide)return _mm512_set1_epi64(x);
@@ -80,19 +81,40 @@ template<class T> struct Ops {
             else return _mm512_or_si512(result,_mm512_slli_epi64(quotient(_mm512_add_epi64(b,extra)),32));
         }
     };
+    // Choices for the nine fields of one possible checker step.
+    // The indices first and second are displacements in entire Blocks.
+    // The gather fallback uses signed displacements in individual T words.
+    enum Mode { direct, masked, broadcast, gather, permute, permute2, hits, hits2 };
     struct Fetch{
         Mask hit=0,blocked=0;
         int same=-1;
+        int first=-1,second=-1;
         V offset{};
-        template<int type> inline V get(const V* src,const V *base)const{
-            V x=*src;
-            if constexpr(type==0)return x;
-            if constexpr(type==2){
+        template<Mode type,class Field>
+        inline __attribute__((always_inline)) V get(const Block &src,const Block *bar,Field field)const{
+            V x=field(src);
+            if constexpr(type==direct)return x;
+            if constexpr(type==broadcast){
                 T word;
-                memcpy(&word,reinterpret_cast<const unsigned char*>(base)+Size(same)*sizeof(T),sizeof(T));
+                auto bytes=reinterpret_cast<const unsigned char*>(&field(bar[first]));
+                memcpy(&word,bytes+Size(same%slots)*sizeof(T),sizeof(T));
                 x=blend(hit,x,lit(word));
             }
-            if constexpr(type==3){
+            if constexpr(type>=permute){
+                V a=field(bar[first]);
+                if constexpr(type==permute2||type==hits2){
+                    V b=field(bar[second]);
+                    if constexpr(wide)a=_mm512_permutex2var_epi64(a,offset,b);
+                    else a=_mm512_permutex2var_epi32(a,offset,b);
+                }else{
+                    if constexpr(wide)a=_mm512_permutexvar_epi64(offset,a);
+                    else a=_mm512_permutexvar_epi32(offset,a);
+                }
+                if constexpr(type>=hits)return a;
+                x=blend(hit,x,a);
+            }
+            if constexpr(type==gather){
+                const V *base=&field(*bar);
                 if constexpr(wide)x=_mm512_mask_i64gather_epi64(x,hit,offset,base,8);
                 else x=_mm512_mask_i32gather_epi32(x,hit,offset,base,4);
             }
@@ -102,15 +124,15 @@ template<class T> struct Ops {
     struct Bundle{
         V z=_mm512_setzero_si512();
         V a[6]={},b=_mm512_setzero_si512(),c=_mm512_setzero_si512();
-        template<int type>
+        template<Mode type>
         inline __attribute__((always_inline)) void take(const Block &src,const Block* bybar,
                                                         const Fetch &f,int d){
-            z=high(z,f.template get<type>(&src.base,&bybar->base));
+            z=high(z,f.template get<type>(src,bybar,[=](const Block &u)->const V&{return u.base;}));
             #pragma GCC unroll 6
             for(int e=0;e<6;++e)
-                a[e]=high(a[e],f.template get<type>(src.one+e,bybar->one+e));
-            b=high(b,f.template get<type>(src.two+d,bybar->two+d));
-            c=high(c,f.template get<type>(src.three+d,bybar->three+d));
+                a[e]=high(a[e],f.template get<type>(src,bybar,[=](const Block &u)->const V&{return u.one[e];}));
+            b=high(b,f.template get<type>(src,bybar,[=](const Block &u)->const V&{return u.more[d].two;}));
+            c=high(c,f.template get<type>(src,bybar,[=](const Block &u)->const V&{return u.more[d].three;}));
         }
     };
     struct Kernel{
@@ -125,6 +147,9 @@ template<class T> struct Ops {
                 Row addr{};
                 auto &p=plan[q];
                 int common=-1;
+                int left=-1,right=-1;
+                bool many=false;
+                Row perm{};
                 for(int j=0;j<slots;++j){
                     int b=slots*g+j;
                     if(b>=m||b==0)continue;
@@ -136,23 +161,33 @@ template<class T> struct Ops {
                     insist(t/slots>=graph.first&&(t/slots==g||graph.level[t/slots]<graph.level[g]),"schedule");
                     int index=(t/slots-graph.first)*m*19*slots+t%slots;
                     addr.x[j]=index;
+                    int base=(t/slots-graph.first)*m;
+                    if(left==-1)left=base;
+                    if(base!=left&&right==-1)right=base;
+                    if(base!=left&&base!=right)many=true;
+                    perm.x[j]=index%slots+(base!=left)*slots;
                     if(common==-1)common=index;
                     else if(common!=index)common=-2;
                     p.hit|=Mask(1<<j);
                 }
-                p.same=common;p.offset=_mm512_load_si512(addr.x);
+                p.same=common;
+                if(many)p.offset=_mm512_load_si512(addr.x);
+                else{
+                    p.offset=_mm512_load_si512(perm.x);
+                    p.first=left;p.second=right;
+                }
             }
             Row won{};
             for(int j=0;j<slots;++j)won.x[j]=bias+scale*graph.award(min(m-1,slots*g+j),late);
             V leaf=_mm512_load_si512(won.x);
             local[0].base=leaf;
-            for(int d=0;d<6;d++)local[0].one[d]=local[0].two[d]=local[0].three[d]=leaf;
+            for(int d=0;d<6;d++)local[0].one[d]=local[0].more[d].two=local[0].more[d].three=leaf;
         }
         Mask valid(const Turn &tr)const{
             const auto &r=tr.conflict;
             return liveB&~(collide[r[0]]|collide[r[1]]|collide[r[2]]|collide[r[3]]);
         }
-        inline V eval(int a,const Turn &tr,V x,bool up)const{
+        inline V eval(int a,const Turn &tr,V x,bool up,Mask live)const{
             Block &own=local[a];
             own.base=x;
             V deferred[6][6];
@@ -162,15 +197,23 @@ template<class T> struct Ops {
                 auto &l=tr.play[d];
                 for(int i=0;i<l.count;i++){
                     auto [u,q]=l.a[i];auto &p=plan[q];
-                    if(!p.hit){
-                        if(!p.blocked)best.template take<0>(local[u],all+u,p,d);
-                        else best.template take<1>(local[u],all+u,p,d);
-                    }else if(p.same>=0)best.template take<2>(local[u],all+u,p,d);
-                    else best.template take<3>(local[u],all+u,p,d);
+                    // Only valid input pairs can reach a later decision.
+                    // A hit changes the opposing side, while a free landing
+                    // leaves it in the same lane. A block contributes zero.
+                    if((p.hit&live)==live&&p.same<0&&p.first>=0){
+                        if(p.second>=0)best.template take<hits2>(local[u],all+u,p,d);
+                        else best.template take<hits>(local[u],all+u,p,d);
+                    }else if(!(p.hit&live)){
+                        if(!(p.blocked&live))best.template take<direct>(local[u],all+u,p,d);
+                        else if((live&~p.blocked)!=0)best.template take<masked>(local[u],all+u,p,d);
+                    }else if(p.same>=0)best.template take<broadcast>(local[u],all+u,p,d);
+                    else if(p.second>=0)best.template take<permute2>(local[u],all+u,p,d);
+                    else if(p.first>=0)best.template take<permute>(local[u],all+u,p,d);
+                    else best.template take<gather>(local[u],all+u,p,d);
                 }
                 own.one[d]=extend(x,best.z);
-                own.two[d]=extend(x,best.a[d]);
-                own.three[d]=extend(x,best.b);
+                own.more[d].two=extend(x,best.a[d]);
+                own.more[d].three=extend(x,best.b);
                 sum.push(unpack(keep(x,best.c)));
                 for(int e=0;e<d;e++){
                     V full=high(deferred[e][d],best.a[e]);
