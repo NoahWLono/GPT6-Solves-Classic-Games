@@ -11,7 +11,7 @@ By the [standard game and score arguments](concentration.md), any such certifica
 \[
    F(n,m)q^{Vn}\le q^{U(m-1)}
 \]
-for every opening score with \(n,m>0\) and every exponent cap \(k\ge1\), including one sufficiently large to admit all legal offers. Thus, along \(n\ge cm\) for any fixed \(c>R_0\), choose a rational \(U/V\) strictly between. The upper bound \(q^{-U}(q^{U-Vc})^m\) decays exponentially. The cap may vary with the scores. The previous construction required \(c>(1+\sqrt{17})/4\). At this checkpoint the certificate equivalence, rational data and conditional induction are kernel-checked. The application of the single-game principle to the standard Bellman operator is being integrated.
+for every opening score with \(n,m>0\) and every exponent cap \(k\ge1\), including one sufficiently large to admit all legal offers. Thus, along \(n\ge cm\) for any fixed \(c>R_0\), choose a rational \(U/V\) strictly between. The upper bound \(q^{-U}(q^{U-Vc})^m\) decays exponentially. The cap may vary with the scores. The previous construction required \(c>(1+\sqrt{17})/4\). The [kernel proof for standard matches](../DoubleSix/StakeMatch.lean) includes both an explicit rational slope 549/500 and the general result. [Build record](../benchmarks/stake-match.txt).
 
 ## The additional comparison
 
@@ -109,7 +109,7 @@ Each record starts with \(a,b,W\) then quadruples \((i,j,u,v)\). The new tables 
 
 ```sh
 make rates
-lake build DoubleSix.StakeSharp DoubleSix.StakeGate
+lake build DoubleSix.StakeSharp DoubleSix.StakeMatch
 python3 src/rate_query.py 15000 10000 --series
 # Optional LP search
 make search-rates

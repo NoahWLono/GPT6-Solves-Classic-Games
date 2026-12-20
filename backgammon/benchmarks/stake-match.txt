@@ -1,0 +1,14 @@
+'DoubleSix.Stakes.Range.rolled' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeTurns.olean', 'DoubleSix/StakeTurns.lean'] status=0 wall=6.687s cpu=4.613s rss=1655696KiB
+'DoubleSix.Stakes.Along.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeRights.olean', 'DoubleSix/StakeRights.lean'] status=0 wall=16.333s cpu=8.244s rss=1395460KiB
+'DoubleSix.Stakes.Invariant.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeInvariant.olean', 'DoubleSix/StakeInvariant.lean'] status=0 wall=6.308s cpu=4.207s rss=1749236KiB
+'DoubleSix.Stakes.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.geometric_1098' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.certified_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.extra_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.exponential_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.certified_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Stakes.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/StakeMatch.olean', 'DoubleSix/StakeMatch.lean'] status=0 wall=5.242s cpu=5.077s rss=1876764KiB

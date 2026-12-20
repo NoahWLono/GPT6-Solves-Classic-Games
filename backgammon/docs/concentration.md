@@ -26,7 +26,7 @@ The [68 integer certificates](../certs/rates.txt) supply separate, more useful e
 
 The rational tests in [StakeNumbers](../DoubleSix/StakeNumbers.lean) prove these decimal inequalities from the single-game principle below using exact integer powers. At small scores the [separate table](envelope.md) is often much tighter.
 
-**Formal status.** The score induction, integer certificates, numerical tests and existence of the finite plans are kernel checked. Their connection to actual standard play uses the single-game argument below. Integration of that argument into Lean is pending. [Standalone build record](../benchmarks/stake-plan.txt).
+**Formal status.** The [kernel proof](../DoubleSix/StakeMatch.lean) connects the integer witnesses and parameterized construction to the standard checker and cube rules. It uses [checker decisions](../DoubleSix/StakeTurns.lean), [ownership](../DoubleSix/StakeRights.lean), and [induction on value iteration](../DoubleSix/StakeInvariant.lean), including the stronger split construction. [Build record](../benchmarks/stake-match.txt).
 
 ## The single-game principle
 
