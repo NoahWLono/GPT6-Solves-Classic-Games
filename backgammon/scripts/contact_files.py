@@ -7,11 +7,13 @@ from pathlib import Path
 ap=argparse.ArgumentParser()
 ap.add_argument("mode",choices=["pack","unpack"])
 ap.add_argument("n",type=int,choices=(1,2,3))
+ap.add_argument("--kind",choices=("contact","live","pair","wins","single"),default="contact")
 a=ap.parse_args()
-size=[0,26,351,3276][a.n]**2*16
-raw=Path(f"build/contact{a.n}.raw")
-digest=Path(f"certs/contact{a.n}.sha256")
-parts=[Path(f"certs/contact{a.n}.{k:02}.xz") for k in range((size+2**25-1)//2**25)]
+stride={"contact":16,"live":32,"pair":16,"wins":4,"single":16}[a.kind]
+size=[0,26,351,3276][a.n]**2*stride
+raw=Path(f"build/{a.kind}{a.n}.raw")
+digest=Path(f"certs/{a.kind}{a.n}.sha256")
+parts=[Path(f"certs/{a.kind}{a.n}.{k:02}.xz") for k in range((size+2**25-1)//2**25)]
 if a.mode=='pack':
     if raw.stat().st_size!=size:
         raise ValueError('wrong input size')

@@ -1,0 +1,9 @@
+k=1 new=1618752 uncovered=14339153
+k=2 new=1563193 uncovered=12947164
+k=3 new=8660628 uncovered=6336970
+k=4 new=7335152 uncovered=2924987
+k=5 new=5097531 uncovered=538297
+k=6 new=3948989 uncovered=22924
+k=7 new=212391 uncovered=1715
+k=8 new=138607 uncovered=0
+['build/wins', '3', 'build/live3.raw', 'build/wins3.raw'] status=0 wall=115.961s cpu=203.965s rss=4022200KiB

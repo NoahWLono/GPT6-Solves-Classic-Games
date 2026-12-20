@@ -1,0 +1,2 @@
+positions=7953353 maxWidth=122/268435456 stakeMax=715/16 rankMax=8 errors=0,0,0
+['build/check_live', '3', 'build/live3.raw', 'build/pair3.raw', 'build/wins3.raw'] status=0 wall=50.925s cpu=127.494s rss=546984KiB

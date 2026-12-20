@@ -83,3 +83,14 @@ build/wins: src/wins.cpp src/contact_graph.hpp | build
 
 build/check_live: src/check_live.cpp src/check_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+.PHONY: live verify-live
+live: build/livecube build/wins build/stake build/check_live
+	python3 scripts/measure.py build/livecube $(N) build/live$(N).raw 450
+	python3 scripts/measure.py build/wins $(N) build/live$(N).raw build/wins$(N).raw
+	python3 scripts/measure.py build/stake $(N) build/live$(N).raw build/pair$(N).raw 300 pair
+	build/check_live $(N) build/live$(N).raw build/pair$(N).raw build/wins$(N).raw
+	sha256sum -c certs/live$(N).sha256 certs/wins$(N).sha256 certs/pair$(N).sha256
+verify-live: build/check_live
+	for k in live wins pair; do python3 scripts/contact_files.py unpack $(N) --kind $$k || exit 1; done
+	build/check_live $(N) build/live$(N).audit build/pair$(N).audit build/wins$(N).audit
