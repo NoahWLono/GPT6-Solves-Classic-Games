@@ -704,3 +704,11 @@ The last-four 56-bit run resumed from the audited coarse result. After checking 
 ## 14:13 · Tied cube decisions and exact neutral payments
 
 [One checker per side](lone-heat.md), original and last scoring, cube limits 1 through 64. Generated and independently replayed 14 exact rational coefficients and full policy segments. Reconstructed all 117,796 pre-roll values from 4,900 bar rows and checked 4,241,076 ordered-roll decisions including openings. The last-checker coefficient drops from cap 16 to 32, then rises at 64. A money tie at 6 versus 1 splits in opposite directions on a positive or negative perturbation. The second generation was byte-identical. Native certificate replay and five unit tests passed, including damaged cut data and a comparison with the cubeless high-award chart. No claim of a Lean replay for these files. The standard fifteen-checker coefficient is still not evaluated.
+
+## 14:23 · Finite score bounds from one-game chords
+
+[Cap-dependent entropy test](cap-entropy.md) for any positive scores, including a disabled cube. The proof uses the true fair signed opening and chord bounds for nonnegative exponential prizes. The test reduces to integer products. Verified three examples at 10,900-away against 10,000-away in Lean. The independent Python implementation passed four tests including direct cross multiplication, directed roots and a large-score check. [Measured replay](../benchmarks/cap-bounds.txt) took 4.445 seconds. The 109,000 against 100,000 bounds were separately checked with integer powers.
+
+For the normal approximation, proved a Gaussian polynomial decay bound and a uniform bound for the algebraic expression for the third derivative. The loss from clipping the quadratic coefficient to zero outside the neutral interval is bounded by a constant times the cube of the inverse square root of total points needed. Differentiation and the connection to match-score transitions remain to be checked.
+
+The integrated build passed all 2,091 tasks without warnings.

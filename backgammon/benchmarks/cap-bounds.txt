@@ -1,0 +1,24 @@
+python3 -m unittest discover -s tests -p 'test_cap_bounds.py'
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.189s
+
+OK
+python3 scripts/cap_examples.py
+10900 10000 cap 1 tilt 177/4177 upper 1.92626739038e-3 direct integer power check
+10900 10000 cap 2 tilt 447/10447 upper 4.12281136941e-2 direct integer power check
+10900 10000 cap 4 tilt 111/2611 upper 2.07331835659e-1 direct integer power check
+10900 10000 cap 8 tilt 219/5219 upper 4.64853709881e-1 direct integer power check
+10900 10000 cap 16 tilt 213/5213 upper 5.00000000000e-1 score order
+10900 10000 cap 32 tilt 201/5201 upper 5.00000000000e-1 score order
+10900 10000 cap 64 tilt 177/5177 upper 5.00000000000e-1 score order
+109000 100000 cap 1 tilt 1797/41797 upper 1.07223220248e-28 direct integer power check
+109000 100000 cap 2 tilt 4497/104497 upper 9.72095963702e-15 direct integer power check
+109000 100000 cap 4 tilt 2247/52247 upper 1.00693420622e-7 direct integer power check
+109000 100000 cap 8 tilt 561/13061 upper 3.24069747838e-4 direct integer power check
+109000 100000 cap 16 tilt 1119/26119 upper 1.83840005950e-2 direct integer power check
+109000 100000 cap 32 tilt 1113/26113 upper 1.38454300767e-1 direct integer power check
+109000 100000 cap 64 tilt 1101/26101 upper 3.79901427852e-1 direct integer power check
+1001000 1000000 cap 64 upper 5.00000000000000e-1 directed arithmetic
+1100000000000000000000000000000000000000000000000000 1000000000000000000000000000000000000000000000000000 cap 64 upper 3.93399273998814e-5387633474883291452390142752520137785408924494 directed arithmetic
+['make', 'test-cap-bounds'] status=0 wall=4.445s cpu=3.303s rss=14592KiB

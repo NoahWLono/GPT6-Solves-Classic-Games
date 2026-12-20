@@ -619,3 +619,8 @@ reproduce-heat: | build
 	python3 src/check_lone_heat.py build/heat --summary build/heat-rebuilt.json
 	cmp build/heat-rebuilt.json certs/heat/summary.json
 	@for f in certs/heat/*.xz; do cmp "$$f" "build/heat/$$(basename "$$f")" || exit 1; done
+
+.PHONY: test-cap-bounds
+test-cap-bounds:
+	python3 -m unittest discover -s tests -p 'test_cap_bounds.py'
+	python3 scripts/cap_examples.py

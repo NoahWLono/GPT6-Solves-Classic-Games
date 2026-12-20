@@ -90,3 +90,6 @@ import DoubleSix.InfWinners
 import DoubleSix.ToyGateGame
 import DoubleSix.HeatRational
 import DoubleSix.HeatUniform
+import DoubleSix.HeatFigures
+import DoubleSix.GaussGrowth
+import DoubleSix.HeatStencil
