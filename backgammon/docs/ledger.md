@@ -750,3 +750,7 @@ Hypergammon plans through three match points have 30 contexts and 19 distinct fi
 ## 14:58 · All post-Crawford branches through four remaining at 2-away against 1-away
 
 The [four-checker scan](late-match.md#last-four-of-fifteen) closed with 105,980,496 takes, 233,155,658 passes and zero unresolved comparisons. It checked all 12,208,901,544 ordered off-path decisions, including 30,172 exact cancellations among 847,199 distinct overlapping pairs. Conditional signed width ≤37592/(1296·2⁵⁶). Separate exact home dynamic programming found 9,160 decisions where the optimal play necessarily changes between a decisive game and a trailer roll without offering. The largest smaller regret in that search is 1/48. The packed policy agrees with the extremal witness.
+
+## 14:59 · Quantitative limit and moderate deviations in Lean
+
+[Proof and hypotheses](normal-rate.md). Obtained one two-sided estimate with tunable Gaussian tail and argument shift. This gives a uniform bound of order (1+log t)²/√t, and identifies the limit of −t log F / x² as 1/(2σ) for x/√t tending to positive infinity and x/t tending to zero. Kernel proof for the standard opening at any fixed maximum cube, no computed constant or uniformity as the cap grows. All 2,295 integrated Lake tasks passed without warnings. The last-four raw files passed another digest check and can be recovered from the published archive.
