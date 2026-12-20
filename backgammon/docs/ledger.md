@@ -754,3 +754,9 @@ The [four-checker scan](late-match.md#last-four-of-fifteen) closed with 105,980,
 ## 14:59 · Quantitative limit and moderate deviations in Lean
 
 [Proof and hypotheses](normal-rate.md). Obtained one two-sided estimate with tunable Gaussian tail and argument shift. This gives a uniform bound of order (1+log t)²/√t, and identifies the limit of −t log F / x² as 1/(2σ) for x/√t tending to positive infinity and x/t tending to zero. Kernel proof for the standard opening at any fixed maximum cube, no computed constant or uniformity as the cap grows. All 2,295 integrated Lake tasks passed without warnings. The last-four raw files passed another digest check and can be recovered from the published archive.
+
+## 15:09 · End-to-end proof of a strict decision change
+
+[Kernel theorem](late-match.md#proof-for-the-specific-move-change). Full fifteen-checker interpretation for the 3,3,3,3 against 1,1,1,4 example on double ones. Proved both legal traces, all roll menus and the stated win probabilities on the accepted and omitted double branches. Every legal move loses at least 29/972 in the decisive game or at least 1/48 on the other branch. The proof uses 144 live pairs in a closed subgraph and probabilities on a 1/11,664 grid. The [reproduction](../benchmarks/check-switch.txt) regenerated the exact same Lean input and checked the independent Python result. The integrated build passed 2,304 tasks including [score-grid recovery](../DoubleSix/FoldScore.lean).
+
+The next replay target has 83 live one-sided shapes, 6,889 positive ordered pairs and two fields at each pair. Test the time and memory consumption of small verification blocks before selecting a size. The closed example required 28.7 seconds for a single combined replay and 3,957,020 KiB peak. Allow minutes and a few GB using sequential blocks.

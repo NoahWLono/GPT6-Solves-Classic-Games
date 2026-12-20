@@ -682,3 +682,10 @@ unpack-fold-chapters: build/chapter_fold build/check_chapters
 	build/check_chapters build/$(CHART) exact
 check-fold-chapters: build/chapter_fold
 	python3 scripts/chapter_fold.py check $(CHART)
+
+.PHONY: check-switch
+check-switch: | build
+	python3 scripts/switch_book.py >build/SwitchData.lean
+	cmp build/SwitchData.lean DoubleSix/SwitchData.lean
+	python3 scripts/post_switch.py
+	lake build DoubleSix.SwitchProof

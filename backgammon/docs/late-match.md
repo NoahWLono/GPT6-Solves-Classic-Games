@@ -105,3 +105,15 @@ Using the decisive play after declining costs \(1/48\) in match probability. The
 ```sh
 PYTHONPATH=src python3 scripts/post_switch.py
 ```
+
+### Proof for the specific move change
+
+The theorem [Switch.switch](../DoubleSix/SwitchProof.lean) is in full fifteen-checker match coordinates. For **every** cube cap allowing a first double it proves optimality of both explicit legal traces above. Moreover, for every legal move, at least one of its two regrets is at least the corresponding displayed penalty. This rules out a shared optimum even allowing other trace orders and all ties.
+
+The [generated subgraph](../DoubleSix/SwitchData.lean) contains 19 live checker lists and 144 live pairs. Its unit denominator is 11,664. [SwitchCheck](../DoubleSix/SwitchCheck.lean) checks in the kernel that each reported dice menu equals the set of reachable labels in both directions. It verifies closure on the relevant child pairs and both integer Bellman equations. [Thin](../DoubleSix/Thin.lean) strips zeros under the formal separated move relation. [HomeMenu](../DoubleSix/HomeMenu.lean) relates these labels back to actual legal turns and proves strict descent. [HomeRows](../DoubleSix/HomeRows.lean), [HomeReply](../DoubleSix/HomeReply.lean) and [HomeProof](../DoubleSix/HomeProof.lean) identify the resulting probabilities with the solved match equations by induction on the horizon. All remaining Crawford and post-Crawford scoring comes from the standard match definition.
+
+```sh
+make check-switch
+```
+
+This theorem uses the closed subgraph alone. The full search count, extremality over other starting boards, and the packed-grid comparison remain separate executable results.

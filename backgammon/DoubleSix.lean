@@ -101,3 +101,5 @@ import DoubleSix.FoldBias
 import DoubleSix.HeatLocal
 import DoubleSix.HeatWindow
 import DoubleSix.HeatModerate
+import DoubleSix.FoldScore
+import DoubleSix.SwitchProof
