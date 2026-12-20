@@ -814,3 +814,11 @@ Launched the four-original owned sweeps with a planned 8.86 GB working set, up t
 ## 16:37 · Where a 64 cube changes a strict decision
 
 [Last three with a cap](chapters.md#last-three-of-fifteen-through-cube-64). All 12 fields passed native replay including sparse exact ties. The two sets of scoring contexts share the same data. Every one of 31 centered double/take to double/pass changes was rechecked as a strictly optimal double in both games. Passing at the cap of 64 versus taking in the unlimited game is the only direction of strict reversal on the last offer. An initial inference that ten ties persisted across *both* games at *all* stakes failed at the last stake. Five of the ten unlimited ties are strict capped passes there. The comparison now checks every ambiguous interval. Next prove the alternating direction independently of the numerical results.
+
+## 16:45 · Two different limits involving the cube
+
+[Match decay](cap-rate.md). For fixed positive cube exponents the full standard game has a one-game variational formula on every nonnegative score ray. Lean proves that all rates agree with the ordinary tournament rate outside a strip of height C times the first score divided by the cap. In particular every positive ordinary rate is eventually exact. The initial finite-score error still depends on the cap.
+
+[Money play](cap-parity.md). Once owned, the two parities of increasing caps converge monotonically from opposite sides to the two extremal values. Every first-take price converges if and only if the entire normalized system is unique. Centered values have nested personal bounds. Lean checked both comparisons for all standard boards and either Jacoby flag. This explains the earlier observed reply directions. It does not show that either convergence or nonuniqueness actually holds everywhere.
+
+Next aim is to attain the separate lower and upper guarantees safely, even without a uniqueness assumption. Try a small charge per live turn in the iteration from a strict outer bound. The difference in price at the exact and charged decision trees may pay for switching to a finite strategy after the first costly deviation.

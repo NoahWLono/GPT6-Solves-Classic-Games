@@ -110,3 +110,5 @@ import DoubleSix.OwnedUpdate
 import DoubleSix.WarpLimit
 import DoubleSix.DriftSafe
 import DoubleSix.Parallel5Final
+import DoubleSix.CapStabilize
+import DoubleSix.CapUnique
