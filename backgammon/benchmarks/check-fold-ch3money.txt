@@ -1,0 +1,4 @@
+live=7953353 seed=985601 rest=6967752 fields=13 gridBytes=2404007424
+maxSlack=28
+certs/ch3money 13 raw digests matched
+['python3', 'scripts/chapter_fold.py', 'check', 'ch3money'] status=0 wall=89.868s cpu=162.021s rss=2620448KiB

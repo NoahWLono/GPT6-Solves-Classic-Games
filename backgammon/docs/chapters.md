@@ -163,3 +163,23 @@ python3 src/score_query.py build/ch3match 13,17,23 15,15,24 --away 3 3 --dice 5 
 ~~~
 
 [Examples](../benchmarks/example-ch3match.txt). The [producer](../benchmarks/ch3match.txt) took 1,401 seconds and 7,765,868 KiB peak. The separate exact replay took 421 seconds at 4,524,312 KiB peak. For recomputation from scratch use a fresh build directory and run `make rebuild-chapters N=3 CHART=ch3match CHAPTER_MODE=match LIMIT=3`. Raw storage is 3,262,581,504 bytes. The [DCF1 archive](../benchmarks/fold-ch3match.txt) is 198,691,006 bytes in five parts. A [reconstruction](../benchmarks/check-fold-ch3match.txt) matched all 19 digests. Run `make check-fold-chapters CHART=ch3match` to reproduce those hashes without writing out the tables.
+
+## Capped Hypergammon money play
+
+With three original checkers, a maximum cube of 64 and no automatic doubles, beavers or raccoons, the [13-field archive](../certs/ch3money) covers 26 contexts. These include ordinary and Jacoby center, the two owners at each cube from 2 to 64, and both scoring conventions. Owned positions coincide across the two conventions, and ownership has no effect at the cap.
+
+The [separate exact policy check](../benchmarks/sharp-ch3money.txt) covered 103,393,589 distinct prices and 3,722,169,204 ordered-roll decisions, representing 206,787,178 prices and 7,444,338,408 ordered decisions with aliases. The widest equity interval is \(196/2^{56}\) current stakes. All 16,275,292 checker overlaps resolved. All doubling, taking and passing comparisons passed without extra overlap tests. This verifies optimal actions in bounded play using the policy proof above. The concrete numerical replay is native.
+
+**Opening throws.** All 15 unequal roll classes give the same unique optimal endpoint under both rules. The [exact intervals and strict margins](../certs/ch3money/opening.csv) compare the chosen lower bound with every rival upper bound. Different traces may reach that same board. The winner of the opening toss has expected equity about 0.116125797887 with ordinary scoring and 0.111779896571 with Jacoby. Before the toss the game is worth exactly zero by symmetry. Only 2–1 is disadvantageous to the first mover. On it, make the 21 point from 22 and 23. An initial guess that ordinary equity exceeded Jacoby equity on every roll failed at 2–1. The certified comparison is that Jacoby moves the equity **closer to zero** for each of the 15 classes.
+
+For a strict cube difference place the roller at 10, 15, 22 against 13, 18, 21 in the two players' own distances, cube centered. An offer is taken for about 0.507946083519 to the roller. Ordinary play without an offer yields about 0.510072269754, so roll. Jacoby play without an offer yields about 0.483399571918, so double. [Rational comparisons and examples](../benchmarks/example-ch3money.txt).
+
+~~~sh
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE PYTHONPATH=src
+make unpack-fold-chapters CHART=ch3money
+python3 scripts/money_open.py build/ch3money | cmp - certs/ch3money/opening.csv
+python3 src/score_query.py build/ch3money --opening --dice 2 1
+python3 src/score_query.py build/ch3money 10,15,22 13,18,21 --jacoby --dice 6 3
+~~~
+
+The [producer](../benchmarks/ch3money.txt) used 1,429.5 seconds and 7,762,068 KiB peak. The independent audit used 245.5 seconds and 3,015,580 KiB peak. The [121,148,087-byte stream](../benchmarks/fold-ch3money.txt) [restored all 13 raw digests](../benchmarks/check-fold-ch3money.txt). Rebuild from a clean directory with `make rebuild-chapters N=3 CHART=ch3money CHAPTER_MODE=money LIMIT=64`.

@@ -1,0 +1,78 @@
+boards=7953353 words=889942653 orientations=13
+id=1 sweeps=1 width=424103289117800160 active=7953353 kept=886440984 seconds=1.5139
+id=1 sweeps=20 width=6814495323665704 active=7924058 kept=230118818 seconds=29.4532
+id=1 sweeps=40 width=36851426966045 active=7924058 kept=168767048 seconds=44.7999
+id=1 sweeps=60 width=195715010469 active=7924058 kept=168434148 seconds=54.4942
+id=1 sweeps=80 width=1029875914 active=7924058 kept=168432405 seconds=63.9114
+id=1 sweeps=100 width=5380894 active=7924058 kept=168432398 seconds=73.0787
+id=1 sweeps=120 width=27979 active=7924058 kept=168432398 seconds=84.8608
+id=1 sweeps=140 width=167 active=7924058 kept=168432398 seconds=98.3255
+id=1 sweeps=142 width=109 active=7924058 kept=168432398 seconds=99.8033
+saved=1 channels=1 fresh=0,0 loaded=0
+id=2 sweeps=1 width=423383458226865377 active=7953353 kept=886082695 seconds=2.87817
+id=2 sweeps=20 width=2205961263832450 active=7924056 kept=207361204 seconds=43.4459
+id=2 sweeps=40 width=9594795273599 active=7924056 kept=196289269 seconds=65.8445
+id=2 sweeps=60 width=41623766570 active=7924056 kept=196271967 seconds=88.347
+id=2 sweeps=80 width=180562485 active=7924056 kept=196271917 seconds=111.735
+id=2 sweeps=100 width=783292 active=7924056 kept=196271917 seconds=134.854
+id=2 sweeps=120 width=3417 active=7924056 kept=196271917 seconds=164.713
+id=2 sweeps=140 width=196 active=7924056 kept=196271917 seconds=193.981
+id=2 sweeps=160 width=196 active=7924056 kept=196271917 seconds=219.074
+id=2 sweeps=180 width=196 active=7924056 kept=196271917 seconds=250.604
+saved=2 channels=2 fresh=-18411329138295468,-18411329138295417 loaded=0
+id=4 sweeps=1 width=423380968075477327 active=7953353 kept=886348002 seconds=3.05698
+id=4 sweeps=20 width=2374747530574669 active=7924056 kept=209763268 seconds=43.6581
+id=4 sweeps=40 width=10432310880137 active=7924056 kept=187804655 seconds=65.1655
+id=4 sweeps=60 width=45656856958 active=7924056 kept=187758954 seconds=87.1305
+id=4 sweeps=80 width=199815849 active=7924056 kept=187758861 seconds=109.242
+id=4 sweeps=100 width=874504 active=7924056 kept=187758861 seconds=131.355
+id=4 sweeps=120 width=3846 active=7924056 kept=187758861 seconds=152.48
+id=4 sweeps=134 width=104 active=7924056 kept=187758861 seconds=167.418
+saved=4 channels=2 fresh=-10782681597183645,-10782681597183612 loaded=0
+id=6 sweeps=1 width=423381331868020779 active=7953353 kept=886317956 seconds=2.76194
+id=6 sweeps=20 width=2336771185535829 active=7924056 kept=208240919 seconds=42.9757
+id=6 sweeps=40 width=10245348504486 active=7924056 kept=190383014 seconds=64.3352
+id=6 sweeps=60 width=44763216928 active=7924056 kept=190351219 seconds=85.3215
+id=6 sweeps=80 width=195561992 active=7924056 kept=190351107 seconds=106.739
+id=6 sweeps=100 width=854389 active=7924056 kept=190351107 seconds=138.678
+id=6 sweeps=120 width=3752 active=7924056 kept=190351107 seconds=160.277
+id=6 sweeps=140 width=150 active=7924056 kept=190351107 seconds=184.905
+id=6 sweeps=160 width=150 active=7924056 kept=190351107 seconds=206.569
+id=6 sweeps=180 width=150 active=7924056 kept=190351107 seconds=228.363
+id=6 sweeps=187 width=150 active=7924056 kept=190351107 seconds=236.866
+saved=6 channels=2 fresh=-12822493571520429,-12822493571520401 loaded=0
+id=8 sweeps=1 width=423381285589999919 active=7953353 kept=886323463 seconds=4.09246
+id=8 sweeps=20 width=2343600226567100 active=7924056 kept=208632601 seconds=44.9627
+id=8 sweeps=40 width=10276514039066 active=7924056 kept=189648237 seconds=71.0717
+id=8 sweeps=60 width=44884580319 active=7924056 kept=189614494 seconds=94.1722
+id=8 sweeps=80 width=196035460 active=7924056 kept=189614387 seconds=119.104
+id=8 sweeps=100 width=856212 active=7924056 kept=189614387 seconds=146.935
+id=8 sweeps=120 width=3758 active=7924056 kept=189614387 seconds=174.631
+id=8 sweeps=133 width=128 active=7924056 kept=189614387 seconds=193.611
+saved=8 channels=2 fresh=-12275398698872147,-12275398698872117 loaded=0
+id=10 sweeps=1 width=423381291252628048 active=7953353 kept=886322666 seconds=3.87651
+id=10 sweeps=20 width=2342059794058857 active=7924056 kept=208514272 seconds=81.6024
+id=10 sweeps=40 width=10268978821096 active=7924056 kept=189798481 seconds=119.735
+id=10 sweeps=60 width=44851878878 active=7924056 kept=189765510 seconds=152.039
+id=10 sweeps=80 width=195896112 active=7924056 kept=189765439 seconds=183.271
+id=10 sweeps=100 width=855618 active=7924056 kept=189765439 seconds=217.63
+id=10 sweeps=120 width=3756 active=7924056 kept=189765439 seconds=247.136
+id=10 sweeps=140 width=184 active=7924056 kept=189765439 seconds=276.774
+id=10 sweeps=160 width=184 active=7924056 kept=189765439 seconds=304.532
+id=10 sweeps=180 width=184 active=7924056 kept=189765439 seconds=328.235
+id=10 sweeps=183 width=184 active=7924056 kept=189765439 seconds=332.503
+saved=10 channels=2 fresh=-12402163221797723,-12402163221797696 loaded=0
+id=12 sweeps=1 width=395666424156931763 active=7953353 kept=845160618 seconds=2.4601
+id=12 sweeps=20 width=105952080440011 active=7071898 kept=167275917 seconds=21.7822
+id=12 sweeps=40 width=18926234052 active=7071619 kept=166959848 seconds=36.9507
+id=12 sweeps=60 width=3339361 active=7071619 kept=166959716 seconds=52.8355
+id=12 sweeps=80 width=602 active=7071619 kept=166959716 seconds=72.8603
+id=12 sweeps=84 width=120 active=7071619 kept=166959716 seconds=76.0767
+saved=12 channels=1 fresh=0,0 loaded=0
+id=13 sweeps=1 width=144115188075855872 active=7953353 kept=556152463 seconds=2.94235
+id=13 sweeps=20 width=9272716351345 active=4780115 kept=195071446 seconds=15.7959
+id=13 sweeps=40 width=359114814 active=4780115 kept=195040655 seconds=27.2688
+id=13 sweeps=60 width=13934 active=4780115 kept=195040655 seconds=38.6692
+id=13 sweeps=70 width=118 active=4780115 kept=195040655 seconds=43.5621
+saved=13 channels=1 fresh=0,0 loaded=0
+['build/chapters', 'build/ch3money'] status=0 wall=1429.452s cpu=3938.202s rss=7762068KiB

@@ -1,0 +1,4 @@
+live=7953353 seed=985601 rest=6967752 fields=13 gridBytes=2404007424
+maxSlack=28
+/workspace/games/backgammon/build/ch3money/tmp1b05t8gf/chapter.zst 121148087 parts 3 sha256 56201cdbaef881544aa29ee70e791d2f9d4e98ca0462f5b3f71de258b004baa7
+['python3', 'scripts/chapter_fold.py', 'pack', 'ch3money'] status=0 wall=95.197s cpu=167.862s rss=2598396KiB

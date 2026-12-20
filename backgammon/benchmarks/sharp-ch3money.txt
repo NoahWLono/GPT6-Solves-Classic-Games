@@ -1,0 +1,17 @@
+mode=money limit=64 n=3 contexts=26 fields=13 unit=72057594037927936
+table=1 toss=0,0 width=109 point=29295 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1353064 failed=0
+table=2 toss=-18411329138295468,-18411329138295417 width=164 point=31446 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1282472 failed=0
+table=3 toss=18411329138295417,18411329138295468 width=196 point=957851 double=1820068 roll=6133285 cubeOverlap=0 replyOverlap=0 moveOverlap=1341657 failed=0
+table=4 toss=-10782681597183645,-10782681597183612 width=104 point=31256 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1281111 failed=0
+table=5 toss=10782681597183612,10782681597183645 width=102 point=707538 double=1183521 roll=6769832 cubeOverlap=0 replyOverlap=0 moveOverlap=1341370 failed=0
+table=6 toss=-12822493571520429,-12822493571520401 width=106 point=31283 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1281120 failed=0
+table=7 toss=12822493571520401,12822493571520429 width=150 point=793672 double=1388834 roll=6564519 cubeOverlap=0 replyOverlap=0 moveOverlap=1342004 failed=0
+table=8 toss=-12275398698872147,-12275398698872117 width=128 point=31276 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1281148 failed=0
+table=9 toss=12275398698872117,12275398698872147 width=126 point=770464 double=1331183 roll=6622170 cubeOverlap=0 replyOverlap=0 moveOverlap=1342012 failed=0
+table=10 toss=-12402163221797723,-12402163221797696 width=131 point=31279 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1281166 failed=0
+table=11 toss=12402163221797696,12402163221797723 width=184 point=776425 double=1345853 roll=6607500 cubeOverlap=0 replyOverlap=0 moveOverlap=1342012 failed=0
+table=12 toss=0,0 width=120 point=881734 double=1709037 roll=6244316 cubeOverlap=0 replyOverlap=0 moveOverlap=1296059 failed=0
+table=13 toss=0,0 width=118 point=3173238 double=3829029 roll=4124324 cubeOverlap=0 replyOverlap=0 moveOverlap=510097 failed=0
+live=7953353 uniqueEntries=103393589 contextualEntries=206787178 orderedMoves=3722169204 contextualMoves=7444338408 moveOverlap=16275292 cubeOverlap=0 replyOverlap=0 maxWidth=196 failed=0
+expanded=1068096 identities=27492781 dominance=0 unsettled=0 unexpanded=0
+['build/check_chapters', 'build/ch3money', 'exact'] status=0 wall=245.508s cpu=235.644s rss=3015580KiB
