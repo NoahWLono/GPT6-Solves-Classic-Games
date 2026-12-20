@@ -104,3 +104,4 @@ import DoubleSix.HeatModerate
 import DoubleSix.FoldScore
 import DoubleSix.SwitchProof
 import DoubleSix.Home3Final
+import DoubleSix.Parallel4Final

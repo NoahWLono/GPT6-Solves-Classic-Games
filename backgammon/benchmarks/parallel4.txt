@@ -1,0 +1,13 @@
+live sides 209 win6 exact matches 43681 bits 71 half 11994027762626592768
+['python3', 'scripts/parallel_home.py', '4', '--check'] status=0 wall=1.737s cpu=1.192s rss=19448KiB
+roller match probabilities, home distances (3, 3, 3, 3) against (1, 1, 1, 4)
+decisive 339391/839808 leader at center 271/486
+trailer at center 339391/839808 if no offer 511/1728
+double | reply take
+roll 1 1
+accepted 1289/5832 (2, 3, 3) 3/2 2/1 1/0 3/2
+leader 1/2 (2, 2, 2, 2) 3/2 3/2 3/2 3/2
+leader 1/2 (1, 2, 2, 3) 3/2 2/1 3/2 3/2
+leader 1/2 (1, 1, 3, 3) 3/2 2/1 3/2 2/1
+leader 1/2 (2, 3, 3) 3/2 2/1 1/0 3/2
+trailer no offer 3/16 (2, 2, 2, 2) 3/2 3/2 3/2 3/2

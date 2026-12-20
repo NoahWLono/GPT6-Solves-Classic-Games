@@ -695,3 +695,9 @@ check-home3: | build
 	for block in Data A B C D E F Final; do python3 scripts/home_book.py 3 --module $$block >build/Home3$$block.lean && cmp build/Home3$$block.lean DoubleSix/Home3$$block.lean || exit 1; done
 	python3 scripts/home3.py --check
 	lake build DoubleSix.Home3Final
+
+.PHONY: check-parallel
+check-parallel: | build
+	python3 scripts/sheet.py $(N) --check DoubleSix
+	python3 scripts/parallel_home.py $(N) --check
+	lake build DoubleSix.Parallel$(N)Final
