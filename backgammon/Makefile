@@ -555,3 +555,8 @@ test-critical:
 	python3 src/critical.py 21 20 --assume 21/20 --fraction
 	python3 src/critical.py 2100 2000 --assume 21/20
 	python3 src/critical.py 2200 2000 --assume 21/20
+
+.PHONY: test-decay
+test-decay:
+	PYTHONPATH=src python3 -m unittest discover -s tests -p test_decay.py
+	python3 src/decay.py 1 11/10 6/5 13/10 7/5 3/2 2 3 5 10 20 50 100 1000 --digits 28

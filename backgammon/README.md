@@ -29,6 +29,7 @@
 | [Exponential single-game tests](docs/moments.md) | A successful finite test gives a uniform geometric ceiling with prefactor two. Beyond a finite threshold extra minimizing offers do not change the auxiliary value | [Large stakes](DoubleSix/ExpExtend.lean), [price tests](DoubleSix/ExpBound.lean) |
 | [Long standard matches](docs/rate.md) | Exact formula for the exponential decay rate along every limiting pair of scores. The rate equals the supremum of the one-game bounds | [Lean limit theorem](DoubleSix/RateLimit.lean), [uniform finite error](DoubleSix/RateLower.lean), [zero set](DoubleSix/RateShape.lean) |
 | [Rational algorithm for the rate](docs/rate-grid.md) | A single finite grid for all score ratios, with a prescribed absolute error at a requested integer pair. Theoretical runtime | [Lean procedure](DoubleSix/RateSolve.lean), [verified price tests](DoubleSix/RateOracle.lean) |
+| [Numerical rate bounds](docs/rate-numbers.md) | At twice the opposing distance the standard rate is in [0.00943017, 0.16989904]. Fourteen evaluated rays | [Lean comparisons](DoubleSix/RateEntropy.lean), [directed integer evaluation](benchmarks/decay.txt) |
 | [Critical scores and their neighborhood](docs/critical-band.md) | At \(n=\rho m\) a binomial mass divided by 14 is a lower bound. The uniform geometric estimate holds exactly above the critical ratio | [Lean comparison](DoubleSix/TiltCompare.lean), [critical score](DoubleSix/TiltAtom.lean), [converse](DoubleSix/TiltNecessary.lean), [examples](benchmarks/critical.txt) |
 | [Both opening scores growing](docs/split.md) | Exponential decay above 1.0977296… in standard matches. Sharp for the paired comparison method | [Match proof](DoubleSix/StakeMatch.lean), [equivalence](DoubleSix/StakeSharp.lean), [155 witnesses](benchmarks/split-replay.txt), [query](src/rate_query.py) |
 | [All standard match scores](docs/point-prices.md) | [Combining scores and comparing caps](docs/concatenation.md). Integer dyadic bounds without parameters, sharper comparison at the post-Crawford rate. [Common rate for sublinear opposing scores](docs/strips.md) | [Integer endpoints](DoubleSix/FairCount.lean), [simultaneous score bounds](DoubleSix/RaceFloor.lean), [reader](src/match_bounds.py) |
@@ -77,6 +78,7 @@ make verify-weights N=3   # unconditional cutoffs and uniqueness
 make check-third          # three-away, every opposing distance
 make check-fourth         # through four-away, every opposing distance
 make test-critical        # integrated race and critical-score examples
+make test-decay           # rate intervals using 155 geometric score plans
 make check-strips         # all fixed opposing scores, eventual play
 make check-second         # infinite two-away family including redoubles
 make check-post           # infinite one-away family, including Crawford

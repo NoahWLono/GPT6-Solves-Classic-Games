@@ -1,0 +1,7 @@
+'DoubleSix.MatchRate.replace_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.lower_from_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateEnvelope.olean', 'DoubleSix/RateEnvelope.lean'] status=0 wall=12.140s cpu=7.037s rss=1702096KiB
+'DoubleSix.MatchRate.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.MatchRate.universal_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/RateEntropy.olean', 'DoubleSix/RateEntropy.lean'] status=0 wall=12.586s cpu=8.329s rss=1758928KiB
