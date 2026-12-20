@@ -17,6 +17,9 @@ small: build/exact
 	for i in 1 2; do build/exact win $$i >build/win$$i.txt && cmp build/win$$i.txt certs/win$$i.txt && python3 src/verify.py win $$i certs/win$$i.txt || exit 1; done
 	python3 scripts/fixture.py >build/Fixture.lean
 	cmp build/Fixture.lean DoubleSix/Fixture.lean
+	python3 scripts/last_fixture.py >build/LastInput.lean
+	cmp build/LastInput.lean DoubleSix/LastInput.lean
+	python3 src/churn.py >build/churn-audit.txt
 exact: small
 	build/exact time 15 >build/time15.txt
 	xz -dc certs/time15.txt.xz | cmp build/time15.txt -
