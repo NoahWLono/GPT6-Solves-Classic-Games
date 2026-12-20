@@ -1,5 +1,7 @@
 # Quantitative normal approximation and comeback chances
 
+The [score-dependent shift](relative.md) sharpens the uniform error to order \( (1+\log t)/\sqrt t \) and gives relative accuracy through deficits of size \(o(t^{2/3})\). The two-parameter estimate on this page is a step in that proof.
+
 Use the actual standard opening before Crawford, fixed maximum stake \(2^k\), optimal checker and cube play, and points to go \(n,m>0\). Put \(x=n-m,\ t=n+m,\ y=x/\sqrt t\). We use \(D=3\cdot 2^k\), \(S=D+25\), and the rational [neutral coefficient](heat.md) \(\sigma=\sigma_k\). Let \(G\) and \(\phi\) denote the Gaussian survival function and density with variance \(\sigma\). The estimates here concern the opening value. They require no numerically evaluated standard opening.
 
 ## Results

@@ -790,3 +790,7 @@ The four-checker memory census found 1,620,229 of 9,737,910 eight-lane bar block
 ## 15:58 · Capped Hypergammon
 
 [Exact checker and cube decisions](chapters.md#capped-hypergammon-money-play) on all 7,953,353 live boards at 26 contexts across ordinary and Jacoby scoring. The independent policy replay passed 3,722,169,204 distinct ordered decisions with zero unsettled comparisons. All 15 opening throws have unique best endpoints shared by the two conventions. The sign of the scoring change reverses at 2–1. The compressed stream passed re-expansion. Started the corresponding last-three-of-fifteen computation. The raw original-population working files can now be released after publication.
+
+## 16:05 · Relative match probabilities
+
+[Proof and precise scope](relative.md). Lean establishes a global comparison by shifting the normal argument in score units by a constant times 1 + log t + x²/t where t is total points remaining and x is the gap. It implies a uniform O((1 + log t)/√t) bound and multiplicative accuracy tending to one for every gap o(t²ᐟ³). This covers optimal pre-Crawford openings in the full fifteen-checker game at every fixed cap. Constants for the 15-checker game remain unevaluated. Integrated Lean build passed at 2,356 tasks. Next investigate the relation to curvature of the rational-ray exponents.
