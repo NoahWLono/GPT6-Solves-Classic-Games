@@ -261,3 +261,19 @@ build/lift_system: src/lift_system.cpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 build/check_order: src/check_order.cpp src/check_men.hpp src/audit_turns.hpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
+
+SYS = $(if $(filter single,$(MODE)),system-single2,system2)
+PFX = $(if $(filter single,$(MODE)),-single)
+DIGITS ?= 20480
+.PHONY: verify-system rebuild-system system-policy
+system-policy: build/structure
+	python3 scripts/contact_files.py unpack 2 --kind $(MODE)
+	build/structure 2 build/$(MODE)2.audit build/chosen$(PFX)2.bin
+verify-system: system-policy build/check_order
+	python3 scripts/system_files.py unpack $(MODE)
+	python3 scripts/measure.py python3 src/check_system.py build/points-$(SYS).bin build/chosen$(PFX)2.bin --compare build/$(MODE)2.audit $(SCORING:%=--%) $(QUERY)
+rebuild-system: system-policy build/feedback build/lift_system
+	build/feedback build/chosen$(PFX)2.bin build/feedback$(PFX)2.txt 2
+	build/lift_system build/chosen$(PFX)2.bin build/feedback$(PFX)2.txt build/$(SYS) $(DIGITS) $(RESUME) $(SCORING)
+	python3 src/reconstruct.py build/$(SYS) --digits $(DIGITS) --out build/points-$(SYS).bin
+	sha256sum -c certs/$(SYS).sha256

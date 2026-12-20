@@ -1,0 +1,11 @@
+denominator bits 149758 feedback 4362 single False
+integer equations 106552 seconds 24.749
+boards=106552 orderedRolls=3835872 withChoice=2899059 withExactAlternative=99343 dances=776
+distinct values including terminals 100933 seconds 25.728
+verified interval enclosure for 106552 boards and 3 terminals
+23,24 conditional opener ~ 0.11332996728588342 bits 149709 149713 fraction sha256 57e84d5f8a19af9bbbbd5f886ff0e67ef4092599e744394aca17c60552d9e029
+pre-roll ~ 0.15224391248377386 bits 149708 149711 fraction sha256 02bcc64fcaeea70a1e6cb35bc7fd4b19f579560074b4d523630d507cb7eac0d6
+next (opponent first) ((23, 24), (19, 24))
+after dice ~ 0.008966632863627 bits 149693 149700 fraction sha256 22ed4e86633774783462315365e65419356e9af387ba10c7b542894c23fb9b5e
+verified in 28.538 seconds
+['python3', 'src/check_system.py', 'build/points-system2.bin', 'build/chosen2.bin', '--compare', 'build/contact2.audit', '--query', '23', '24', '23', '24', '--dice', '3', '1', '--export', 'build/double-opening2.txt'] status=0 wall=28.757s cpu=23.250s rss=2204820KiB

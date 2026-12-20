@@ -1,0 +1,37 @@
+python3 scripts/contact_files.py unpack 2 --kind single
+build/structure 2 build/single2.audit build/chosen-single2.bin
+live=106552 nonterminalEdges=2045113 components=45935 cyclic=20 cyclicNodes=60637 cyclicEdges=1006572 nonBarDances=776 barVariables=7493
+component=25965 live=53174 edges=899849 rollerBar=6659
+component=40900 live=7218 edges=104268 rollerBar=812
+component=44758 live=211 edges=2421 rollerBar=22
+component=40315 live=2 edges=2 rollerBar=0
+component=38918 live=2 edges=2 rollerBar=0
+component=38892 live=2 edges=2 rollerBar=0
+component=25750 live=2 edges=2 rollerBar=0
+component=25335 live=2 edges=2 rollerBar=0
+component=25330 live=2 edges=2 rollerBar=0
+component=24885 live=2 edges=2 rollerBar=0
+component=24879 live=2 edges=2 rollerBar=0
+component=24384 live=2 edges=2 rollerBar=0
+component=24378 live=2 edges=2 rollerBar=0
+component=24370 live=2 edges=2 rollerBar=0
+component=23797 live=2 edges=2 rollerBar=0
+component=23789 live=2 edges=2 rollerBar=0
+component=23121 live=2 edges=2 rollerBar=0
+component=23116 live=2 edges=2 rollerBar=0
+component=22361 live=2 edges=2 rollerBar=0
+component=21526 live=2 edges=2 rollerBar=0
+python3 scripts/system_files.py unpack single
+system-single2 80860458 bytes 4 pieces 888b07200ab249fb2282187493d637b01f6ca4b3e20247f35e6b1072645a6bc5
+python3 scripts/measure.py python3 src/check_system.py build/points-system-single2.bin build/chosen-single2.bin --compare build/single2.audit --single --query 21 23 20 24 --dice 1 1 --export build/last2-one.txt
+denominator bits 148842 feedback 4344 single True
+integer equations 106552 seconds 22.282
+boards=106552 orderedRolls=3835872 withChoice=2899059 withExactAlternative=168274 dances=776
+distinct values including terminals 99054 seconds 23.026
+verified interval enclosure for 106552 boards and 3 terminals
+23,24 conditioned on non-doubles ~ 0.05284737269849096 bits 148797 148801 fraction sha256 c9f25555563868fc998e5fa0d596b34fbb5f61fde483d147b53a9d79662c0468
+pre-roll ~ 0.061657696110262596 bits 148784 148788 fraction sha256 db4fcb506d860ed3ac0e539d66419874a42421563f966fc825b54ec5377b7700
+next (opponent first) ((20, 24), (19, 21))
+after dice ~ -0.0020554303689427626 bits 148781 148790 fraction sha256 62d85c4d7dfaee0c0ae5f3079cfef9c38677ce18d5929b0cd42364ff02fd8f3d
+verified in 25.371 seconds
+['python3', 'src/check_system.py', 'build/points-system-single2.bin', 'build/chosen-single2.bin', '--compare', 'build/single2.audit', '--single', '--query', '21', '23', '20', '24', '--dice', '1', '1', '--export', 'build/last2-one.txt'] status=0 wall=25.654s cpu=23.336s rss=2191676KiB

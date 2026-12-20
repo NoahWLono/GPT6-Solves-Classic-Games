@@ -358,3 +358,15 @@ The [512-digit pilot](../benchmarks/pilot-system2.txt) used 183,004 KiB and 49.0
 ## 05:39 · Complete kernel replay of both reduced contact games
 
 Lean 4.19 accepted [four](../benchmarks/replay-reduced1.txt) and [eight](../benchmarks/replay-reduced2.txt) points in 23.1 and 823.0 seconds. Peak eight-point replay RSS was 8,070,096 KiB. The [end-to-end results](../DoubleSix/ReducedResult.lean) for all positions and both scoring variants compiled against these full replays. The exact conditional opening theorem for ordinary eight-point play reports no axiom dependencies. The two strong results use propext, Classical.choice and Quot.sound. This connects the full domain and optimal actions, arbitrary mixed histories, uniform stopping and both deviation bounds in one formalization. The ordinary integrated Lake build is repeating these checks.
+
+## 05:44 · Candidate rational scales and audit costs
+
+Three projections from the two original checkers gave a 149,758-bit candidate common scale. For the last two the analogous candidate is 148,842 bits. Use the first 20,480 digits for deterministic recovery in both cases. Expect about 82 MB per feedback table and 1–3 minutes CPU to reconstruct each. Replaying all 106,552 boards in Python stores about 2.2 GB of integers per chart. Allow 3 GiB, one audit at a time and 1–4 CPU minutes each. Check the policies against a separate move generator by transmitting ordinal ranks. Keep the longer lifts to their specified checkpoints for a precision comparison. A successful modular reconstruction alone does not check any game value.
+
+## 05:47 · Phase validation and exact ordinary contact replay
+
+The previous Python constructor allowed inconsistent caller-supplied boards and responses to prohibited offers. It now checks occupancy, scoring, active versus terminal phase, current offers, and necessary preceding-redouble restrictions. The new opening symmetry, Crawford, dance, Jacoby, malformed state and modular arithmetic tests brought the suite to 15. The separate [exact audit](../benchmarks/check-system2.txt) for two original checkers checked 106,552 equations, 3,835,872 ordered decisions including 99,343 with an alternative exact optimum, and the entire prior interval chart. Its 149,758-bit scale demonstrates why even these small games merit compact certificates. The integrated Lean rebuild is separate and does not certify these large numbers.
+
+## 05:48 · Exact standard endgames
+
+[Standard last-two audit](../benchmarks/check-system-single2.txt) also passed. The common scale has 148,842 bits, 4,344 of the 106,552 numerators suffice and 168,274 of 3,835,872 ordered rolls have distinct tied optima. Endgame signed equity can be transformed to win probability by adding one and dividing by two. Including previously audited interval data for proposals does not make these new exact checks depend on its validity. The on-demand extractor for the ordinary 23,24 position with 3-1 matched the full verification export byte for byte, but required expanding 67,779 dependencies.

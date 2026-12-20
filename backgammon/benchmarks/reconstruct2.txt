@@ -1,0 +1,24 @@
+core 4362 digits 20480
+projection 0 bits 149758 lcm 149758 time 0.246
+projection 1 bits 149757 lcm 149758 time 0.506
+projection 2 bits 149753 lcm 149758 time 0.932
+common denominator bits 149758
+rows 256 of 4362 seconds 4.92
+rows 512 of 4362 seconds 9.43
+rows 768 of 4362 seconds 13.96
+rows 1024 of 4362 seconds 18.44
+rows 1280 of 4362 seconds 22.66
+rows 1536 of 4362 seconds 26.94
+rows 1792 of 4362 seconds 31.11
+rows 2048 of 4362 seconds 35.37
+rows 2304 of 4362 seconds 40.0
+rows 2560 of 4362 seconds 44.39
+rows 2816 of 4362 seconds 48.92
+rows 3072 of 4362 seconds 53.11
+rows 3328 of 4362 seconds 57.32
+rows 3584 of 4362 seconds 61.54
+rows 3840 of 4362 seconds 66.18
+rows 4096 of 4362 seconds 70.89
+rows 4352 of 4362 seconds 75.5
+rows 4362 of 4362 seconds 75.65
+['python3', 'src/reconstruct.py', 'build/system2', '--digits', '20480', '--out', 'build/points-system2.bin'] status=0 wall=76.637s cpu=76.474s rss=264260KiB

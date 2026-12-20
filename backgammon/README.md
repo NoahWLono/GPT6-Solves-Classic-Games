@@ -17,6 +17,7 @@
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
+| Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
 | Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
 | Up to three original or three left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2⁵⁶ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
@@ -49,6 +50,8 @@ make verify-mini          # money through 64, Jacoby through 64 and matches thro
 make renew                # generate exact cubeless one-man values again
 make verify-live N=3      # cube bounds, expected stake and win ranks
 make verify-single        # up to three active per side of the standard fifteen
+make verify-system        # exact 2-original rational values, including contact
+make verify-system MODE=single # exact last-two rational values, including contact
 make verify-policy N=3    # Hypergammon intervals and exact optimal checker play
 make verify-policy MODE=single N=3 # same for the last three of fifteen
 make verify-post          # same checker chart, post-Crawford cube and checker choices
@@ -71,6 +74,8 @@ Enter distances from **each player's own bear-off**, with 25 for the bar. A slas
 ```sh
 python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
 python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
+# After make verify-system
+python3 src/exact_query.py contact --opening --export build/rational.txt
 # After make verify-policy N=3
 python3 src/policy.py contact 3 15,17,24 13,13,23 --dice 4 2
 # After make verify-post

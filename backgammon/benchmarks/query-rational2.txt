@@ -1,0 +1,4 @@
+play 23/20(3) 20/19(1) equally optimal endpoints 1
+after dice ~ 0.008966632863627 bits 149693 149700 fraction sha256 22ed4e86633774783462315365e65419356e9af387ba10c7b542894c23fb9b5e
+expanded 67779 live values
+['python3', 'src/exact_query.py', 'contact', '23,24', '23,24', '--dice', '3', '1', '--export', 'build/fast-check.txt'] status=0 wall=15.263s cpu=12.950s rss=1446452KiB
