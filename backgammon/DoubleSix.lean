@@ -121,3 +121,5 @@ import DoubleSix.CashRapid
 import DoubleSix.CashEngineDemo
 import DoubleSix.CashWhole
 import DoubleSix.CashKeys
+import DoubleSix.CornerRun
+import DoubleSix.CornerLimit

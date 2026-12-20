@@ -1,0 +1,56 @@
+for i in 1 2; do python3 src/reduced_cash.py $i build/cash$i.txt && cmp build/cash$i.txt certs/reduced-cash$i.txt || exit 1; done
+boards 262 states 2096 weightMax 14
+trial 8 range bits 165 {'products': 474, 'maxfill': 8}
+trial 16 Bellman bits 126 {'products': 436, 'maxfill': 5}
+trial 32 gap bits 76 {'products': 490, 'maxfill': 12}
+trial 64 pass bits 76 {'products': 490, 'maxfill': 12}
+asymmetric 77
+boards 2144 states 17152 weightMax 200
+trial 8 range bits 2517 {'products': 267420, 'maxfill': 1892}
+trial 16 range bits 1722 {'products': 152697, 'maxfill': 1558}
+trial 32 Bellman bits 1778 {'products': 308077, 'maxfill': 4624}
+trial 64 Bellman bits 1510 {'products': 244368, 'maxfill': 3780}
+trial 128 pass bits 853 {'products': 244145, 'maxfill': 3721}
+asymmetric 0
+for i in 1 2; do python3 src/check_reduced_cash.py certs/reduced-cash$i.txt || exit 1; done
+boards 262 traces 1777 prices 2096 counter 64 denominatorBits 76 maxTurns 14
+checks {'strict': 6171, 'opponent': 21, 'roller': 19, 'ordinary': 19, 'Jacoby': 18} gaps 77 maxGap (Fraction(3, 14), ((0, 5), (0, 5)), 3)
+opening ordinary starter 861286027451/1120010175396 861286027451/1120010175396 freshLower 0
+opening Jacoby starter 131/180 131/180 freshLower 0
+reachable 428 reachableGaps 12 byRight {'opponent': 3, 'roller': 3, 'ordinary': 3, 'Jacoby': 3}
+shortest 5 ((1, 4), (0, 2)) opponent 1/28 witness ((((3, 4), (3, 4)), 2, (1, 2)), (((5, 5), (1, 3)), 2, (1, 2)), (((3, 5), (3, 4)), 2, (2, 2)), (((3, 5), (0, 1)), 0, (1, 2)), (((0, 5), (1, 4)), 1, (1, 2)))
+bar 1 opponent 1/28 1/7 depth 6
+bar 2 opponent 1/28 1/7 depth 7
+bar 1 roller 1/7 2/7 depth 6
+bar 2 roller 1/7 2/7 depth 7
+bar 1 ordinary 1/14 2/7 depth 6
+bar 2 ordinary 1/14 2/7 depth 7
+bar 1 Jacoby 1/14 2/7 depth 6
+bar 2 Jacoby 1/14 2/7 depth 7
+verified
+boards 2144 traces 31556 prices 17152 counter 128 denominatorBits 853 maxTurns 200
+checks {'strict': 390518} gaps 0 maxGap None
+opening ordinary starter 5228734630039576695202945016866758707463985888126563866814603419398272329146367489927031636025559652193928860536194165925241465590641653040521180049030757281976706871834257310353868417804051794507094186449569352845337105409733059422579/10246009186838398502021329055835881695499746912700359780859321490498276178884246150036923175215639045599558549295571893122842233811958882573352757344193521871273107911341284973904673101776975652336819720608338457986179793210863740518400 5228734630039576695202945016866758707463985888126563866814603419398272329146367489927031636025559652193928860536194165925241465590641653040521180049030757281976706871834257310353868417804051794507094186449569352845337105409733059422579/10246009186838398502021329055835881695499746912700359780859321490498276178884246150036923175215639045599558549295571893122842233811958882573352757344193521871273107911341284973904673101776975652336819720608338457986179793210863740518400 freshLower 0
+opening Jacoby starter 29/64 29/64 freshLower 0
+reachable 5316 reachableGaps 0 byRight {}
+bar 1 opponent -851/6711 -851/6711 depth 8
+bar 2 opponent 1375/13422 1375/13422 depth 8
+bar 1 roller 557/6711 557/6711 depth 8
+bar 2 roller 4895/13422 4895/13422 depth 8
+bar 1 ordinary 12743/187908 12743/187908 depth 8
+bar 2 ordinary 75379/250544 75379/250544 depth 8
+bar 1 Jacoby 12743/187908 12743/187908 depth 8
+bar 2 Jacoby 75379/250544 75379/250544 depth 8
+verified
+python3 -m unittest discover -s tests -p test_reduced_cash.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 1.301s
+
+OK
+['make', 'reduced-cash', 'verify-reduced-cash'] status=0 wall=42.158s cpu=27.788s rss=52044KiB
+boards 262 traces 1777 prices 2096 counter 64 denominatorBits 76 maxTurns 14
+checks {'strict': 6171, 'opponent': 21, 'roller': 19, 'ordinary': 19, 'Jacoby': 18} gaps 77 maxGap (Fraction(3, 14), ((0, 5), (0, 5)), 3)
+roller {'actions': ['roll', 'double'], 'lower': [Fraction(1, 7), Fraction(1, 14)], 'upper': [Fraction(25, 112), Fraction(2, 7)], 'pick': 0, 'switch_if_monitoring': [0]}
+responder {'actions': ['pass', 'take'], 'lower': [Fraction(1, 1), Fraction(1, 14)], 'upper': [Fraction(1, 1), Fraction(2, 7)], 'pick': 1, 'switch_if_monitoring': [0]}
+reserve after first strict opponent move 65

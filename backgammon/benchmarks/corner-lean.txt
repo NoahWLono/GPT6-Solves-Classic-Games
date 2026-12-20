@@ -1,0 +1,4 @@
+'DoubleSix.Reduced.Corner.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+(16, (1 : Rat)/28, (1 : Rat)/7, (-1 : Rat)/7, (-2 : Rat)/7, true, false, some 17, true)
+(16, (1 : Rat)/28, (1 : Rat)/7, (-1 : Rat)/7, (-2 : Rat)/7, true, false, some 17, true)
+['lean', '-j1', '-o', 'build/DoubleSix/CornerRun.olean', 'DoubleSix/CornerRun.lean'] status=0 wall=14.433s cpu=11.235s rss=1841508KiB

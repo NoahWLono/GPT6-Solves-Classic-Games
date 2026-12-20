@@ -850,3 +850,9 @@ The first tabulation as a function failed the runtime smoke test, with no output
 ## 17:33 · Lossless canonical money program
 
 Proved equality of the ordered action trees after mapping every successor to its sorted key. [Canonical indexing](pivot.md#canonical-keys-with-the-same-ordered-choices) removes permutations of identical checkers. The correspondence retains both control functions, the stopping bound and the least price in either player's signs. The full build passed. The remaining static placements alone still exceed 64-bit capacity.
+
+## 17:45 · A reachable game with no common price
+
+The [four-point example](reduced-cash.md) is now verified end to end in Lean, from a six-turn route to the two greatest guarantees and failure of the saddle condition, with a four-board closed continuation. At every finite cap the equilibrium exists. Its price alternates between 1/7 and 2/7 per unit with the parity of the number of further takes. This disproves convergence as a consequence of short checker duration alone. The corresponding standard-board question remains open.
+
+Estimated under 100 MiB for each reduced sparse run and under a minute apiece. Rejected several policy proposals before all separation conditions held. Checked all 19,248 signed fields independently and reproduced both files byte for byte. Found 77 positive gaps on four points (12 reachable), zero on eight. Tested corrupted certificates and policy queries. Corrected a query display error using a checker coordinate instead of the common denominator. Lean replay for all reduced money rows is still distinct work from the kernel proof of this counterexample.

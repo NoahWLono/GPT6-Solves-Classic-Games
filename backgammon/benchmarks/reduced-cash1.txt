@@ -1,0 +1,7 @@
+boards 262 states 2096 weightMax 14
+trial 8 range bits 165 {'products': 474, 'maxfill': 8}
+trial 16 Bellman bits 126 {'products': 436, 'maxfill': 5}
+trial 32 gap bits 76 {'products': 490, 'maxfill': 12}
+trial 64 pass bits 76 {'products': 490, 'maxfill': 12}
+asymmetric 77
+['python3', 'src/reduced_cash.py', '1', 'build/cash1.txt'] status=0 wall=1.046s cpu=0.413s rss=14464KiB

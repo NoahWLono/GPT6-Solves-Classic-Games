@@ -256,6 +256,13 @@ reduced: | build
 verify-reduced: | build
 	for i in 1 2; do python3 src/check_reduced.py certs/reduced$$i.txt && python3 scripts/reduced_fixture.py $$i >build/Reduced$$i.lean && cmp build/Reduced$$i.lean DoubleSix/Reduced$$i.lean || exit 1; done
 test: verify-reduced
+
+.PHONY: reduced-cash verify-reduced-cash
+reduced-cash: | build
+	for i in 1 2; do python3 src/reduced_cash.py $$i build/cash$$i.txt && cmp build/cash$$i.txt certs/reduced-cash$$i.txt || exit 1; done
+verify-reduced-cash:
+	for i in 1 2; do python3 src/check_reduced_cash.py certs/reduced-cash$$i.txt || exit 1; done
+	python3 -m unittest discover -s tests -p test_reduced_cash.py
 build/feedback: src/feedback.cpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
 build/lift_system: src/lift_system.cpp | build
