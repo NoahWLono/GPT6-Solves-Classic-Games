@@ -712,3 +712,9 @@ The last-four 56-bit run resumed from the audited coarse result. After checking 
 For the normal approximation, proved a Gaussian polynomial decay bound and a uniform bound for the algebraic expression for the third derivative. The loss from clipping the quadratic coefficient to zero outside the neutral interval is bounded by a constant times the cube of the inverse square root of total points needed. Differentiation and the connection to match-score transitions remain to be checked.
 
 The integrated build passed all 2,091 tasks without warnings.
+
+## 14:40 · Last four cubeless policy certified
+
+[Four-left endgames](factor.md#last-four-of-fifteen). Completed 412 total iterations and an independent replay of 339,136,154 states. Checked 90,564,708,531 mandatory two-step prefixes in each pass. The maximum width in win probability is \(33/2^{57}\). Refined 601,477 exact points to certify all 12,427,895 ordered comparisons with overlapping intervals. No incorrect point, changed action or unresolved comparison in the [final policy replay](../benchmarks/policy-wide-late4.txt). It took 390.154 seconds and 11,625,344 KiB peak. The [fine producer](../benchmarks/factor-wide-late4.txt) used 3,483.184 seconds and 14,472,688 KiB. All earlier last-one exact prices are contained and all common last-three points agree. Rechecked digests and retired the step-400 temporary. The checker proof enables the separate 2-away versus 1-away match replay.
+
+Testing a second form of lossless compression that cuts cycles at bar and reversed forced pass positions. The DFL1 archives require about 526 MB per pair of four-checker grids. Budget 12.5 GB principal storage in RAM and roughly 5–10 minutes on four threads per hash replay. Testing both variants before publication.

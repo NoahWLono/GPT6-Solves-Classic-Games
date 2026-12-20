@@ -1,0 +1,2 @@
+flagged=6897830 unequalTraces=0 unresolved=0 corrections=601477 depth=5 cycles=0 offGrid=0
+['build/factor_refine', '4', 'build/fws4full', 'build/fws4full.flags', 'build/fws4full.delta', 'late'] status=0 wall=20.651s cpu=20.204s rss=8541492KiB

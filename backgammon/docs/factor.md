@@ -147,3 +147,33 @@ python3 src/factor_query.py build/fw4full 4,8,18,25 3,9,13,22 --dice 5 3
 ```
 
 The wide producer took 3,393.002 seconds with 14,472,788 KiB peak RSS under shared load. Final replay took 318.678 seconds with 11,626,356 KiB. For extra restart protection add `every=40` to the wide invocation, allowing another 2.72 GB for the checkpoint. The raw flags can also be regenerated using the three-command sequence above with n=4 and base `build/fw4full`. Allow a few hundred megabytes extra for audit flags, corrections and compressed traces.
+
+## Last four of fifteen
+
+Now both players have borne off at least eleven checkers. Keep all 24 points, contact, blocks, hits, re-entry and the higher-die choice, and pay one on every win. This covers standard cubeless subgames and the last four in a one-point match. A value \(v\) in roller signs gives winning probability \((1+v)/2\).
+
+After the [182-step coarse run](../benchmarks/factor-late4.txt), [230 more steps](../benchmarks/factor-wide-late4.txt) used 56 fractional bits. [Independent replay](../benchmarks/check-factor-wide-late4.txt) checked all 339,136,154 live placements and 90,564,708,531 two-step prefixes. The largest full width is \(33/2^{56}\) in signed units or \(33/2^{57}\) in win probability.
+
+| Certified comparisons | Count |
+|---|---:|
+| Ordered checker decisions | 12,208,901,544 |
+| Decisions with overlapping raw intervals | 12,427,895 |
+| Overlaps counting each unordered roll once | 6,897,830 |
+| Distinct affected boards | 2,890,538 |
+| Exact point corrections | 601,477 |
+
+[Refinement](../benchmarks/refine-wide-late4.txt) needed five levels at most, without cyclic references. The [policy replay](../benchmarks/policy-wide-late4.txt) independently checked each point equation and rival decision. No unresolved comparison or policy change remained. Thus minimizing the raw opposing upper endpoint with successor ID as tie-break is optimal at every board and dice outcome. The point file is needed to prove this fact. The remaining pre-roll values are certified intervals. These are results of native integer programs.
+
+The [embedding check](../benchmarks/embedded-late4.txt) used the two earlier independently computed domains. All 601 exact last-one prices lie inside their new bounds. All 7,953,353 raw intervals for last-three boards are contained in the earlier intervals. Of these, 1,089,043 have both raw endpoints identical. All 63,559 common exact points agree.
+
+The [grid hashes](../certs/fws4.sha256) include the uncompressed [correction file](../certs/fws4.delta.xz). Use the same machine requirements as the four-original calculation. The fine pass took 3,483.184 seconds and 14,472,688 KiB peak RSS. Set `every=40` in the fine command for restart files.
+
+```sh
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE
+make reproduce-late4       # includes both precisions and replay
+# From a saved coarse pair, use make wide-late4.
+# From a saved fine pair, use make verify-late4.
+python3 src/factor_query.py build/fws4full 4,8,18,25 3,9,13,22 --dice 5 3
+```
+
+[Example query](../benchmarks/last-four-query.txt). With the roller on 4, 8, 18 and the bar, the opponent on 3, 9, 13, 22 in its own coordinates and a 5–3, entering with the 3 and moving 8/3 with the 5 is optimal. This enters against the opponent's blot on 3. The equity after the roll is enclosed between 5,095,451,738,729,535 and 5,095,451,738,729,563 in units of \(2^{-56}\).

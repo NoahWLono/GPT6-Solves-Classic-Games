@@ -624,3 +624,21 @@ reproduce-heat: | build
 test-cap-bounds:
 	python3 -m unittest discover -s tests -p 'test_cap_bounds.py'
 	python3 scripts/cap_examples.py
+
+.PHONY: reproduce-late4 wide-late4 verify-late4 post-late4
+reproduce-late4: coarse-late4
+	$(MAKE) wide-late4
+
+wide-late4: build/factor_wide
+	build/factor_wide 4 build/fws4full 230 from=build/fs4full.last coarse late
+	$(MAKE) verify-late4
+
+verify-late4: build/check_factor_wide
+	xz -dc certs/fws4.delta.xz >build/fws4full.delta
+	sha256sum -c certs/fws4.sha256
+	build/check_factor_wide 4 build/fws4full late proof=build/fws4full.delta
+	python3 scripts/embedded.py build/fws4full
+
+post-late4: verify-late4 build/factor_post
+	build/factor_post 4 build/fws4full build/fws4full.delta build/fws4full.open
+	python3 scripts/late_match_test.py build/fws4full
