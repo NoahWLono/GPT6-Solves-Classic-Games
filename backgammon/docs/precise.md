@@ -59,3 +59,33 @@ A planned checkpoint, here after side 501, can be resumed after later interrupti
 build/precise 6 build/precise6 dump stop=501
 make precise N=6 DUMP=dump RESUME=resume
 ```
+
+## Full arithmetic and policy audit
+
+The [full producer](../benchmarks/precise15.txt) and [replay](../benchmarks/check-precise15.txt) agreed on every stage. For 15, this means all 61,833,936,549 unordered board and dice cases, equivalent to 106,001,034,084 ordered cases with their multiplicities. For the smaller limits every player has already borne off at least one. Ties count unordered board and dice cases in which **distinct endpoints** are both optimal. The last column uses the same conservative depth 65 in every row.
+
+| Remaining cap | Live pairs | Ties | Minimum projected strict gap | Sufficient fractional bits |
+|---|---:|---:|---:|---:|
+| [6](../benchmarks/check-precise6.txt) | 851,929 | 1,065,746 | 1,451,188,224 | 33 |
+| [8](../benchmarks/check-precise8.txt) | 9,012,004 | 5,773,087 | 432,769,529 | 35 |
+| [10](../benchmarks/check-precise10.txt) | 64,112,049 | 27,970,273 | 44,001,088 | 38 |
+| [15](../benchmarks/check-precise15.txt) | 2,944,473,169 | 535,846,143 | 41,042 | 48 |
+
+Thus every strict mistake in a home-board checker decision costs more than \(41041/36^{11}\) points conditional on the roll. [Grid48](../DoubleSix/Grid48.lean) specializes the Lean stability argument to this measured margin. The theorem requires the audit hypothesis and the stated residual bound. Implement arithmetic over integers with a denominator of \(2^{48}\), exact comparisons and sums, and one nearest rounding per Bellman average. Ties can then be resolved by any fixed order without ever selecting a strictly suboptimal move. At 47 bits this sufficient condition fails. Whether 47 bits actually makes any mistakes is a separate question. The [older grid](../benchmarks/residual.txt) uses less precision and has no such action guarantee.
+
+One [witness](../benchmarks/price-gap15.txt) of the minimum **projected** gap is the 2–1 roll with two sides in their own coordinates
+
+- Roller at 2, 4, 4, 5, 5, 5, 5.
+- Opponent at 1, 1, 3, 4, 5 and ten checkers on 6.
+
+The play 5/4 2/off earns exactly \(29081746579/93265559882184385363968\) points more than 4/3 2/off. This does not identify the least true gap among all witnesses with that projection. The nearest-rounding guarantee uses only the lower bound. The comparison illustrates the information that a win-time minimization table or a rollout can miss.
+
+```sh
+make precise N=15
+make verify-precise N=15
+PYTHONPATH=src python3 scripts/price_gap.py
+```
+
+The two full passes each used under 15 GiB resident memory. Their recorded wall times of 1,032 and 1,701 seconds exclude the producer's first checkpoint through row 512 and depend on CPU contention. The [commitments](../certs/precise15.rows) plus zero-length exception file and the recurrence are retained. A query does not need a full dump.
+
+**Query optimization.** The descendants of one side form a downward closed subset of the graph. Move the smaller of the two such subsets first, keeping each part internally ordered. No edge runs from the first to the second part. The sweep now stops within the first part and visits at most \(2\min(|A|,|B|)|A\cup B|\) pairs. For the witness there are 43,557 sides in the union and only 711 stages to process. The procedure returns to the original IDs for its answers.

@@ -422,3 +422,9 @@ Run a further stress test N=8 original men, including possible gammons, with a 4
 ## 06:39 · Stress replay
 
 The [eight-original stress test](../benchmarks/vault8-stress.txt) passed all four exact field checks at 9,012,004 home pairs, with differing center prices at 905,615 positions. Identical offer-book bytes in both implementations. The integrated Lean build succeeded, including unlimited race uniqueness, action correctness, the shifted offer equation and skip proof.
+
+## 06:46 · Complete cubeless home domain
+
+[Independent exact arithmetic](../benchmarks/check-precise15.txt) confirmed all 2,944,473,169 live cubeless equities and audited 61,833,936,549 decision sets. Minimum strict projected gap 41,042, no exceptional tickets, 535,846,143 ties among distinct endpoints. [Proof of the conditional 48-bit bound](../DoubleSix/Grid48.lean) passed the integrated Lean build. The full audit relies on native computation. [One exact witness](../benchmarks/price-gap15.txt) has gap about 3.11817 × 10⁻¹³. A smaller-cone-first traversal reduced this witness to 711 stages and 449 MB of RAM.
+
+Resumed the owned cube run at stage 256. Verified the packed coarse cubeless checksum and temporarily reclaimed the materialized grid after the exact replay completed. Regeneration and final digest check are pending. The compact commitments and all generators are in Git.

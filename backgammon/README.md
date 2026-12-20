@@ -16,7 +16,7 @@
 | Up to six left each in home | 851,929 pairs with exact win probabilities and three unlimited-cube equities | [Win certificate](certs/win6.txt.xz), [cube fields](certs/home6.xz) |
 | [Eight original checkers in each home](docs/vault.md) | Exact ordinary and Jacoby money cube values at all four rights on 9,012,004 live pairs | [Independent arithmetic replay](benchmarks/vault8-stress.txt) |
 | [Up to ten left in each home](docs/precise.md) | Exact cubeless equity for 64,112,049 live pairs by streamed replay | [Arithmetic and policy margin audit](benchmarks/check-precise10.txt) |
-| Full six-point homes, up to 15 each | All 2,944,473,169 live cubeless equities, error ≤33/(2³⁰−1) points | [Independent residual scan](benchmarks/residual.txt) and [regeneration hashes](certs/home.sha256) |
+| [Full six-point homes, up to 15 each](docs/precise.md) | Exact cubeless equity and optimal play at all 2,944,473,169 live pairs, including gammons. A 48-bit fractional grid suffices for optimal play | [Independent exact replay](benchmarks/check-precise15.txt), [closest projected gap](benchmarks/price-gap15.txt), [conditional Lean theorem](DoubleSix/Grid48.lean) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
@@ -40,7 +40,7 @@ make test                 # rules, small certificates, restart and corruption ch
 make reduced              # regenerate and compare both reduced contact games
 LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6
-make verify-precise N=10  # streaming exact value and comparison audit
+make verify-precise N=15  # full exact cubeless replay, allow 16 GiB RAM
 make verify-races         # all 2,351,704 exact race values
 make verify-vault N=6     # two-pass exact money arithmetic including Jacoby
 make verify-cube6         # 3,407,716 exact six-point race fields

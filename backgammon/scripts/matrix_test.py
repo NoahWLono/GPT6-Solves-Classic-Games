@@ -10,6 +10,11 @@ with tempfile.TemporaryDirectory(dir='build') as root:
     export(2,g)
     sp.run(['build/bounds','2',out],check=True)
     old = out.read_bytes()
+    piped = sp.check_output(['build/bounds','2','-'])
+    require(old==piped,'stream generation')
+    grid = Path(root)/'stream.dsc'
+    sp.run(['build/codec','pack','28','4','1','-',grid],input=piped,check=True)
+    require(sp.check_output(['build/codec','unpack',grid])==old,'stream encoding')
     Path(str(out)+'.done').write_text('28 1\n')
     sp.run(['build/bounds','2',out,'resume'],check=True)
     require(old==out.read_bytes(),'different output after resuming')

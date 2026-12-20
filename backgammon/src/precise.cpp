@@ -265,20 +265,32 @@ void query(Graph&g,int a,int b){
     if(a<=0||b<=0||a>=n||b>=n)throw invalid_argument("query board number");
     vector<char> keep(n),report(n);
     for(auto &r:g.next[a])for(Id k:r)report[k]=true;
-    keep[a]=keep[b]=true;
-    for(int j=n-1;j>0;j--)if(keep[j])
-        for(auto &r:g.next[j])for(Id k:r)keep[k]=true;
+    // Prioritize the smaller descendant set. It is an order ideal, so
+    // moving it before all other IDs preserves the strict topological order.
+    // At most 2*min(|A|,|B|)*|A union B| directed pairs will be needed.
+    keep[a]|=1;keep[b]|=2;
+    int left=0,right=0;
+    for(int j=n-1;j>0;j--)if(keep[j]){
+        left+=bool(keep[j]&1);right+=bool(keep[j]&2);
+        for(auto &r:g.next[j])for(Id k:r)keep[k]|=keep[j];
+    }
+    const int first=left<=right?1:2;
     vector<Id> id(n),original;
-    for(int j=0;j<n;j++)if(keep[j]){
+    vector<Board> boards;
+    vector<int> men,depth;
+    vector<Edges> edges;
+    for(int priority:{1,0})for(int j=0;j<n;j++)if(keep[j]&&bool(keep[j]&first)==priority){
         id[j]=original.size();
         original.push_back(j);
-        int i=id[j];
-        g.boards[i]=g.boards[j];g.men[i]=g.men[j];g.depth[i]=g.depth[j];
-        if(i!=j)g.next[i]=move(g.next[j]);
-        for(auto &r:g.next[i])for(Id &k:r)k=id[k];
+        boards.push_back(g.boards[j]);men.push_back(g.men[j]);depth.push_back(g.depth[j]);
+        edges.push_back(move(g.next[j]));
+        for(auto &r:edges.back())for(Id &k:r){
+            need(keep[k]&&id[k]<id[j],"query topology");
+            k=id[k];
+        }
     }
     n=original.size();
-    g.boards.resize(n);g.next.resize(n);g.men.resize(n);g.depth.resize(n);
+    g.boards=move(boards);g.next=move(edges);g.men=move(men);g.depth=move(depth);
     a=id[a];b=id[b];
     Plan plan(g);
     cerr<<"descendant sides="<<n<<" rows needed="<<min(a,b)<<endl;

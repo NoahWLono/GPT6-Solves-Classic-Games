@@ -1,0 +1,4 @@
+boards=54264 edges=9208660 height=33
+row=256 pairs=27717120 ram=199177816 disk=0 book=2013516 transfers=0 seconds=14.0114
+checkpoint
+['build/vault', '15', '15', 'owned', 'build/vault15', 'cap=15100', 'mask=certs/filter15.bin', 'stop=256'] status=0 wall=15.669s cpu=26.186s rss=368756KiB
