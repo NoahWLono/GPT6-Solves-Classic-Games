@@ -94,3 +94,11 @@ A three-checker **win-only** table also solves the closed standard cubeless slic
 ## 03:20 · Three-part normalized certificate passed
 
 All 7,953,353 Hypergammon positions passed the independent interval, expected-stake pair and win-rank tests. Maximum width 122/2^28 per unit, maximum owned stake bound 715/16, positive ranks ≤8. The proof is [conditional on the deviating expectation being defined](stakes.md). Pair finiteness is checked separately. Lean no_escape proves the analytic limiting implication assuming the finite-horizon and rank inequalities. The C++ instance checks are external to Lean. All three chunk archives round-tripped. Maximum widths at n=1 and n=2 were 124 and 122 grid units. At n=1 and n=2 the corresponding stake maxima were 228/16 and 430/16, ranks 3 and 6.
+
+## 03:21 · Expanded exact non-contact race plan
+
+The next closed slice has 17,550 one-side IDs, 10,477,351 live pairs and 41,909,404 exact fields. At up to four remaining checkers each, the half-pip ceiling proof gives 49 turns. Use 36^49 as scale, four 32-byte words per record. Raw output 1,341,100,928 bytes, expected Python RAM 4–6 GiB extrapolating from 183 MiB at three. Budget 30 minutes on one thread plus a few minutes for separate streaming validation. Retain a digest and rebuild instructions for the large output.
+
+## 03:25 · Mixed deviations and certified approximation
+
+Lean History proves security at every finite horizon for mixed trees with fresh choices at each turn history, passes and legal post-roll selections. History_saddle covers every convergent sequence of block-horizon rewards of such deviations. Greedy_reward proves the greedy pair actually has the claimed limit. This finite-tree limit formalization does not construct a probability measure on infinite histories. Approx.certified gives policy security for any pair of verified barriers. Finite_certificate proves existence of a finite common iteration depth for every positive tolerance given initial barriers. The bound is uniform and far too pessimistic for actual full-board computation.
