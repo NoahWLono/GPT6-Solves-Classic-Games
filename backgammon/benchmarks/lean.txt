@@ -1,144 +1,161 @@
-ℹ [3/177] Replayed DoubleSix.Replay
+ℹ [3/166] Replayed DoubleSix.Replay
 info: ././././DoubleSix/Replay.lean:14:0: 'DoubleSix.Bear.replay' does not depend on any axioms
-ℹ [4/177] Replayed DoubleSix.Sound
+ℹ [4/166] Replayed DoubleSix.Sound
 info: ././././DoubleSix/Sound.lean:136:0: 'DoubleSix.Bear.valid' depends on axioms: [propext, Quot.sound]
 info: ././././DoubleSix/Sound.lean:137:0: 'DoubleSix.Bear.optimal_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Sound.lean:138:0: 'DoubleSix.Bear.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [5/177] Replayed DoubleSix.Rules
+ℹ [5/166] Replayed DoubleSix.Rules
 info: ././././DoubleSix/Rules.lean:189:0: 'DoubleSix.Rules.moves_iff' depends on axioms: [propext, Quot.sound]
 info: ././././DoubleSix/Rules.lean:190:0: 'DoubleSix.Rules.turn_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8/177] Replayed DoubleSix.Money
+ℹ [8/166] Replayed DoubleSix.Money
 info: ././././DoubleSix/Money.lean:58:0: 'DoubleSix.Money.reaches' depends on axioms: [propext, Quot.sound]
 info: ././././DoubleSix/Money.lean:59:0: 'DoubleSix.Money.first' depends on axioms: [propext, Quot.sound]
 info: ././././DoubleSix/Money.lean:60:0: 'DoubleSix.Money.second' depends on axioms: [propext, Quot.sound]
-ℹ [9/177] Replayed DoubleSix.Potential
+ℹ [9/166] Replayed DoubleSix.Potential
 info: ././././DoubleSix/Potential.lean:97:0: 'DoubleSix.Rules.progress_turn' depends on axioms: [propext, Quot.sound]
-ℹ [10/177] Replayed DoubleSix.Progress
+ℹ [10/166] Replayed DoubleSix.Progress
 info: ././././DoubleSix/Progress.lean:111:0: 'DoubleSix.Rules.can_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Progress.lean:112:0: 'DoubleSix.Rules.good_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Progress.lean:113:0: 'DoubleSix.Rules.forced_drop' depends on axioms: [propext, Quot.sound]
-ℹ [760/786] Replayed DoubleSix.Security
+ℹ [760/915] Replayed DoubleSix.Security
 info: ././././DoubleSix/Security.lean:116:0: 'DoubleSix.Bear.security' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Security.lean:117:0: 'DoubleSix.Bear.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1512/1577] Replayed DoubleSix.Stochastic
+ℹ [1512/1583] Replayed DoubleSix.Stochastic
 info: ././././DoubleSix/Stochastic.lean:105:0: 'DoubleSix.Stochastic.geometric_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Stochastic.lean:106:0: 'DoubleSix.Stochastic.unique_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Stochastic.lean:107:0: 'DoubleSix.Stochastic.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Stochastic.lean:108:0: 'DoubleSix.Stochastic.barriers' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Stochastic.lean:109:0: 'DoubleSix.Stochastic.depth_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1514/1577] Replayed DoubleSix.Escape
+ℹ [1514/1583] Replayed DoubleSix.Escape
 info: ././././DoubleSix/Escape.lean:126:0: 'DoubleSix.Rules.force_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1515/1577] Replayed DoubleSix.Tail
+ℹ [1515/1583] Replayed DoubleSix.Tail
 info: ././././DoubleSix/Tail.lean:146:0: 'DoubleSix.Rules.uniform_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Tail.lean:147:0: 'DoubleSix.Rules.almost_sure' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1516/1577] Replayed DoubleSix.Arena
+ℹ [1516/1583] Replayed DoubleSix.Arena
 info: ././././DoubleSix/Arena.lean:176:0: 'DoubleSix.Arena.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Arena.lean:177:0: 'DoubleSix.Arena.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1517/1577] Replayed DoubleSix.Full
+ℹ [1517/1583] Replayed DoubleSix.Full
 info: ././././DoubleSix/Full.lean:171:0: 'DoubleSix.Full.all_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Full.lean:172:0: 'DoubleSix.Full.cubeless_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Full.lean:214:0: 'DoubleSix.Full.money_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Full.lean:215:0: 'DoubleSix.Full.match_layer_value' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1518/1577] Replayed DoubleSix.Saddle
+ℹ [1518/1583] Replayed DoubleSix.Saddle
 info: ././././DoubleSix/Saddle.lean:116:0: 'DoubleSix.Arena.saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1519/1577] Replayed DoubleSix.Match
+ℹ [1519/1583] Replayed DoubleSix.Match
 info: ././././DoubleSix/Match.lean:111:0: 'DoubleSix.Full.unique_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Match.lean:112:0: 'DoubleSix.Full.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1520/1577] Replayed DoubleSix.EscapeLimit
+ℹ [1520/1583] Replayed DoubleSix.EscapeLimit
 info: ././././DoubleSix/EscapeLimit.lean:34:0: 'DoubleSix.Stakes.no_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1521/1577] Replayed DoubleSix.History
+ℹ [1521/1583] Replayed DoubleSix.History
 info: ././././DoubleSix/History.lean:153:0: 'DoubleSix.Arena.security' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/History.lean:154:0: 'DoubleSix.Arena.history_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/History.lean:199:0: 'DoubleSix.Arena.greedy_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1522/1577] Replayed DoubleSix.Approx
+ℹ [1522/1583] Replayed DoubleSix.Approx
 info: ././././DoubleSix/Approx.lean:77:0: 'DoubleSix.Arena.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Approx.lean:78:0: 'DoubleSix.Arena.finite_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1523/1577] Replayed DoubleSix.Executable
+ℹ [1523/1583] Replayed DoubleSix.Executable
 info: ././././DoubleSix/Executable.lean:124:0: 'DoubleSix.Executable.exact_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1524/1577] Replayed DoubleSix.Initial
+ℹ [1524/1583] Replayed DoubleSix.Initial
 info: ././././DoubleSix/Initial.lean:121:0: 'DoubleSix.Executable.money_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1525/1577] Replayed DoubleSix.Depth
+ℹ [1525/1583] Replayed DoubleSix.Depth
 info: ././././DoubleSix/Depth.lean:68:0: 'DoubleSix.Executable.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1549/1577] Replayed DoubleSix.Rational
+ℹ [1549/1583] Replayed DoubleSix.Rational
 info: ././././DoubleSix/Rational.lean:117:0: 'DoubleSix.Rational.rational_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Rational.lean:169:0: 'DoubleSix.Rational.rational_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1550/1577] Replayed DoubleSix.Enumerate
+ℹ [1550/1583] Replayed DoubleSix.Enumerate
 info: ././././DoubleSix/Enumerate.lean:125:0: 'DoubleSix.Enumerate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Enumerate.lean:126:0: 'DoubleSix.Enumerate.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1551/1577] Replayed DoubleSix.Exact
+ℹ [1551/1583] Replayed DoubleSix.Exact
 info: ././././DoubleSix/Exact.lean:108:0: 'DoubleSix.Exact.money_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Exact.lean:109:0: 'DoubleSix.Exact.match_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Exact.lean:110:0: 'DoubleSix.Exact.start_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1552/1577] Replayed DoubleSix.Strategy
-info: ././././DoubleSix/Strategy.lean:116:0: 'DoubleSix.Strategy.best_checker' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././DoubleSix/Strategy.lean:117:0: 'DoubleSix.Strategy.plan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././DoubleSix/Strategy.lean:149:0: 'DoubleSix.Exact.pre_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././DoubleSix/Strategy.lean:150:0: 'DoubleSix.Exact.checker_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././DoubleSix/Strategy.lean:151:0: 'DoubleSix.Exact.reply_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1553/1577] Replayed DoubleSix.Extrema
+ℹ [1552/1583] Replayed DoubleSix.Extrema
 info: ././././DoubleSix/Extrema.lean:142:0: 'DoubleSix.Unlimited.normalized_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1554/1577] Replayed DoubleSix.Transport
+ℹ [1553/1583] Replayed DoubleSix.Transport
 info: ././././DoubleSix/Transport.lean:109:0: 'DoubleSix.Transport.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1555/1577] Replayed DoubleSix.Personal
+ℹ [1554/1583] Replayed DoubleSix.Personal
 info: ././././DoubleSix/Personal.lean:118:0: 'DoubleSix.Personal.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Personal.lean:231:0: 'DoubleSix.Personal.fixed_barriers' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Personal.lean:232:0: 'DoubleSix.Personal.before_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Personal.lean:299:0: 'DoubleSix.Personal.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Personal.lean:334:0: 'DoubleSix.Personal.union_values' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1556/1577] Replayed DoubleSix.Germ
+ℹ [1555/1583] Replayed DoubleSix.Germ
 info: ././././DoubleSix/Germ.lean:125:0: 'DoubleSix.Germ.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Germ.lean:168:0: 'DoubleSix.Germ.rational_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1559/1577] Replayed DoubleSix.LastMatrix
+ℹ [1558/1583] Replayed DoubleSix.LastMatrix
 info: ././././DoubleSix/LastMatrix.lean:49:0: 'DoubleSix.Last.matrix' depends on axioms: [propext]
-ℹ [1560/1577] Replayed DoubleSix.LastFlow
+ℹ [1559/1583] Replayed DoubleSix.LastFlow
 info: ././././DoubleSix/LastFlow.lean:14:0: 'DoubleSix.Last.subeigen' depends on axioms: [propext, Quot.sound]
 info: ././././DoubleSix/LastFlow.lean:61:0: 'DoubleSix.Last.growth' depends on axioms: [propext, Quot.sound]
-ℹ [1561/1577] Replayed DoubleSix.Relabel
+ℹ [1560/1583] Replayed DoubleSix.Relabel
 info: ././././DoubleSix/Relabel.lean:57:0: 'DoubleSix.Rules.change_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1562/1577] Replayed DoubleSix.LastPrefix
+ℹ [1561/1583] Replayed DoubleSix.LastPrefix
 info: ././././DoubleSix/LastPrefix.lean:74:0: 'DoubleSix.Last.accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1563/1577] Replayed DoubleSix.LastLegal
+ℹ [1562/1583] Replayed DoubleSix.LastLegal
 info: ././././DoubleSix/LastLegal.lean:119:0: 'DoubleSix.Last.policy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/LastLegal.lean:120:0: 'DoubleSix.Last.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1564/1577] Replayed DoubleSix.LastSeries
+ℹ [1563/1583] Replayed DoubleSix.LastSeries
 info: ././././DoubleSix/LastSeries.lean:49:0: 'DoubleSix.Last.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1565/1577] Replayed DoubleSix.Symmetry
+ℹ [1564/1583] Replayed DoubleSix.Symmetry
 info: ././././DoubleSix/Symmetry.lean:121:0: 'DoubleSix.Symmetry.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Symmetry.lean:122:0: 'DoubleSix.Symmetry.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1566/1577] Replayed DoubleSix.Canonical
+ℹ [1565/1583] Replayed DoubleSix.Strategy
+info: ././././DoubleSix/Strategy.lean:116:0: 'DoubleSix.Strategy.best_checker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Strategy.lean:117:0: 'DoubleSix.Strategy.plan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Strategy.lean:149:0: 'DoubleSix.Exact.pre_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Strategy.lean:150:0: 'DoubleSix.Exact.checker_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Strategy.lean:151:0: 'DoubleSix.Exact.reply_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1566/1583] Replayed DoubleSix.Canonical
 info: ././././DoubleSix/Canonical.lean:117:0: 'DoubleSix.Canonical.key' depends on axioms: [propext, Quot.sound]
 info: ././././DoubleSix/Canonical.lean:118:0: 'DoubleSix.Canonical.no_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Canonical.lean:119:0: 'DoubleSix.Canonical.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1567/1577] Replayed DoubleSix.Compact
+ℹ [1567/1583] Built DoubleSix.Strict
+info: ././././DoubleSix/Strict.lean:116:0: 'DoubleSix.Strict.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1568/1583] Replayed DoubleSix.Compact
 info: ././././DoubleSix/Compact.lean:78:0: 'DoubleSix.Compact.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Compact.lean:79:0: 'DoubleSix.Compact.succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Compact.lean:80:0: 'DoubleSix.Compact.money_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Compact.lean:81:0: 'DoubleSix.Compact.match_layer_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1568/1577] Replayed DoubleSix.Exchange
+ℹ [1569/1583] Built DoubleSix.Segment
+info: ././././DoubleSix/Segment.lean:65:0: 'DoubleSix.Segment.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1570/1583] Replayed DoubleSix.Exchange
 info: ././././DoubleSix/Exchange.lean:95:0: 'DoubleSix.Exchange.value_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1569/1577] Replayed DoubleSix.Fair
+ℹ [1571/1583] Replayed DoubleSix.Sparse
+info: ././././DoubleSix/Sparse.lean:80:0: 'DoubleSix.Sparse.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Sparse.lean:81:0: 'DoubleSix.Sparse.roller_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Sparse.lean:82:0: 'DoubleSix.Sparse.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1572/1583] Built DoubleSix.Piecewise
+info: ././././DoubleSix/Piecewise.lean:117:0: 'DoubleSix.Piecewise.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Piecewise.lean:118:0: 'DoubleSix.Piecewise.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1573/1583] Replayed DoubleSix.Fair
 info: ././././DoubleSix/Fair.lean:132:0: 'DoubleSix.Exchange.money_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Fair.lean:133:0: 'DoubleSix.Exchange.opening_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Fair.lean:134:0: 'DoubleSix.Exchange.match_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Fair.lean:135:0: 'DoubleSix.Exchange.exact_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1570/1577] Replayed DoubleSix.Sparse
-info: ././././DoubleSix/Sparse.lean:80:0: 'DoubleSix.Sparse.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././DoubleSix/Sparse.lean:81:0: 'DoubleSix.Sparse.roller_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ././././DoubleSix/Sparse.lean:82:0: 'DoubleSix.Sparse.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1571/1577] Replayed DoubleSix.Guard
+ℹ [1574/1583] Replayed DoubleSix.Guard
 info: ././././DoubleSix/Guard.lean:78:0: 'DoubleSix.Guard.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Guard.lean:79:0: 'DoubleSix.Guard.security' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1572/1577] Replayed DoubleSix.Late
+ℹ [1575/1583] Built DoubleSix.Circuit
+info: ././././DoubleSix/Circuit.lean:84:0: 'DoubleSix.Circuit.program_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1576/1583] Replayed DoubleSix.Late
 info: ././././DoubleSix/Late.lean:75:0: 'DoubleSix.Late.off_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Late.lean:76:0: 'DoubleSix.Late.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1573/1577] Replayed DoubleSix.Post
+ℹ [1577/1583] Built DoubleSix.Search
+info: ././././DoubleSix/Search.lean:110:0: 'DoubleSix.Search.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Search.lean:111:0: 'DoubleSix.Search.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Search.lean:112:0: 'DoubleSix.Search.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1578/1583] Replayed DoubleSix.Post
 info: ././././DoubleSix/Post.lean:123:0: 'DoubleSix.Post.always_double' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1574/1577] Built DoubleSix.Affine
+ℹ [1579/1583] Replayed DoubleSix.Affine
 info: ././././DoubleSix/Affine.lean:79:0: 'DoubleSix.Late.no_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1575/1577] Built DoubleSix.Scores
+ℹ [1580/1583] Replayed DoubleSix.Scores
 info: ././././DoubleSix/Scores.lean:90:0: 'DoubleSix.Scores.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Scores.lean:91:0: 'DoubleSix.Scores.one_away' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Scores.lean:92:0: 'DoubleSix.Scores.crawford' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ././././DoubleSix/Scores.lean:93:0: 'DoubleSix.Scores.trailer' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [1576/1577] Built DoubleSix
+ℹ [1581/1583] Built DoubleSix.Extremal
+info: ././././DoubleSix/Extremal.lean:170:0: 'DoubleSix.Extremal.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Extremal.lean:171:0: 'DoubleSix.Extremal.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Extremal.lean:172:0: 'DoubleSix.Extremal.decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1582/1583] Built DoubleSix
 Build completed successfully.

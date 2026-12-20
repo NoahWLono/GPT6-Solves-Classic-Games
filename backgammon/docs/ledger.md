@@ -306,3 +306,7 @@ The enlarged three-man Hypergammon retention graph [passed](../benchmarks/check-
 ## 05:09 · All post-Crawford checker choices closed, up to three left
 
 The independent [replay](../benchmarks/post-certified.txt) passed. It resolved 831 pairs by symbolic identities across 286,320,708 ordered post-roll decisions following an unused trailer offer opportunity. No further table was needed. Signed width at most 91/2⁵⁶ before the dice conditional on this choice. [Subgame documentation](late-match.md) separates the formal score theorems, numerical checks and value of the continuation at a tied fresh opening.
+
+## 05:11 · An exact finite decision procedure for unlimited-cube extremal solutions
+
+Lean accepted strict witness existence for continuous monotone maps with a lower barrier, a segment comparison principle, the executable rational branch test, a compilation theorem from the full game and a sound, complete search. [Extremal.solves and Extremal.decides](../DoubleSix/Extremal.lean) cover the standard full board with Jacoby either enabled or disabled. This bypasses vertex enumeration or quantifier elimination in the proof of computability. The table search is infeasible at full size. The comparison of the two tables has **not** been run. The unrestricted product of strategies still fails the ordinary expectation test. Initial Lean failures with order-instance inference and iterated functions were resolved. The late-game 167-turn independent cutoff matched; temporary previous-horizon files were removed to make room for the fine computation.

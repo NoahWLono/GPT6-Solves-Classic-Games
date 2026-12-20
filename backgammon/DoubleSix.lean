@@ -24,3 +24,4 @@ import DoubleSix.Sparse
 import DoubleSix.Guard
 import DoubleSix.Post
 import DoubleSix.Scores
+import DoubleSix.Extremal
