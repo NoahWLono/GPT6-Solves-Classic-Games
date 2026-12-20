@@ -1,0 +1,24 @@
+limit 1000 epochs 267 last change 997
+through 2 epoch 1 charts 4 boxes 4 direct 167 ties 167 seconds 2.235
+through 3 epoch 2 charts 8 boxes 9 direct 725 ties 725 seconds 2.529
+through 4 epoch 3 charts 11 boxes 14 direct 1209 ties 1209 seconds 2.752
+through 5 epoch 4 charts 16 boxes 20 direct 1487 ties 1487 seconds 3.228
+through 6 epoch 5 charts 20 boxes 26 direct 1675 ties 1675 seconds 3.61
+through 7 epoch 6 charts 24 boxes 32 direct 1836 ties 1836 seconds 3.974
+through 8 epoch 7 charts 28 boxes 38 direct 1977 ties 1977 seconds 4.298
+through 9 epoch 8 charts 33 boxes 44 direct 1977 ties 1977 seconds 4.704
+through 10 epoch 9 charts 38 boxes 50 direct 1977 ties 1977 seconds 5.176
+through 26 epoch 25 charts 111 boxes 146 direct 1977 ties 1977 seconds 12.075
+through 51 epoch 50 charts 167 boxes 296 direct 1977 ties 1977 seconds 19.773
+through 85 epoch 75 charts 212 boxes 466 direct 1977 ties 1977 seconds 26.732
+through 120 epoch 100 charts 245 boxes 630 direct 1977 ties 1977 seconds 33.007
+through 176 epoch 125 charts 277 boxes 810 direct 1977 ties 1977 seconds 39.24
+through 243 epoch 150 charts 307 boxes 1000 direct 1977 ties 1977 seconds 45.19
+through 333 epoch 175 charts 334 boxes 1212 direct 1977 ties 1977 seconds 50.704
+through 443 epoch 200 charts 361 boxes 1442 direct 1977 ties 1977 seconds 56.176
+through 590 epoch 225 charts 388 boxes 1654 direct 1977 ties 1977 seconds 61.589
+through 795 epoch 250 charts 419 boxes 1896 direct 1977 ties 1977 seconds 66.606
+through 1000 epoch 267 charts 438 boxes 2074 direct 1977 ties 1977 seconds 69.91
+maximum normalized width in units of 2^-192 11586
+complete prefix
+['python3', 'src/check_three.py', 'build/three.test', '--finite'] status=0 wall=70.005s cpu=68.916s rss=115852KiB

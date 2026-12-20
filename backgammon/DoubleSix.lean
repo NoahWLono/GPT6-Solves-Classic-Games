@@ -52,3 +52,4 @@ import DoubleSix.Leader
 import DoubleSix.Sextic
 import DoubleSix.PostLimit
 import DoubleSix.LowerScore
+import DoubleSix.Forced
