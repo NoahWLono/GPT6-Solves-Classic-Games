@@ -83,6 +83,8 @@ def verify(path, expected=None, write_graph=None):
             require(36*v == 36*scale + (-total if b else total), ('value',a,b))
             values[a,b] = v
 
+        if write_graph:
+            graph_header(write_graph, rows)
         memory = [None]
         for i,edges in enumerate(endpoints(rows),1):
             width += sum(map(len,edges))
@@ -103,6 +105,21 @@ def verify(path, expected=None, write_graph=None):
         print(mode,n,'verified',len(values)-1,'states',width,'one-side edges',
               'height',max(height),'last',Fraction(values[last],scale))
         return values,scale
+
+
+def graph_header(stream, rows):
+    stream.write(b'DSix')
+    stream.write(struct.pack('<I',len(rows)))
+    stream.write(bytes(map(len,rows)))
+
+
+def export(n,path):
+    rows = boards(n)
+    with open(path,'wb') as stream:
+        graph_header(stream,rows)
+        for edges in endpoints(rows):
+            for dest in edges:
+                stream.write(struct.pack('<'+'H'*(1+len(dest)),len(dest),*dest))
 
 
 if __name__=='__main__':

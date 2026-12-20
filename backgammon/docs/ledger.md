@@ -21,3 +21,9 @@ For up to six checkers each, 923²=851,929 live pairs, about 18 million chance c
 ## 02:46 · Six against six
 
 Exact win6 C++ generation 2.812 s, peak 56,320 KiB. Independent verification passed all 851,929 live positions in 41.531 s, 307,840 KiB peak. Time15 C++ generation 1.287 s and 98,856 KiB, Python replay with graph export 8.983 s and 98,856 KiB reported. Measurements by scripts/measure.py in this shared environment. Timing varies under concurrent builds. No source-engine data used.
+
+## 02:47 · First Lean replay and full home-board budget
+
+Lean 4.19.0 kernel checked all 729 win2 Bellman rows using the padded pair game, 45.414 s, peak RSS 4,727,312 KiB. The replay theorem printed no axiom dependencies. Separate soundness bridge under development.
+
+The bounded ordinary equity solver ran 9,012,004 live pairs at n=8 in 0.686 s on up to three threads, peak 41,584 KiB. Plan n=15 with 54,263² live pairs, 4·54,264² bytes mapped, 9,208,660·54,263 endpoint probes, 3 CPU threads and no GPU. Allow 5–30 min generation and up to an hour independent replay (I/O dependent). Scale 2^30−1. Depth ≤66 implies value error ≤33/(2^30−1) points. Checkpoint every five pip strata. A generated multi-GB matrix is local, with code and verification metadata for regeneration in Git.
