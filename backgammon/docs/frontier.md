@@ -1,6 +1,6 @@
 # A critical ratio for standard matches
 
-**Research note.** This page develops a reduction to one-game questions. It does not report a numerical solution of the full board. Lean proves the existence and the two score bounds, the finite characterization, rationality of \(\rho\) and strict separation from the paired-comparison threshold. The computational interpretation by linear programming is mathematical.
+**Research note.** This page develops a reduction to one-game questions. It does not report a numerical solution of the full board. Lean proves the existence and the two score bounds, the finite characterization, rationality of \(\rho\) and strict separation from the paired-comparison threshold. An [executable exact algorithm](elimination.md) uses verified symbolic elimination. The alternative by linear programming is a mathematical argument.
 
 At a fresh standard game write \(F_k(n,m)\) for the probability the first player wins the match, with \(n,m\) points respectively to go, before using Crawford, and cube exponents at most \(k\ge1\). Write \(A,B\) for the first and second players. The ordinary match value is obtained whenever \(2^k\ge\max(n,m)\).
 

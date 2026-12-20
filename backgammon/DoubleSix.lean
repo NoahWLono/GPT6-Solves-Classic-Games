@@ -67,3 +67,5 @@ import DoubleSix.StakeGate
 import DoubleSix.StakeMatch
 import DoubleSix.TiltPhase
 import DoubleSix.TiltStrict
+import DoubleSix.TiltSolve
+import DoubleSix.Coin

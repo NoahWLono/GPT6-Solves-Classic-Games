@@ -1,0 +1,24 @@
+'DoubleSix.Eliminate.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ElimLine.olean', 'DoubleSix/ElimLine.lean'] status=0 wall=3.320s cpu=2.637s rss=1856108KiB
+'DoubleSix.Eliminate.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ElimEdge.olean', 'DoubleSix/ElimEdge.lean'] status=0 wall=3.128s cpu=2.518s rss=1858524KiB
+'DoubleSix.Eliminate.remove_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Eliminate.select_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ElimStep.olean', 'DoubleSix/ElimStep.lean'] status=0 wall=3.859s cpu=3.067s rss=1871868KiB
+'DoubleSix.Eliminate.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Eliminate.decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ElimSolve.olean', 'DoubleSix/ElimSolve.lean'] status=0 wall=3.553s cpu=2.862s rss=1855348KiB
+((18 : Rat)/17, (4 : Rat)/17)
+(3 : Rat)/2
+2
+false
+'DoubleSix.Coin.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ElimToy.olean', 'DoubleSix/ElimToy.lean'] status=0 wall=3.890s cpu=3.124s rss=1912600KiB
+'DoubleSix.Coin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Coin.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Coin.olean', 'DoubleSix/Coin.lean'] status=0 wall=8.563s cpu=6.787s rss=1883772KiB
+'DoubleSix.Tilt.Code.complete_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Tilt.Code.start_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltProgram.olean', 'DoubleSix/TiltProgram.lean'] status=0 wall=3.751s cpu=2.981s rss=1868504KiB
+'DoubleSix.Tilt.Code.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/TiltSolve.olean', 'DoubleSix/TiltSolve.lean'] status=0 wall=8.194s cpu=6.633s rss=1892480KiB
