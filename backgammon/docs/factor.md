@@ -179,3 +179,5 @@ python3 src/factor_query.py build/fws4full 4,8,18,25 3,9,13,22 --dice 5 3
 [Example query](../benchmarks/last-four-query.txt). With the roller on 4, 8, 18 and the bar, the opponent on 3, 9, 13, 22 in its own coordinates and a 5–3, entering with the 3 and moving 8/3 with the 5 is optimal. Both moves hit, first on the opponent's 3 and then on the opponent's 22. The equity after the roll is enclosed between 5,095,451,738,729,535 and 5,095,451,738,729,563 in units of \(2^{-56}\).
 
 The [lossless archive](fold.md) is also available. Run `make unpack-late4` to reconstruct the fine pair and recheck the certificates without the 412 iterations.
+
+The [two-right variant](rights.md) reuses the checker recurrence for cube ownership. Its bar directory omits every block in which no lane is legal, making room for a second full-precision grid.

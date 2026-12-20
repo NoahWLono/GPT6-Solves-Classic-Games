@@ -9,7 +9,7 @@ using Clock=chrono::steady_clock;
 using File=array<U,16>;
 // The computation within one turn is common to both precisions. A credit
 // in the two high bits takes precedence over every monetary difference.
-template<class T> struct Ops {
+template<class T,bool sparse=false> struct Ops {
     static constexpr bool wide=sizeof(T)==8;
     static constexpr int slots=64/sizeof(T);
     using Mask=conditional_t<wide,__mmask8,__mmask16>;
@@ -140,6 +140,26 @@ template<class T> struct Ops {
         Mask collide[25]={};
         Mask liveB=0;
         Block *all,*local;
+        const U *directory=nullptr;
+
+        // Translate once per step, before reading any of the nine fields.
+        // Block zero is a permanently zeroed sentinel for inactive lanes.
+        inline Fetch remap(Fetch p,int u)const{
+            if(p.first>=0){
+                p.first=directory[u+p.first];
+                if(p.second>=0)p.second=directory[u+p.second];
+            }else{
+                Row v;
+                _mm512_store_si512(v.x,p.offset);
+                for(unsigned h=p.hit;h;h&=h-1){
+                    int j=countr_zero(h);
+                    U scalar=U(v.x[j]);
+                    v.x[j]=directory[u+scalar/(19*slots)]*(19*slots)+scalar%slots;
+                }
+                p.offset=_mm512_load_si512(v.x);
+            }
+            return p;
+        }
         Kernel(const Domain &graph,int g,bool late,T bias,T scale,Block *base,Block *work)
             :all(base),local(work){
             int m=graph.m;
@@ -200,16 +220,22 @@ template<class T> struct Ops {
                     // Only valid input pairs can reach a later decision.
                     // A hit changes the opposing side, while a free landing
                     // leaves it in the same lane. A block contributes zero.
-                    if((p.hit&live)==live&&p.same<0&&p.first>=0){
-                        if(p.second>=0)best.template take<hits2>(local[u],all+u,p,d);
-                        else best.template take<hits>(local[u],all+u,p,d);
-                    }else if(!(p.hit&live)){
-                        if(!(p.blocked&live))best.template take<direct>(local[u],all+u,p,d);
-                        else if((live&~p.blocked)!=0)best.template take<masked>(local[u],all+u,p,d);
-                    }else if(p.same>=0)best.template take<broadcast>(local[u],all+u,p,d);
-                    else if(p.second>=0)best.template take<permute2>(local[u],all+u,p,d);
-                    else if(p.first>=0)best.template take<permute>(local[u],all+u,p,d);
-                    else best.template take<gather>(local[u],all+u,p,d);
+                    if(!(p.hit&live)){
+                        if(!(p.blocked&live))best.template take<direct>(local[u],all,p,d);
+                        else if((live&~p.blocked)!=0)best.template take<masked>(local[u],all,p,d);
+                        continue;
+                    }
+                    auto addHit=[&](const Block *bar,const Fetch &z){
+                        if((z.hit&live)==live&&z.same<0&&z.first>=0){
+                            if(z.second>=0)best.template take<hits2>(local[u],bar,z,d);
+                            else best.template take<hits>(local[u],bar,z,d);
+                        }else if(z.same>=0)best.template take<broadcast>(local[u],bar,z,d);
+                        else if(z.second>=0)best.template take<permute2>(local[u],bar,z,d);
+                        else if(z.first>=0)best.template take<permute>(local[u],bar,z,d);
+                        else best.template take<gather>(local[u],bar,z,d);
+                    };
+                    if constexpr(sparse)addHit(all,remap(p,u));
+                    else addHit(all+u,p);
                 }
                 own.one[d]=extend(x,best.z);
                 own.more[d].two=extend(x,best.a[d]);

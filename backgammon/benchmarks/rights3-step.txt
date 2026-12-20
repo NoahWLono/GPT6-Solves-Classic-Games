@@ -1,0 +1,38 @@
+sides=3276 live=7953353 lanes=16 tiles=205 barCache=75348/75348 grids=63626824 working=160746508 scale=134217728 workers=1 late=0 plain=0
+step=1 time=1.46011 total=1.77321
+step=2 time=0.791822 total=2.56577
+step=3 time=0.73555 total=3.30137
+step=4 time=0.878145 total=4.17956
+step=5 time=0.64246 total=4.82256
+step=6 time=0.829778 total=5.65239
+step=7 time=0.681664 total=6.3749
+['build/factor_rights', '3', 'build/rs3', '7', 'pair'] status=0 wall=6.470s cpu=4.688s rss=159940KiB
+grid=171714816 suffix=55351296 iteration=7
+bars=3 live=3275 elapsed=0.302098
+bars=2 live=76726 elapsed=0.472818
+bars=1 live=937677 elapsed=2.65498
+bars=0 live=7953353 elapsed=20.3945
+right=0 plain=0 stepOnly=1 k=7 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0
+bars=3 live=3275 elapsed=0.149945
+bars=2 live=76726 elapsed=0.334507
+bars=1 live=937677 elapsed=2.44774
+bars=0 live=7953353 elapsed=19.5812
+right=1 plain=0 stepOnly=1 k=7 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0
+['build/check_rights', '3', 'build/rs3', 'step'] status=0 wall=40.012s cpu=31.293s rss=257208KiB
+sides=3276 live=7953353 lanes=8 tiles=410 barCache=139581/147420 grids=127253648 working=303574640 scale=72057594037927936 workers=1 late=0 plain=0
+step=8 time=1.54018 total=1.84745
+step=9 time=1.49374 total=3.34131
+step=10 time=1.58404 total=5.41955
+['build/factor_rights', '3', 'build/rsw3', '3', 'pair', 'wide', 'from=build/rs3.last'] status=0 wall=5.816s cpu=4.667s rss=299580KiB
+grid=171714816 suffix=55351296 iteration=10
+bars=3 live=3275 elapsed=0.211355
+bars=2 live=76726 elapsed=0.402039
+bars=1 live=937677 elapsed=2.69955
+bars=0 live=7953353 elapsed=20.2936
+right=0 plain=0 stepOnly=1 k=10 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0
+bars=3 live=3275 elapsed=0.146541
+bars=2 live=76726 elapsed=0.331136
+bars=1 live=937677 elapsed=2.70026
+bars=0 live=7953353 elapsed=23.6956
+right=1 plain=0 stepOnly=1 k=10 live=7953353 ordered=286320708 prefixes=1391541950 updateErrors=0
+['build/check_rights', '3', 'build/rsw3', 'step', 'wide'] status=0 wall=44.063s cpu=33.260s rss=288308KiB

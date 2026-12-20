@@ -712,3 +712,18 @@ check-corridor: build/check_corridor
 generate-corridor: build/corridor build/check_corridor
 	python3 scripts/corridor_files.py generate
 test: check-corridor
+
+build/factor_rights: src/factor_rights.cpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+build/factor_plan: src/factor_plan.cpp src/factor_graph.hpp src/factor_ops.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) -mavx512f -Wno-maybe-uninitialized -Wno-uninitialized $< -o $@
+.PHONY: plan-rights
+plan-rights: build/factor_rights build/factor_plan
+	build/factor_plan
+	build/factor_rights 4 - 0 plan
+	build/factor_rights 4 - 0 plan wide
+build/check_rights: src/check_rights.cpp src/factor_scan.hpp src/factor_prices.hpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+.PHONY: test-rights
+test-rights: build/factor_rights build/check_rights build/factor_wide
+	python3 scripts/rights_test.py
