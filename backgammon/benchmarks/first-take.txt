@@ -1,0 +1,7 @@
+trailer first moves 86 leader choices by roll and board 1821
+pass probability [71208352293858369/144115188075855872, 71208352293858423/144115188075855872] (about 0.494107201639)
+largest upper bound on a least accepted trailer price 17206830314327793/36028797018963968
+where leader (22, 23, 24) trailer (17, 17, 24) dice (1, 2)
+minimum clearance in probability 2381031036547197/144115188075855872
+common opening [57125690531752635/144115188075855872, 57125690531752709/144115188075855872] (about 0.396389105787)
+['python3', 'scripts/first_take.py', 'build/ch3match'] status=0 wall=1.320s cpu=1.095s rss=22052KiB

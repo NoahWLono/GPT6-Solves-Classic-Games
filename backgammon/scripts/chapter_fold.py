@@ -59,7 +59,7 @@ def decode(arc, folder=None, binary='build/chapter_fold'):
             for name in files(arc/'plan'):
                 (stage/name).replace(folder/name)
             (folder/'cursor').unlink(missing_ok=True)
-        print(arc, len(rows), 'raw digests matched', f'written to {folder}' if write else '')
+        print(arc, len(rows), 'raw digests matched' + (f' written to {folder}' if write else ''))
 
 
 if __name__ == '__main__':

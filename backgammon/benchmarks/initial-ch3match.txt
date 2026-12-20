@@ -1,0 +1,38 @@
+mode=match limit=3 n=3 contexts=30 fields=19 unit=72057594037927936
+unsettled checker t=4 x=0 y=10411129 missing=01
+unsettled checker t=4 x=0 y=10411129 missing=01
+unsettled checker t=4 x=0 y=10411129 missing=01
+unsettled checker t=4 x=0 y=10411129 missing=01
+unsettled checker t=4 x=0 y=10411129 missing=01
+unsettled checker t=4 x=0 y=10647001 missing=01
+unsettled checker t=4 x=0 y=10647001 missing=01
+unsettled checker t=4 x=0 y=10647001 missing=01
+unsettled checker t=4 x=0 y=10647001 missing=01
+unsettled checker t=4 x=0 y=10647001 missing=01
+unsettled checker t=4 x=10647002 y=10647004 missing=01
+unsettled checker t=4 x=10647002 y=10647004 missing=01
+table=1 toss=0,0 width=108 point=64389 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=932185 failed=0
+table=2 toss=14931903506175227,14931903506175301 width=114 point=56691 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=995134 failed=0
+table=3 toss=-14931903506175301,-14931903506175227 width=116 point=50345 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1186359 failed=0
+table=4 toss=849241744069513,849241744069567 width=102 point=63388 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=942284 failed=0
+table=5 toss=-849241744069567,-849241744069513 width=105 point=612277 double=2841751 roll=4806578 cubeOverlap=305024 replyOverlap=0 moveOverlap=1312333 failed=0
+table=6 toss=34896129608434261,34896129608434337 width=109 point=53075 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1086830 failed=0
+table=7 toss=-34896129608434337,-34896129608434261 width=110 point=36098 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1348236 failed=0
+table=8 toss=14931903506175227,14931903506175301 width=110 point=53078 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=31274988 failed=0
+table=9 toss=-14931903506175301,-14931903506175227 width=116 point=36106 double=5567131 roll=1368329 cubeOverlap=1017893 replyOverlap=0 moveOverlap=1338367 failed=0
+table=10 toss=0,0 width=125 point=38102 double=2383465 roll=5545020 cubeOverlap=24868 replyOverlap=0 moveOverlap=4707918 failed=0
+table=11 toss=-36,36 width=108 point=55814 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=5808108 failed=0
+table=12 toss=-36,36 width=112 point=46671 double=4150273 roll=3218308 cubeOverlap=584772 replyOverlap=0 moveOverlap=1548056 failed=0
+table=13 toss=-11761795602183037,-11761795602182954 width=117 point=46669 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1276013 failed=0
+table=14 toss=11761795602182954,11761795602183037 width=116 point=55814 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=1052536 failed=0
+table=15 toss=11730323757965830,11730323757965910 width=119 point=32820 double=105008 roll=7841804 cubeOverlap=6541 replyOverlap=0 moveOverlap=2020533 failed=0
+table=16 toss=-11730323757965910,-11730323757965830 width=120 point=1354374 double=3410944 roll=4542409 cubeOverlap=0 replyOverlap=0 moveOverlap=2792806 failed=0
+table=17 toss=-1981338031926477,-1981338031926386 width=128 point=38102 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=2991748 failed=0
+table=18 toss=1981338031926386,1981338031926477 width=128 point=38102 double=512384 roll=7434822 cubeOverlap=6147 replyOverlap=0 moveOverlap=1476447 failed=0
+table=19 toss=0,0 width=125 point=6934 double=1733501 roll=6213146 cubeOverlap=6706 replyOverlap=0 moveOverlap=10859370 failed=0
+live=7953353 uniqueEntries=151113707 contextualEntries=238600590 orderedMoves=5440093452 contextualMoves=8589621240 moveOverlap=74950251 cubeOverlap=1951951 replyOverlap=0 maxWidth=128 failed=0
+expanded=4324774 identities=306578799 dominance=1907689 unsettled=36735 unexpanded=36735
+failed_table=4 count=31602
+failed_table=5 count=5133
+unsettled action
+['build/check_chapters', 'build/ch3match', 'exact'] status=1 wall=519.177s cpu=498.500s rss=4524920KiB

@@ -1,0 +1,4 @@
+live=7953353 seed=985601 rest=6967752 fields=19 gridBytes=3434296320
+maxSlack=23
+/workspace/games/backgammon/build/ch3match/tmp_0w12_yi/chapter.zst 198691006 parts 5 sha256 437891291bc73fc9e5093335d639467c59ca3b2b093d6127bd848ad35a825d57
+['python3', 'scripts/chapter_fold.py', 'pack', 'ch3match'] status=0 wall=117.315s cpu=197.516s rss=3604472KiB

@@ -9,7 +9,7 @@ struct Algebra {
     static constexpr Wide scale=grid*unit;
     vector<int> memo;
     deque<Form> forms;
-    I problems=0,proved=0,unknown=0,dominance=0;
+    I problems=0,proved=0,unknown=0,dominance=0,sharper=0;
     map<int,I> failures;
     explicit Algebra(const Table& t):db(t),memo(t.data.size()) {}
     static Form constant(Wide n){
@@ -100,7 +100,7 @@ struct Algebra {
         if(depth>64)return nullptr;
         code=-1;
         Form f;
-        auto v=db.row(id)[t];
+        auto v=db.fixed(t,id);
         if(v.lo==v.hi)f=constant(grid*v.lo);
         else if(id<3){
             auto w=award(db.laws[db.laws[t].other].win[id]);
@@ -209,8 +209,8 @@ struct Algebra {
         if(a&&b&&*a==*b){++proved;return;}
         if(local(t,x,y,gate)){++proved;return;}
         if(!a||!b)++unknown;
-        failures[t]++;
-        if(++problems<=12)
+        ++problems;
+        if(++failures[t]<=12)
             cerr<<"unsettled "<<gate<<" t="<<t<<" x="<<x<<" y="<<y<<" missing="<<(!a)<<(!b)<<"\n";
     }
     void compare(int i,int x,int y){

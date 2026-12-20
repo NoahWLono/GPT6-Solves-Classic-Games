@@ -24,6 +24,18 @@ struct Table : Plan{
     int stride;
     Walker walker;
     I bound;
+    // Optional tighter policy enclosure at 1-away post-Crawford.
+    // No tightening is trusted without the extra inequalities below.
+    int leader=0,trailer=0;
+    Range fixed(int t,int id)const{
+        auto v=row(id)[t];
+        if(id>=3){
+            if(t==leader&&men[id/m].count[0])v.lo=max(I(0),v.lo);
+            if(t==trailer&&men[id%m].count[0])v.hi=min(I(0),v.hi);
+        }
+        require(v.lo<=v.hi,"empty profile range");
+        return v;
+    }
     Range* row(int id){return data.data()+size_t(id)*stride;}
     const Range* row(int id)const{return data.data()+size_t(id)*stride;}
     Range pay(int c) const {return c>0?opening[c]:Range{-unit*c,-unit*c};}
@@ -49,6 +61,11 @@ struct Table : Plan{
     }
     explicit Table(Path d) :Plan(d),men(sides(n)),stride(fields+1),walker{int(men.size())}{
         m=walker.m;
+        if(game=="match"&&cap>=2){
+            leader=index.at({1,2,1,1,0});
+            trailer=index.at({2,1,1,1,0});
+            require(leader!=trailer&&laws[leader].other==trailer,"post-Crawford labels");
+        }
         bound=unit*(rate==1?1:3);
         vector<Range> buf(m*m);
         data.resize(buf.size()*stride);
@@ -92,6 +109,8 @@ struct Scan {
     explicit Scan(const Table& t,Algebra* alg):tab(t),roll(t.stride),best(t.stride),runner(t.stride),choice(t.stride),proof(alg){}
     void test(int a,int b,Totals* totals){
         auto x=tab.men[a],y=tab.men[b];
+        Range post[2]{};
+        bool sharpen=proof&&tab.leader;
         fill(roll.begin(),roll.end(),Range{0,0});
         const int D=tab.fields;
         for(int d=1;d<=6;d++)for(int e=1;e<=d;e++){
@@ -115,6 +134,12 @@ struct Scan {
                 }
             }
             // Duplicated endpoints do not count as alternate actions.
+            if(sharpen)for(int q=0;q<2;q++){
+                int k=q?tab.leader:tab.trailer;
+                auto z=tab.fixed(k,choice[k]);
+                post[q].lo-=w*z.hi;
+                post[q].hi-=w*z.lo;
+            }
             for(int i=1;i<=D;i++){
                 roll[i].lo-=w*best[i].hi;
                 roll[i].hi-=w*min(best[i].lo,runner[i]);
@@ -135,6 +160,17 @@ struct Scan {
             const auto& law=tab.laws[i];
             auto r=roll[law.other];
             Wide lo=r.lo,hi=r.hi;
+            if(sharpen&&(i==tab.leader||i==tab.trailer)){
+                int id=a*tab.m+b;
+                auto goal=tab.fixed(i,id),actual=post[i==tab.trailer];
+                if(proof->offer(i,id,r)){
+                    auto z=proof->take(i,id)?tab.fixed(law.accept,id):tab.pay(law.win[0]);
+                    require(tab.rate==1,"post-Crawford scale");
+                    actual={36*z.lo,36*z.hi};
+                }
+                require(36*goal.lo<=actual.lo&&actual.hi<=36*goal.hi,"policy barrier");
+                proof->sharper+=goal.lo!=v.lo||goal.hi!=v.hi;
+            }
             if(law.accept){
                 auto take=coord[law.accept],pass=tab.pay(law.win[0]);
                 I tl=tab.rate*take.lo,th=tab.rate*take.hi;
@@ -205,6 +241,7 @@ void verify(Path dir,I tolerance,bool exact){
     if(proof){
         cout<<"expanded="<<proof->forms.size()<<" identities="<<proof->proved
             <<" dominance="<<proof->dominance<<" unsettled="<<proof->problems<<" unexpanded="<<proof->unknown<<"\n";
+        if(proof->sharper)cout<<"tighterProfile="<<proof->sharper<<"\n";
         for(auto [t,c]:proof->failures)cerr<<"failed_table="<<t<<" count="<<c<<"\n";
         require(!proof->problems,"unsettled action");
     }
