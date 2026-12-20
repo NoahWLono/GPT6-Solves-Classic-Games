@@ -24,5 +24,31 @@ For two related matrices with the same layout, use `build/codec delta-pack base.
 ```sh
 python3 src/query.py home 15 build/b15.dsc 6,6 6,6 --dice 2 1
 python3 src/home_query.py build/c15.dsc 6,6 6,6 --cube jacoby \
-  --center-file build/center15.dsc --jacoby-delta build/jacoby15.delta.dsc
+  --center-file build/center15.dsc --jacoby-delta certs/jacoby15.delta.dsc
 ```
+
+## Measured full-home storage
+
+All sizes here are bytes. A 15-checker side ID includes the empty side, so the square arrays include the padding used by the verifier.
+
+| File | Decoded | DSC1 | Availability |
+|---|---:|---:|---|
+| Cubeless | 11,778,326,784 | 9,542,321,788 | Local, source and raw digest public |
+| Both owned fields | 11,778,326,784 | 6,866,694,571 | Local, source and raw digest public |
+| Ordinary center | 5,889,163,392 | 3,111,536,909 | Local, source and raw digest public |
+| Jacoby center | 5,889,163,392 | 41,186,192 | Public delta against ordinary center |
+
+The three standalone matrices and the delta total 19,561,739,460 bytes. All four were independently decoded and compared with their raw files before those scratch copies were retired. The local workflow for the additional owned and centered matrices is
+
+    make owned-home verify-owned-home
+    build/codec pack 54264 2 2 build/c15.bin build/c15.dsc
+    make center-home verify-center-home KIND=center
+    build/codec pack 54264 2 1 build/center15.bin build/center15.dsc
+    build/codec delta-unpack build/center15.dsc certs/jacoby15.delta.dsc >build/jacoby15.bin
+    make verify-center-home KIND=jacoby
+    sha256sum -c certs/owners.sha256 certs/center15.sha256 certs/jacoby15.sha256
+    make verify-home-overlap
+
+Use the earlier cubeless commands as well. Budget 56 GB free to retain both forms of all four outputs, plus space for lower-count databases and builds. To reduce peak disk requirements, compare each packed file with its original before retiring raw files no longer needed. The centered solver and center scans require a raw owned file.
+
+The [overlap program](../scripts/cube_overlap.py) retrieves every live six-left pair, translating independently between colexicographic and pip IDs. It reconstructs all lower bounds from the upper files by legal roll enumeration, compares each signed interval with its exact rational using integer products, and checks the Jacoby difference vanishes throughout this region. [All 4,259,645 comparisons passed](../benchmarks/cube-overlap.txt). This cross-check supplements the independent all-state scans.

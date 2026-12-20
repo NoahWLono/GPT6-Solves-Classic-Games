@@ -1,5 +1,6 @@
 """Read square certificate matrices, with optional modular differences."""
 from functools import lru_cache
+from itertools import islice
 import mmap
 from pathlib import Path
 import struct
@@ -11,6 +12,7 @@ class Reader:
     def __init__(self,path,size,word,fields,delta=None):
         self.n=size
         self.bits=word*8
+        self.fields=fields
         self.delta=None
         self.pipe=None
         self.data=None
@@ -46,6 +48,24 @@ class Reader:
         sign=1<<(self.bits-1)
         return tuple(((x+y+sign)%(2*sign))-sign
                      for x,y in zip(fields,self.delta.get(a,b),strict=True))
+
+    def row(self,columns,b):
+        """Read a selection of a row in bounded batches, in input order."""
+        if not self.pipe or self.delta:
+            for a in columns:
+                yield self.get(a,b)
+            return
+        cols=iter(columns)
+        while chunk:=list(islice(cols,64)):
+            if b<0 or b>=self.n or any(a<0 or a>=self.n for a in chunk):
+                raise ValueError("out of range")
+            self.pipe.stdin.write("".join(f"{a} {b}\n" for a in chunk))
+            self.pipe.stdin.flush()
+            for _ in chunk:
+                fields=tuple(map(int,self.pipe.stdout.readline().split()))
+                if len(fields)!=self.fields:
+                    raise ValueError("short DSC1 row")
+                yield fields
 
     def close(self):
         self.get.cache_clear()

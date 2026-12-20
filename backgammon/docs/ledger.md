@@ -222,3 +222,11 @@ Lean accepted the [positive-transition and reserved exit proofs](../DoubleSix/La
 Jacoby generation 570.802 s wall and 1,347.199 s CPU. Independent audit 608.912 s wall, 899.793 s CPU, peak 13,820,464 KiB. Both passes clean and maximum width again 40/16,383. Together with owned and ordinary center, all 11,777,892,676 live money fields are enclosed. The difference archive relative to ordinary center is only 41,186,192 bytes for 5,889,163,392 raw bytes. A full comparison and a separate digest decode passed. Temporary shared-memory original retired after verification. Packing the owners for persistent storage next.
 
 The full Lean build through LastSeries passed. The contact weight and cutoff pilots were checked using distinct move-generation code. Next rerun the 172-turn certificate from the initial box for Hypergammon (approximately 4–6 GiB) and try the local weight proof. Two smaller checker counts passed. The success of the three-checker proof is not assumed.
+
+### Cross-check plan, 04:31 UTC
+
+The exact six-left and full fifteen-checker certificates share 851,929 live pairs. Independently translate the board indices, reconstruct lower bounds from the full matrices, then compare each of five fields by integer cross-multiplication. Estimate one core, 0.6 GiB RAM, no additional matrix on disk, roughly 1–5 minutes. Reuse the compressed matrices as a test of their seekable format. Three cores remain assigned to the Hypergammon cutoff replay.
+
+### 04:32 · Exact overlap, count correction and working paper
+
+Every one of 4,259,645 interval inclusions passed in the [overlap check](../benchmarks/cube-overlap.txt). Elapsed 29.121 s. Jacoby differences all zero as required. Added batched random access with tests. All four packed home matrices retained, including the public delta. The [placement count](../benchmarks/counts.csv) now subtracts the 39,366 mutually locked 15-man layouts to describe the exact static domain used by the model. This gives 18,528,583,971,150,433,019 live unlocked boards with a specified roller. No reachability lower bound is inferred. Wrote and compiled a working paper covering stopping, unlimited stakes, the two limits, the small counterexample and the numerical work.

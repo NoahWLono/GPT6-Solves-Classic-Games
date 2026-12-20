@@ -1,0 +1,8 @@
+loaded build/b15.dsc pairs 851929 elapsed 2.56
+loaded build/c15.dsc pairs 851929 elapsed 4.904
+loaded build/center15.dsc pairs 851929 elapsed 6.782
+loaded certs/jacoby15.delta.dsc pairs 851929 elapsed 7.943
+matched 851929 live pairs x 5 fields, including identically zero Jacoby differences
+cubeless, theirs, center, ours widths in respective grid steps [66, 11, 16, 16]
+zero widths [0, 26802, 381072, 376760] max cubeless abs error in grid steps 5811163214173469527517627054006281303441529836337476141056 / 3829944921253794893077685127088430174646042802674934480896
+seconds 29.121

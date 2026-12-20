@@ -2,7 +2,7 @@
 
 **Standard backgammon remains unsolved here.** This directory contains a [Lean-verified exact algorithm](DoubleSix/Exact.lean) for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
 
-[Rules](docs/rules.md) · [Theory](docs/theory.md) · [Unlimited money](docs/unlimited.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
+[Working paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Storage and data](docs/storage.md) · [Rules](docs/rules.md) · [Theory](docs/theory.md) · [Unlimited money](docs/unlimited.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
 
 ## What has been checked
 

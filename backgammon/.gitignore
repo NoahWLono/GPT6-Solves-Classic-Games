@@ -2,3 +2,9 @@ build/
 __pycache__/
 archive/raw/
 *.tmp
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk

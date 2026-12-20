@@ -38,7 +38,11 @@ def test():
             fmt=struct.Struct('<'+('h' if word==2 else 'i')*num)
             x=Reader(base,n,word,num,delta)
             y=Reader(data,n,word,num)
+            z=Reader(base,n,word,num)
             try:
+                cols=[rng.randrange(n) for _ in range(143)]
+                if list(y.row(cols,n-1))!=list(z.row(cols,n-1)):
+                    raise ValueError('batched access')
                 for col,row in [(0,0),(n-1,n-1)]+[(rng.randrange(n),rng.randrange(n)) for _ in range(200)]:
                     j=(row*n+col)*fmt.size
                     if x.get(col,row)!=fmt.unpack_from(b,j) or y.get(col,row)!=fmt.unpack_from(a,j):
@@ -46,6 +50,7 @@ def test():
             finally:
                 x.close()
                 y.close()
+                z.close()
             run('get',base,n,n-1,ok=False)
             with base.open('r+b') as f:
                 f.truncate(base.stat().st_size-1)

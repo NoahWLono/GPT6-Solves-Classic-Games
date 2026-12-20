@@ -1,0 +1,919 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in,headheight=14pt,includehead]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{124537}
+\definecolor{blue}{HTML}{0B526F}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=blue,citecolor=blue,
+pdftitle={Project Double Six | Certified values and the unlimited cube in backgammon},
+pdfauthor={Project Double Six}}
+\urlstyle{sf}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{\color{ink}Project Double Six}}
+\rhead{\small\textit{Certified values in backgammon}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\module}[1]{\textsf{#1}}
+\newcommand{\repo}{\href{https://github.com/NoahWLono/GPT6-Solves-Classic-Games/tree/main/backgammon}{project repository}}
+\newcommand{\code}[2]{\href{https://github.com/NoahWLono/GPT6-Solves-Classic-Games/blob/main/backgammon/#1}{\textsf{#2}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\tabcolsep}{5pt}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{ink}PROJECT DOUBLE SIX\hfill RESEARCH REPORT\par}
+\vspace{5pt}\hrule\vspace{15pt}
+\noindent{\huge\bfseries Certified values, stopping and the unlimited doubling cube in backgammon\par}
+\vspace{8pt}
+\noindent\textsf{Working paper \enspace $\cdot$ \enspace December 2026 \enspace $\cdot$ \enspace
+\repo}\par
+\vspace{12pt}
+\begin{abstract}
+We study faultless, untimed backgammon as a stochastic game. A residue-class
+potential gives a uniform tail bound on game duration, including contact and
+simultaneous bars. For bounded stakes and fixed-length matches we give a
+Lean~4 proof of a terminating exact algorithm. Its cost precludes a full
+numerical solution. With no cube cap, ordinary expectation fails even for
+deterministic play with one checker left on each side. A small integer
+certificate proves divergence of both signs without blocking. We characterize
+the lower and upper values with personal offer limits as the extremal solutions
+of finite normalized Bellman equations and prove both rational by a local
+perturbation argument. Independent programs verify exact values for
+10,477,351 non-contact endgames and interval certificates for all
+2,944,473,169 pairs of live six-point homes. We also give exact and
+interval results for reduced-checker games and identify what remains to be
+proved for the full game. The numerical verifiers have a larger trust base
+than the Lean theorems.
+\end{abstract}
+
+\section{Scope and prior work}
+To solve the game strongly one must answer every decision, including
+decisions that optimal opening play never reaches. A table at the initial
+score, a playing-strength estimate or an accurate prediction of the winner
+does not supply these answers.
+
+\begin{definition}
+For an initial state $s$, let $J_s(\sigma,\tau)$ denote the expected signed
+reward to player 0 under the two behavioral strategies. A strong solution on a
+specified domain supplies a value $v_s$ and policies $\sigma^*,\tau^*$,
+simultaneously valid at all decision histories, such that
+\begin{equation}\label{eq:saddle}
+ J_s(\sigma,\tau^*)\le v_s
+ =J_s(\sigma^*,\tau^*)\le J_s(\sigma^*,\tau).
+\end{equation}
+The expectation and strategy domain must be specified. A certified
+$\varepsilon$ solution gives a proven value interval and each player a
+security guarantee within $\varepsilon$ of the value. Our errors are per
+player. A bound on the value alone need not bound the loss of a proposed
+policy.
+\end{definition}
+
+Existence of pure positional uniformly optimal strategies under relevant
+finite-game hypotheses predates this work. In particular, Boros and
+Gurvich~\cite{boros} address perfect information, chance and a common
+infinite-play outcome. Shapley's operator~\cite{shapley} and stochastic
+shortest-path games~\cite{patek} supply the general setting. Several
+1994 discussions of backgammon termination describe the even-dice idea
+and the simultaneous-bar exception~\cite{even}. Our development gives
+explicit weights for a different residue class, quantitative constants,
+and proofs for the particular legal-turn model. A classic high-dance
+position was discussed by Tanenbaum, Wong and others, with priority
+attributed there to Bob Floyd~\cite{floyd}. We give a distinct,
+reachable construction which ultimately has no blocks.
+
+TD-Gammon~\cite{tesauro} demonstrated the strength of temporal-difference
+learning. Jellyfish, Snowie, GNU Backgammon and eXtreme Gammon are important
+practical comparators~\cite{bots,gnu}. Bear-off data and match-equity
+tables have different semantics. In particular rollout-derived tables do
+not by themselves certify the values of subsequent match games. Continuous
+doubling models~\cite{keeler}, Janowski cube efficiency and jump-based
+corrections~\cite{higgins} do not determine all checker-level continuations.
+We use no learned evaluation in a proof. A separate
+\code{docs/literature.md}{review} records references and the benchmark setup.
+
+\section{Game and decision equations}\label{sec:model}
+The rules snapshot follows WBGF edition 2.1 (August 2023) and the January
+2025 USBGF live rules~\cite{wbgf,usbgf}. These are the editions found through
+the tournament pages on the retrieval date. Dice are independent and valid.
+We model legal, faultless, untimed play until bear-off or pass. Clock
+expiration, disputed or invalid actions, concessions, score corrections and
+a director's judgment are outside the arena. The
+\code{archive/sources.tsv}{source manifest} identifies the editions used.
+
+\paragraph{Coordinates.}
+Each player has fifteen checkers. Each checker is at its own distance
+$0,1,\ldots,25$ from bear-off, with $0$ off and $25$ on the bar.
+Opposing distances $i$ and $25-i$ for $1\le i\le24$ denote the same
+physical point. Opponents cannot occupy the same point. Both sides start
+at $24^2,13^5,8^3,6^5$, with superscripts denoting multiplicity.
+We include static live positions with both players active, excluding the
+mutual lock in which both are barred and each has two or more on every
+home point. Section~\ref{sec:stop} justifies this exclusion. This domain
+contains all reachable legal live positions. We do not claim the converse.
+
+\paragraph{Trace legality.}
+A step from $p>0$ with die $d$ lands at $q=\max(0,p-d)$. If a checker is
+barred the source must be 25. For $q>0$ at most one enemy may occupy
+$25-q$. A singleton there is hit to 25. For $q=0$ all of the mover's
+checkers must be home or off, and $p=d$ or $p$ is a farthest occupied
+point. Recheck after every step. For distinct dice enumerate prefixes in
+both orders and for equal dice use four copies. Maximize the number of
+steps over all prefixes. When exactly one is possible maximize the die
+used. A dance is the unique empty trace if none is possible. Every
+ordered pair has probability $1/36$. At the opening each player rolls a
+die, ties repeat, and the higher roller plays both without a cube decision.
+The resulting ordered unequal pairs have probability $1/30$. The chance
+of at least $k$ consecutive ties is $6^{-k}$.
+
+\paragraph{Cube and scoring.}
+The centered stake is 1. A later stake $c=2^e$ is owned by the last
+taker. Only the roller may offer, before randomization, with centered or
+self-owned cube. A pass awards the old stake to the offerer. A take
+transfers ownership, doubles the stake, and the original offerer must
+roll. There are no automatic doubles or immediate counter-doubles. On a
+bear-off win the multiplier is one if the loser has any off, otherwise
+three if the loser has a checker at distance at least 19 (including bar),
+and two otherwise. Jacoby in money play uses one while the cube is
+centered. Cubeless money retains ordinary multipliers. A separate
+win-only game always pays one.
+
+\paragraph{Matches.}
+Record positive away scores $a_0,a_1$ and a Crawford-used flag. If unused
+and one player is one away, disable the cube for that game. The next
+game, if any, has the flag set. The one-point case is already a single
+decisive game. Under the WBGF dead-cube convention an offer also requires
+$c<a_t$ for roller $t$. An award of $m$ to $t$ ends the match if
+$m\ge a_t$ and otherwise subtracts $m$ from $a_t$ and resets the board
+and cube. The terminal reward is $+1$ for a player-0 match win and $-1$
+otherwise. Match-winning probability is $(1+v)/2$. Infinite play is
+assigned zero, an event shown below to have probability zero.
+
+\paragraph{One-turn operator.}
+Work first in fixed-player signs, with $\opt_0=\max$ and $\opt_1=\min$.
+Let $W(t,m)$ be the signed award or the already determined next opening
+value. Given a continuation vector $x$ on pre-roll states, let
+$Y_x(s,r,u)$ be the award on a terminal trace $u$ at roll $r$, or
+the new pre-roll value $x$ with the other player on roll. Write $s^+$
+for the new cube after a take, keeping the roller. Then
+\begin{align}
+ M_x(s,r)&=\opt_t\{Y_x(s,r,u):u\text{ legal}\}, &
+ R_x(s)&=\tfrac1{36}\sum_r M_x(s,r),\\
+ D_x(s)&=\opt_{1-t}\{W(t,c),R_x(s^+)\}, &
+ (Tx)(s)&=\opt_t\{R_x(s),D_x(s)\}.\label{eq:T}
+\end{align}
+Omit $D$ if the offer is forbidden. The fresh opening averages the 30
+corresponding $M$ values. Every checker, roll, offer and response value
+is thus recovered from the pre-roll vector. Only checker turns advance
+the index in $T$.
+
+\section{Uniform stopping despite contact}\label{sec:stop}
+A plain pip count can go up on a hit. The following argument controls
+the duration under every strategy pair, including strategies cooperating
+to prolong play.
+
+\begin{theorem}\label{thm:stop}
+Let $T_{\rm end}$ count ordinary checker turns, including dances, from a
+valid, live, unlocked pre-roll. For all $k\ge0$,
+\[
+ \Prob(T_{\rm end}>kB)\le(1-\delta)^k,\qquad
+ B=2649,\qquad \delta=36^{-9}108^{-1320}.
+\]
+In particular $\E T_{\rm end}\le B/\delta$. The same constants apply
+with fewer checkers. A kernel-checked version uses $B=2651$ and
+$\delta=36^{-2651}$.
+\end{theorem}
+
+\begin{proof}
+Call a board good if simultaneous bars are absent or at least one
+barred player can enter on 3 or 6. When a turn ends with its mover still
+on the bar all steps, if any, were entries. The last entry has left an
+open lane for that mover. A dance changes no point. This proves both that
+mutual lock cannot be created from an unlocked state with arbitrary dice,
+and that goodness persists using only threes and sixes.
+
+If the board is bad, the unlocked condition supplies an entry die $d$
+for one player. Require $d$-$d$ on that player's turns and 3-3 for the
+other while the board remains bad. The latter must dance. Each such
+$d$-$d$ removes four checkers from the bar or clears it, since repeated
+entries on the same point are permitted. At most four such turns suffice.
+Allow nine prescribed rolls for this stage, which covers either starting
+order. An early pass or win suffices throughout the proof.
+
+For an individual checker at distance $p$ give the following weights.
+The first two residue formulas include $i=0$.
+\begin{equation}\label{eq:potential}
+ f(0)=0,\qquad
+ f(3i+1)=i+1,\qquad
+ f(3i+2)=9+i,\qquad
+ f(3i)=8+\frac{i(i+1)}2\quad(i\ge1).
+\end{equation}
+The bar has weight 9. Every step of size 3 or 6 decreases the sum over
+both sides by at least one. For an ordinary move this follows directly
+within a residue class or on bearing off. When a move from residue 1 or 2
+hits, the victim has residue 0 or 2 respectively and weight at least 9.
+If a move from $3i$ lands on $3j>0$, the victim at distance $25-3j$
+has weight $9-j$. The reset costs $j$, whereas the move saves at least
+$j+1$. The total is at most $30\cdot44=1320$.
+
+On a good board at least one player has an available initial step with 3
+or 6. For simultaneous bars this is the definition. Otherwise inspect a
+barred player if present, or either player. At farthest distance $p\le6$
+a 6 can bear off. At $p\ge7$ if neither 3 nor 6 can move the farthest
+checker, both destinations must be made opposing points. The opponent
+is unbarred and can move a 3 between them. A legal nonempty option on a
+die appearing in a roll prevents a dance under maximal use.
+
+Consider two successive turns using only threes and sixes. If the first
+player has an available such number, three of the four ordered pairs
+contain it, and all four pairs work on the second turn. Otherwise the
+first player dances on all four pairs and at least three pairs work on
+the second turn. Thus the conditional probability of a suitable pair of
+turns is at least $12/36^2=1/108$, with one unit of decrease or earlier
+termination. All estimates hold conditionally on each history. Multiplying
+the lower bounds for the preparatory stage and 1320 two-turn stages gives
+the claimed $\delta$. Repeat the argument at block boundaries, then sum
+the survival probabilities.
+
+The mechanized version prescribes single ordered doubles as needed and
+allows two additional turns. The underlying nonnegative integer descent
+and survival induction are in \module{Potential}, \module{Progress},
+\module{Escape}, \module{Forcing} and \module{Tail}.
+\end{proof}
+
+\section{Bounded games and exact search}\label{sec:bounded}
+\begin{theorem}\label{thm:bounded}
+For cubeless money, any finite stake ceiling, and every positive fixed
+match length, the model admits a rational value and pure subgame-optimal
+choices. At fixed match score, use already solved lower-score openings as
+boundary values. There is a terminating exact algorithm for the whole
+pre-roll vector, checker choices and cube decisions.
+\end{theorem}
+
+\begin{proof}
+At each score the arena is finite. The operator in~\eqref{eq:T} is
+monotone and nonexpansive in sup norm. For two horizon boundaries $x,y$
+and any fixed strategies up to $B$ turns, the payoff difference is at most
+$\|x-y\|_\infty$ times the probability of survival. Taking the two players'
+optima preserves the bound. Thus
+\[
+  \|T^B x-T^B y\|_\infty\le(1-\delta)\|x-y\|_\infty.
+\]
+The unique fixed point of $T^B$ is fixed by $T$, by commutation. At that
+vector take attaining decisions at each nested maximum and minimum.
+Against an arbitrary opponent the resulting one-step conditional earnings,
+including continuation value, satisfy the corresponding security
+inequality. Iterate along finite histories. The remaining continuation is
+bounded by a constant times the survival probability, which tends to zero.
+This gives~\eqref{eq:saddle} against randomized history-dependent
+deviations. For an $L$-point match the exponent ceiling $L$ removes no
+permitted offer, since $2^L>L$. Every nonterminal award strictly decreases
+$a_0+a_1$. Induction handles the continuation to the next game, including
+Crawford status.
+
+Freeze a pair of attaining strategies on a layer with rational awards.
+Their equations are $x=r+Qx$ with rational coefficients. They have a
+unique solution by the same stopping estimate. One can invert $I-Q$.
+For a convenient proof in Lean, take a $\Q$-linear left inverse
+$P\colon\R\to\Q$ of the inclusion, using a vector space complement.
+Applying it coordinatewise commutes with the frozen equations. Hence the
+projected vector, included back in $\R$, must equal the original vector.
+This argument applies the projection only after the choices are frozen.
+An unrestricted linear projection need not preserve order.
+
+Enumerate all legal live states, then all lists of rational numbers using
+a natural-number encoding, accepting the first table satisfying each
+Bellman equality exactly. The finite-state enumeration is complete and
+the preceding argument supplies the existence witness for this search.
+At an accepted table every decision can be reconstructed by comparing
+the rational values, including on histories away from the equilibrium
+path. Average the opening rolls and repeat for subsequent score layers.
+The Lean definitions \module{Exact.solve}, \module{Exact.matchSolve} and
+\module{Exact.start} and the choice theorems in \module{Strategy}
+implement these final steps.
+\end{proof}
+
+The theorem is an algorithmic existence result. The literal enumeration
+of ordered slots starts with $26^{30}$ board pairs, before cube contexts,
+validity filtering or rational encodings. We have not evaluated that
+search on standard backgammon. A more direct exact method enumerates
+policy pairs, solves their rational systems, and verifies all deviations.
+Uniform stopping justifies policy evaluation. It need not make a particular
+simultaneous improvement heuristic converge.
+
+\paragraph{Approximation and certificates.}
+For lower and upper barriers $l\le Tl$ and $Tu\le u$, monotonicity and
+block contraction imply $l\le v\le u$. A maximizing policy greedy at $l$
+secures $l$, and a minimizing one greedy at $u$ secures $u$. The interval
+width bounds security loss for each. For a uniform one-step residual
+$\eta$ the error is bounded by $B\eta/\delta$ by telescoping over a block.
+A formal sufficient depth for error $2^{-b}$ in capped money with
+maximum stake $2^k$ is
+\[
+ 2651\, (6\cdot2^k)\, 2^b\,36^{2651}.
+\]
+This follows from the checked block bound and
+$r^m(1+m(1-r))\le1$ for $0\le r\le1$. In practice the numerical sections
+below rely on local certificates and shorter ranks.
+
+\section{Undefined expectation with one checker left}\label{sec:undefined}
+\begin{theorem}\label{thm:divergence}
+Starting from the ordinary opening there are deterministic strategies
+for the unlimited money game under which both the positive and the
+negative parts of the signed reward have infinite expectation. The same
+is true with Jacoby and in the variant with one original checker per side.
+The repeated phase of the construction cannot involve a blocked point.
+\end{theorem}
+
+\begin{proof}
+Follow the \code{DoubleSix/LastInput.lean}{32-turn witness} with no offers
+from the opening 6-5. Switch to cube-free play if the required roll fails.
+With probability $(1/30)36^{-31}$ the two distances, in roller-relative
+order, are $(25,6)$, with fourteen off on each side. The prefix is checked
+by \module{LastPrefix}. With one original checker on each 24-point an opening
+6-5 instead reaches $(24,13)$.
+
+Use a nonnegative integer weight $w(p,q)\le5$ on pairs of distances.
+Its support has 305 states, all with $p>4$. The two seeds above have
+weight 4. For a roll other than 1-1 choose a trace maximizing the weight
+of the next position after swapping roles, with zero at termination.
+To obtain a positive weight the checker must survive all steps of an
+order and each intermediate hit resets the opponent to the bar. Since a
+lone checker cannot block, these full orders are legal. The reserved roll
+1-1 is assigned a zero-weight sentinel for this calculation. Calling the
+result $t(s,r)$, the certificate is
+\begin{equation}\label{eq:subeigen}
+  \sum_{r=1}^{36} w(t(s,r))\ge18w(s).
+\end{equation}
+Here $r$ indexes ordered rolls. The \code{benchmarks/churn.txt}{table}
+was found by descending from 5 on contact pairs with $p>4$, replacing each
+entry by its minimum with the floor of the best sum divided by 18.
+Only the final integer test is needed. Its kernel replay is
+\module{DoubleSix.Last.matrix}.
+\module{LastLegal} proves refinement for arbitrary equal off padding.
+Checker-slot permutations preserve the same legal trace by
+\module{Rules.change\_turn}.
+
+On the support the roller always offers and the opponent always takes.
+The new owner will be next on roll. If the roll is 1-1, play all four
+ones, which cannot finish. The next player offers and the previous
+roller passes. This is a flag in the history. On any other roll use the
+selected trace. If the weight becomes zero, discontinue escalation.
+
+Write $C_n(s)$ for the number of continuing ordered strings of length
+$n$, excluding reserved exits. Initially $C_0$ is the support indicator.
+On the support $C_{n+1}(s)=\sum_r C_n(t(s,r))$ and outside it the
+counts vanish. Induction using~\eqref{eq:subeigen} gives
+$5C_n(s)\ge18^n w(s)$. Each string followed by 1-1 gives an exit paying
+$2^{n+1}$ in magnitude. For each $n$ these disjoint events contribute
+\begin{equation}\label{eq:flow}
+ C_n(s)\frac{2^{n+1}}{36^{n+1}}\ge\frac{w(s)}{90}
+\end{equation}
+in absolute expectation conditional on the seed. The signs alternate
+with $n$. Both parity sums diverge. The prefix has positive probability
+and the awards used are passes, so all scoring variants claimed follow.
+The count bound and unbounded partial sums are formalized in
+\module{LastFlow} and \module{LastSeries}. Interpreting this arithmetic
+as cylinder-event probabilities is the measure-theoretic step in this
+paper.
+\end{proof}
+
+A shorter \code{src/money.py}{15-turn alternative} reaches simultaneous
+bars with dance probabilities $25/36$ and $16/36$. After each dance,
+double and take again. After the first non-dance the next offer is passed.
+The absolute contributions for each sign grow with ratio
+$4(25/36)(16/36)=100/81$. Both witnesses illustrate why almost-sure
+stopping does not settle the integrability question.
+
+\section{The two normalized limits}\label{sec:limits}
+Theorem~\ref{thm:divergence} rules out a conventional real payoff on
+the product of all strategies. We now ask a question that still allows
+arbitrarily large stakes. Let $\mathcal B_i$ consist of strategies for
+player $i$ admitting some finite personal offer limit $k$. They cannot
+offer at exponent $e\ge k$ but may still take. There is no common fixed
+ceiling across this class. Define, in units of the initial stake,
+\[
+ L=\sup_{\sigma\in\mathcal B_0}\inf_{\tau\in\mathcal B_1} J(\sigma,\tau),
+ \qquad
+ U=\inf_{\tau\in\mathcal B_1}\sup_{\sigma\in\mathcal B_0} J(\sigma,\tau).
+\]
+Fixing a strategy in either class bounds the stake against any other
+strategy. At or above its limit there can be at most one further take,
+since the restricted player then owns the cube. Thus allowing all
+strategies in either \emph{inner} extremum has no effect. The opponent
+can truncate offers beyond every possible future stake against that
+fixed strategy.
+
+Remove the exponent and retain the owner or center. Use fixed-player
+signed coordinates as before, now per unit stake. Write $R(x)$ for
+rolling at the existing cube, with normalized awards. Write $s^*$ for
+the same board and roller with ownership transferred to the other
+player. At an eligible node define
+\begin{equation}\label{eq:F}
+ F(x)(s)=
+ \begin{cases}
+ \max\{R(x)(s),\min(1,2R(x)(s^*))\},& t=0,\\
+ \min\{R(x)(s),\max(-1,2R(x)(s^*))\},& t=1.
+ \end{cases}
+\end{equation}
+Otherwise use $R(x)(s)$. Ordinary and Jacoby games use their respective
+terminal multipliers at center. The factor two can amplify errors.
+
+\begin{theorem}\label{thm:limits}
+The least and greatest real fixed points of $F$ exist, are rational, and
+are $L$ and $U$ respectively. Both are limits of ordinary finite games.
+For a centered or owned state, write $v_i(n)$ for the normalized value
+with only $i$ restricted, at exponent limit $n+1$, starting at exponent
+0 for center and 1 for an owner. At every $n$,
+\begin{equation}\label{eq:squeeze}
+ F^n(-3)\le v_0(n)\le L\le U\le v_1(n)\le F^n(3).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$F$ is a continuous monotone map preserving the box $[-3,3]$. A roller
+can always roll and a responder can always pass. The sequences from
+the two constant endpoints are nested and converge coordinatewise to
+fixed points $a$ and $b$. Every fixed point in the box is enclosed.
+
+A game restricting just $i$ at $k$ is finite in its dynamic state. The
+last possible new level is $k+1$ with owner $i$. Lift any real fixed
+point $x$ to this finite arena by multiplying the normalized coordinate
+by $2^e$. Through every rolled turn the lifted values scale exactly.
+At a disabled offer for player 0 a maximizing choice is removed, so the
+lift is an upper barrier in the game restricting 0. For a restriction
+on player 1 it is a lower barrier. Thus $v_0(n)\le x\le v_1(n)$. Neither
+argument makes a claim about expectations of unrestricted profiles.
+
+For the first $n$ turns from the indicated exponents the limit $n+1$
+cannot bind. Starting the finite-game iteration at $\pm3$ times each
+state's current stake gives exactly the lift of $F^n(\pm3)$ at the seed.
+These two initial functions are valid barriers. This proves the outer
+inequalities for each $n$. With $x=a$ or $b$ the resulting squeeze shows
+$v_0(n)\to a$ and $v_1(n)\to b$. It also puts every real fixed point
+in the box. Taking the union over permitted personal limits gives
+$L=a$ and $U=b$ by the bounded-game saddle inequalities.
+
+For rationality use the linear projection $P$ from
+Theorem~\ref{thm:bounded} and write
+\[
+ D_t(z)=z+t\big(P(z)-z\big),\qquad t\in\R,
+\]
+including rational outputs in $\R$. Each $D_t$ fixes rationals and
+commutes with addition and rational scaling. For fixed $z<z'$ the
+inequality $D_t(z)<D_t(z')$ persists for sufficiently small $|t|$.
+Ties remain equal for every $t$. At any vector $x$ only finitely many
+comparisons enter all the coordinates of $F$. Intersecting their
+neighborhoods and inducting over the expressions gives
+$F(D_t(x))=D_t(F(x))$ near zero. There is no continuity assumption on
+$P$ in its argument. If $x$ is a least or greatest fixed point, both
+directions of perturbation remain fixed points for sufficiently small
+steps. Any nonzero direction $P(x)-x$ contradicts the extremal order in
+a changed coordinate for one sign of $t$. Hence $P(x)=x$.
+\end{proof}
+
+The extrema can in principle be computed by fixing every weak branch
+comparison in~\eqref{eq:F}, including checker choices. On each resulting
+region the fixed-point conditions and the box define a bounded rational
+polytope. Enumerate full-rank active constraint sets and check their
+candidate vertices. A least point uniquely minimizes the sum of all
+coordinates in each region containing it, and analogously for a greatest
+point. This gives a finite procedure even with singular frozen pairs.
+The perturbation proof is formalized, whereas this polytope algorithm is
+a separate paper argument.
+
+\paragraph{Why equality is a substantive test.}
+In an auxiliary game, the roller wins one stake with probability $1/4$
+and otherwise passes the turn with the board unchanged. Keep the same
+cube rules. For player $i$ use roller-relative values $A_i$ when the
+other player owns and $B_i$ when self-owned. With $j=1-i$ we obtain
+\[
+ A_i=1/4-3B_j/4,\qquad
+ B_i=\max\{1/4-3A_j/4,\min(1,2A_i)\}.
+\]
+The pairs $(B_0,B_1)=(1/7,2/7),(2/7,1/7),(1/5,1/5)$ all solve the
+equations. Thus even geometric stopping need not imply uniqueness of
+normalized values. This example makes no assertion of nonuniqueness
+on a backgammon board.
+
+\subsection{A finite test for uniqueness}\label{sec:weight}
+For numerical work revert to signs for the player on roll. Use rights
+$r=0,1,C,J$ for opponent ownership, own ownership, ordinary center and
+Jacoby center. Role swap $\rho$ interchanges 0 and 1 and fixes both
+centers. For a table $X$ the rolled value in this representation is
+\[
+ A_r(X)(s)=-\frac1{36}\sum_d w_d\min_{t\in E(s,d)}X_{\rho(r)}(t).
+\]
+Here $d$ runs over 21 unordered pairs, $w_d$ is 1 for doubles and 2
+otherwise, and $E$ lists legal successors, including terminal sentinels.
+Roller-oriented tables apply to either player at a node. For a fixed
+point that need not be symmetric, use two copies with the roller
+identity retained and reverse sign and interval order for player 1.
+
+Starting from $[-3,3]$, compute rolled intervals using $A_r$ on opposite
+endpoints, rounding outwards in exact integer arithmetic. At rights other
+than 0 take the maximum with $D(x)=\min(1,2x)$ evaluated at the current
+opponent-owned rolled endpoints. This encloses every fixed point by
+Theorem~\ref{thm:limits}. At horizon zero, never offer and pass any
+offer. At positive horizons choose the branch guaranteeing the lower
+bound, decrementing the horizon after each checker turn. The finite
+iterates thus certify security even against opponents without limits.
+This is a different policy from using a single final table at every turn.
+
+\begin{proposition}\label{prop:weight}
+Suppose a reached box $[l,u]$ is known to contain every normalized fixed
+point. At every roll retain each child $t$ with $l(t)\le\min_{t'}u(t')$
+in the appropriate swapped right. Give each live owned node a positive
+weight $h$, zero at terminals. Write $W_r$ for the dice average of the
+largest retained child weight at right $r$. Let
+$[a_r,b_r]=[A_r(u),A_r(l)]$. The following tests at all owned states
+suffice for uniqueness.
+\begin{align*}
+ h_0&\ge1+W_0,& h_1&\ge1,\\
+ b_1\ge D(a_0)&\implies h_1\ge1+W_1,&
+ 2a_0\le1,\ 2b_0\ge a_1&\implies h_1\ge1+2W_0 .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Let $d$ be the largest absolute coordinate difference between any two
+fixed points, divided by the coordinate weight, over the owned nodes.
+For each roll no discarded move can attain the optimum anywhere in the
+box. Hence the difference of the roll averages is at most $dW_r$.
+Rolling at right 1 can be optimal only if $b_1\ge D(a_0)$. A take that
+affects the maximum requires $2a_0\le1$ and $2b_0\ge a_1$. A pass has
+zero variation. More explicitly, join the two fixed vectors by a line
+segment in the box. The restriction of each coordinate to this segment
+is continuous and piecewise affine. On each affine interval the active
+branch has the stated slope bound. Summing the bounds times the lengths
+of these intervals gives the same bound over the segment.
+Therefore all coordinate differences are at most
+$(h-1)d$. Taking the maximum of the ratios gives
+$d\le(1-1/\max h)d$, forcing $d=0$. With owned values fixed, each
+centered component has constant continuation at an offer, and otherwise
+obeys the bounded-game stopping argument. It too is unique.
+\end{proof}
+
+\section{Finite databases and exact subgames}\label{sec:data}
+
+\subsection{Counting and ranking}
+For $n$ checkers per player, with off and bar allowed, the number of
+static placements including terminals and mutual locks is
+\begin{equation}\label{eq:counts}
+ \sum_{i,j\ge0,\ i+j\le24}
+ \binom{24}{i}\binom{24-i}{j}\binom{n+1}{i+1}\binom{n+1}{j+1}.
+\end{equation}
+Choose the occupied disjoint points and put one checker at each before
+distributing the rest into the occupied points, bar and off. Zero
+binomial coefficients remove infeasible cases. For $n=15$ the sum is
+$18{,}528{,}584{,}051{,}601{,}162{,}496$, agreeing with the historical
+count~\cite{counts}. Excluding both terminal sets by inclusion-exclusion
+leaves $18{,}528{,}583{,}971{,}150{,}472{,}385$ live placements before
+the mutual-lock test. In a mutual lock each side must fill its six
+home points twice and place a checker on the bar. Its remaining two
+checkers have 20 possible slots each (six home, twelve middle, off and
+bar). By inclusion-exclusion on collisions in the middle there are
+$\binom{21}2^2-12\cdot20^2+\binom{12}2=39{,}366$ locks, leaving
+$18{,}528{,}583{,}971{,}150{,}433{,}019$ live unlocked placements.
+These are counts of static coordinates, with the
+roller listed first. They are not lower bounds for an arbitrary
+compressed strategy representation.
+
+For one side sort the distances $p_1\le\cdots\le p_n$, padding with off
+zeros, and use the colexicographic rank
+$\sum_{i=1}^n\binom{p_i+i-1}{i}$. The transformation
+$p_i\mapsto p_i+i-1$ gives a strict combination. Grouping choices by
+the greatest element proves the formula inductively. Zero-based ranks
+run to $\binom{25+n}{n}-1$. In the small contact graphs two ranks can
+be joined by a matrix offset. Overlaps and exhausted pairs are excluded
+from reported live counts. The two-sided home solver instead uses total
+pips as primary order to expose the acyclic dependencies.
+
+\subsection{Homes and races}
+A side in its last six points has $\binom{21}{6}=54{,}264$ possible
+fifteen-checker configurations including the empty side. For a live
+side $a$, write $E(a,d)$ for all endpoints for roll class $d$. Complete
+used-die orders have strictly decreasing pips, and a die is always
+playable until exhaustion. Padding the empty board through the unused
+dice preserves its sole endpoint. This simplification is local to the
+home graph. For expected rolls until exhaustion, and separately for
+win probability against another optimal side, use
+\begin{align*}
+ H(a)&=1+\tfrac1{36}\sum_d w_d\min_{t\in E(a,d)}H(t),\qquad H(0)=0,\\
+ P(a,b)&=1-\tfrac1{36}\sum_d w_d\min_{t\in E(a,d)} P(b,t),\qquad P(b,0)=0.
+\end{align*}
+The choice minimizing mean completion time need not maximize winning
+probability. The checked one-sided graph has 9,208,660 endpoint entries
+over all roll classes and longest path 33. Integers with denominator
+$36^{33}$ suffice for the one-sided objective. Each exact text record
+includes one minimizing child per roll. The first two live two-sided
+games contain 36 and 729 pairs, replayed by the Lean kernel on a dedicated
+padded model. With two checkers on 6 on each side, the roller wins with
+probability $410592493/544195584$.
+
+A sufficient and closed non-contact condition is
+$\max a+\max b\le24$. For at most $n$ active checkers on each side
+its live count is
+\[
+  \sum_{p=1}^{23}\binom{p+n-1}{n-1}
+       \left(\binom{24-p+n}{n}-1\right).
+\]
+This gives $1{,}402{,}609{,}279{,}900{,}141$ for $n=15$ and
+$10{,}477{,}351$ for $n=4$. When $n<15$ both have borne off and only
+single wins are possible. Every nonfinal turn drops at least two pips,
+so $12n+1$ turns suffice. Acyclicity also bounds all possible stakes.
+For signed equity $E$ store $(E+1)S/2$ at scale $S=36^{12n+1}$.
+At each roll subtract the averaged opponent minima from $S$.
+The offer in these units is $\min(S,2R_0-S/2)$ with $R_0$ the rolled
+opponent-owned field. These integers are exact since each expectation
+introduces only division by 36 and the half-unit divides 36. Independent
+C++ replay recomputes all 36 ordered rolls. The certificate for four
+left contains 41,909,404 exact values. For the two-on-6 example the
+centered choice is double/take, with equity $605455/629856$, versus
+$2279287/3779136$ for rolling.
+
+\subsection{All six-point homes}
+For the larger $54{,}263^2$ live home pairs a loser with fifteen active
+checkers loses a gammon, subject to Jacoby. A backgammon is impossible.
+For cubeless points, take $S=2^{30}-1$. An independent scan of the
+signed integers $M$ verifies
+\[
+ \left|36M(a,b)+\sum_d w_d\min_{t\in E(a,d)}M(b,t)\right|\le18
+\]
+and the exact terminal row. This bounds each local error by $1/(2S)$.
+If $h(a)$ is the longest remaining one-sided path, $h(a)+h(b)$ falls
+on every move. Nonexpansiveness and induction give value error at most
+$33/S$ and security loss at most $66/S$ for policies minimizing the
+stored opponent values. The latter bound follows by comparing the
+stored table to both the optimal and one-policy-fixed games, each
+within $33/S$.
+
+For cubeful money, store just one upper integer $u_r$ per field, now
+with $S=16{,}383$. Denote $D_S(z)=\min(S,2z)$. Reconstruct the lower
+endpoints
+\[
+ l_0=\lfloor A_0(u)\rfloor,\qquad
+ l_r=\max\{\lfloor A_r(u)\rfloor,D_S(l_0)\}\quad (r\ne0).
+\]
+Use exact terminal integers and check $-2S\le l_r\le u_r\le2S$,
+$u_r\ge A_r(l)$ and, when applicable, $u_r\ge D_S(u_0)$.
+First solve the two owned fields, then each centered variant with the
+same ownership boundary. The ordering by total pips and the roll-only
+right 0 at a take prove the brackets by induction. Minimize the
+successor's upper bound, offer when the offer lower bound beats the
+rolled lower bound, and take when $2u_0\le S$. These choices certify
+security within the pre-roll width. When stating the response guarantee
+in the old stake, account for the extra factor of two after a take.
+
+\subsection{Contact, renewal and stake control}
+With one original checker per player a hit cuts the dependency at one
+of 25 states with a barred roller. Every other nonterminal transition
+strictly decreases the pip sum. Fixing a trial policy, express each row
+as an affine function of the bar values, then solve the small rational
+system. With a fixed score and stake one needs at most two role
+orientations, hence 50 unknowns. At a take insert the result from the
+larger stake. At a match award use the solution at a smaller sum of
+away scores. Exact independent evaluation gives 104 contexts and 62,504
+live values for matches through five, and 13 contexts for each money
+variant capped at 64.
+
+With an unlimited cube and one original checker substitute twice the
+opponent-owned roll row for every accepted offer. Across four fields
+this needs at most 100 unknowns. A candidate derived from an interval
+midpoint passed exact checks on all 2,404 values, including 86,544
+ordered roll decisions. The largest reduced denominator has 1,087 bits.
+The preceding divergence construction rules out assuming arbitrary
+profiles integrable even in this small game.
+
+To prove security, attach a role bit indicating which player follows
+the proposed strategy. For each owned state verify an integer $h\ge1$
+dominating the expected future bound, using terminal value 1, factor
+2 on accepted doubles, and maxima at all opposing decisions. The
+one-checker exact policies have a verified peak of 30. Iterating to a
+finite horizon bounds expected stopped stake by $h$ times initial stake.
+The stake never decreases. By monotone convergence its terminal
+expectation is finite. The centered stage can increase the bound by
+at most a factor of two before entering an owned state. The stopped
+continuation is dominated by three times final stake, so dominated
+convergence proves both exact security inequalities against arbitrary
+deviations.
+
+For three original checkers (Hypergammon), stationary policies obtained
+from an interval table have a weaker but useful independent certificate.
+First verify the signed one-step inequalities, using opposite endpoints
+when swapping players. Verify an absolute stake barrier for the
+\emph{pair} of policies. Next, for either designated policy follower,
+let $X$ be its lower guarantee, equal to the roller lower endpoint or
+the negative roller upper endpoint as appropriate. Check a rank at every
+owned state with $X>0$ guaranteeing at least $p=36^{-K}$ chance of
+a win against arbitrary opposition within $K$ turns. A favorable roll
+must work for the designated choice, or for \emph{every} choice when the
+opponent moves. A possible pass is included in the test.
+
+Let $A,B$ be the positive and negative parts of the follower's terminal
+payoff, $A_n,B_n$ the expectations already realized by turn $n$, and
+$c_n$ the stake in units of the initial stake. The finite-horizon
+security inequalities imply
+\[
+ X_0\le A_n-B_n+\E[\mathbf1_{T_{\rm end}>n}\,c_n X_n].
+\]
+When $\E A<\infty$, the positive continuation term is at most
+$3\Prob(T_{\rm end}>n)+(3/p)(\E A-A_n)$. The first term covers centered
+survivors and the second uses a future win of at least the current
+stake with conditional probability $p$ on every positive owned survivor.
+It follows that $\E B<\infty$ and $X_0\le\E A-\E B$.
+The other defined case with infinite positive part is immediate.
+Thus this stationary certificate applies to deviations with a defined
+expectation. Finite-cutoff policies have a separate unconditional argument.
+
+\section{Computational evidence and limitations}\label{sec:results}
+Table~\ref{tab:results} separates exact arithmetic from interval results.
+The label \emph{left} counts the active checkers of a standard fifteen.
+The label \emph{original} sets the population at the start. Distinct
+rows can overlap. The roller is specified and both sides are live except
+where indicated.
+
+\begin{table}[htbp]
+\caption{Verified numerical slices. The cubeless full-home error is a
+radius. Other nonzero errors are full widths in signed points per
+current stake.}\label{tab:results}
+\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}Yrrl@{}}
+\toprule
+Domain & Boards & Fields per board & Result\\
+\midrule
+One-sided home, including empty & 54,264 & 1 & exact mean\\
+Two-sided home, at most six left & 851,929 & 4 & exact\\
+Non-contact, at most four left & 10,477,351 & 4 & exact\\
+All homes, cubeless & 2,944,473,169 & 1 & $33/(2^{30}-1)$\\
+All homes, money & 2,944,473,169 & 4 & $40/16{,}383$\\
+One original, unlimited & 601 & 4 & exact\\
+Two original, cubeless & 106,552 & 1 & $120/2^{56}$\\
+Three original, cubeless & 7,953,353 & 1 & $116/2^{56}$\\
+Up to three left, cubeless & 7,953,353 & 1 & $123/2^{56}$\\
+Three original, money & 7,953,353 & 4 & $122/2^{28}$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For one and two original checkers, independent finite-horizon replays
+from $[-3,3]$ match the published four-field matrices at 33 and 119
+turns. The weight tests of Proposition~\ref{prop:weight} give maxima 17
+and 43. The three-original stationary certificate has a pair bound of
+$715/16$ on expected final stake for the owned fields and maximum
+positive-win rank 8. The file formats, ordering conventions, tie breaks
+and calls to the replay programs appear in the \repo.
+
+\paragraph{Comparison with a practical engine.}
+We generated the GNU Backgammon 1.08.003 two-sided six-by-six table
+with its supplied utility and compared it to the exact six-left data.
+A check using its own reader agreed on rank and displayed
+fields for 923 pairs. Accounting for the immediate offer before comparing
+centered and owned pre-roll values, the largest observed absolute
+discrepancy across 3,407,716 signed fields was below 0.000199.
+This comparison does not enter any proof.
+
+We also defined an opponent that minimizes the opponent's stored
+16-bit cubeless value, breaking ties by the local pip ordering. On seven
+of 17,890,509 unordered-roll decisions every table-minimizing endpoint
+was suboptimal. For instance, at $(1,1,2,5,5,6)$ against $(1,1,3,4,4)$
+with 3-1, bearing off one from 1 and moving $6/3$ beats bearing off one
+from 1 and moving $5/2$ by $4637/3673320192$ in win probability.
+The stored comparison reverses the order. Against an exact best response
+the proxy's worst loss in win probability when on roll is
+$2035/816293376$. The proxy omits GNU's other evaluators and search.
+These figures apply only to that defined comparator.
+
+\paragraph{Resources.}
+The runs shared a machine with four CPU equivalents and a 16~GiB
+memory limit. The solvers generally used up to three threads.
+Table~\ref{tab:cost} reports individual runs, with verifier times for the
+final scans. Filesystem caching and concurrent builds affect times.
+The figures are not controlled hardware comparisons.
+The data-generation and verification code uses CPU arithmetic throughout.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Measured seconds and solver peak resident set in GiB. Home
+verifier time excludes independent graph generation. The money contact
+row includes the interval solve only, with its combined final scan.}
+\label{tab:cost}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Run & Solve wall & Solve CPU & Verify wall & Peak GiB\\
+\midrule
+Four-left races &328.31&326.91&84.73&2.89\\
+Full homes, cubeless &195.42&302.17&65.30&11.02\\
+Full homes, two owned &324.11&904.48&308.42&14.06\\
+Full homes, centered &618.91&1385.20&408.09&12.52\\
+Full homes, Jacoby &570.80&1347.20&608.91&12.83\\
+Three original, cubeless &804.46&1572.35&48.29&3.76\\
+Three left, cubeless &742.77&1449.95&27.93&3.76\\
+Three original, money &680.07&1974.43&50.93&4.08\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility.}
+The project uses Lean 4.19.0 and the matching pinned Mathlib, C++20 and
+standard-library Python. The public artifacts include the small and
+medium tables, source, hashes and measurement logs. The largest matrices
+are reproducible from the programs and verified using their raw-stream
+digests and independent Bellman checks. A digest alone does not establish
+a value. Tile-local mixed differences, modular zigzag encoding and byte
+planes followed by lossless Zstandard compression allow individual
+queries without whole-table decompression. On all 851,929 six-left pairs the exact rational values
+lie in all five full-home intervals, and the Jacoby difference vanishes.
+This uses independent index translation and integer comparisons.
+The centered Jacoby difference occupies 41,186,192 bytes relative to the ordinary centered
+table. The large numerical checks depend on ordinary execution and their
+input interpretation. The Lean terms do not certify those binaries.
+
+\paragraph{Formal boundary.}
+The theorem chain runs from a declarative prefix rule to complete trace
+enumeration, checker conservation, stopping, bounded-game fixed points,
+positional selectors, finite mixed trees and their limits. The infinite
+game is related to limits of finite history trees by the uniform tail
+argument. In particular, a general probability measure on infinite
+histories is not part of the Lean development. The extremal fixed-point,
+finite-arena limit and perturbation results are formal. The equality to
+the personal-limit strategy-class extrema uses the ownership argument
+given in Section~\ref{sec:limits}. A proof relative to the formal rules
+does not certify a federation's interpretation of a disputed ruling.
+
+\paragraph{Remaining problem.}
+A single explicit byte for each live static placement already takes
+roughly 18.5 decimal exabytes. There is no implication that a compressed
+solution needs that much space. A viable computation needs a much smaller
+lossless representation, stronger decomposition, or short certificates
+for groups of states. The existence theorem leaves the central
+numerical question unresolved. We do not know the optimal full opening
+play on each roll, a practical exact answer for an arbitrary standard
+contact board, or whether the two normalized limits coincide there.
+The unrestricted all-strategy real payoff fails for the reason proved in
+Section~\ref{sec:undefined}. Any further claim of a strong money solution
+therefore requires an explicit strategy or payoff convention.
+
+\begin{thebibliography}{99}\small
+\bibitem{wbgf} World Backgammon Federation.
+\emph{Tournament Rules}, edition 2.1, August 2023.
+\href{https://wbgf.info/tournament-rules}{Official rules page}.
+\bibitem{usbgf} United States Backgammon Federation.
+\emph{Tournament Rules}, January 2025.
+\href{https://usbgf.org/tournament-rules/}{Official rules page}.
+\bibitem{boros} E. Boros and V. Gurvich.
+\emph{Why Chess and Backgammon Can Be Solved in Pure Positional Uniformly
+Optimal Strategies}. RUTCOR RRR 21-2009, Theorem 2.
+\href{https://rutcor.rutgers.edu/~gurvich/BackGammon.pdf}{Report}.
+\bibitem{shapley} L. S. Shapley.
+Stochastic games. \emph{Proc. Natl. Acad. Sci. USA} 39 (1953), 1095--1100.
+\href{https://doi.org/10.1073/pnas.39.10.1095}{DOI}.
+\bibitem{patek} S. D. Patek and D. P. Bertsekas.
+Stochastic shortest path games. \emph{SIAM J. Control Optim.} 37 (1999), 804--824.
+\href{https://doi.org/10.1137/S0363012996299557}{DOI}.
+\bibitem{even} R. Koca, C. T. McMullen, and respondents.
+Discussion of finite duration in backgammon, 1994.
+\href{https://www.bkgm.com/rgb/rgb.cgi?view+1423}{Backgammon Galore archive}.
+\bibitem{floyd} P. Tanenbaum, G. Wong, and respondents.
+Undefined equity, 1997.
+\href{https://www.bkgm.com/rgb/rgb.cgi?view+366}{Backgammon Galore archive}.
+\bibitem{tesauro} G. Tesauro.
+TD-Gammon, a self-teaching backgammon program, achieves master-level play.
+\emph{Neural Computation} 6 (1994), 215--219.
+\href{https://doi.org/10.1162/neco.1994.6.2.215}{DOI}.
+\bibitem{bots} T. Keith.
+\href{https://www.bkgm.com/articles/Keith/DepreliBotComparison/index.html}{Account of the Depreli bot comparisons}, updated 2012.
+\bibitem{gnu} GNU Backgammon.
+\href{https://www.gnu.org/software/gnubg/manual/gnubg.html}{Manual}.
+The empirical comparison uses version 1.08.003.
+\bibitem{keeler} E. Keeler and J. Spencer.
+Optimal doubling in backgammon. \emph{Operations Research} 23 (1975).
+\href{https://doi.org/10.1287/opre.23.6.1063}{DOI}.
+\bibitem{higgins} M. Higgins.
+\emph{Cube handling in backgammon money games under a jump model}.
+\href{https://arxiv.org/abs/1203.5692}{arXiv 1203.5692}, 2012.
+\bibitem{counts} W. Trice (1997), T. Keith and D. Billings (2004),
+discussions of the
+\href{https://www.bkgm.com/rgb/rgb.cgi?view+371}{full placement count}
+and \href{https://www.bkgm.com/rgb/rgb.cgi?view+1167}{race count}.
+\end{thebibliography}
+\end{document}

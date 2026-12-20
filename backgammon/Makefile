@@ -172,3 +172,10 @@ one-live: | build
 	xz -dc certs/one-live.xz | cmp build/one-live.json -
 verify-one-live:
 	python3 src/check_one_live.py certs/one-live.xz
+paper:
+	cd paper && pdflatex -halt-on-error -interaction=batchmode main.tex
+	cd paper && pdflatex -halt-on-error -interaction=batchmode main.tex
+	cd paper && grep -E 'Warning|Overfull' main.log | head -30
+.PHONY: verify-home-overlap
+verify-home-overlap: build/codec
+	python3 scripts/cube_overlap.py
