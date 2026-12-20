@@ -25,3 +25,5 @@ import DoubleSix.Guard
 import DoubleSix.Post
 import DoubleSix.Scores
 import DoubleSix.Extremal
+import DoubleSix.Attainment
+import DoubleSix.Geometric

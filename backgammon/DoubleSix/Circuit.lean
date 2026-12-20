@@ -83,3 +83,44 @@ theorem program_eq (x : Node → ℝ) : Piecewise.value x (program j s) = F j x 
 
 #print axioms program_eq
 end DoubleSix.Circuit
+
+namespace DoubleSix.Circuit
+open DoubleSix.Piecewise DoubleSix.Unlimited DoubleSix.Rules
+variable {S : Type}
+
+theorem select_positive (k : Bool) (b : Expr S) (hb : Positive b)
+    (l : List (Expr S)) (h : ∀ i ∈ l, Positive i) : Positive (select k b l) := by
+  induction l with
+  | nil => exact hb
+  | cons i l ih =>
+    exact ⟨h i List.mem_cons_self,ih fun j hj => h j (List.mem_cons_of_mem _ hj)⟩
+
+theorem total_positive (l : List (Expr S)) (h : ∀ i ∈ l, Positive i) :
+    Positive (total l) := by
+  induction l with
+  | nil => trivial
+  | cons i l ih =>
+    exact ⟨h i List.mem_cons_self,ih fun j hj => h j (List.mem_cons_of_mem _ hj)⟩
+
+theorem avg_positive (j : Bool) (s : Node) : Positive (average j s) := by
+  have ok (r : Roll) (m : Full.Plays s r) : Positive (after j s r m) := by
+    unfold after
+    split <;> trivial
+  apply And.intro (by norm_num : (0:ℚ) ≤ 1/36)
+  apply total_positive
+  intro a ha
+  obtain ⟨d,_,rfl⟩ := List.mem_map.mp ha
+  unfold rolled
+  apply select_positive _ _ (ok _ _)
+  intro t ht
+  obtain ⟨m,_,rfl⟩ := List.mem_map.mp ht
+  exact ok _ _
+
+theorem positive (j : Bool) (s : Node) : Positive (program j s) := by
+  unfold program
+  split
+  · split <;> exact ⟨avg_positive j s,trivial,by norm_num,avg_positive j (afterTake s)⟩
+  · exact avg_positive j s
+
+#print axioms positive
+end DoubleSix.Circuit

@@ -12,6 +12,8 @@ For the lower solution provide rational tables a and w, and a nonnegative intege
 2. In each coordinate w < a, w < T(w) and w ≤ Tⁿ(−3).
 3. At every binary min or max gate in every one-turn computation, the same weak order of its children holds when evaluating at a and at w. A tie at either endpoint admits either ordering.
 
+4. For the [strategy guarantee](attainment.md), the implementation also checks separation. If one input at a gate is strictly larger at a, that same input at w must be at least the smaller input at a. This additional inequality holds sufficiently close to a by continuity.
+
 All tests are finite. A node label is a rational number or a variable, a sum, a rational scaling, a minimum or a maximum. Dice probabilities use 36 equal contributions. The accepted offer has factor two and no second offer before rolling. The check covers all subexpressions, including choices that the first player's strategy will never use.
 
 ## Soundness
