@@ -80,3 +80,4 @@ import DoubleSix.RateLimit
 import DoubleSix.ExpRound
 import DoubleSix.RateSolve
 import DoubleSix.RateEntropy
+import DoubleSix.LoneRank

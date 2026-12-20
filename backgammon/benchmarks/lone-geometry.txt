@@ -1,0 +1,12 @@
+'DoubleSix.Lone.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/LoneWord.olean', 'DoubleSix/LoneWord.lean'] status=0 wall=2.493s cpu=1.000s rss=459560KiB
+'DoubleSix.Lone.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/LoneTurn.olean', 'DoubleSix/LoneTurn.lean'] status=0 wall=1.332s cpu=0.536s rss=443480KiB
+'DoubleSix.Lone.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Lone.split_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/LoneOrder.olean', 'DoubleSix/LoneOrder.lean'] status=0 wall=2.949s cpu=2.165s rss=465780KiB
+'DoubleSix.Lone.rivals' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/LonePreferred.olean', 'DoubleSix/LonePreferred.lean'] status=0 wall=0.867s cpu=0.680s rss=437408KiB
+'DoubleSix.Lone.ranks' does not depend on any axioms
+'DoubleSix.Lone.ranked' depends on axioms: [propext, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/LoneRank.olean', 'DoubleSix/LoneRank.lean'] status=0 wall=2.737s cpu=2.201s rss=622924KiB
