@@ -110,3 +110,15 @@ Computed 10,477,351 pairs with 41,909,404 exact fields, using 3,031,900 KiB peak
 ## 03:29 · Constructive finite-depth theorem
 
 Lean Executable proves an equality between running the rational evaluator on 15-checker boards at any requested depth and the corresponding real Bellman iterate. Initial proves sufficient bounds from cash rewards. Depth.capped provides a computable common depth for absolute tolerance 2^−b for cap 2^k, using a geometric tail bound. This is an algorithmic theorem, not a claim that evaluation at that depth is feasible. Even its turn count involves 36^5411. No numerical equilibrium from the full standard opening was obtained.
+
+## 03:31 · Unrestricted home pilot design
+
+For every six-point home pair the pip graph is acyclic, even with a normalized unlimited cube. Compute opponent-owned and roller-owned lower and upper bounds first. On any accepted double, the value starts at twice the opponent-owned roll. Reuse this boundary in separate centered ordinary and Jacoby passes. A full three-int16-field scalar database would need 17.67 GB before error radii. The first pilot uses directed integer intervals in two owned fields (16-bit lower and a byte for width per field, scale 16,383). For 10 left, size 8,008² × 6 bytes ≈385 MB and order 10¹⁰ action visits. Budget 3 minutes, under 1 GiB. Check max widths, overflow and compression before scaling. No paid compute.
+
+## 03:32 · Standard late contact
+
+7,953,353 live pairs, 323 interval iterations, width ≤123/2^56 signed points. Solver 742.769 s wall, verification 27.928 s wall. All 587,926 no-contact fields enclosed their exact single-win values. The two different three-checker games intersected throughout the 106,552-state domain where scores must coincide. The standard game has at least twelve off each, no gammon is possible.
+
+## 03:33 · Home pilot and disk plan
+
+10-left owned rights finished in 4.969 s including checkpoint writes, peak 390,808 KiB, preliminary width 26/16,383. Only the two upper endpoints are needed in the certificate. Lower endpoints can be derived row by row directly from the upper table, first for opponent ownership and then for the owned offer. This saves 5.89 GB of persistent state at full scale. Before the large calculation, test a reversible 2D difference codec on the checked cubeless table, streaming its 11.78 GB in slabs, with a raw worst case plus header (fallback if incompressible). Budget 5 minutes, 256 MiB scratch and two full checks to recover the raw digest. Do not retire a regenerable raw copy unless exact round-trip is checked.

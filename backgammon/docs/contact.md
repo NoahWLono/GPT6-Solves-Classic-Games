@@ -17,3 +17,14 @@ The solver stores a packed sparse graph, using the low 24 bits for the successor
 ## Exact one-checker renewal system
 
 In this game one opponent checker can never block. A turn without a hit strictly lowers the sum of distances, including from the bar. After any nonterminal hit, the new roller starts on 25. Cut all such dependencies at the 25 states (25,j), j=1…25. For a candidate deterministic policy, work up in total pips, writing every value as an affine function of these 25 unknowns. Substitute their own rows and solve the resulting 25×25 rational system by elimination. Uniform stopping gives uniqueness for any fixed policy. This is a feedback vertex set reduction of a 601-state cyclic game. A candidate is extracted from the integer lower bounds. Only a successful independent Bellman test with **all** alternatives in the Python reference game accepts its exact values. The certificate is plain JSON triples (a,b,rational string). Recover optimal play by minimizing the opponent value after each roll. This argument does not generalize unchanged to blocked dances or multiple-bar positions.
+
+## Ordinary endgame with three or fewer active
+
+The `single` variant uses the identical graph on n=3 with all terminal payoffs ±1. Interpreting the three variable slots as the last three of fifteen and adding twelve off zeros to each side commutes with every checker step. No checker can come back from off. Blocking, entry, bearing-off and maximum-use tests are unchanged. Thus it covers a closed part of standard cubeless play and all such one-point match positions. Utility is signed equity. Convert to win probability by (1+equity)/2. On the overlap where both players have already borne off one of three, the ordinary three-original game must also agree. [All 106,552 of these interval pairs intersect](../benchmarks/overlap.txt).
+
+```sh
+make verify-single
+python3 src/query.py single 3 build/single3.audit bar,5,5 21,23,23 --dice 3 2
+```
+
+For a full overlap check, run `PYTHONPATH=src python3 scripts/overlap.py --contact` after verifying both contact variants, both race sizes and building the full cubeless home matrix.

@@ -56,7 +56,7 @@ class Database:
             if (a,b) in groups:
                 continue
             if a[0]==self.total:
-                lo=hi=Fraction(multiplier(b))
+                lo=hi=Fraction(1 if self.mode=="single" else multiplier(b))
             else:
                 opp=self.interval(active(b),active(a))
                 lo,hi=-opp[1],-opp[0]
@@ -64,7 +64,7 @@ class Database:
         return sorted(groups.values(),reverse=True)
 
     def opening(self):
-        if self.mode!='contact':
+        if self.mode not in ('contact','single'):
             raise ValueError('contact only')
         start=tuple(range(25-self.n,25))
         opts=[self.options(start,start,r) for r in ROLLS if r[0]!=r[1]]
@@ -73,7 +73,7 @@ class Database:
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('mode',choices=['home','contact'])
+    ap.add_argument('mode',choices=['home','contact','single'])
     ap.add_argument('n',type=int)
     ap.add_argument('file')
     ap.add_argument('x',nargs='?',help='roller, comma-separated distances')

@@ -17,6 +17,7 @@
 | One **original** checker each, including contact | 601 exact cubeless values, capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. Finite expected stake for the policy pair. Security against deviations with defined payoff | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
+| Up to three **left** per side in standard play, including contact | 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
 | Standard money without a cube cap | A reachable profile has no ordinary expected payoff | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
 
 Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. No neural evaluations or rollouts are used as proofs.
@@ -34,6 +35,7 @@ make races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
 make renew                # generate exact cubeless one-man values again
 make verify-live N=3      # cube bounds, expected stake and win ranks
+make verify-single        # up to three active per side of the standard fifteen
 make verify-contact N=3   # unpack + independently scan the Hypergammon intervals
 ```
 

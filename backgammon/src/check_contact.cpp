@@ -18,6 +18,7 @@ using independent::Men;
 struct Audit {
     const vector<Box>& db;
     int m;
+    bool single;
     int length,precedence;
     Box best;
     void visit(Men &x,Men &y,int d,int e,int remaining,int played,int first) {
@@ -44,7 +45,7 @@ struct Audit {
         if(played<length || (played==length && priority<precedence)) return;
         Box child;
         if(!x.used) {
-            I loss= -scale*(y.count[0]?1:y.far()>=19?3:2);
+            I loss= -scale*(single || y.count[0]?1:y.far()>=19?3:2);
             child={loss,loss};
         } else child=db[y.index()*m+x.index()];
         if(played!=length || priority!=precedence) {
@@ -67,7 +68,8 @@ struct Audit {
     }
 };
 int main(int argc,char **argv) try {
-    if(argc!=3) throw invalid_argument("check_contact n raw");
+    bool single=argc==4 && string(argv[3])=="single";
+    if(argc!=3+int(single)) throw invalid_argument("check_contact n raw [single]");
     int n=stoi(argv[1]);
     if(n<1 || n>3) throw invalid_argument("n");
     int m=n==1?26:n==2?351:3276;
@@ -91,7 +93,7 @@ int main(int argc,char **argv) try {
     I gap=0,live=0,errors=0;
     #pragma omp parallel for schedule(dynamic,1) reduction(max:gap) reduction(+:live,errors)
     for(int a=1;a<m;++a) {
-        Audit verifier{db,m,0,0,{}};
+        Audit verifier{db,m,single,0,0,{}};
         for(int b=1;b<m;++b) if(!(forbidden[a]&side[b].used)) {
             auto v=db[a*m+b];
             ++live;

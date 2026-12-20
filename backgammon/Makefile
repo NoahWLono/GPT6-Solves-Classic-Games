@@ -94,3 +94,21 @@ live: build/livecube build/wins build/stake build/check_live
 verify-live: build/check_live
 	for k in live wins pair; do python3 scripts/contact_files.py unpack $(N) --kind $$k || exit 1; done
 	build/check_live $(N) build/live$(N).audit build/pair$(N).audit build/wins$(N).audit
+
+.PHONY: races4 verify-races4 single verify-single
+build/check_races4: src/check_races.cpp | build
+	$(CXX) $(CXXFLAGS) -DCHECKERS=4 $< -o $@
+races4: | build
+	python3 scripts/measure.py python3 src/races.py --four build/race4.bin
+verify-races4: build/check_races4
+	python3 scripts/measure.py build/check_races4 build/race4.bin
+	sha256sum -c certs/race4.sha256
+single: build/contact build/check_contact
+	python3 scripts/measure.py build/contact 3 build/single3.raw 600 single
+	build/check_contact 3 build/single3.raw single
+	sha256sum -c certs/single3.sha256
+verify-single: build/check_contact
+	python3 scripts/contact_files.py unpack 3 --kind single
+	build/check_contact 3 build/single3.audit single
+build/homecube: src/homecube.cpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lzstd -o $@

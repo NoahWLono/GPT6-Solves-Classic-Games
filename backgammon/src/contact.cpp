@@ -42,7 +42,10 @@ void save(const string &file,const vector<Range>& v) {
 } // namespace
 
 int main(int argc,char **argv) try {
-    if(argc<4 || argc>5) throw invalid_argument("contact N file iterations [resume]");
+    if(argc<4 || argc>6) throw invalid_argument("contact N file iterations [single] [resume]");
+    bool single=argc>4 && string(argv[4])=="single";
+    bool resume=argc>4 && string(argv[argc-1])=="resume";
+    if(argc!=4+int(single)+int(resume)) throw invalid_argument("flags");
     Boards g(stoi(argv[1]));
     string file=argv[2];
     int rounds=stoi(argv[3]);
@@ -58,13 +61,14 @@ int main(int argc,char **argv) try {
     }
     cerr<<"sides="<<g.N<<" live="<<live<<" edges="<<edges<<" build="<<elapsed()<<"\n";
     vector<Range> v(g.N*g.N);
-    for(int i=0;i<3;++i) v[i]={-(i+1)*S,-(i+1)*S};
+    for(int i=0;i<3;++i) v[i]={-(single?1:i+1)*S,-(single?1:i+1)*S};
     for(auto &slice:graph) for(int id:slice.states) v[id]={-3*S,3*S};
-    if(argc==5) {
-        if(string(argv[4])!="resume") throw invalid_argument("resume");
+    if(resume) {
         ifstream in(file,ios::binary);
         if(!in.read(reinterpret_cast<char*>(v.data()),v.size()*sizeof(Range)) || in.peek()!=EOF)
             throw runtime_error("checkpoint length");
+        for(int i=0;i<3;i++) if(v[i].lo!=-(single?1:i+1)*S || v[i].lo!=v[i].hi)
+            throw runtime_error("checkpoint mode");
         for(auto x:v) if(x.lo< -3*S || x.hi>3*S || x.lo>x.hi) throw runtime_error("checkpoint range");
     }
     auto next=v;

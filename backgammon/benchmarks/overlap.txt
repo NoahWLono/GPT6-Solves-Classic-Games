@@ -1,0 +1,5 @@
+race 3 and 4 agree on 587926 rows, 2351704 exact fields
+3-left contact contains the exact single-win race equities on 587926 pairs
+home 15 contains all 43681 exact 4-left home race equities
+single and scoring contact bounds intersect on all 106552 pairs with both sides off
+['python3', 'scripts/overlap.py', '--contact'] status=0 wall=2.447s cpu=2.291s rss=718612KiB
