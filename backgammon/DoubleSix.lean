@@ -125,3 +125,6 @@ import DoubleSix.CornerRun
 import DoubleSix.CornerLimit
 import DoubleSix.CashMoment
 import DoubleSix.CashCapSpeed
+import DoubleSix.CenterTest
+import DoubleSix.CenterGrid
+import DoubleSix.CenterBoth

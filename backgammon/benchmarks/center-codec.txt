@@ -1,0 +1,14 @@
+boards 262 positive center gaps 19 bytes 53892 to 6846
+['python3', 'src/center_codec.py', 'encode', 'certs/reduced-cash1.txt', 'build/z1.txt'] status=0 wall=0.098s cpu=0.041s rss=10368KiB
+owned rows 524 tested 23856 changed 20233
+owned rows 524 tested 27086 changed 23461
+Jacoby rows 524 tested 8428 changed 5224
+['python3', 'src/center_codec.py', 'decode', 'build/z1.txt', 'build/rz1.txt'] status=0 wall=0.199s cpu=0.125s rss=10752KiB
+exact replay h=1
+boards 2144 positive center gaps 0 bytes 4422279 to 549598
+['python3', 'src/center_codec.py', 'encode', 'certs/reduced-cash2.txt', 'build/z2.txt'] status=0 wall=0.111s cpu=0.086s rss=13056KiB
+owned rows 4288 tested 6098028 changed 5166831
+owned rows 4288 tested 6149471 changed 5214286
+Jacoby rows 4288 tested 1208722 changed 388259
+['python3', 'src/center_codec.py', 'decode', 'build/z2.txt', 'build/rz2.txt'] status=0 wall=44.412s cpu=31.565s rss=16896KiB
+exact replay h=2

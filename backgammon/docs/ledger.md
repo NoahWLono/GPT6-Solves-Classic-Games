@@ -862,3 +862,13 @@ Estimated under 100 MiB for each reduced sparse run and under a minute apiece. R
 [Uniform tail estimates](large-stakes.md) for the full standard program, in Lean. If N is the successful guard index, \(d=2^{-N}\), \(q=2+d/7\), the absolute final multiplier times \(q^{\#\text{takes}}\) has mean at most \(42q^{N+1}/d\). The current stake can be restored by scaling. The proof charges the price difference until a strict opposing deviation, then the reserve. No uniform duration estimate enters this constant.
 
 Linearity along the guard segment bounds personal-cap approximation and each parity subsequence of a common owned cap, even when the unlimited equations have multiple solutions. The error at n remaining takes is at most \(7(1-d/7)^{\max(n-N,0)}\). Need numerical guard indices for effective standard estimates and a sharper description of the common centered cap. Integrated build passed.
+
+## 17:51 · Four original checkers, coarse box and stake test
+
+Budgeted 210 directed sweeps at 2²⁷ on two rights, 8.86 GB in the generator plus 5.43 GB retained. Preflight the widths by independent streaming inspection. At most 256 weight iterations planned, starting at zero, using 11.58 GB plus runtime and a 1.36 GB result. Expect one to two hours on four virtual CPUs shared with one Lean worker. Independent move replay with the full interval cache needs about 15.6 GB, so defer it until the six-checker Lean run has released its memory. The stake replay uses a smaller separate prefix cache.
+
+## 18:01 · Three rights from the ordinary center
+
+[Recovery and parity](center-recovery.md). Proved an order-preserving bijection and sup isometry on real ordinary fixed points. Two bounded optimal stopping problems recover the owned prices, and a third gives Jacoby. Proved convergence with a geometric error to each of the two selected centered games. Convergence at every ordinary centered pre-roll state is equivalent to saddle existence in every phase, for either convention. Global equality remains open.
+
+Estimated below 100 MiB and a few million to tens of millions of integer row visits for the larger compressed example. Implemented and kernel-checked the mathematical integer update rule, then independently reconstructed the DSRC1 files, with no supplied owned or Jacoby prices. Four points used 6,846 bytes and eight points 549,598, including denominator and sweep index. All 19,248 signed fields reproduced byte for byte and passed the separate audit and corruption tests. The eight-point decoder used 16.5 MiB and 44.4 seconds wall time. The reduction eliminates two thirds of the ordinary fixed-point unknowns. The bounded oracle costs still have to be paid.

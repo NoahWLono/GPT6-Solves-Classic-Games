@@ -263,6 +263,17 @@ reduced-cash: | build
 verify-reduced-cash:
 	for i in 1 2; do python3 src/check_reduced_cash.py certs/reduced-cash$$i.txt || exit 1; done
 	python3 -m unittest discover -s tests -p test_reduced_cash.py
+
+.PHONY: center-codec
+center-codec: | build
+	set -e; for i in 1 2; do \
+	  python3 src/center_codec.py encode certs/reduced-cash$$i.txt build/z$$i.txt; \
+	  cmp build/z$$i.txt certs/center$$i.txt; \
+	  python3 src/center_codec.py decode certs/center$$i.txt build/rz$$i.txt; \
+	  cmp build/rz$$i.txt certs/reduced-cash$$i.txt; \
+	  python3 src/check_reduced_cash.py build/rz$$i.txt; \
+	done
+	python3 -m unittest discover -s tests -p test_center_codec.py
 build/feedback: src/feedback.cpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
 build/lift_system: src/lift_system.cpp | build

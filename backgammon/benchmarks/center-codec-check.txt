@@ -1,0 +1,51 @@
+set -e; for i in 1 2; do \
+  python3 src/center_codec.py encode certs/reduced-cash$i.txt build/z$i.txt; \
+  cmp build/z$i.txt certs/center$i.txt; \
+  python3 src/center_codec.py decode certs/center$i.txt build/rz$i.txt; \
+  cmp build/rz$i.txt certs/reduced-cash$i.txt; \
+  python3 src/check_reduced_cash.py build/rz$i.txt; \
+done
+boards 262 positive center gaps 19 bytes 53892 to 6846
+owned rows 524 tested 23856 changed 20233
+owned rows 524 tested 27086 changed 23461
+Jacoby rows 524 tested 8428 changed 5224
+boards 262 traces 1777 prices 2096 counter 64 denominatorBits 76 maxTurns 14
+checks {'strict': 6171, 'opponent': 21, 'roller': 19, 'ordinary': 19, 'Jacoby': 18} gaps 77 maxGap (Fraction(3, 14), ((0, 5), (0, 5)), 3)
+opening ordinary starter 861286027451/1120010175396 861286027451/1120010175396 freshLower 0
+opening Jacoby starter 131/180 131/180 freshLower 0
+reachable 428 reachableGaps 12 byRight {'opponent': 3, 'roller': 3, 'ordinary': 3, 'Jacoby': 3}
+shortest 5 ((1, 4), (0, 2)) opponent 1/28 witness ((((3, 4), (3, 4)), 2, (1, 2)), (((5, 5), (1, 3)), 2, (1, 2)), (((3, 5), (3, 4)), 2, (2, 2)), (((3, 5), (0, 1)), 0, (1, 2)), (((0, 5), (1, 4)), 1, (1, 2)))
+bar 1 opponent 1/28 1/7 depth 6
+bar 2 opponent 1/28 1/7 depth 7
+bar 1 roller 1/7 2/7 depth 6
+bar 2 roller 1/7 2/7 depth 7
+bar 1 ordinary 1/14 2/7 depth 6
+bar 2 ordinary 1/14 2/7 depth 7
+bar 1 Jacoby 1/14 2/7 depth 6
+bar 2 Jacoby 1/14 2/7 depth 7
+verified
+boards 2144 positive center gaps 0 bytes 4422279 to 549598
+owned rows 4288 tested 6098028 changed 5166831
+owned rows 4288 tested 6149471 changed 5214286
+Jacoby rows 4288 tested 1208722 changed 388259
+boards 2144 traces 31556 prices 17152 counter 128 denominatorBits 853 maxTurns 200
+checks {'strict': 390518} gaps 0 maxGap None
+opening ordinary starter 5228734630039576695202945016866758707463985888126563866814603419398272329146367489927031636025559652193928860536194165925241465590641653040521180049030757281976706871834257310353868417804051794507094186449569352845337105409733059422579/10246009186838398502021329055835881695499746912700359780859321490498276178884246150036923175215639045599558549295571893122842233811958882573352757344193521871273107911341284973904673101776975652336819720608338457986179793210863740518400 5228734630039576695202945016866758707463985888126563866814603419398272329146367489927031636025559652193928860536194165925241465590641653040521180049030757281976706871834257310353868417804051794507094186449569352845337105409733059422579/10246009186838398502021329055835881695499746912700359780859321490498276178884246150036923175215639045599558549295571893122842233811958882573352757344193521871273107911341284973904673101776975652336819720608338457986179793210863740518400 freshLower 0
+opening Jacoby starter 29/64 29/64 freshLower 0
+reachable 5316 reachableGaps 0 byRight {}
+bar 1 opponent -851/6711 -851/6711 depth 8
+bar 2 opponent 1375/13422 1375/13422 depth 8
+bar 1 roller 557/6711 557/6711 depth 8
+bar 2 roller 4895/13422 4895/13422 depth 8
+bar 1 ordinary 12743/187908 12743/187908 depth 8
+bar 2 ordinary 75379/250544 75379/250544 depth 8
+bar 1 Jacoby 12743/187908 12743/187908 depth 8
+bar 2 Jacoby 75379/250544 75379/250544 depth 8
+verified
+python3 -m unittest discover -s tests -p test_center_codec.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.213s
+
+OK
+['make', 'center-codec'] status=0 wall=63.936s cpu=45.685s rss=27392KiB
