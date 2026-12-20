@@ -2,6 +2,8 @@
 
 This page gives two pairs of **rigorous bounds** for the full 24-point, fifteen-checker game. They apply at a fresh game, before Crawford has been used, with \(n,m\) positive points to go. Write \(F_m(n)\) for the first player's match-winning probability. Follow [the tournament rules model](rules.md). Any exponent cap \(k\ge1\) works, including a cap high enough never to bind. No bound uses play statistics or an evaluation engine.
 
+For stronger parameter-free bounds see the [score monotonicity and reflection theorems](envelope.md) and the kernel-checked table through 25-away.
+
 ## Numerical bounds from the scores alone
 
 Define \(R_p(n,m)\) as the probability of getting \(n\) successes before \(m\) failures in independent trials of success probability \(p\). Stop at the first boundary, with \(R_p(0,m)=1\) and \(R_p(n,0)=0\) for positive \(n\). Write \(d(n)=\lceil n/6\rceil\).

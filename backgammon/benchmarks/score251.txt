@@ -1,0 +1,5 @@
+['python3', 'src/envelope.py', '251', '--bits', '512', '--book', 'build/envelope251.txt'] status=0 wall=1.085s cpu=1.013s rss=16372KiB
+checked 63001 positive score pairs, 512 bits, 30577 reflection claims, 30438 affine claims including 29466 interior weights
+['python3', 'src/check_envelope.py', 'build/envelope251.txt'] status=0 wall=0.544s cpu=0.499s rss=33060KiB
+d0d9760fb44d2dc1c581d82fcd3721021f0053e70468a0d0c3c477132855d094  build/envelope251.txt
+27977713 build/envelope251.txt

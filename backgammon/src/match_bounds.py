@@ -151,11 +151,43 @@ def bounds(n,m,digits=18,price=None):
     return x,y
 
 
+def joint_dyadic(n,m):
+    """Intersect fair-series, jump, order, and Crawford bounds exactly."""
+    check(min(n,m)>0,'positive scores')
+    if n==m:return HALF,HALF
+    if n<m:
+        a,b=joint_dyadic(m,n)
+        return 1-b,1-a
+    (a,i),(b,j)=exact(n,m)
+    v,d=dyadic(n,m)
+    lo=max(Q(v,1<<(d+1)),Q(a,1<<i))
+    hi=min(HALF,Q(b,1<<j))
+    if m==1:hi=min(hi,Q(1,1<<(1+sixth(max(0,n-3)))))
+    return lo,hi
+
+
+def combined(n,m,digits=18,price=None):
+    """Directed estimates also for scores too large to expand the numerator."""
+    check(n>=1 and m>=1 and 1<=digits<=300,'positive scores and 1..300 digits')
+    if n<m:
+        a,b=combined(m,n,min(300,digits+1),price)
+        return complement(b,digits,False),complement(a,digits,True)
+    x,y=bounds(n,m,digits,price)
+    if n==m:return x,y
+    prec=digits+len(str(n))+16
+    lo,hi=Directed(prec,False),Directed(prec,True)
+    x=largest(x,lo.product((5,-1),lo.race(HALF,n,m)))
+    y=smaller(y,(5,-1))
+    if m==1:y=smaller(y,hi.power(HALF,1+sixth(max(0,n-3))))
+    return Directed(digits,False).normalize(*x),Directed(digits,True).normalize(*y)
+
+
 def main():
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('n',type=int)
     ap.add_argument('m',type=int)
     ap.add_argument('--digits',type=int,default=18)
+    ap.add_argument('--combine',action='store_true',help='intersect the score and reflected bounds')
     ap.add_argument('--exact',action='store_true',
                     help='also emit exact dyadic endpoints, needs space linear in the scores')
     ap.add_argument('--p-range',nargs=2,type=Q,metavar=('LOW','HIGH'),
@@ -164,12 +196,16 @@ def main():
     def display(v):
         return '['+', '.join(map(decimal,v))+']'
     print('standard fresh match probability, first side',a.n,'away against',a.m,'away')
-    print('unconditional',display(bounds(a.n,a.m,a.digits)))
-    if a.exact:
+    reader=combined if a.combine else bounds
+    print('unconditional',display(reader(a.n,a.m,a.digits)))
+    if a.exact and a.combine:
+        print('exact endpoints',*(f'{hex(r.numerator)}/2^{r.denominator.bit_length()-1}'
+                                  for r in joint_dyadic(a.n,a.m)))
+    elif a.exact:
         print('exact endpoints',' '.join(f'{hex(z)}/2^{k}' for z,k in exact(a.n,a.m)))
     if a.p_range:
         l,r=a.p_range
-        print('conditional on',l,'<= 1/t <=',r,display(bounds(a.n,a.m,a.digits,a.p_range)))
+        print('conditional on',l,'<= 1/t <=',r,display(reader(a.n,a.m,a.digits,a.p_range)))
 
 
 if __name__=='__main__':

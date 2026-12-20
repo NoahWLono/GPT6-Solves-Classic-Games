@@ -1,0 +1,17 @@
+python3 src/envelope.py 25 --book build/envelope25.txt
+cmp build/envelope25.txt certs/envelope25.txt
+python3 src/check_envelope.py certs/envelope25.txt
+checked 625 positive score pairs, 96 bits, 257 reflection claims, 190 affine claims including 122 interior weights
+python3 scripts/score_table.py certs/envelope25.txt >build/ScoreTable.lean
+cmp build/ScoreTable.lean DoubleSix/ScoreTable.lean
+python3 -m unittest discover -s tests -p test_envelope.py -v
+test_corrupt (test_envelope.Envelopes.test_corrupt) ... ok
+test_domain (test_envelope.Envelopes.test_domain) ... ok
+test_reproduce (test_envelope.Envelopes.test_reproduce) ... ok
+test_scores (test_envelope.Envelopes.test_scores) ... ok
+test_dyadic (test_envelope.Joint.test_dyadic) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.180s
+
+OK

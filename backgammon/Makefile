@@ -502,3 +502,12 @@ reproduce-fourth: build/three
 	build/three build/four.basis build/four.plan 176000 four
 	cmp build/four.plan certs/four.plan
 	$(MAKE) check-fourth
+
+.PHONY: score-table
+score-table: | build
+	python3 src/envelope.py 25 --book build/envelope25.txt
+	cmp build/envelope25.txt certs/envelope25.txt
+	python3 src/check_envelope.py certs/envelope25.txt
+	python3 scripts/score_table.py certs/envelope25.txt >build/ScoreTable.lean
+	cmp build/ScoreTable.lean DoubleSix/ScoreTable.lean
+	python3 -m unittest discover -s tests -p test_envelope.py -v

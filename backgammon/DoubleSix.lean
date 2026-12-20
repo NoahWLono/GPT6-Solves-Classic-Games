@@ -58,3 +58,6 @@ import DoubleSix.Fourth
 import DoubleSix.RaceFloor
 import DoubleSix.FairCount
 import DoubleSix.Middle
+import DoubleSix.Envelope
+import DoubleSix.EqualSteps
+import DoubleSix.ScoreTable
