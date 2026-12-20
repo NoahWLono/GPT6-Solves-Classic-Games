@@ -40,3 +40,22 @@ The embedding also fixes every algebraic real exactly. Factor its simple polynom
 * [Real representatives](../DoubleSix/InfShadow.lean), [transfer of the cyclic table](../DoubleSix/InfGame.lean), [transfer of prices](../DoubleSix/InfMoments.lean), [fixed elements](../DoubleSix/InfRigid.lean).
 
 Use `lake build DoubleSix.InfRate DoubleSix.InfRigid`. The theorem `DoubleSix.MatchRate.algebraic_rate` needs only the usual three Lean foundational axioms for propositional extensionality, choice and quotients.
+
+## Finitely many maximizing base pairs
+
+Suppose \(x,y>0,\ S(x,y)>0\). Among all successful tests the set of maximizing pairs \((A,L)\) is nonempty and **finite**, even when \(x/y\) is irrational. If \(x,y\) are positive integers, **both coordinates of every maximizing pair are algebraic**. In that case the values of all pre-roll boards in each of their finite one-game tests are algebraic as well.
+
+Here is why finiteness survives both cycles and arbitrary permissions. The rectangle argument supplies one \(h\) that works for all maximizers. At this \(h\), assign a label to each table of terminal prices and each proposed table of pre-roll values. The label records binary gate choices in every Bellman equation and the opening. Use a consistent convention at ties. In a common label every gate gives the arithmetic mean of its two output values when evaluated on the averaged input tables. This follows by induction on the finite expression, and works for both signs of comparisons.
+
+Now label each **solved** table this way. Averaging two of them in a common label gives the exact solved table at the averaged terminal awards. Indeed it satisfies every equation and the solution is unique. The opening price is the corresponding average too. There are finitely many labels since the layer is finite. This existence proof never constructs the entire collection.
+
+For two successful pairs \((A,L),(B,M)\) in a common label, each prize at the midpoint of the **bases** is at most the midpoint of the **prizes**, since every \(j\)-th power is convex on the positive axis. By monotonicity that midpoint of bases passes. But
+\[
+  x\log((A+B)/2)+y\log((L+M)/2)
+   > \tfrac12\{x\log A+y\log L+x\log B+y\log M\}
+\]
+if at least one coordinate differs. Thus distinct maximizers require different labels. The proof makes no uniqueness assertion across labels.
+
+When \(x=n,y=m\) are integers, a maximizing pair is characterized among the successful pairs by the polynomial equation \(A^n L^m=e^{S(n,m)}\). The right side has already been proved algebraic. Under the transfer above it stays fixed, so on a common set of indices the transformed pair is still maximizing. It must equal the original on that set after excluding finitely many other points using the standard parts of the coordinates. Since this works for every shift, each coordinate is algebraic. The argument for the entire pre-roll value table uses the same shifted Bellman equations with fixed prizes.
+
+The Lean chain runs from [finite labels](../DoubleSix/Cell.lean) to [cyclic games](../DoubleSix/CellGame.lean), [prize comparisons](../DoubleSix/CellPrice.lean), [finiteness](../DoubleSix/CellFinite.lean) and [individual algebraicity](../DoubleSix/InfWinners.lean). Run `lake build DoubleSix.InfWinners`. The finite set can be extraordinarily large and the proof supplies no practical enumeration bound.

@@ -670,3 +670,7 @@ Next run covers up to four **left** of fifteen each with single wins. Plan is 10
 ## 13:22 · Every lattice rate has an algebraic base
 
 [Algebraicity](algebraic-rate.md). The gain and loss coordinates of all bids above any strictly positive bid in an interior direction are confined to a compact rectangle with a common finite one-game test. Proved attainment and that the exponential of the rate at every nonnegative integer pair is algebraic, including the limiting horizontal direction. The proof checks extension of an infinitesimal perturbation through all real arithmetic and transfer of the finite game equations on the original full board. We avoided a proposed dependency on general separability theory by proving a least-degree argument directly. [Lean](../benchmarks/lean.txt) rebuilt 2,053 tasks without warnings or placeholder axioms. No polynomial for the standard rate was computed. Next goal is finiteness and algebraicity of the actual maximizing pairs.
+
+## 13:24 · Individual optimizing prices
+
+[Finite maximizers](algebraic-rate.md#finitely-many-maximizing-base-pairs). Lean proves there are only finitely many maximizing gain and loss bases for each positive interior rate, including irrational score ratios. Both bases at every lattice maximizer are algebraic. So are all board values of their finite one-game tests. The labels argument uses exact midpoint equations in the full cyclic game. No assumption of smoothness, genericity or uniqueness is required. Integrated verification passed all 2,058 tasks.

@@ -86,3 +86,4 @@ import DoubleSix.LoneSchedule
 import DoubleSix.LoneDistribution
 import DoubleSix.InfRate
 import DoubleSix.InfRigid
+import DoubleSix.InfWinners
