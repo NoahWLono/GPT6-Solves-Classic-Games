@@ -726,3 +726,9 @@ Testing a second form of lossless compression that cuts cycles at bar and revers
 ## 14:46 · Both four-checker archives recovered
 
 The [original-checker replay](../benchmarks/check-fold4.txt) also matched both hashes, 176.859 seconds and 11,465,472 KiB peak. Across both variants, 1,053,518,662 compressed bytes in 24 parts reproduce 10,852,357,184 raw bytes. Each replay regenerated 286,462,026 positions including reversed-pass consistency checks. Started the 2-away versus 1-away replay after checking the fine-pair and correction hashes. The Mathlib dependencies are paused for peak memory during the first pass.
+
+## 14:46 · Exact common-policy radius and verified Gaussian lemmas
+
+[One-original-checker calculation](lone-heat.md#kernel-proof-for-the-original-game-without-a-cube). Proved the opening-roll cancellation, price formula and necessary and sufficient range for the fixed policy on every row. Independent [exact fractions](../benchmarks/lone-constant.txt) for high probability, neutral slope and common radius matched the Lean integer products. The maximal radius is approximately 0.111524018917209023, improving on the earlier sufficient 1/16. This kernel result concerns the no-cube game.
+
+The [integrated build](../benchmarks/lean.txt) passed 2,102 tasks. Also checked exponential upper and lower normal bounds, a compactness estimate for the rescaled polynomial, logarithmic shift control and a conditional moderate-deviation squeeze. These analytic implications still require a relative one-game estimate. Directly specializing the compactness theorem to the expanded polynomial hit the Lean heartbeat limit twice. Separating out a bound for arbitrary continuous functions of seven real variables resolved it.

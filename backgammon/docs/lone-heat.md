@@ -55,3 +55,33 @@ python3 src/lone_heat_query.py --cap 64 --last --board 25 16 --stake 4 --owner r
 The query reconstructs and checks the selected game first. It reports the roll decision, response if offered, and optional checker endpoints in current roller coordinates. The actor identifies player zero or one. A zero scale uses the positive-side rule on ties.
 
 The [generation](../benchmarks/lone-heat.txt) took 80.36 CPU seconds, peak 105,492 KiB. [Independent replay](../benchmarks/check-lone-heat.txt) took 13.37 CPU seconds, peak 78,888 KiB. It covered 4,900 cut rows, 117,796 pre-roll states, and 4,241,076 ordered rolls including opening rolls. [Counts by case](../certs/heat/summary.json) and [corruption and regression tests](../tests/test_lone_heat.py) are available. The numerical replay uses Python integer arithmetic outside the Lean kernel.
+
+## Kernel proof for the original game without a cube
+
+The cubeless case admits a larger common interval and an independent proof of its exact maximal size. Give the winner's opponent the appropriate signed loss. Low outcomes are worth two, high outcomes three, and the added payment to player zero is the same for either winner. Use the policy and three integer charts in [the four-award solution](lone.md#four-different-payouts).
+
+Let \(p\) be the probability of the high outcome with both sides using this rule in the fresh 24 against 24 opening. Average the high-award chart after the prescribed move over the 30 non-tied ordered tosses. Opposite opening orders give the same endpoint and opposite signs on ordinary equity. Thus the entire effect of \(u\) in the fresh game, as long as the rule remains optimal, is
+\[
+  u\big(4+5p-\sigma(2+p)\big).
+\]
+The unique neutral coefficient within this range is \(\sigma=(4+5p)/(2+p)\).
+
+In the two facet inequalities for global optimality, the low and high signed prize components are exactly 2 and 3. The common shift is \(u(4-2\sigma)\), and the extra high payment is \(u(5-\sigma)\). Write \(o_{z,y}\) and \(v_{z,y}\) for the absolute ordinary and unsigned high-probability differences between the two alternatives at each boundary. Hence optimality on **all** rows requires and suffices that \(|u(5-\sigma)|v_{z,y}\le o_{z,y}\) for both boundaries. The tighter boundary is \((6,13)\). The maximal common radius for this policy is exactly
+\[
+  \delta=\frac{o_{6,13}}{v_{6,13}(5-\sigma)}.
+\]
+
+| Quantity | Decimal approximation |
+|---|---:|
+| High-award probability \(p\) | 0.0858622990917308956 |
+| Neutral coefficient \(\sigma\) | 2.1234918035516325678 |
+| Sharp common radius \(\delta\) | 0.1115240189172090232 |
+
+Beyond that radius the prescription loses optimality somewhere. This argument does not locate a first change in the opening value alone. With no active cube here, a game with fourteen dummy checkers already off per side and the two custom terminal payments implements the original one-checker game.
+
+[Opening calculation](../DoubleSix/LoneOpening.lean), [two facets](../DoubleSix/LoneQuadratic.lean), [neutrality](../DoubleSix/LoneCoefficient.lean), [exact fractions](../DoubleSix/LoneDigits.lean) and [final kernel statement](../DoubleSix/LoneResult.lean). The [numerical extractor](../scripts/lone_constant.py) computes proposed fractions and compares them to the independent first and second moments at cap one. The proof checks their integer cross products against the Lean tables. No decimal approximation enters the proof. The other cube caps above use the separate rational replay.
+
+```sh
+make check-lone-coefficient
+LEAN_NUM_THREADS=1 lake build DoubleSix.LoneResult
+```

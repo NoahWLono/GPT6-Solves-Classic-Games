@@ -93,3 +93,6 @@ import DoubleSix.HeatUniform
 import DoubleSix.HeatFigures
 import DoubleSix.GaussGrowth
 import DoubleSix.HeatStencil
+import DoubleSix.GaussBox
+import DoubleSix.GaussLimit
+import DoubleSix.LoneResult

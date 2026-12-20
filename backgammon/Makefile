@@ -662,3 +662,9 @@ unpack-factor4: build/factor_fold
 unpack-late4: build/factor_fold
 	python3 scripts/fold_files.py unpack fws4
 	$(MAKE) verify-late4
+
+.PHONY: check-lone-coefficient
+check-lone-coefficient: | build
+	python3 scripts/lone_constant.py --lean >build/LoneDigits.lean
+	cmp DoubleSix/LoneDigits.lean build/LoneDigits.lean
+	python3 scripts/lone_constant.py
