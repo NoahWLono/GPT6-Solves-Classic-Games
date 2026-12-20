@@ -75,3 +75,17 @@ There is a single finite test for each pair. For all integers \(k\ge h\),
 Track the cubes through the larger game's maximizing offers and the smaller game's minimizing offers. At exponent \(h+1\) only one can own in a matched history, so the larger maximizing limit never matters. Here and above “one” means player one. Conversely match the maximizing offers in the **extended** game against the minimizing offers in the larger game. At exponent \(h+2\) only zero can own. This bounds the extended opening price by \(J_k(A,L)\).
 
 When \(h\) satisfies the large-cube condition and \(0\le L\le 1\), extension preserves the opening price. Therefore \(J_k=J_h\) for every \(k\ge h\). In particular for a given \(A>1\), one sufficiently large \(h\) tests all positive loss prices at once. [Lean proof](../DoubleSix/ExpStable.lean).
+
+## An explicit cutoff
+
+No numerical cubeless table is needed for a worst-case bound. Take \(N=2\cdot 26^{30}\), counting ordered lists so that the proof need not assume permutation invariance. Then every positive cubeless probability of winning satisfies
+\[
+   p\ge 36^{-N}.
+\]
+Here the ordinary fixed-player probabilities include both choices of player on roll.
+
+**Proof.** If a state has \(0<p\le z\) and \(36z<1\), there is a state with value in \((z,36z]\). Otherwise change all the probabilities at most \(z\) to zero. At an affected state the original optimal value after every roll was at most \(36z\), since all 36 contributions are nonnegative. At a maximizing roll every option is therefore sent to zero, and at a minimizing roll at least an optimal option is sent to zero. A terminal win would exceed \(36z\). At unchanged states monotonicity bounds the new update by the old value. Thus the changed vector is an upper bound on its own update. Bounded-game comparison makes it an upper bound on the true value, contradicting \(p>0\).
+
+If \(36^N p<1\), apply this observation to \(z=36^i p\), \(0\le i<N\). The disjoint intervals supply \(N\) distinct states besides the original one. But encoding 30 individual checker locations from 0 through 25 and the player on roll gives at most \(N\) states. This proves the bound.
+
+In the large-cube condition we may now simply choose \(h\ge1\) with \(A_0^{2^h}\ge 2\cdot36^N\). This is an explicit termination bound, much too large for practical exhaustive evaluation. It does not bound the resources needed to solve the resulting game by anything small. [No gap](../DoubleSix/ExpChance.lean), [counting argument](../DoubleSix/ExpCard.lean).

@@ -630,3 +630,7 @@ The [kernel run](../benchmarks/lean.txt) covered all new results including [the 
 ## 12:21 · Stabilization of the standard exponential tests
 
 [Finite comparison](moments.md#stabilization). The whole sequence of personal-limit prices is nonincreasing in the limit. Past the large-cube threshold all prices are equal. The same threshold works uniformly over loss bases and over all larger win bases. Lean checked all three results with the standard kernel axioms, 3.855 s wall in the [local build](../benchmarks/exponential.txt). The current cutoff uses the unknown smallest positive cubeless win chance on a live board. The next task is a bound independent of that table.
+
+## 12:24 · A numerical cutoff independent of the table
+
+[No gap and counting](moments.md#an-explicit-cutoff). Lean checked that a positive cubeless win probability is at least \(36^{-2\cdot 26^{30}}\) using only the locations of the individual checkers. The two component runs took 3.353 and 3.221 s. The cutoff is effective and extremely loose. Bounding the number of successive distinct probability scales directly on legal positions would improve it.
