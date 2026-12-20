@@ -61,9 +61,9 @@ theorem can_progress {n : Nat} {b : Board} (v : Valid n b) (a : active b.1)
     · exact (unbarred_opponent (valid_swap v) o j).symm
   · exact unbarred_opponent v a h
 
-theorem bar_after {b : Board} {d p : Nat} (a : Allows b d p)
-    (ev : evenDie d) (bar : 25 ∈ (applyStep b d p).1) :
-    ready (applyStep b d p) := by
+theorem repeatable {b : Board} {d p : Nat} (a : Allows b d p)
+    (bar : 25 ∈ (applyStep b d p).1) :
+    Allows (applyStep b d p) d 25 := by
   obtain ⟨hd,ld,hp,_,lim,priority,legal⟩ := a
   have before : 25 ∈ b.1 := by
     rcases List.mem_cons.mp bar with h|h
@@ -72,7 +72,7 @@ theorem bar_after {b : Board} {d p : Nat} (a : Allows b d p)
   have : p = 25 := priority before
   subst p
   rw [if_pos (by omega)] at legal
-  refine ⟨d,ev,25,hd,ld,bar,by decide,by decide,fun _ => rfl,?_⟩
+  refine ⟨hd,ld,bar,by decide,by decide,fun _ => rfl,?_⟩
   rw [if_pos (by omega)]
   simp only [applyStep]
   split
@@ -87,7 +87,7 @@ theorem good_prefix {b z : Board} {ds : List Nat} {tr : Path}
   | nil => exact g
   | more a _ ih =>
     exact ih (fun i hi => ev i (List.mem_cons_of_mem _ hi))
-      (fun h _ => .inl (bar_after a (ev _ List.mem_cons_self) h))
+      (fun h _ => .inl ⟨_,ev _ List.mem_cons_self,25,repeatable a h⟩)
 
 theorem must_play {b : Board} {r : Result} {d e p : Nat}
     (h : r ∈ moves b d e) (a : Allows b d p) : 0 < r.1.length := by
