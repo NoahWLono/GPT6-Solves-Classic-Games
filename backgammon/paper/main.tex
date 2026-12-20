@@ -62,7 +62,7 @@ of both guarantees by strategies with uniformly bounded expected
 final stake. Equality on the full board remains open.
 Independent computations certify exact cubeless values on all
 $2{,}944{,}473{,}169$ six-point home pairs, exact money prices
-for both owned rights there, and exactly optimal checker and cube
+for both owners and both centers there, and exactly optimal checker and cube
 choices in cubeless and unlimited money games through three checkers. Large numerical
 replays use native arithmetic, separately from the Lean proofs.
 \end{abstract}
@@ -1052,6 +1052,13 @@ $5{,}888{,}946{,}338$ prices. It found $947{,}954{,}507$ strict
 redoubles, $1{,}088{,}727{,}777$ strict passes and 25 indifferent
 replies. The two owned prices agree on $11{,}454{,}827$ boards.
 The journal occupies $6{,}587{,}941{,}500$ bytes.
+The second replay checked $5{,}888{,}946{,}338$ centered prices.
+The offer is strictly optimal on $1{,}014{,}581{,}164$ boards at
+ordinary center and $1{,}014{,}705{,}444$ under Jacoby.
+The prices differ on $69{,}929{,}968$ boards. At $1{,}595{,}098{,}614$
+pairs a rounded upper bound on the offer suffices, with both
+roll comparisons checked independently. All $54{,}263$ stage
+commitments matched in both passes.
 
 \begin{proposition}[Sufficient precision for cubeless homes]\label{prop:grid}
 Given the gap audit below, one nearest rounding per average to a
@@ -1399,7 +1406,7 @@ Two-sided home, at most six left & 851,929 & 4 & exact\\
 Non-contact, at most five left & 130,890,631 & 4 & exact\\
 All homes, cubeless & 2,944,473,169 & 1 & exact\\
 All homes, both owned & 2,944,473,169 & 2 & exact\\
-All homes, both centers & 2,944,473,169 & 2 & $40/16{,}383$\\
+All homes, both centers & 2,944,473,169 & 2 & exact\\
 One original, unlimited & 601 & 4 & exact\\
 Two original, cubeless & 106,552 & 1 & exact\\
 Up to two left, cubeless & 106,552 & 1 & exact\\
@@ -1460,6 +1467,7 @@ Run & Solve wall & Solve CPU & Verify wall & Peak GiB\\
 Five-left races &279.45&464.98&281.88&1.19\\
 Exact homes, cubeless &1032.48&3227.44&1700.73&14.09\\
 Exact homes, two owned &4086.52&7970.16&4451.68&14.44\\
+Exact homes, two centers &4159.26&8553.66&4709.77&14.44\\
 Home grid, cubeless &195.42&302.17&65.30&11.02\\
 Home grid, two owned &324.11&904.48&308.42&14.06\\
 Home grid, centered &618.91&1385.20&408.09&12.52\\

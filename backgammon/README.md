@@ -19,6 +19,7 @@
 | [Up to ten left in each home](docs/precise.md) | Exact cubeless equity for 64,112,049 live pairs by streamed replay | [Arithmetic and policy margin audit](benchmarks/check-precise10.txt) |
 | [Full six-point homes, up to 15 each](docs/precise.md) | Exact cubeless equity and optimal play at all 2,944,473,169 live pairs, including gammons. A 48-bit fractional grid suffices for optimal play | [Independent exact replay](benchmarks/check-precise15.txt), [closest projected gap](benchmarks/price-gap15.txt), [conditional Lean theorem](DoubleSix/Grid48.lean) |
 | [Full six-point homes, owned cube](docs/vault.md#all-standard-six-point-homes) | 5,888,946,338 exact prices. 947,954,507 strict redoubles and 25 indifferent replies | [Independent replay](benchmarks/audit15-owned.txt), [stage commitments](certs/vault15.owned.rows) |
+| [Full six-point homes, centered cube](docs/vault.md#all-standard-six-point-homes) | 5,888,946,338 exact ordinary and Jacoby prices. They differ on 69,929,968 pairs | [Independent replay](benchmarks/audit15-center.txt), [stage commitments](certs/vault15.center.rows), [exact query](src/vault_query.py) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to five **left** per player in standard non-contact play | 130,890,631 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
@@ -60,6 +61,7 @@ make exact                # regenerate and independently replay time15 and win1,
 make verify-precise N=15  # full exact cubeless replay, allow 16 GiB RAM
 make verify-races         # all 2,351,704 exact race values
 make verify-vault N=6     # two-pass exact money arithmetic including Jacoby
+OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE make verify-vault N=15 VAULT_MEM=15100
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
 make verify-fine N=2      # exact money decisions and safety test

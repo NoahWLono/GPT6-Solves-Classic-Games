@@ -60,7 +60,17 @@ All 3,407,716 prices of the [six-left run](../benchmarks/check-vault6.txt) match
 
 ## All standard six-point homes
 
-The [owned replay](../benchmarks/audit15-owned.txt) independently checked 5,888,946,338 exact prices on 2,944,473,169 pairs, equivalent to 212,002,068,168 ordered roll cases. With the roller owning, 947,954,507 pairs strictly favor redoubling. At a hypothetical offer there are 1,088,727,777 strict passes, 25 indifferent replies and 1,855,745,367 strict takes. The two pre-roll rights agree exactly at 11,454,827 pairs. The [reconstructed journal](../benchmarks/audit15-journal.txt) matches the [original compressed digest](../benchmarks/vault15-journal.sha256). Independent replay of the centers is in progress.
+The [owned replay](../benchmarks/audit15-owned.txt) independently checked 5,888,946,338 exact prices on 2,944,473,169 pairs, equivalent to 212,002,068,168 ordered roll cases. With the roller owning, 947,954,507 pairs strictly favor redoubling. At a hypothetical offer there are 1,088,727,777 strict passes, 25 indifferent replies and 1,855,745,367 strict takes. The two pre-roll rights agree exactly at 11,454,827 pairs. The [reconstructed journal](../benchmarks/audit15-journal.txt) matches the [original compressed digest](../benchmarks/vault15-journal.sha256).
+
+The [center replay](../benchmarks/audit15-center.txt) independently checked the other 5,888,946,338 exact prices. Each of the 54,263 stages matched the [published commitments](../certs/vault15.center.rows). At 1,595,098,614 pairs the journal holds only an upper bound on the offer value. The verifier proved the offer no better than rolling for **both** centers in each such case. All other offers were compared exactly.
+
+| Field | Strictly optimal offers | Rolling optimal, including ties |
+|---|---:|---:|
+| Roller owns | 947,954,507 | 1,996,518,662 |
+| Ordinary center | 1,014,581,164 | 1,929,892,005 |
+| Jacoby center | 1,014,705,444 | 1,929,767,725 |
+
+The two centered prices agree at 2,874,543,201 pairs and differ at 69,929,968. The difference of 124,280 in total strict offers does not count all boards on which the decisions change. Across the four fields the replay covers 11,777,892,676 prices, equivalent to 424,004,136,336 ordered-roll price calculations. The two arithmetic passes used 4,451.680 s and 4,709.774 s wall time. The centered verifier peaked at 15,130,432 KiB RSS and 5,095,043,892 bytes of auxiliary storage in addition to the journal.
 
 To rebuild or audit with 16 GiB RAM, allow at least 22 GB free in addition to the source and tools. Run production and replay separately. Keeping both journals requires an additional 6.59 GB. The 15,100 MB budget is the column cache alone. Leaving the optional dump disabled avoids over 565 GB of raw output.
 

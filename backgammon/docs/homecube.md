@@ -1,5 +1,7 @@
 # Cubeful six-point homes
 
+The [exact four-field solution](vault.md#all-standard-six-point-homes) covers this entire domain. The narrower storage here is still useful for random access and for predicting which comparisons need literal prices in the exact replay.
+
 Every checker still active is at own distance 1 through 6. The original count remains fifteen on each side. Lacking opposing checkers in its own home, a player can always move. For games with a stake, divide the expected signed points by the current stake. All wins count either one or two stakes, except that Jacoby always scores one before the first accepted double. A gammon occurs exactly if the loser has all fifteen still active. A backgammon is impossible. Every continuation has bounded length. In particular doubling once per ordinary turn gives bounded absolute winnings, even with no cap.
 
 The normalized fields use relative ownership. The two owned fields form a closed pair. The player on roll can never offer if the opponent owns, and after any take the original roller must roll at opponent ownership. Thus the ordinary and Jacoby centered fields can be solved separately, using the same ownership result. The difference between the two centered variants vanishes once each has borne off a checker.
