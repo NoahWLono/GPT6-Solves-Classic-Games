@@ -84,3 +84,5 @@ import DoubleSix.LoneRank
 import DoubleSix.LoneSolution
 import DoubleSix.LoneSchedule
 import DoubleSix.LoneDistribution
+import DoubleSix.InfRate
+import DoubleSix.InfRigid

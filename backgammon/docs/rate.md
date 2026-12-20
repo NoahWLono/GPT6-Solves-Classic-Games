@@ -15,6 +15,8 @@ In particular \(n_m/m\to x\) gives rate \(S(x,1)\). The theorem allows arbitrary
 
 The function \(S\) is continuous, convex and positively homogeneous. It vanishes exactly for \(x\le\rho y\), for the [rational critical ratio](frontier.md) of the **standard game**. Its increase per unit of \(x\) is at most \(\log t\), where \(t\) is the [post-Crawford root](series.md). In fact \(S(x,0)=x\log t\). The formula reduces the rate to security prices in single games. Full-board prices and numerical values of \(\rho,t\) have not been computed.
 
+The [algebraicity theorem](algebraic-rate.md) gives a maximizing pair of prices at positive rates with both scores growing. The exponential of the rate at any nonnegative integer direction is algebraic.
+
 The [finite grid algorithm](rate-grid.md) approximates this rate with rational endpoints of any requested precision. Its Lean implementation is proved correct. For actual numerical intervals see the [standard match rate bounds](rate-numbers.md).
 
 ## Finite-score comparison
