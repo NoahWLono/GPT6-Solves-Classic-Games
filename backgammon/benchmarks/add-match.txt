@@ -1,0 +1,9 @@
+info: ././././DoubleSix/ShiftMatch.lean:128:0: 'DoubleSix.Contest.Shift.applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/MatchCaps.lean:85:0: 'DoubleSix.Contest.cap_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/MatchCaps.lean:86:0: 'DoubleSix.Contest.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/MatchCaps.lean:87:0: 'DoubleSix.Contest.usual_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/AddMatch.lean:105:0: 'DoubleSix.Contest.add_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/AddMatch.lean:106:0: 'DoubleSix.Contest.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/AddMatch.lean:107:0: 'DoubleSix.Contest.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'Mathlib.Analysis.Subadditive', 'DoubleSix.AddMatch'] status=0 wall=24.073s cpu=18.310s rss=1858380KiB
