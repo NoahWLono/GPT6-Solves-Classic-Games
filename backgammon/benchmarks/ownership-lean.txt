@@ -1,0 +1,20 @@
+info: ././././DoubleSix/Dead.lean:191:0: 'DoubleSix.Dead.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Dead.lean:192:0: 'DoubleSix.Dead.give' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Dead.lean:193:0: 'DoubleSix.Dead.give_after_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.Dead'] status=0 wall=7.829s cpu=6.030s rss=1886976KiB
+info: ././././DoubleSix/Mirror.lean:53:0: 'DoubleSix.Mirror.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Mirror.lean:54:0: 'DoubleSix.Mirror.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Dance.lean:124:0: 'DoubleSix.Dance.split_roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Dance.lean:125:0: 'DoubleSix.Dance.sample' depends on axioms: [propext, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.BarBoundary'] status=0 wall=11.106s cpu=10.856s rss=1878032KiB
+info: ././././DoubleSix/Mirror.lean:53:0: 'DoubleSix.Mirror.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Mirror.lean:54:0: 'DoubleSix.Mirror.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Dance.lean:124:0: 'DoubleSix.Dance.split_roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Dance.lean:125:0: 'DoubleSix.Dance.sample' depends on axioms: [propext, Quot.sound]
+info: ././././DoubleSix/Obstruction.lean:128:0: 'DoubleSix.Dance.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Premium.lean:172:0: 'DoubleSix.Premium.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DoubleSix/Threshold.lean:67:0: 'DoubleSix.Dance.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.Threshold'] status=0 wall=12.348s cpu=11.581s rss=1898796KiB

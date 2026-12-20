@@ -7,6 +7,7 @@ A layer represents one pair of current scores and one cube situation, in up to t
 | Two checkers per side | Contexts | Distinct tables | Values with context | Full-width bound in units of 2⁻⁵⁶ | Replay |
 |---|---:|---:|---:|---:|---|
 | Two **original**, all matches through five | 104 | 73 | 11,081,408 | 127 | [Log](../benchmarks/sharp-ch2match.txt) |
+| Two **original**, all matches through eleven | 710 | 573 | 75,651,920 | 132 | [Log](../benchmarks/sharp-ch2eleven.txt) |
 | Two original, cube through 64, ordinary and Jacoby | 26 | 13 | 2,770,352 | 236 | [Log](../benchmarks/sharp-ch2money.txt) |
 | Last two of fifteen, cube through 64, both modes | 26 | 12 | 2,770,352 | 158 | [Log](../benchmarks/sharp-ch2late.txt) |
 
@@ -36,6 +37,16 @@ OMP_NUM_THREADS=1 make rebuild-chapters N=2 CHART=ch2money CHAPTER_MODE=money LI
 OMP_NUM_THREADS=1 make rebuild-chapters N=2 CHART=ch2late CHAPTER_MODE=late LIMIT=64
 make test-chapters
 ```
+
+The larger eleven-point chart is distributed by [plan and SHA-256 commitments](../certs/ch2eleven) with an [opening probability table](../certs/ch2eleven/openings.csv). Rebuild its 1.13 GB of raw values and run the exact replay as follows.
+
+```
+OMP_NUM_THREADS=1 make rebuild-chapters N=2 CHART=ch2eleven CHAPTER_MODE=match LIMIT=11
+python3 scripts/match_table.py build/ch2eleven | cmp - certs/ch2eleven/openings.csv
+python3 src/score_query.py build/ch2eleven --away 11 9 --opening --dice 6 3
+```
+
+At eleven away versus nine, the pre-toss match-winning probability in this variant is [about 41.7866%](../benchmarks/query-eleven.txt). Conditional on starting with 6–3, a maximizing trace is 24/18 18/15, with match-winning probability about 42.9511%. The native [replay](../benchmarks/sharp-ch2eleven.txt) covers 2,723,469,120 ordered checker decisions before equation sharing. It proved 131,983,546 identities and used the offer comparison 236,668 times. [Generation](../benchmarks/ch2eleven.txt) took about 316 seconds, replay 48 seconds. The [Lean comparison](../DoubleSix/Dead.lean) is a mathematical result for the full game under stated hypotheses. Its application here is implemented independently in the native verifier for the reduced game.
 
 To compute another finite chart, replace the directory and parameters below. A successful bounds-only replay verifies the intervals. A successful `exact` replay is required for the exact policy claim.
 

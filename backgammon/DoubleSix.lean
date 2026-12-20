@@ -39,3 +39,7 @@ import DoubleSix.Previous
 import DoubleSix.Recent
 import DoubleSix.Word64
 import DoubleSix.Window
+import DoubleSix.Dead
+import DoubleSix.BarBoundary
+import DoubleSix.Threshold
+import DoubleSix.Standoff

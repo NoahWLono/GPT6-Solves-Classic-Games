@@ -1,0 +1,4 @@
+# heuristic only. GNU 3-ply rear. die extras mean_opponent mean_self 97m_minus_86t
+5 7,8,9 1.379182 1.496182 5.109000
+6 7,8,9 1.324818 1.442364 4.464091
+3 7,8,9 1.394636 1.522182 4.372091

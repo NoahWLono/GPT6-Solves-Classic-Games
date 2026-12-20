@@ -1,0 +1,2 @@
+manifest build/ch2eleven certs/ch2eleven 573 tables
+['python3', 'scripts/chapter_files.py', 'manifest', 'build/ch2eleven', 'certs/ch2eleven'] status=0 wall=2.361s cpu=1.936s rss=12472KiB
