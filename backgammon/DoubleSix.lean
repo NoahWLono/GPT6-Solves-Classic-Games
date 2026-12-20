@@ -15,3 +15,4 @@ import DoubleSix.Depth
 import DoubleSix.Exact
 import DoubleSix.Strategy
 import DoubleSix.Transport
+import DoubleSix.Personal

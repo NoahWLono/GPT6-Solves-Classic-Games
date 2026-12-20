@@ -190,3 +190,9 @@ Budget for independent initialization replay on the 7,953,353-state contact game
 Ordinary center solve 618.910 s wall, 1,385.195 s CPU. Two-pass independent check 408.086 s wall, 861.029 s CPU. All 2,944,473,169 fields verified with width ≤40/16,383. Peak mapped resident set reported as 16,534,932 KiB for the audit. Lossless 3,111,536,909-byte archive independently decoded twice, matching original bytes and digest. Temporary raw copy retired. Jacoby computation launched on the same ownership boundary.
 
 The independent finite-cutoff pilots matched all four fields for every position at 33 and 119 turns respectively. An initial test incorrectly included a timing footer in the turn count. Both 34 and 120 were rejected as required. The corrected counts come from the recorded step numbers.
+
+## 04:10 · Extremal normalized equations
+
+[Unlimited cube analysis](unlimited.md) and Lean union_values establish that the least and greatest normalized fixed points equal the supremum and infimum respectively over games in which only one player is subject to an offer limit. The identification with strategy classes is a mathematical argument using the proved finite-game statements. This is a distinct criterion from assigning a real expectation to all strategies, which is impossible under the ordinary money rule. Equality of these two extrema in full backgammon is unknown. A three-solution coin example demonstrates that uniform stopping alone does not guarantee equality.
+
+Next test rationality of both extrema without assuming a nonsingular frozen pair. Perturb a fixed point towards and away from its ℚ-linear projection for arbitrarily small real step sizes. All finitely many order comparisons should be unchanged near zero, including ties. Any nonzero perturbation is incompatible with extremality.
