@@ -1,0 +1,2 @@
+pairs=2944473169 full-request=263302203 bytes=62026952
+['build/cash_mask', 'build/c15.dsc', 'build/center15.dsc', 'certs/jacoby15.delta.dsc', 'build/filter15.bin'] status=0 wall=41.283s cpu=41.005s rss=399472KiB

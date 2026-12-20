@@ -1,0 +1,18 @@
+boards=924 edges=69022 height=13
+N=6 men=6 mode=0 count=212982 bytes-per-field(fixed actual[4] distinct[B,C,J]) 8.4805 6.3454 6.6278 6.1592 6.0674 6.6186 5.4718 0.6910 exactly-neg-one 0.0136 0.0062 0.0136
+['build/gauge', '6', '6', '0'] status=0 wall=0.713s cpu=0.736s rss=46116KiB
+boards=924 edges=69022 height=13
+N=6 men=6 mode=1 count=210216 bytes-per-field(fixed actual[4] distinct[B,C,J]) 9.3377 6.6287 6.4838 6.0471 5.9575 6.4800 5.1734 0.5327 exactly-neg-one 0.0061 0.0025 0.0061
+['build/gauge', '6', '6', '1'] status=0 wall=0.809s cpu=0.950s rss=45732KiB
+boards=3003 edges=298199 height=18
+N=8 men=8 mode=0 count=2253001 bytes-per-field(fixed actual[4] distinct[B,C,J]) 11.0273 8.3500 8.7746 8.1892 8.1047 8.7726 7.6781 0.5975 exactly-neg-one 0.0345 0.0023 0.0345
+['build/gauge', '8', '8', '0'] status=0 wall=12.330s cpu=14.196s rss=457184KiB
+boards=3003 edges=298199 height=18
+N=8 men=8 mode=1 count=2210973 bytes-per-field(fixed actual[4] distinct[B,C,J]) 11.6904 8.7231 9.0484 8.4798 8.4024 9.0484 7.9324 0.2527 exactly-neg-one 0.0243 0.0000 0.0243
+['build/gauge', '8', '8', '1'] status=0 wall=13.616s cpu=15.713s rss=446172KiB
+boards=8008 edges=978377 height=22
+N=10 men=10 mode=0 count=15927937 bytes-per-field(fixed actual[4] distinct[B,C,J]) 13.4763 10.2523 10.9281 10.1288 10.0210 10.9268 9.4674 0.1489 exactly-neg-one 0.0663 0.0012 0.0663
+['build/gauge', '10', '10', '0'] status=0 wall=101.271s cpu=133.237s rss=3187964KiB
+boards=8008 edges=978377 height=22
+N=10 men=10 mode=1 count=15175373 bytes-per-field(fixed actual[4] distinct[B,C,J]) 14.5001 10.9792 11.4314 10.7754 10.6962 11.4314 10.1212 0.1476 exactly-neg-one 0.0414 0.0000 0.0414
+['build/gauge', '10', '10', '1'] status=0 wall=117.993s cpu=151.105s rss=2990476KiB

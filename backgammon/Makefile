@@ -116,7 +116,7 @@ verify-single: build/check_contact
 	build/check_contact 3 build/single3.audit single
 build/homecube: src/homecube.cpp src/bear.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
-build/codec: src/codec.cpp | build
+build/codec: src/codec.cpp src/codec.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -lzstd -o $@
 build/check_homecube: src/check_homecube.cpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
@@ -295,3 +295,13 @@ verify-precise: build/check_precise
 test-precise: build/precise build/check_precise
 	python3 scripts/precise_test.py
 test: test-precise
+build/gauge: src/gauge.cpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/cash_count: src/cash_count.cpp src/codec.hpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lzstd -lcrypto -o $@
+build/cold: src/cold.cpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/stripe_plan: src/stripe_plan.cpp src/stripes.hpp src/bear.hpp | build
+	$(CXX) $(CXXFLAGS) $< -lcrypto -o $@
+build/cash_mask: src/cash_mask.cpp src/codec.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lzstd -o $@

@@ -1,0 +1,24 @@
+boards=54264 edges=9208660 height=33
+mode=0 threshold=100 peakGB=4.369 diskGB=27.738 writtenGB=1051.717 readGB=1051.770 spills=1192922
+mode=0 threshold=200 peakGB=6.417 diskGB=27.614 writtenGB=739.403 readGB=739.439 spills=816783
+mode=0 threshold=400 peakGB=9.577 diskGB=27.462 writtenGB=453.549 readGB=453.573 spills=524239
+mode=0 threshold=800 peakGB=10.861 diskGB=25.631 writtenGB=331.990 readGB=332.006 spills=365373
+mode=0 threshold=1200 peakGB=12.628 diskGB=18.615 writtenGB=179.797 readGB=179.806 spills=200967
+mode=0 threshold=1600 peakGB=15.393 diskGB=13.826 writtenGB=115.193 readGB=115.199 spills=132648
+mode=0 threshold=2000 peakGB=16.201 diskGB=13.300 writtenGB=105.525 readGB=105.530 spills=116838
+mode=0 threshold=3000 peakGB=16.234 diskGB=13.244 writtenGB=92.690 readGB=92.694 spills=95125
+mode=0 threshold=4000 peakGB=16.363 diskGB=13.066 writtenGB=69.916 readGB=69.919 spills=67748
+mode=0 threshold=5000 peakGB=22.847 diskGB=6.734 writtenGB=23.570 readGB=23.571 spills=26148
+mode=0 threshold=8000 peakGB=27.923 diskGB=0.000 writtenGB=0.000 readGB=0.000 spills=0
+mode=1 threshold=100 peakGB=4.477 diskGB=27.398 writtenGB=1024.301 readGB=1024.352 spills=1116002
+mode=1 threshold=200 peakGB=7.080 diskGB=27.398 writtenGB=691.805 readGB=691.842 spills=811970
+mode=1 threshold=400 peakGB=8.942 diskGB=27.398 writtenGB=378.564 readGB=378.583 spills=434068
+mode=1 threshold=800 peakGB=14.616 diskGB=27.398 writtenGB=252.589 readGB=252.601 spills=282158
+mode=1 threshold=1200 peakGB=18.016 diskGB=27.398 writtenGB=174.225 readGB=174.234 spills=199626
+mode=1 threshold=1600 peakGB=18.650 diskGB=27.398 writtenGB=125.575 readGB=125.581 spills=131545
+mode=1 threshold=2000 peakGB=18.650 diskGB=27.398 writtenGB=104.008 readGB=104.012 spills=89896
+mode=1 threshold=3000 peakGB=18.650 diskGB=27.398 writtenGB=85.374 readGB=85.377 spills=70369
+mode=1 threshold=4000 peakGB=20.431 diskGB=23.441 writtenGB=69.284 readGB=69.287 spills=59183
+mode=1 threshold=5000 peakGB=23.212 diskGB=22.727 writtenGB=54.835 readGB=54.838 spills=48460
+mode=1 threshold=8000 peakGB=26.861 diskGB=12.153 writtenGB=20.963 readGB=20.964 spills=18828
+['build/cold', '15'] status=0 wall=1.403s cpu=1.205s rss=124704KiB
