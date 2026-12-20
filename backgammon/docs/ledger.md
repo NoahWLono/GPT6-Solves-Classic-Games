@@ -41,3 +41,9 @@ The n=1/2 contact pilots passed independent replay at max widths 96 and 120 unit
 ## 02:54 · Exact contact and declarative Lean rules
 
 Reduced one-checker contact from 601 equations to 25 affine boundary variables. Python rational replay passed all 601 Bellman equations with all legal deviations, including bar hits. Regeneration and verification took 2.104 s, peak 17,152 KiB. Contact n=2 certificate packed and unpacked, independently rechecked. Lean checker relation and executable enumeration now proved equivalent. Conservation, disjointness, re-entry, hitting, bearing-off implications, single-step permutation symmetry and roll-swap membership checked. No claim of equality between the Lean and compiled whole-board implementations.
+
+## 02:57 · Lean witness, cube and progress
+
+Lean checked the 15-turn witness from the standard layout, opening head and both dance counts, using the full declarative move generator. It proved the 2700 bound on the parity potential, decrease by at least the move count for even turns, availability of an even move on at least one side under the entry invariant, and preservation of that invariant along even prefixes. Also checked stake doubling, ownership, response, post-Crawford and match-size inequalities and opening support. Full almost-sure termination is still a paper proof.
+
+Next escalation is exact rational cube analysis for the one-checker contact game. Each stage uses one or two roller-relative contexts (up to 1202 states) and at most 50 renewal variables. Budget <1 GiB for short matches and small stakes, allow minutes per experiment depending on rational bit growth. All policy guesses require complete exact Bellman rechecks.
