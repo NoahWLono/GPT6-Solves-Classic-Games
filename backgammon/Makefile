@@ -511,3 +511,14 @@ score-table: | build
 	python3 scripts/score_table.py certs/envelope25.txt >build/ScoreTable.lean
 	cmp build/ScoreTable.lean DoubleSix/ScoreTable.lean
 	python3 -m unittest discover -s tests -p test_envelope.py -v
+
+.PHONY: rates search-rates
+rates: | build
+	python3 src/check_rates.py
+	python3 scripts/rate_lean.py >build/StakeCatalog.lean
+	cmp build/StakeCatalog.lean DoubleSix/StakeCatalog.lean
+	python3 -m unittest discover -s tests -p test_rates.py -v
+
+search-rates: | build
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/rate_search.py >build/proposed-rates.txt
+	python3 src/check_rates.py build/proposed-rates.txt

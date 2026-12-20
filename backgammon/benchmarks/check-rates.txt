@@ -1,0 +1,13 @@
+python3 src/check_rates.py
+verified 68 plans, 204 stake levels, largest final stake 1024
+python3 scripts/rate_lean.py >build/StakeCatalog.lean
+cmp build/StakeCatalog.lean DoubleSix/StakeCatalog.lean
+python3 -m unittest discover -s tests -p test_rates.py -v
+test_decimal (test_rates.Rates.test_decimal) ... ok
+test_failed (test_rates.Rates.test_failed) ... ok
+test_integer_crosscheck (test_rates.Rates.test_integer_crosscheck) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.394s
+
+OK

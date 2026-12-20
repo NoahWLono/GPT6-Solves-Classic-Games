@@ -61,3 +61,4 @@ import DoubleSix.Middle
 import DoubleSix.Envelope
 import DoubleSix.EqualSteps
 import DoubleSix.ScoreTable
+import DoubleSix.StakeNumbers
