@@ -1,0 +1,16 @@
+mode=late limit=64 n=3 contexts=26 fields=12 unit=72057594037927936
+table=1 toss=0,0 width=108 point=64389 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=932185 failed=0
+table=2 toss=-16556326769928997,-16556326769928960 width=129 point=192582 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=559490 failed=0
+table=3 toss=16556326769928960,16556326769928997 width=158 point=1767744 double=2756893 roll=5196460 cubeOverlap=0 replyOverlap=0 moveOverlap=785742 failed=0
+table=4 toss=-12041144273203002,-12041144273202955 width=125 point=168369 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=558686 failed=0
+table=5 toss=12041144273202955,12041144273203002 width=127 point=1389774 double=1934406 roll=6018947 cubeOverlap=0 replyOverlap=0 moveOverlap=782230 failed=0
+table=6 toss=-12784309348234680,-12784309348234652 width=206 point=172656 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=558714 failed=0
+table=7 toss=12784309348234652,12784309348234680 width=248 point=1461359 double=2081922 roll=5871431 cubeOverlap=0 replyOverlap=0 moveOverlap=784580 failed=0
+table=8 toss=-12665106188683509,-12665106188683467 width=122 point=172056 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=558762 failed=0
+table=9 toss=12665106188683467,12665106188683509 width=123 point=1449711 double=2057280 roll=5896073 cubeOverlap=0 replyOverlap=0 moveOverlap=784542 failed=0
+table=10 toss=-12682840623561927,-12682840623561900 width=201 point=172115 double=0 roll=0 cubeOverlap=0 replyOverlap=0 moveOverlap=558762 failed=0
+table=11 toss=12682840623561900,12682840623561927 width=240 point=1451564 double=2061190 roll=5892163 cubeOverlap=0 replyOverlap=0 moveOverlap=784546 failed=0
+table=12 toss=0,0 width=115 point=1558966 double=2296872 roll=5656481 cubeOverlap=0 replyOverlap=0 moveOverlap=491898 failed=0
+live=7953353 uniqueEntries=95440236 contextualEntries=206787178 orderedMoves=3435848496 contextualMoves=7444338408 moveOverlap=8140137 cubeOverlap=0 replyOverlap=0 maxWidth=248 failed=0
+expanded=720816 identities=12770251 dominance=0 unsettled=0 unexpanded=0
+['build/check_chapters', 'build/ch3late', 'exact'] status=0 wall=228.472s cpu=222.230s rss=2781244KiB

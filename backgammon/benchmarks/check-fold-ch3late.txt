@@ -1,0 +1,4 @@
+live=7953353 seed=985601 rest=6967752 fields=12 gridBytes=2232292608
+maxSlack=17
+certs/ch3late 12 raw digests matched
+['python3', 'scripts/chapter_fold.py', 'check', 'ch3late'] status=0 wall=75.429s cpu=144.572s rss=2452760KiB

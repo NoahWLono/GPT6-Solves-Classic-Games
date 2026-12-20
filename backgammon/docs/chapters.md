@@ -183,3 +183,37 @@ python3 src/score_query.py build/ch3money 10,15,22 13,18,21 --jacoby --dice 6 3
 ~~~
 
 The [producer](../benchmarks/ch3money.txt) used 1,429.5 seconds and 7,762,068 KiB peak. The independent audit used 245.5 seconds and 3,015,580 KiB peak. The [121,148,087-byte stream](../benchmarks/fold-ch3money.txt) [restored all 13 raw digests](../benchmarks/check-fold-ch3money.txt). Rebuild from a clean directory with `make rebuild-chapters N=3 CHART=ch3money CHAPTER_MODE=money LIMIT=64`.
+
+## Last three of fifteen through cube 64
+
+Both sides have at least twelve off. This includes contact, hits and bar entries. No gammon is possible, so Jacoby and ordinary center are identical. At the cap, ownership no longer affects the available actions. The [plan](../certs/ch3late/plan) has 26 contexts sharing 12 fields.
+
+[Independent replay](../benchmarks/sharp-ch3late.txt) certified all 95,440,236 distinct price intervals and all 3,435,848,496 ordered-roll decisions. Counting aliases gives 206,787,178 prices and 7,444,338,408 decisions. The widest interval is \(248/2^{56}\) current stakes. There were 8,140,137 checker overlaps. The verifier expanded 720,816 values, checked 12,770,251 identities and left zero comparisons unresolved. All offers and replies passed directly. The [producer](../benchmarks/ch3late.txt) used 1,935 seconds and 7,762,888 KiB peak. The independent audit used 228.5 seconds and 2,781,244 KiB peak. A [114,344,734-byte stream](../benchmarks/fold-ch3late.txt) [restored all 12 raw digests](../benchmarks/check-fold-ch3late.txt).
+
+### When the cap changes the best reply
+
+[Comparison with the independent unlimited calculation](../benchmarks/cap-difference.txt). Let A be the roller's price **after** the offer is taken, per unit of the new stake, with the opponent owning. A strict take means \(2A<1\), a strict pass \(2A>1\). At each stake the audit compares 7,953,353 boards. Each count in the middle columns requires strict, opposite optimal decisions. Replies are evaluated assuming an offer.
+
+| New stake | Take capped, pass unlimited | Pass capped, take unlimited | Indifferent in both |
+|---:|---:|---:|---:|
+| 2 | 31 | 0 | 10 |
+| 4 | 0 | 275 | 10 |
+| 8 | 1,578 | 0 | 10 |
+| 16 | 0 | 10,070 | 10 |
+| 32 | 61,515 | 0 | 10 |
+| 64 | 0 | 316,456 | 5 |
+
+At 64 there are also five strict capped passes for which both replies are optimal without the cap. The other ten-case comparisons are exact point equalities in the grids. The maximum absolute change in centered value is between 6,392,662,582,382 and 6,392,662,582,404 units of \(2^{-56}\) of the initial stake.
+
+**The first 31 differences all follow strictly optimal doubles in both games.** Take the roller on 15 and 16 against 16, 22 and 23, measured in each player's own distances. The capped interval for A in units of \(2^{-56}\) is [36028042999426009, 36028042999426026], strictly below \(2^{55}\). The unrestricted interval is [36028881987222308, 36028881987222327], strictly above. A pass using the uncapped policy costs at least \(1508039075884/2^{56}\) of the initial stake in the capped game. This is a legal pre-roll decision with the cube centered. There is no double before the opening dice.
+
+```sh
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE PYTHONPATH=src
+make unpack-fold-chapters CHART=ch3late
+python3 src/score_query.py build/ch3late 15,16 16,22,23
+# After reproducing the unrestricted tables
+python3 scripts/cap_difference.py build/ch3late build/rwlate3 build/rclate3
+python3 src/right_policy.py build/rwlate3 15,16 16,22,23 --center build/rclate3
+```
+
+Rebuild in a clean directory with `make rebuild-chapters N=3 CHART=ch3late CHAPTER_MODE=late LIMIT=64`. The [unrestricted tables](center-rights.md#reproduce) are a separate input. The [comparison script](../scripts/cap_difference.py) uses NumPy and requires both underlying verifications.

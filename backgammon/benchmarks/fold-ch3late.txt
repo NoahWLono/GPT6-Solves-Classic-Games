@@ -1,0 +1,4 @@
+live=7953353 seed=985601 rest=6967752 fields=12 gridBytes=2232292608
+maxSlack=17
+/workspace/games/backgammon/build/ch3late/tmpfn098evx/chapter.zst 114344734 parts 3 sha256 b5cce391fc977ded03369e0545f658460e6a182942e5338e6d5539200dbe01ca
+['python3', 'scripts/chapter_fold.py', 'pack', 'ch3late'] status=0 wall=81.047s cpu=151.465s rss=2430836KiB

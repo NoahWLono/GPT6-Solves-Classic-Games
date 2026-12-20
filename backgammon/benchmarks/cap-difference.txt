@@ -1,0 +1,68 @@
+stake 1 boards 7953353 maxAbsGap 6392662582382 6392662582404 in units 2^-56 ((5, 16), (1, 1, 14))
+stake 2 boards 7953353 maxAbsGap 27183788417013 27183788417047 in units 2^-56 ((15, 22), (9, 9))
+cappedPassLiveTake 0 cappedTakeLivePass 31 atThreshold 10
+unlimited ties 10 joint ties 10
+tie boards and offsets [(((6,), (1,)), (0, 0, 0, 0)), (((6,), (1, 1)), (0, 0, 0, 0)), (((6,), (2,)), (0, 0, 0, 0)), (((6,), (1, 2)), (0, 0, 0, 0)), (((6,), (3,)), (0, 0, 0, 0)), (((6,), (1, 3)), (0, 0, 0, 0)), (((6,), (4,)), (0, 0, 0, 0)), (((6,), (1, 4)), (0, 0, 0, 0)), (((6,), (5,)), (0, 0, 0, 0)), (((6,), (6,)), (0, 0, 0, 0))]
+capped initial decision ('double', (72056085998852018, 72056085998852052), (2365664754781093911, 2365664754781094419), ('take', (72056085998852018, 72056085998852052), (72057594037927936, 72057594037927936), (72056085998852018, 72056085998852052)))
+max witnessed capped loss and board, capped and unlimited A (1508039075884, ((15, 16), (16, 22, 23)), (36028042999426009, 36028042999426026, 36028881987222308, 36028881987222327))
+stake 4 boards 7953353 maxAbsGap 154160962310293 154160962310328 in units 2^-56 ((15, 22), (9, 9))
+cappedPassLiveTake 275 cappedTakeLivePass 0 atThreshold 10
+unlimited ties 10 joint ties 10
+capped initial decision ('double', (72057594037927936, 72057594037927936), (1923594319798282790, 1923594319798282979), ('pass', (72074649327014258, 72074649327014276), (72057594037927936, 72057594037927936), (72057594037927936, 72057594037927936)))
+max witnessed capped loss and board, capped and unlimited A (17055289086322, ((5, 12), (15, 24)), (36037324663507129, 36037324663507138, 36028597904371504, 36028597904371512))
+stake 8 boards 7953353 maxAbsGap 818211188950368 818211188950402 in units 2^-56 ((15, 22), (9, 9))
+cappedPassLiveTake 0 cappedTakeLivePass 1578 atThreshold 10
+unlimited ties 10 joint ties 10
+capped initial decision ('double', (71974825752624062, 71974825752624088), (1969033725452708861, 1969033725452709255), ('take', (71974825752624062, 71974825752624088), (72057594037927936, 72057594037927936), (71974825752624062, 71974825752624088)))
+max witnessed capped loss and board, capped and unlimited A (82768285303848, ((6, 7, 7), (22, 22)), (35987412876312031, 35987412876312044, 36033728261206280, 36033728261206288))
+stake 16 boards 7953353 maxAbsGap 3953259554949933 3953259554949966 in units 2^-56 ((13, 23), (8, 8))
+cappedPassLiveTake 10070 cappedTakeLivePass 0 atThreshold 10
+unlimited ties 10 joint ties 10
+capped initial decision ('double', (72057594037927936, 72057594037927936), (1800459282259145082, 1800459282259145376), ('pass', (72615037474712876, 72615037474712894), (72057594037927936, 72057594037927936), (72057594037927936, 72057594037927936)))
+max witnessed capped loss and board, capped and unlimited A (557443436784940, ((7, 7), (20, 24)), (36307518737356438, 36307518737356447, 36022113811397689, 36022113811397698))
+stake 32 boards 7953353 maxAbsGap 14457147430483176 14457147430483215 in units 2^-56 ((15, 22), (1, 8, 8))
+cappedPassLiveTake 0 cappedTakeLivePass 61515 atThreshold 10
+unlimited ties 10 joint ties 10
+capped initial decision ('double', (68417870546975142, 68417870546975148), (1575796460015821465, 1575796460015821516), ('take', (68417870546975142, 68417870546975148), (72057594037927936, 72057594037927936), (68417870546975142, 68417870546975148)))
+max witnessed capped loss and board, capped and unlimited A (3639723490952788, ((1, 1, 8), (1, 5, 6)), (34208935273487571, 34208935273487574, 36952088712117794, 36952088712117797))
+stake 64 boards 7953353 maxAbsGap 31914397359390922 31914397359390924 in units 2^-56 ((1, 3, 3), (6,))
+cappedPassLiveTake 316456 cappedTakeLivePass 0 atThreshold 10
+unlimited ties 10 joint ties 5
+tie boards and offsets [(((6,), (1,)), (0, 0, 0, 0)), (((6,), (1, 1)), (0, 0, 0, 0)), (((6,), (2,)), (0, 0, 0, 0)), (((6,), (1, 2)), (0, 0, 0, 0)), (((6,), (3,)), (0, 0, 0, 0)), (((6,), (1, 3)), (2001599834386887, 2001599834386888, 0, 0)), (((6,), (4,)), (2001599834386887, 2001599834386888, 0, 0)), (((6,), (1, 4)), (7005599420354104, 7005599420354105, 0, 0)), (((6,), (5,)), (5003999585967217, 5003999585967218, 0, 0)), (((6,), (6,)), (9007199254740992, 9007199254740992, 0, 0))]
+capped initial decision ('double', (72057594037927936, 72057594037927936), (1553241471484224396, 1553241471484224406), ('pass', (86291192860234688, 86291192860234690), (72057594037927936, 72057594037927936), (72057594037927936, 72057594037927936)))
+max witnessed capped loss and board, capped and unlimited A (14233598822306752, ((2, 2), (2, 2)), (43145596430117344, 43145596430117345, 34249597166175623, 34249597166175625))
+center reversal (2, 9, 9) (3, 19, 22) double double bothStrictOffers True
+center reversal (8, 9, 9) (4, 12, 19) double double bothStrictOffers True
+center reversal (9, 10, 11) (7, 17, 25) double double bothStrictOffers True
+center reversal (6, 8, 13) (14, 16, 23) double double bothStrictOffers True
+center reversal (4, 9, 13) (2, 19, 22) double double bothStrictOffers True
+center reversal (6, 9, 13) (17, 18, 24) double double bothStrictOffers True
+center reversal (6, 8, 14) (7, 14, 20) double double bothStrictOffers True
+center reversal (1, 8, 16) (5, 16, 21) double double bothStrictOffers True
+center reversal (5, 8, 16) (14, 18, 24) double double bothStrictOffers True
+center reversal (15, 16) (16, 22, 23) double double bothStrictOffers True
+center reversal (2, 8, 17) (5, 22, 25) double double bothStrictOffers True
+center reversal (1, 10, 17) (5, 22, 22) double double bothStrictOffers True
+center reversal (13, 17) (9, 23, 24) double double bothStrictOffers True
+center reversal (13, 17) (11, 23, 24) double double bothStrictOffers True
+center reversal (4, 4, 18) (4, 10, 17) double double bothStrictOffers True
+center reversal (5, 18) (3, 13, 24) double double bothStrictOffers True
+center reversal (1, 6, 18) (14, 20, 25) double double bothStrictOffers True
+center reversal (13, 18) (17, 18, 21) double double bothStrictOffers True
+center reversal (13, 18) (4, 14, 25) double double bothStrictOffers True
+center reversal (2, 5, 19) (11, 15, 18) double double bothStrictOffers True
+center reversal (4, 5, 19) (13, 19, 22) double double bothStrictOffers True
+center reversal (11, 19) (9, 11, 24) double double bothStrictOffers True
+center reversal (7, 21) (2, 17, 23) double double bothStrictOffers True
+center reversal (1, 22) (9, 9, 17) double double bothStrictOffers True
+center reversal (1, 4, 22) (13, 13, 19) double double bothStrictOffers True
+center reversal (1, 6, 22) (15, 23, 23) double double bothStrictOffers True
+center reversal (6, 6, 23) (8, 9, 25) double double bothStrictOffers True
+center reversal (7, 23) (17, 21, 24) double double bothStrictOffers True
+center reversal (8, 23) (15, 23, 25) double double bothStrictOffers True
+center reversal (3, 6, 24) (16, 16, 20) double double bothStrictOffers True
+center reversal (12, 24) (24, 24, 24) double double bothStrictOffers True
+strict under both 31 of 31
+['python3', 'scripts/cap_difference.py', 'build/ch3late', 'build/rwlate3', 'build/rclate3'] status=0 wall=10.019s cpu=4.735s rss=513260KiB
+double [1, 1] if rolling [788562982893404975/864691128455135232, 788562982893405157/864691128455135232]
+if doubled pass roller after take [9007220496805577/9007199254740992, 36028881987222327/36028797018963968] pass 1
