@@ -14,3 +14,4 @@ import DoubleSix.Approx
 import DoubleSix.Depth
 import DoubleSix.Exact
 import DoubleSix.Strategy
+import DoubleSix.Transport
