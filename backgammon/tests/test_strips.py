@@ -33,10 +33,18 @@ class StripTest(unittest.TestCase):
             q = (m-1)//2
             L = sum(Q(comb(n//6,i),108**i) for i in range(q+1))
             real = max(p, p*L*31/50), min(1,p*comb(n+q,q))
-            lo,hi = map(fraction,bounds(ROOT,n,m,20))
+            lo,hi = map(fraction,bounds(ROOT,n,m,20,True))
             self.assertTrue(0 < lo <= real[0] <= real[1] <= hi <= 1)
-            a,b = map(fraction,bounds(ROOT,m,n,20))
+            a,b = map(fraction,bounds(ROOT,m,n,20,True))
             self.assertTrue(0 <= a <= 1-real[1] <= 1-real[0] <= b <= 1)
+
+    def test_three_four(self):
+        for n,m in [(33,4),(121,3),(176002,4)]:
+            lo,hi = map(fraction,bounds(ROOT,n,m,20))
+            a,b = map(fraction,bounds(ROOT,n,m,20,True))
+            self.assertTrue(a < lo <= hi < b)
+            x,y = map(fraction,bounds(ROOT,m,n,20))
+            self.assertTrue(x <= 1-lo and 1-hi <= y and y-x <= Q(2,10**20))
 
     def test_directed_round(self):
         for d in (1,5,42):

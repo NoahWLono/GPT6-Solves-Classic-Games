@@ -1,0 +1,268 @@
+python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
+states 2404 ordered checker decisions 86544 policies {'roll/pass': 249, 'double/pass': 129, 'double/take': 223, 'roll': 1803}
+comparisons {'strict comparisons': 5522, 'polynomial ties': 560}
+positive root between 214411617516969877348538804739125386016699741/178405961588244985132285746181186892047843328 6861171760543036075153241751652012352534391713/5708990770823839524233143877797980545530986496
+decay factor between 5708990770823839524233143877797980545530986496/6861171760543036075153241751652012352534391713 178405961588244985132285746181186892047843328/214411617516969877348538804739125386016699741
+reciprocal midpoint about 0.832072271336345945632296976381043759
+cmp build/post1.poly certs/post1.poly
+python3 src/check_second.py
+tail verified {'roll': 3005, 'polynomial ties': 840, 'strict comparisons': 7682, 'roll/pass': 249, 'double/pass': 129, 'double/take': 223} window [4922, 4923, 4096]
+tail agrees with the rate polynomial
+score 1 in range 0 bits 2
+score 2 in range 0 bits 2
+score 3 in range 0 bits 493
+score 4 in range 0 bits 530
+score 5 in range 0 bits 1375
+score 6 in range 0 bits 1434
+score 7 in range 0 bits 2298
+score 8 in range 0 bits 2343
+score 9 in range 0 bits 3193
+score 10 in range 0 bits 4071
+score 11 in range 0 bits 4937
+score 12 in range 0 bits 4983
+score 13 in range 0 bits 5849
+score 14 in range 0 bits 6717
+score 15 in range 0 bits 7585
+score 16 in range 0 bits 7608
+score 17 in range 0 bits 8473
+score 18 in range 0 bits 8499
+score 19 in range 0 bits 8525
+score 20 in range 0 bits 8547
+score 21 in range 0 bits 9408
+score 22 in range 0 bits 9436
+score 23 in range 0 bits 9461
+score 24 in range 0 bits 9483
+score 25 in range 0 bits 10339
+score 26 in range 0 bits 10372
+score 27 in range 0 bits 10400
+score 28 in range 0 bits 10418
+score 29 in range 0 bits 11278
+score 30 in range 0 bits 11311
+score 31 in range 0 bits 11339
+score 32 in range 0 bits 11360
+score 33 in range 0 bits 12217
+score 34 in range 0 bits 12253
+score 35 in range 0 bits 12281
+score 36 in range 1 bits 12301
+score 37 in range 2 bits 13162
+score 38 in range 3 bits 13198
+score 39 in range 4 bits 13226
+score 40 in range 5 bits 13251
+score 41 in range 6 bits 14108
+linear constraints 1506 stationary policy from 33
+verified 41 finite scores and one infinite tail 151452 pre-roll nodes 5452272 ordered rolls
+second score 2 identical decisions 1 signature bytes 281388
+second score 3 identical decisions 1 signature bytes 377813
+second score 4 identical decisions 1 signature bytes 377697
+second score 5 identical decisions 1 signature bytes 378429
+second score 6 identical decisions 1 signature bytes 378031
+second score 7 identical decisions 1 signature bytes 378095
+second score 8 identical decisions 1 signature bytes 378041
+second score 9 identical decisions 1 signature bytes 378259
+second score 10 identical decisions 1 signature bytes 378069
+second score 11 identical decisions 1 signature bytes 378115
+second score 12 identical decisions 1 signature bytes 378075
+second score 13 identical decisions 1 signature bytes 378167
+second score 14 identical decisions 1 signature bytes 378107
+second score 15 identical decisions 1 signature bytes 378121
+second score 16 identical decisions 1 signature bytes 378093
+second score 17 identical decisions 1 signature bytes 378135
+second score 18 identical decisions 1 signature bytes 378117
+second score 19 identical decisions 1 signature bytes 378123
+second score 20 identical decisions 1 signature bytes 378109
+second score 21 identical decisions 1 signature bytes 378123
+second score 22 identical decisions 1 signature bytes 378115
+second score 23 identical decisions 1 signature bytes 378123
+second score 24 identical decisions 1 signature bytes 378111
+second score 25 identical decisions 1 signature bytes 378117
+second score 26 identical decisions 1 signature bytes 378115
+second score 27 identical decisions 1 signature bytes 378121
+second score 28 identical decisions 1 signature bytes 378111
+second score 29 identical decisions 1 signature bytes 378117
+second score 30 identical decisions 1 signature bytes 378115
+second score 31 identical decisions 1 signature bytes 378121
+second score 32 identical decisions 1 signature bytes 378115
+second score 33 identical decisions 1 signature bytes 378117
+second score 34 identical decisions 2 signature bytes 378117
+second score 35 identical decisions 3 signature bytes 378117
+second score 36 identical decisions 4 signature bytes 378117
+second score 37 identical decisions 5 signature bytes 378117
+second score 38 identical decisions 6 signature bytes 378117
+second score 39 identical decisions 7 signature bytes 378117
+second score 40 identical decisions 8 signature bytes 378117
+second score 41 identical decisions 9 signature bytes 378117
+second score 42 identical decisions 10 signature bytes 378117
+second score 43 identical decisions 11 signature bytes 378117
+second score 44 identical decisions 12 signature bytes 378117
+second score 45 identical decisions 13 signature bytes 378117
+second score 46 identical decisions 14 signature bytes 378117
+second score 47 identical decisions 15 signature bytes 378117
+second score 48 identical decisions 16 signature bytes 378117
+second score 49 identical decisions 17 signature bytes 378117
+second score 50 identical decisions 18 signature bytes 378117
+second score 51 identical decisions 19 signature bytes 378117
+second score 52 identical decisions 20 signature bytes 378117
+second score 53 identical decisions 21 signature bytes 378117
+second score 54 identical decisions 22 signature bytes 378117
+second score 55 identical decisions 23 signature bytes 378117
+second score 56 identical decisions 24 signature bytes 378117
+second score 57 identical decisions 25 signature bytes 378117
+second score 58 identical decisions 26 signature bytes 378117
+second score 59 identical decisions 27 signature bytes 378117
+second score 60 identical decisions 28 signature bytes 378117
+stationary from 33 recurrence valid at every input from 45 first unchecked score 61 direct contexts 470
+python3 -m unittest discover -s tests -p test_second.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 5.527s
+
+OK
+python3 scripts/phase_masks.py
+chronological, newest last, tested 2^16 strings
+16 bits first mask 1234 both 0
+15 bits both masks 40 first 000011010110000
+periods and rotation classes at mask A {1: 2, 2: 1, 3: 2, 4: 3, 5: 6, 6: 9, 7: 4, 9: 2}
+periods and rotation classes at both masks {1: 2, 2: 1, 3: 2, 4: 3, 6: 9}
+python3 scripts/degree.py certs/post1.poly
+prime 59 coefficients [37, 30, 29, 32, 9, 0, 43] monic divisors excluded 208919
+irreducible sextic over the rationals by reduction
+python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
+states 2404 ordered checker decisions 86544 policies {'roll/pass': 249, 'double/pass': 129, 'double/take': 223, 'roll': 1803}
+comparisons {'strict comparisons': 5522, 'polynomial ties': 560}
+positive root between 214411617516969877348538804739125386016699741/178405961588244985132285746181186892047843328 6861171760543036075153241751652012352534391713/5708990770823839524233143877797980545530986496
+decay factor between 5708990770823839524233143877797980545530986496/6861171760543036075153241751652012352534391713 178405961588244985132285746181186892047843328/214411617516969877348538804739125386016699741
+reciprocal midpoint about 0.832072271336345945632296976381043759
+cmp build/post1.poly certs/post1.poly
+python3 src/check_post_family.py certs/postfamily --poly certs/post1.poly --compare certs/match5.xz --index build/post1.index.xz
+tail verified {'roll': 3005, 'polynomial ties': 840, 'strict comparisons': 7682, 'roll/pass': 249, 'double/pass': 129, 'double/take': 223} window [4922, 4923, 4096]
+tail agrees with the rate polynomial
+score 1 in range 0 bits 2
+score 2 in range 0 bits 2
+score 3 in range 0 bits 493
+score 4 in range 0 bits 530
+score 5 in range 0 bits 1375
+score 6 in range 0 bits 1434
+score 7 in range 0 bits 2298
+score 8 in range 0 bits 2343
+score 9 in range 0 bits 3193
+score 10 in range 0 bits 4071
+score 11 in range 0 bits 4937
+score 12 in range 0 bits 4983
+score 13 in range 0 bits 5849
+score 14 in range 0 bits 6717
+score 15 in range 0 bits 7585
+score 16 in range 0 bits 7608
+score 17 in range 0 bits 8473
+score 18 in range 0 bits 8499
+score 19 in range 0 bits 8525
+score 20 in range 0 bits 8547
+score 21 in range 0 bits 9408
+score 22 in range 0 bits 9436
+score 23 in range 0 bits 9461
+score 24 in range 0 bits 9483
+score 25 in range 0 bits 10339
+score 26 in range 0 bits 10372
+score 27 in range 0 bits 10400
+score 28 in range 0 bits 10418
+score 29 in range 0 bits 11278
+score 30 in range 0 bits 11311
+score 31 in range 0 bits 11339
+score 32 in range 0 bits 11360
+score 33 in range 0 bits 12217
+score 34 in range 0 bits 12253
+score 35 in range 0 bits 12281
+score 36 in range 1 bits 12301
+score 37 in range 2 bits 13162
+score 38 in range 3 bits 13198
+score 39 in range 4 bits 13226
+score 40 in range 5 bits 13251
+score 41 in range 6 bits 14108
+linear constraints 1506 stationary policy from 33
+verified 41 finite scores and one infinite tail 151452 pre-roll nodes 5452272 ordered rolls
+xz -dc certs/post1.index.xz >build/post1.index
+xz -dc build/post1.index.xz | cmp - build/post1.index
+python3 -m unittest discover -s tests -p test_post.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.930s
+
+OK
+python3 src/check_three.py certs/four.plan --four --out build/fourth.index.xz --third-index build/third.index.xz
+limit 176000 epochs 380 last change 173637
+through 2 epoch 1 charts 4 boxes 4 direct 167 ties 167 seconds 2.64
+through 3 epoch 2 charts 8 boxes 9 direct 725 ties 725 seconds 2.969
+through 4 epoch 3 charts 11 boxes 14 direct 1209 ties 1209 seconds 3.193
+through 5 epoch 4 charts 16 boxes 20 direct 1487 ties 1487 seconds 3.715
+through 6 epoch 5 charts 20 boxes 26 direct 1675 ties 1675 seconds 4.132
+through 7 epoch 6 charts 24 boxes 32 direct 1836 ties 1836 seconds 4.51
+through 8 epoch 7 charts 28 boxes 38 direct 1977 ties 1977 seconds 4.911
+through 9 epoch 8 charts 33 boxes 44 direct 1977 ties 1977 seconds 5.287
+through 10 epoch 9 charts 38 boxes 50 direct 1977 ties 1977 seconds 5.799
+through 26 epoch 25 charts 111 boxes 146 direct 1977 ties 1977 seconds 14.477
+through 51 epoch 50 charts 167 boxes 296 direct 1977 ties 1977 seconds 23.812
+through 85 epoch 75 charts 212 boxes 466 direct 1977 ties 1977 seconds 31.386
+through 120 epoch 100 charts 245 boxes 630 direct 1977 ties 1977 seconds 38.312
+through 176 epoch 125 charts 277 boxes 810 direct 1977 ties 1977 seconds 44.733
+through 243 epoch 150 charts 307 boxes 1000 direct 1977 ties 1977 seconds 51.034
+through 333 epoch 175 charts 334 boxes 1212 direct 1977 ties 1977 seconds 56.826
+through 443 epoch 200 charts 361 boxes 1442 direct 1977 ties 1977 seconds 62.541
+through 590 epoch 225 charts 388 boxes 1654 direct 1977 ties 1977 seconds 68.1
+through 795 epoch 250 charts 419 boxes 1896 direct 1977 ties 1977 seconds 73.213
+through 1099 epoch 275 charts 446 boxes 2134 direct 1977 ties 1977 seconds 77.967
+through 1543 epoch 300 charts 472 boxes 2376 direct 1977 ties 1977 seconds 82.465
+through 2767 epoch 325 charts 498 boxes 2666 direct 1977 ties 1977 seconds 87.024
+through 5673 epoch 350 charts 524 boxes 3102 direct 1977 ties 1977 seconds 91.777
+through 19520 epoch 375 charts 551 boxes 3604 direct 1977 ties 1977 seconds 96.382
+through 176000 epoch 380 charts 556 boxes 3872 direct 1977 ties 1977 seconds 101.943
+double recurrence seed 175995 176000 loss at two 0.012179717027916813
+maximum normalized width in units of 2^-192 148257561
+complete all scores
+limit 176000 epochs 230 last change 134525
+through 2 epoch 1 charts 4 boxes 4 direct 166 ties 166 seconds 2.569
+through 3 epoch 2 charts 8 boxes 9 direct 650 ties 650 seconds 2.824
+through 4 epoch 3 charts 11 boxes 14 direct 1066 ties 1066 seconds 3.138
+through 5 epoch 4 charts 16 boxes 20 direct 1360 ties 1360 seconds 3.746
+through 6 epoch 5 charts 20 boxes 26 direct 1567 ties 1567 seconds 4.15
+through 7 epoch 6 charts 24 boxes 32 direct 1750 ties 1750 seconds 4.553
+through 8 epoch 7 charts 28 boxes 38 direct 1911 ties 1911 seconds 4.869
+through 9 epoch 8 charts 33 boxes 44 direct 1911 ties 1911 seconds 5.267
+through 10 epoch 9 charts 38 boxes 50 direct 1911 ties 1911 seconds 5.909
+through 26 epoch 25 charts 116 boxes 146 direct 1911 ties 1911 seconds 13.922
+through 51 epoch 50 charts 178 boxes 296 direct 1911 ties 1911 seconds 23.107
+through 83 epoch 75 charts 234 boxes 462 direct 1911 ties 1911 seconds 31.109
+through 146 epoch 100 charts 275 boxes 644 direct 1911 ties 1911 seconds 38.613
+through 235 epoch 125 charts 307 boxes 822 direct 1911 ties 1911 seconds 45.022
+through 424 epoch 150 charts 339 boxes 1016 direct 1911 ties 1911 seconds 51.289
+through 797 epoch 175 charts 368 boxes 1204 direct 1911 ties 1911 seconds 56.702
+through 1755 epoch 200 charts 399 boxes 1426 direct 1911 ties 1911 seconds 61.962
+through 8726 epoch 225 charts 427 boxes 1732 direct 1911 ties 1911 seconds 67.134
+through 176000 epoch 230 charts 433 boxes 2044 direct 1911 ties 1911 seconds 72.668
+double recurrence seed 175995 176000 loss at two 0.012179717027916813
+maximum normalized width in units of 2^-192 257598530
+complete all scores
+for i in third fourth; do xz -dc certs/$i.index.xz >build/$i.index && xz -dc build/$i.index.xz | cmp - build/$i.index || exit 1; done
+python3 scripts/three_witness.py
+173636 trailer (9, 10) roll, pass if offered scaled roll, pass and take 485.67605158917564 485.6760512531198 699.081321881625
+winning margin in trillionths of r^-n 336055
+173637 trailer (9, 10) double, pass if offered scaled roll, pass and take 485.6788188977003 485.6788190446082 699.0853059044953
+winning margin in trillionths of r^-n 146907
+30087 leader (4, 17) double, take if offered scaled roll, pass and take 0.9828900999391454 0.7374414870951493 0.9828780507857682
+30088 leader (4, 17) roll, take if offered scaled roll, pass and take 0.9829049590186288 0.7374414870951493 0.9829090497892343
+45960 leader (4, 22) roll, pass if offered scaled roll, pass and take 0.35351216061768254 0.7374414870951493 0.737434849563904
+45961 leader (4, 22) roll, take if offered scaled roll, pass and take 0.35351958848034887 0.7374414870951493 0.7374503455669233
+strict transitions confirmed
+python3 scripts/three_witness.py --four
+134524 trailer (9, 10) roll, pass if offered scaled roll, pass and take 655.2704703571522 655.2704701412257 943.1905684142349
+winning margin in trillionths of r^-n 215926
+134525 trailer (9, 10) double, pass if offered scaled roll, pass and take 655.2752888287425 655.2752894537583 943.1975054437871
+winning margin in trillionths of r^-n 625015
+37843 leader (9, 11) roll, pass if offered scaled roll, pass and take 44.18691874874172 91.08606541394578 91.08606159847443
+37844 leader (9, 11) roll, take if offered scaled roll, pass and take 44.1880407478514 91.08837286863536 91.08838759265915
+strict transitions confirmed
+python3 -m unittest discover -s tests -p test_third.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 4.190s
+
+OK
+['make', 'check-fourth'] status=0 wall=244.077s cpu=243.236s rss=364008KiB

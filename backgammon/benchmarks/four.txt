@@ -1,0 +1,46 @@
+score=10 scaled=1.25917 updates=9 flips=9591 last=10 cpu=0.035428
+score=100 scaled=2.83258 updates=86 flips=11194 last=98 cpu=0.441123
+score=1000 scaled=8.35983 updates=186 flips=11334 last=986 cpu=4.01781
+score=5000 scaled=25.364 updates=218 flips=11401 last=4983 cpu=16.4704
+score=10000 scaled=45.4507 updates=226 flips=11416 last=8727 cpu=29.1262
+score=15000 scaled=65.5356 updates=228 flips=11418 last=14075 cpu=41.4311
+score=20000 scaled=85.6191 updates=228 flips=11418 last=14075 cpu=53.8624
+score=25000 scaled=105.701 updates=228 flips=11418 last=14075 cpu=66.3839
+score=30000 scaled=125.782 updates=228 flips=11418 last=14075 cpu=78.6466
+score=35000 scaled=145.861 updates=228 flips=11418 last=14075 cpu=91.186
+score=40000 scaled=165.939 updates=229 flips=11419 last=37844 cpu=103.266
+score=45000 scaled=186.015 updates=229 flips=11419 last=37844 cpu=115.658
+score=50000 scaled=206.09 updates=229 flips=11419 last=37844 cpu=128.281
+score=55000 scaled=226.163 updates=229 flips=11419 last=37844 cpu=140.48
+score=60000 scaled=246.236 updates=229 flips=11419 last=37844 cpu=152.823
+score=65000 scaled=266.306 updates=229 flips=11419 last=37844 cpu=165.122
+score=70000 scaled=286.375 updates=229 flips=11419 last=37844 cpu=177.427
+score=75000 scaled=306.443 updates=229 flips=11419 last=37844 cpu=189.751
+score=80000 scaled=326.509 updates=229 flips=11419 last=37844 cpu=201.98
+score=85000 scaled=346.574 updates=229 flips=11419 last=37844 cpu=214.518
+score=90000 scaled=366.638 updates=229 flips=11419 last=37844 cpu=226.822
+score=95000 scaled=386.7 updates=229 flips=11419 last=37844 cpu=239.196
+score=100000 scaled=406.761 updates=229 flips=11419 last=37844 cpu=251.57
+score=105000 scaled=426.82 updates=229 flips=11419 last=37844 cpu=263.952
+score=110000 scaled=446.878 updates=229 flips=11419 last=37844 cpu=276.288
+score=115000 scaled=466.934 updates=229 flips=11419 last=37844 cpu=288.486
+score=120000 scaled=486.989 updates=229 flips=11419 last=37844 cpu=300.692
+score=125000 scaled=507.042 updates=229 flips=11419 last=37844 cpu=313.257
+score=130000 scaled=527.095 updates=229 flips=11419 last=37844 cpu=325.539
+score=135000 scaled=547.145 updates=230 flips=11420 last=134525 cpu=336.866
+score=140000 scaled=567.195 updates=230 flips=11420 last=134525 cpu=338.073
+score=145000 scaled=587.245 updates=230 flips=11420 last=134525 cpu=339.269
+score=150000 scaled=607.295 updates=230 flips=11420 last=134525 cpu=340.471
+score=155000 scaled=627.345 updates=230 flips=11420 last=134525 cpu=341.793
+score=160000 scaled=647.396 updates=230 flips=11420 last=134525 cpu=343.134
+score=165000 scaled=667.446 updates=230 flips=11420 last=134525 cpu=344.503
+score=170000 scaled=687.496 updates=230 flips=11420 last=134525 cpu=345.885
+score=175000 scaled=707.546 updates=230 flips=11420 last=134525 cpu=347.293
+score=176000 scaled=711.556 updates=230 flips=11420 last=134525 cpu=347.566
+layer=0 rounds=994160 changed_rows=2724
+layer=1 rounds=2761835 changed_rows=756
+layer=2 rounds=1669900 changed_rows=1435
+layer=3 rounds=2764091 changed_rows=1367
+layer=4 rounds=3168943 changed_rows=461
+layer=5 rounds=3305679 changed_rows=300
+['build/three', 'build/four.basis', 'build/four.plan', '176000', 'four'] status=0 wall=349.162s cpu=347.567s rss=8448KiB

@@ -1,0 +1,6 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 24.514s
+
+OK
+['env', 'PYTHONPATH=src', 'python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_strips.py'] status=0 wall=24.609s cpu=24.511s rss=83608KiB

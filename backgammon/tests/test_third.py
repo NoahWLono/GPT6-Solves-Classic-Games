@@ -79,6 +79,30 @@ class Third(unittest.TestCase):
         with self.assertRaises(ValueError):
             policy(self.data,1000,0,1,(4,21))
 
+    def test_fourth(self):
+        ind=Index(self.root,4)
+        self.assertEqual(ind.plan[max(ind.plan)],[7427])
+        for n in (2,3,4,5):
+            lo,hi=map(rational,ind.bounds(n,{'opening':None},34)['opening'])
+            self.assertTrue(lo<=(1+self.ref.fresh(n,4,0))/2<=hi)
+        c=[None]*6
+        make(c,traces(ind.plan,ind.last),ind.last,m=4)
+        a,b=c[0].opening()
+        for n in (ind.last,ind.last+1,ind.last+1024,10**12):
+            via={'rows':(c[0].labels,a,b),'scalar':None,
+                 'loss of one':((-1,),(1,),1)}
+            w=ind.bounds(n,via,22)
+            previous=self.data.bounds(n,{'opening':None},22)['opening']
+            self.assertEqual(w['loss of one'],previous)
+            def order(x,y):
+                m,e=x
+                t,f=y
+                self.assertLess(abs(e-f),100)
+                return m*10**max(0,e-f)<=t*10**max(0,f-e)
+            self.assertTrue(order(w['rows'][0],w['scalar'][1]))
+            self.assertTrue(order(w['scalar'][0],w['rows'][1]))
+            self.assertTrue(order(previous[1],w['scalar'][0]))
+
     def test_corruption(self):
         row=[0]*NUM
         row[INDEX[0,(1,1)]]=1

@@ -1,4 +1,4 @@
-"""Normalized one-away opening boundaries for the three-away search.
+"""Normalized one-away opening boundaries for three- and four-away searches.
 
 Only the proposal code reads the plain text output. The verifier uses
 integer interval products in the same scale, at higher precision.
@@ -40,10 +40,14 @@ def scaled(q,unit):
     return (q.numerator*unit)//q.denominator
 
 
-def propose(output,count,root):
+def propose(output,count,root,four=False):
     r,P,C,h,d = weights(root)
     unit = 2**80
-    init = scaled(r*(1-C[3]),unit)
+    if four:
+        from third_query import Index
+        prior=Index(root)
+        check(prior.r==r and count<=prior.last,'three-away prefix')
+    init = scaled(r*(1-C[4 if four else 3]),unit)
     H,W = ([scaled(q*r**j,unit) for j,q in enumerate(z,1)] for z in (h,d))
     past = []
     with output.open('w') as f:
@@ -55,7 +59,10 @@ def propose(output,count,root):
             else:
                 p,c = (sum(w*past[-j] for j,w in enumerate(A,1))//unit for A in (H,W))
             past.append(p)
-            print(p,c,file=f)
+            if four:
+                print(p,c,scaled(prior.value(2,n,False),unit),file=f)
+            else:
+                print(p,c,file=f)
 
 
 if __name__=='__main__':
@@ -63,5 +70,6 @@ if __name__=='__main__':
     ap.add_argument('count',type=int)
     ap.add_argument('output',type=Path)
     ap.add_argument('--root',type=Path,default=Path('certs'))
+    ap.add_argument('--four',action='store_true')
     a=ap.parse_args()
-    propose(a.output,a.count,a.root)
+    propose(a.output,a.count,a.root,a.four)

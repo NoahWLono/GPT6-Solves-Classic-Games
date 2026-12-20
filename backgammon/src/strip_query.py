@@ -1,8 +1,8 @@
 """One original checker each. Finite score bounds and eventual policies.
 
 The policy command is deliberately separate from finite-score evaluation.
-Its conclusions hold for fixed m and sufficiently large n, with no claim
-of a known cutoff. Run make check-strips to validate the certificate files.
+Its conclusions hold for fixed m and sufficiently large n. Run
+make check-strips and make check-fourth to validate the certificate files.
 """
 import argparse
 import csv
@@ -46,12 +46,17 @@ def complement(x, digits, upper):
     return 10**digits-z, -digits
 
 
-def bounds(root, n, m, digits):
+def bounds(root, n, m, digits, elementary=False):
     check(n >= 1 and m >= 1 and 1 <= digits <= 300, 'positive scores and 1..300 digits')
     if n < m:
-        hi,lo = bounds(root,m,n,digits+1 if digits < 300 else digits)
+        hi,lo = bounds(root,m,n,min(300,digits+1),elementary)
         return [complement(lo,digits,False),complement(hi,digits,True)]
     if n == m: return [(5,-1),(5,-1)]
+    if not elementary and m in (3,4):
+        # The published normalized indices guarantee at most 40
+        # displayed significant digits, even if the user asks for more.
+        from third_query import Index
+        return Index(root,m).bounds(n,{'opening':None},min(40,digits))['opening']
     base = Query(root,n,c=int(m>1))
     _,weights = next(base.lookup())
     prec = digits+2*len(str(n))+12
@@ -114,6 +119,8 @@ def main():
     finite = mode.add_parser('bounds')
     finite.add_argument('away',nargs=2,type=int)
     finite.add_argument('--digits',type=int,default=16)
+    finite.add_argument('--elementary',action='store_true',
+                        help='show the binomial bounds even for scores 3 and 4')
     policy = mode.add_parser('eventual')
     policy.add_argument('m',type=int)
     policy.add_argument('board',nargs=2,type=int)
@@ -123,7 +130,7 @@ def main():
     policy.add_argument('--dice',nargs=2,type=int)
     args = ap.parse_args()
     if args.mode == 'bounds':
-        interval = bounds(args.root,*args.away,args.digits)
+        interval = bounds(args.root,*args.away,args.digits,args.elementary)
         print('first side match probability, score',*args.away,'away')
         print('['+', '.join(map(decimal,interval))+']')
     else:

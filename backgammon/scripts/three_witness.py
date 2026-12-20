@@ -1,4 +1,5 @@
-"""Prove the last strict three-away switches independently of decimal display."""
+"""Prove late strict three- and four-away switches before decimal rounding."""
+import argparse
 from pathlib import Path
 from fractions import Fraction as Q
 import sys
@@ -20,6 +21,9 @@ def audit(index):
         lines,rows=policy(index,n,0,p,pos)
         def price(j,upper):
             if j>0:return index.r**j*index.value(2,n-j,upper)
+            if index.m==4:
+                if j==-1:return index.prior.value(2,n,upper)
+                j+=1
             return index.value(0 if j==-1 else 1,n,upper)
         def bound(row,upper):
             labels,nums,d=row
@@ -37,6 +41,15 @@ def audit(index):
         gap=delta(a,b) if n<last else delta(b,a)
         check(gap>0 and text.startswith('roll' if n<last else 'double'),'no strict switch')
         print('winning margin in trillionths of r^-n',int(gap*10**12))
+    if index.m==4:
+        for n in (37843,37844):
+            delta,a,b,c,text=values(n,1,(9,11))
+            if n==37843:
+                check('pass' in text and delta(b,c)>0,'trailer pass')
+            else:
+                check('take' in text and delta(c,b)>0,'trailer take')
+        print('strict transitions confirmed')
+        return
     for n in (30087,30088):
         delta,a,b,c,text=values(n,1,(4,17))
         if n==30087:
@@ -53,4 +66,8 @@ def audit(index):
 
 
 if __name__=='__main__':
-    audit(Index(Path(sys.argv[1]) if len(sys.argv)>1 else Path('certs')))
+    ap=argparse.ArgumentParser()
+    ap.add_argument('root',type=Path,nargs='?',default=Path('certs'))
+    ap.add_argument('--four',action='store_true')
+    args=ap.parse_args()
+    audit(Index(args.root,4 if args.four else 3))

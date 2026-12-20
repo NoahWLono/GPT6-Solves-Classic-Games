@@ -53,3 +53,5 @@ import DoubleSix.Sextic
 import DoubleSix.PostLimit
 import DoubleSix.LowerScore
 import DoubleSix.Forced
+import DoubleSix.Coupled
+import DoubleSix.Fourth

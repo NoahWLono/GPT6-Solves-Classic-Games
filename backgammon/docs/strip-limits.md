@@ -6,7 +6,7 @@ This result concerns **one original checker per player** with all 24 points, bar
 * There are exact formulas for the leading coefficient of \(F_m(n)\) and a common linear recursion valid after an initial segment. The degree of the polynomial factor is \(\lfloor(m-1)/2\rfloor\).
 * Individual responses to a hypothetical leader offer depend on the parity of \(m\). Some change as late as **780 away** in this limiting policy.
 
-The quantifiers matter. A proof of eventual stability gives no numerical starting score on its own. For \(m\le2\) [the tables already cover every score](series.md). For three-away the [separate replay](third.md) proves that the last switch is at 173,637. For larger \(m\) use the finite bounds for a specified \(n\) unless a separate finite certificate covers that score.
+The quantifiers matter. A proof of eventual stability gives no numerical starting score on its own. For \(m\le2\) [the tables already cover every score](series.md). The last strict switch occurs at [173,637 for three-away](third.md) and [134,525 for four-away](fourth.md). For larger \(m\) use the finite bounds for a specified \(n\) unless a separate finite certificate covers that score.
 
 ## Computation
 

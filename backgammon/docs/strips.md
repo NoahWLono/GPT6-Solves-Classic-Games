@@ -97,6 +97,7 @@ The opening is unique for each die pair. Security holds conditionally at every b
 make check-strips
 python3 src/strip_query.py bounds 1000000 3
 python3 src/strip_query.py bounds 3 100 --digits 30
+python3 src/strip_query.py bounds 1000000 4 --elementary
 ```
 
-The [reader](../src/strip_query.py) uses directed integer arithmetic and the certified one- and two-away tables. It exchanges players when convenient and uses the exact tied opening. Time is logarithmic in \(n\) for each fixed \(m\), with up to \(O(m)\) extra binomial steps for general \(m\). These probability intervals certify values only. The [limit theorem and policies](strip-limits.md) give additional information at every fixed opposing score.
+The [reader](../src/strip_query.py) uses directed integer arithmetic and the certified tables through four-away. At three and four points to go it uses the [third](third.md) and [fourth](fourth.md) indexed solutions, with up to 40 significant digits. Use `--elementary` to inspect the binomial bounds for those scores. It exchanges players when convenient and uses the exact tied opening. Time is logarithmic in \(n\) for each fixed \(m\), with up to \(O(m)\) extra binomial steps for general \(m\). These probability intervals certify values only. The [limit theorem and policies](strip-limits.md) give additional information at every fixed opposing score.

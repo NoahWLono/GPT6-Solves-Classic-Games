@@ -1,4 +1,4 @@
-// Untrusted proposal of full 3-away policies for one original checker.
+// Untrusted proposal of full 3-away or 4-away policies for one original checker.
 // Emits a delta stream of decisions only. No valuation from this program
 // takes part in checking the certificate.
 #include <algorithm>
@@ -104,14 +104,14 @@ std::vector<Z> G;
 int updates=0;
 long long flips=0;
 Z mag(Z z){return z<0?-z:z;}
-void compute(int k,int n,Z post,Z craw,std::vector<int>& record){
+void compute(int k,int n,const std::array<Z,4>& costs,std::vector<int>& record){
     auto& r=data[k];
     auto& y=r.value;
     int c=stake[k];
     auto win=[&](int j)->Z{
         return j>=n?power[n]:scaled(G[n-j],power[j]);
     };
-    auto loss=[&](int j)->Z{return j==1?post:j==2?craw:0;};
+    auto loss=[&](int j)->Z{return j<4?costs[j]:Z(0);};
     y[S]=win(2*c);
     y[S+1]=win(3*c);
     y[S+2]=loss(2*c);
@@ -179,7 +179,8 @@ Z opening(){
 }
 }
 int main(int argc,char**argv){
-    if(argc!=4){std::cerr<<"three basis stream n\n";return 2;}
+    bool four=argc==5&&std::string(argv[4])=="four";
+    if(argc!=4&&!four){std::cerr<<"three basis stream n [four]\n";return 2;}
     std::ifstream f(argv[1]);
     std::ofstream o(argv[2]);
     o.exceptions(std::ios::failbit|std::ios::badbit);
@@ -191,13 +192,15 @@ int main(int argc,char**argv){
     G[1]=read(f);
     for(auto& t:power)t=read(f);
     std::vector<int> delta;
-    o<<"three-v1 "<<limit<<'\n';
+    o<<(four?"four-v1 ":"three-v1 ")<<limit<<'\n';
     int prev=0;
     for(int n=0;n<=limit;n++){
         Z p=read(f),c=read(f);
+        std::array<Z,4> costs={0,p,c,0};
+        if(four)costs={0,read(f),p,c};
         if(n<2)continue;
         delta.clear();
-        for(int k=layers-1;k>=0;--k)if(start[k]<=n)compute(k,n,p,c,delta);
+        for(int k=layers-1;k>=0;--k)if(start[k]<=n)compute(k,n,costs,delta);
         G[n]=opening();
         if(!delta.empty()){
             o<<n;

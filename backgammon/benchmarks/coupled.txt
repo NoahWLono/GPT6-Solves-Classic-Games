@@ -1,0 +1,3 @@
+'DoubleSix.Series.Ladder.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.coupled_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Coupled.olean', 'DoubleSix/Coupled.lean'] status=0 wall=7.707s cpu=4.617s rss=1239612KiB

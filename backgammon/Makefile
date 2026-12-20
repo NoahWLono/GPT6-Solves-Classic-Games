@@ -488,3 +488,17 @@ reproduce-third: build/three
 	build/three build/basis build/three.plan 176000
 	cmp build/three.plan certs/three.plan
 	$(MAKE) check-third
+
+.PHONY: check-fourth reproduce-fourth
+check-fourth: check-second check-post
+	python3 src/check_three.py certs/four.plan --four --out build/fourth.index.xz --third-index build/third.index.xz
+	for i in third fourth; do xz -dc certs/$$i.index.xz >build/$$i.index && xz -dc build/$$i.index.xz | cmp - build/$$i.index || exit 1; done
+	python3 scripts/three_witness.py
+	python3 scripts/three_witness.py --four
+	python3 -m unittest discover -s tests -p test_third.py
+
+reproduce-fourth: build/three
+	python3 src/score_basis.py 176000 build/four.basis --four
+	build/three build/four.basis build/four.plan 176000 four
+	cmp build/four.plan certs/four.plan
+	$(MAKE) check-fourth

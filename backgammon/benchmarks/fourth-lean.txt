@@ -1,0 +1,2 @@
+'DoubleSix.Series.fourth_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Fourth.olean', 'DoubleSix/Fourth.lean'] status=0 wall=10.595s cpu=5.428s rss=1016816KiB

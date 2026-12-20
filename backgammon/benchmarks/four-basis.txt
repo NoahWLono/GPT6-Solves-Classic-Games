@@ -1,0 +1,1 @@
+['python3', 'src/score_basis.py', '176000', 'build/four.basis', '--four'] status=0 wall=2.713s cpu=2.690s rss=48108KiB
