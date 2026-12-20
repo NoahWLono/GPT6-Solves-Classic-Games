@@ -85,13 +85,13 @@ theorem stuck {b : Board} (h : ¬good b) :
   exact h
 
 theorem escape {b : Board} {d n : Nat} (v : Valid 15 b) (lane : Allows b d 25)
-    (hc : b.1.count 25 ≤ 4*n) : Forces (5402+2*n) b := by
+    (hc : b.1.count 25 ≤ 4*n) : Forces (2642+2*n) b := by
   induction n generalizing b with
   | zero =>
     have := List.count_pos_iff.mpr lane.2.2.1
     omega
   | succ n ih =>
-    rw [show 5402 + 2*(n+1)=5402+2*n+1+1 by omega]
+    rw [show 2642 + 2*(n+1)=2642+2*n+1+1 by omega]
     refine .step d ⟨lane.1,lane.2.1⟩ ?_
     intro r hr
     have vz := turn_valid v hr
@@ -99,13 +99,13 @@ theorem escape {b : Board} {d n : Nat} (v : Valid 15 b) (lane : Allows b d 25)
     · exact (force_good (valid_swap vz) (swap_good g)).weaken (2*n+1)
     obtain ⟨bar,_,_,no⟩ := stuck g
     obtain ⟨next,down⟩ := four_entries hr lane bar
-    refine .step 2 (by decide) ?_
+    refine .step 3 (by decide) ?_
     intro t ht
     rw [still no t ht,Prod.swap_swap]
     exact ih vz next (by omega)
 
 /-- Uniform forced termination from every statically valid unlocked board. -/
-theorem force_all {b : Board} (v : Valid 15 b) (u : unlocked b) : Forces 5411 b := by
+theorem force_all {b : Board} (v : Valid 15 b) (u : unlocked b) : Forces 2651 b := by
   by_cases g : good b
   · exact (force_good v g).weaken 9
   obtain ⟨bar,bar',no,_⟩ := stuck g
@@ -115,7 +115,7 @@ theorem force_all {b : Board} (v : Valid 15 b) (u : unlocked b) : Forces 5411 b 
       rw [v.1] at l
       omega
     exact (escape v a h).weaken 1
-  · refine .step 2 (by decide) ?_
+  · refine .step 3 (by decide) ?_
     intro r hr
     rw [still no r hr]
     apply escape (n:=4) (valid_swap v) a

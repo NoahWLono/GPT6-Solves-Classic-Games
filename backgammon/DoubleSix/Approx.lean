@@ -58,10 +58,10 @@ theorem preserved {l u : S → ℝ} (lo : l ≤ T G g l) (hi : T G g u ≤ u) (n
     exact ⟨mono G g ih.1,mono G g ih.2⟩
 
 theorem block_certificate {l u : S → ℝ} (lo : l ≤ T G g l) (hi : T G g u ≤ u) (k : ℕ) :
-    Bracket G g ((T G g)^[5411*k] l) ((T G g)^[5411*k] u) (dist u l * rho^k) := by
-  obtain ⟨left,right⟩ := preserved G g lo hi (5411*k)
+    Bracket G g ((T G g)^[2651*k] l) ((T G g)^[2651*k] u) (dist u l * rho^k) := by
+  obtain ⟨left,right⟩ := preserved G g lo hi (2651*k)
   refine ⟨left,right,fun s => ?_⟩
-  obtain ⟨p,surv,le⟩ := dependence G g u l (5411*k) s
+  obtain ⟨p,surv,le⟩ := dependence G g u l (2651*k) s
   exact (le_abs_self _).trans (le.trans (mul_le_mul_of_nonneg_left
     (uniform_tail k _ _ (G.valid s) (G.unlocked s) surv) dist_nonneg))
 
@@ -72,7 +72,7 @@ theorem finite_certificate {l u : S → ℝ} (lo : l ≤ T G g l) (hi : T G g u 
   rw [mul_zero] at conv
   obtain ⟨k,small⟩ := (conv.eventually (gt_mem_nhds pos)).exists
   obtain ⟨le,ge,width⟩ := block_certificate G g lo hi k
-  exact ⟨5411*k,le,ge,fun s => (width s).trans (le_of_lt small)⟩
+  exact ⟨2651*k,le,ge,fun s => (width s).trans (le_of_lt small)⟩
 
 #print axioms certified
 #print axioms finite_certificate

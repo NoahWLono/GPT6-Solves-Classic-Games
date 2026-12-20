@@ -58,26 +58,26 @@ theorem Forces.weaken {k b} (h : Forces k b) (m : Nat) : Forces (k+m) b := by
 theorem swap_good {b : Board} (g : good b) : good b.swap :=
   fun l r => (g r l).symm
 
-theorem still {b : Board} (h : ¬ready b) (r : Result) (m : r ∈ moves b 2 2) :
+theorem still {b : Board} (h : ¬ready b) (r : Result) (m : r ∈ moves b 3 3) :
     r.2 = b := by
   obtain ⟨ds,hd,pr⟩ := ((moves_iff _ _ _ _).mp m).1
   simp [orders] at hd
   subst ds
   rcases r with ⟨tr,z⟩
-  change Prefix b [2,2,2,2] tr z at pr
+  change Prefix b [3,3,3,3] tr z at pr
   cases pr with
   | nil => rfl
-  | more a _ => exact False.elim (h ⟨2,by decide,_,a⟩)
+  | more a _ => exact False.elim (h ⟨3,by decide,_,a⟩)
 
-theorem even_result {b : Board} {d : Nat} {r : Result}
-    (g : good b) (ev : evenDie d) (m : r ∈ moves b d d) : good r.2.swap := by
+theorem progress_result {b : Board} {d : Nat} {r : Result}
+    (g : good b) (ev : progressDie d) (m : r ∈ moves b d d) : good r.2.swap := by
   obtain ⟨ds,hd,pr⟩ := ((moves_iff _ _ _ _).mp m).1
   simp [orders] at hd
   subst ds
   apply swap_good
   exact good_prefix pr (by simpa using ev) g
 
-theorem force_even {n : Nat} {b : Board} (v : Valid 15 b) (g : good b)
+theorem force_progress {n : Nat} {b : Board} (v : Valid 15 b) (g : good b)
     (bound : total b < n) : Forces (2*n) b := by
   induction n generalizing b with
   | zero => omega
@@ -90,19 +90,19 @@ theorem force_even {n : Nat} {b : Board} (v : Valid 15 b) (g : good b)
       obtain ⟨d,ev,p,allow⟩ := readyX
       refine .step d ⟨allow.1,allow.2.1⟩ ?_
       intro r hr
-      exact ih (valid_swap (turn_valid vx hr)) (even_result gx ev hr)
+      exact ih (valid_swap (turn_valid vx hr)) (progress_result gx ev hr)
         (Nat.lt_of_lt_of_le (forced_drop hr allow ev ev) (Nat.le_of_lt_succ tx))
     have a : active b.1 := Classical.byContradiction fun h => stop (.inl h)
     have o : active b.2 := Classical.byContradiction fun h => stop (.inr h)
     by_cases can : ready b
     · exact (go b v g bound can).weaken 1
-    · refine .step 2 (by decide) ?_
+    · refine .step 3 (by decide) ?_
       intro r hr
       rw [still can r hr]
       exact go _ (valid_swap v) (swap_good g)
         (by simpa [total,Nat.add_comm] using bound) ((can_progress v a o g).resolve_left can)
 
-theorem force_good {b : Board} (v : Valid 15 b) (g : good b) : Forces 5402 b :=
-  force_even (n:=2701) v g (Nat.lt_succ_of_le (initial_bound v))
+theorem force_good {b : Board} (v : Valid 15 b) (g : good b) : Forces 2642 b :=
+  force_progress (n:=1321) v g (Nat.lt_succ_of_le (initial_bound v))
 
 end DoubleSix.Rules

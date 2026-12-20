@@ -3,8 +3,9 @@ import DoubleSix.Rules
 namespace DoubleSix.Rules
 
 def weight (p : Nat) : Nat :=
-  if p = 0 then 0 else if p % 2 = 1 then p / 2 + 1
-  else 12 + (p / 2) * (p / 2 + 1) / 2
+  if p = 0 then 0 else if p % 3 = 1 then p / 3 + 1
+  else if p % 3 = 2 then 9 + p / 3
+  else 8 + (p / 3) * (p / 3 + 1) / 2
 
 def cost (s : Side) := (s.map weight).sum
 def total (b : Board) := cost b.1 + cost b.2
@@ -22,8 +23,8 @@ theorem erase_cost {p : Nat} {s : Side} (h : p ∈ s) :
       simp [cost, List.erase_cons, e] at *
       omega
 
-theorem cost_bound (s : Side) (h : ∀ p ∈ s, p ≤ 25) : cost s ≤ 90*s.length := by
-  have small : ∀ p ∈ List.range 26, weight p ≤ 90 := by decide +kernel
+theorem cost_bound (s : Side) (h : ∀ p ∈ s, p ≤ 25) : cost s ≤ 44*s.length := by
+  have small : ∀ p ∈ List.range 26, weight p ≤ 44 := by decide +kernel
   induction s with
   | nil => decide
   | cons p l ih =>
@@ -32,21 +33,21 @@ theorem cost_bound (s : Side) (h : ∀ p ∈ s, p ≤ 25) : cost s ≤ 90*s.leng
     simp [cost] at *
     omega
 
-theorem initial_bound {b : Board} (h : Valid 15 b) : total b ≤ 2700 := by
+theorem initial_bound {b : Board} (h : Valid 15 b) : total b ≤ 1320 := by
   obtain ⟨l,r,ca,cb,_⟩ := h
   have x := cost_bound _ ca
   have y := cost_bound _ cb
   unfold total
   omega
 
-def evenDie (d : Nat) := d ∈ [2,4,6]
+def progressDie (d : Nat) := d ∈ [3,6]
 
-theorem weights : ∀ p ∈ List.range 26, 0 < p → ∀ d ∈ [2,4,6],
+theorem weights : ∀ p ∈ List.range 26, 0 < p → ∀ d ∈ [3,6],
     weight (p-d) < weight p ∧
     (d < p → weight (p-d) + weight 25 < weight p + weight (25-(p-d))) := by
   decide +kernel
 
-theorem decreases {b : Board} {p d : Nat} (a : Allows b d p) (ev : evenDie d) :
+theorem decreases {b : Board} {p d : Nat} (a : Allows b d p) (ev : progressDie d) :
     total (applyStep b d p) < total b := by
   obtain ⟨_,_,hp,pos,bound,_,_⟩ := a
   have f := weights p (List.mem_range.mpr (Nat.lt_succ_of_le bound)) pos d ev
@@ -64,8 +65,8 @@ theorem decreases {b : Board} {p d : Nat} (a : Allows b d p) (ev : evenDie d) :
     omega
   · omega
 
-theorem even_prefix {b z : Board} {ds : List Nat} {tr : Path}
-    (h : Prefix b ds tr z) (ev : ∀ d ∈ ds, evenDie d) :
+theorem progress_prefix {b z : Board} {ds : List Nat} {tr : Path}
+    (h : Prefix b ds tr z) (ev : ∀ d ∈ ds, progressDie d) :
     total z + tr.length ≤ total b := by
   induction h with
   | nil => simp
@@ -75,11 +76,11 @@ theorem even_prefix {b z : Board} {ds : List Nat} {tr : Path}
     rw [List.length_cons]
     omega
 
-theorem even_turn {b : Board} {r : Result} {d e : Nat}
-    (h : r ∈ moves b d e) (hd : evenDie d) (he : evenDie e) :
+theorem progress_turn {b : Board} {r : Result} {d e : Nat}
+    (h : r ∈ moves b d e) (hd : progressDie d) (he : progressDie e) :
     total r.2.swap + r.1.length ≤ total b := by
   obtain ⟨ds,hm,hp⟩ := ((moves_iff _ _ _ _).mp h).1
-  have ev : ∀ i ∈ ds, evenDie i := by
+  have ev : ∀ i ∈ ds, progressDie i := by
     intro i hi
     unfold orders at hm
     split at hm
@@ -88,10 +89,10 @@ theorem even_turn {b : Board} {r : Result} {d e : Nat}
     · simp at hm
       rcases hm with rfl | rfl <;> simp at hi <;>
         rcases hi with rfl|rfl <;> assumption
-  have z := even_prefix hp ev
+  have z := progress_prefix hp ev
   unfold total at *
   simp only [Prod.fst_swap,Prod.snd_swap]
   omega
 
-#print axioms even_turn
+#print axioms progress_turn
 end DoubleSix.Rules

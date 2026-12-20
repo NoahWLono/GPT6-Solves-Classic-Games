@@ -81,7 +81,7 @@ theorem post_low (v : S → ℝ) (p : Policy G) (s : S) (a : Plan G s) :
 
 variable [Fintype S]
 
-noncomputable def value (g : Game G) := (contraction G g).fixedPoint ((T G g)^[5411])
+noncomputable def value (g : Game G) := (contraction G g).fixedPoint ((T G g)^[2651])
 
 theorem equation (g : Game G) : T G g (value G g) = value G g :=
   (contraction G g).isFixedPt_fixedPoint_iterate

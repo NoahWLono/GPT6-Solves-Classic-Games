@@ -1,10 +1,10 @@
 import DoubleSix.Potential
 
 namespace DoubleSix.Rules
-instance (d : Nat) : Decidable (evenDie d) := by unfold evenDie; infer_instance
+instance (d : Nat) : Decidable (progressDie d) := by unfold progressDie; infer_instance
 
 def active (s : Side) : Prop := ∃ p ∈ s, 0 < p
-def ready (b : Board) : Prop := ∃ d, evenDie d ∧ ∃ p, Allows b d p
+def ready (b : Board) : Prop := ∃ d, progressDie d ∧ ∃ p, Allows b d p
 def good (b : Board) : Prop := 25 ∈ b.1 → 25 ∈ b.2 → ready b ∨ ready b.swap
 
 theorem valid_swap {n : Nat} {b : Board} (v : Valid n b) : Valid n b.swap := by
@@ -33,24 +33,24 @@ theorem unbarred_opponent {n : Nat} {b : Board}
   obtain ⟨p,hp,pos,far⟩ := farthest a
   have lim := bound _ hp
   have bar : 25 ∈ b.1 → p=25 := fun h => Nat.le_antisymm lim (far _ h)
-  by_cases low : p ≤ 4
+  by_cases low : p ≤ 6
   · left
-    refine ⟨4,by decide,p,by decide,by decide,hp,pos,lim,bar,?_⟩
+    refine ⟨6,by decide,p,by decide,by decide,hp,pos,lim,bar,?_⟩
     rw [if_neg (Nat.not_lt.mpr low)]
     exact ⟨fun q hq => Nat.le_trans (far _ hq) (by omega),.inr far⟩
-  by_cases two : b.2.count (25-(p-2)) ≤ 1
+  by_cases three : b.2.count (25-(p-3)) ≤ 1
   · left
-    exact ⟨2,by decide,p,by decide,by decide,hp,pos,lim,bar,by rw [if_pos (by omega)]; exact two⟩
-  by_cases four : b.2.count (25-(p-4)) ≤ 1
+    exact ⟨3,by decide,p,by decide,by decide,hp,pos,lim,bar,by rw [if_pos (by omega)]; exact three⟩
+  by_cases six : b.2.count (25-(p-6)) ≤ 1
   · left
-    exact ⟨4,by decide,p,by decide,by decide,hp,pos,lim,bar,by rw [if_pos (by omega)]; exact four⟩
+    exact ⟨6,by decide,p,by decide,by decide,hp,pos,lim,bar,by rw [if_pos (by omega)]; exact six⟩
   right
-  have x : 25-(p-4) ∈ b.2 := List.count_pos_iff.mp (by omega)
-  have y : 25-(p-2) ∈ b.2 := List.count_pos_iff.mp (by omega)
-  have free : p-2 ∉ b.1 := fun h => disj _ h (by omega) (by omega) y
-  refine ⟨2,by decide,25-(p-4),by decide,by decide,x,by omega,by omega,
+  have x : 25-(p-6) ∈ b.2 := List.count_pos_iff.mp (by omega)
+  have y : 25-(p-3) ∈ b.2 := List.count_pos_iff.mp (by omega)
+  have free : p-3 ∉ b.1 := fun h => disj _ h (by omega) (by omega) y
+  refine ⟨3,by decide,25-(p-6),by decide,by decide,x,by omega,by omega,
     fun h => False.elim (nb h),?_⟩
-  rw [if_pos (by omega),show 25-(25-(p-4)-2)=p-2 by omega]
+  rw [if_pos (by omega),show 25-(25-(p-6)-3)=p-3 by omega]
   exact Nat.le_trans (Nat.le_of_eq (List.count_eq_zero.mpr free)) (by decide)
 
 theorem can_progress {n : Nat} {b : Board} (v : Valid n b) (a : active b.1)
@@ -82,7 +82,7 @@ theorem repeatable {b : Board} {d p : Nat} (a : Allows b d p)
   · exact legal
 
 theorem good_prefix {b z : Board} {ds : List Nat} {tr : Path}
-    (h : Prefix b ds tr z) (ev : ∀ d ∈ ds, evenDie d) (g : good b) : good z := by
+    (h : Prefix b ds tr z) (ev : ∀ d ∈ ds, progressDie d) (g : good b) : good z := by
   induction h with
   | nil => exact g
   | more a _ ih =>
@@ -102,9 +102,9 @@ theorem must_play {b : Board} {r : Result} {d e p : Nat}
   exact (((moves_iff _ _ _ _).mp h).2 _ c).1
 
 theorem forced_drop {b : Board} {r : Result} {d e p : Nat}
-    (h : r ∈ moves b d e) (a : Allows b d p) (hd : evenDie d) (he : evenDie e) :
+    (h : r ∈ moves b d e) (a : Allows b d p) (hd : progressDie d) (he : progressDie e) :
     total r.2.swap < total b := by
-  have x := even_turn h hd he
+  have x := progress_turn h hd he
   have y := must_play h a
   omega
 

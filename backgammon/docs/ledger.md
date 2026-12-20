@@ -166,3 +166,7 @@ Two independent side orderings agreed with GNU's own bearoffdump on 923 sample p
 ## 03:51 · Modulo-three potential
 
 Instead of even moves use threes and sixes. The bar belongs to residue class one. Opponents hit from that class are in class zero. A class-zero checker needs an increasing margin against hits resetting a class-one checker. Class two is complementary to itself. A new table of integer weights has maximum 44 per checker, down from 90. Lean verified the decreases (including hits) and forcing in 2,651 turns. This supersedes the earlier 5,411 figure. Rebuild the full contraction, policy and approximation chain next.
+
+## 03:53 · Improved stopping constants integrated
+
+A full Lake rebuild succeeded with the 2,651-turn forced block and probability 36^−2651. The paper version uses ordered-roll classes and gives 2,649 turns with probability at least 36^−9 108^−1320. Both are uniform and neither makes full state enumeration feasible. Next attempt a rationality theorem by projecting the frozen greedy Bellman equations onto the rational scalars, avoiding a formal determinant bound. Then use a decidable rational certificate search to obtain a terminating specification-level algorithm.

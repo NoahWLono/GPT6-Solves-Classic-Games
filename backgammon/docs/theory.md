@@ -19,27 +19,32 @@ Cubeless ordinary equity retains gammons and backgammons. Win-only value uses si
 
 ## A quantitative stopping argument
 
-This develops [Koca, McMullen and Yep's 1994 discussion](https://www.bkgm.com/rgb/rgb.cgi?view+1423). We give an additive potential and explicit constants. No claim of priority. Count ordinary checker turns, including forced dances. A pass can only shorten the game.
+This develops the residue-class approach in [Koca, McMullen and Yep's 1994 discussion](https://www.bkgm.com/rgb/rgb.cgi?view+1423). We give an additive potential and explicit constants. Count ordinary checker turns, including forced dances. A pass can only shorten the game.
 
-**1. Clear a possible obstruction.** If both are on the bar, at least one player A can enter on some d. Prescribe d-d on each of A's next five turns and 1-1 on each intervening opponent turn, stopping this prescription as soon as simultaneous bars cease. While both remain barred at turn boundaries every move is an entry, the d lane remains available to A, and each opponent turn adds at most one to A's bar (one repeated landing site). If A remains barred, each A turn removes four. At most five opponent turns precede or interleave five A turns. But 15+5−20≤0. Thus this stage requires at most ten prescribed ordered rolls. If both start barred and the other player acts first, their entries are in A's home and cannot shut A's lane.
+**1. Escape.** Call a board good if either simultaneous bars are absent or at least one player can enter with 3 or 6. A good state stays good when all moves use threes and sixes. Indeed a turn ending with the mover barred must have consisted entirely of entries, if it had any moves at all. The last entry leaves its lane available. A dance does not alter the board. The same observation for unrestricted dice excludes the mutual lock at every reachable state.
 
-**2. Progress with even dice.** Starting without simultaneous bars, maintain the invariant that if both are barred, at least one has an open even entry. Indeed any nonempty turn ending with both barred consists solely of entries and leaves the mover with an open entry at the last die. A dance changes nothing. This also explains why two closed homes with both barred are unreachable under any rolls.
+If the board is bad, it is simultaneously barred. In the absence of mutual lock at least one player A can enter on some die d. Until goodness holds, prescribe d-d for A and 3-3 for the other player. The other player must dance while the board is bad. As long as A remains on the bar each A turn removes four, since entry can be repeated. Fifteen checkers require at most four such turns. This takes at most eight prescribed ordered rolls, even if the opponent is on roll. We allow nine to match the conservative Lean construction.
 
-Give a checker at own distance p weight
+**2. Descent modulo three.** Give each checker at own distance p a nonnegative integer weight
+
 \[
- f(0)=0,\quad f(2i+1)=i+1,\quad f(2i)=12+i(i+1)/2\quad (i>0).
+ f(0)=0,\qquad f(3i+1)=i+1,\qquad f(3i+2)=9+i,\qquad
+ f(3i)=8+i(i+1)/2\quad (i>0).
 \]
-The bar has weight 13. Each legal even step decreases the total weight by at least 1. Without a hit this follows along each parity chain or at bear-off. For an odd source hitting an even victim, the victim's old weight is at least 13. For even source 2i landing on 2j, the hit increases the opponent's weight by j and the mover saves at least j+1. The initial total never exceeds 30·90=2700.
 
-At least one player can use some even die. If both are barred this is the invariant. Otherwise inspect a barred player first, or either player if neither is barred. If the farthest p≤4, a 4 can bear it off. If p≥5 and neither 2 nor 4 can move it, both targets are made by the opponent. That opponent is unbarred and can move 2 between those points. These claims concern possible first steps. The maximum-use rule cannot turn a nonempty possibility into a dance.
+The bar has weight 9. A step using 3 or 6 lowers the total weight by at least one. Without a hit this follows from descent along each residue class or bearing off. A step from residue 1 or 2 hits a checker of residue 0 or 2 respectively, of weight at least 9. For a hit from 3i onto 3j, the victim has weight 9−j. Its relocation costs j and the mover saves at least j+1. No weight exceeds 44, so the initial sum is at most 1,320. Compare the original even-dice construction, which used a maximum of 90 per checker.
 
-For each pair of consecutive turns require both rolls to be even and at least one move overall, or earlier termination. If the first player has a playable even number, five ordered even pairs contain it. Otherwise they dance on all nine even pairs and the second has a playable even number. Hence success has conditional probability at least 45/1296=5/144. These requirements depend only on the current board. Allowing a pass at any stage preserves the lower bound.
+At least one player has a possible first step using 3 or 6. Simultaneous bars are handled by goodness. Otherwise inspect a barred player or either unbarred player if neither is barred. If the farthest p≤6, use a 6. If p≥7 and neither a 3 nor a 6 works, the opponent has made both targets. That opponent is unbarred and can move 3 from one of the two points to the other. The maximum-use rule cannot turn a nonempty possibility into a dance.
 
-**3. Uniformity.** In B=10+2·2700=5410 ordinary turns the probability of completion is at least
+For each pair of consecutive turns require both rolls to be drawn from {3,6}², with at least one move overall or earlier termination. If the first player has a playable number in {3,6}, three ordered pairs contain it. Otherwise the first player dances on all four pairs and the second has such a number. Hence the conditional probability is at least 12/1296=1/108. These requirements depend only on the current board.
+
+**3. Uniformity.** In B=9+2·1,320=2,649 ordinary turns, the probability of completion is at least
+
 \[
- δ=36^{-10}(5/144)^{2700}.
+ δ=36^{-9}108^{-1320}.
 \]
-An adaptive prescription that exits a stage early uses fewer factors ≤1. In particular all strategies, even cooperating to delay, have tail at kB bounded by (1−δ)^k by conditional induction. Mean ordinary turns ≤B/δ. A pending fixed Move may first require one extra turn. Opening ties have geometric tail (1/6)^n and are eliminated in the equations. These are deliberately conservative sufficient bounds. This proof uses the mutual-lock exclusion, not full reachability.
+
+An adaptive prescription that exits early uses fewer factors ≤1. All strategies, even cooperating to delay, have tail at kB bounded by (1−δ)^k by conditional induction. The mean number of ordinary turns is at most B/δ. A pending fixed Move may first require one extra turn. Opening ties have geometric tail (1/6)^n and are eliminated in the equations. The [Lean proof](../DoubleSix/Tail.lean) uses a simpler bound B=2,651 and δ=36^−2651. It prescribes only doubles and allows two spare turns for the last descent. These bounds are deliberately conservative. They use the mutual-lock exclusion and require no test of opening reachability.
 
 ## Consequences and certificates
 
