@@ -788,3 +788,8 @@ test-pass: $(PASSTOOLS) build/check_fine build/check_weights
 	python3 scripts/pass_test.py
 pack-pass: bench-blocks build/cutoff build/weights build/check_weights
 	python3 scripts/pass_archive.py pack
+
+.PHONY: test-local
+test-local:
+	python3 -m unittest discover -s tests -p test_local_gap.py -v
+	python3 src/local_gap.py --census
