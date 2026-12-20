@@ -674,3 +674,7 @@ Next run covers up to four **left** of fifteen each with single wins. Plan is 10
 ## 13:24 · Individual optimizing prices
 
 [Finite maximizers](algebraic-rate.md#finitely-many-maximizing-base-pairs). Lean proves there are only finitely many maximizing gain and loss bases for each positive interior rate, including irrational score ratios. Both bases at every lattice maximizer are algebraic. So are all board values of their finite one-game tests. The labels argument uses exact midpoint equations in the full cyclic game. No assumption of smoothness, genericity or uniqueness is required. Integrated verification passed all 2,058 tasks.
+
+## 13:27 · Paired grid storage
+
+Added a [lossless format](storage.md#paired-wide-contact-grids) for the second large snapshot when widths fit in a byte. Recovered and compared every byte at N=2,3,4. The four-original second snapshot fell from 2.71 GB to 112.3 MB. The verified first snapshot and compressed companion remain local. Rechecked hashes before retiring the redundant raw copy. The last-four-of-fifteen computation reached width 64 at step 182. The independent integer check is running.

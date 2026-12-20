@@ -56,3 +56,21 @@ The [overlap program](../scripts/cube_overlap.py) retrieves every live six-left 
 ### Direct stream for the cubeless grid
 
 `make stream-grid` uses about 12 GB RAM and streams complete 64-row groups to the same codec, so no full uncompressed temporary file is needed. It decodes and verifies the raw digest. [Packed digests](../certs/packed.sha256) also identify the exact byte streams on the development system. Library versions can change lossless coding without changing decoded values.
+
+## Paired wide contact grids
+
+The final upper and lower grids in the [factorized solver](factor.md) use the same row order. Keep the previous grid and store the absolute integer width at each legal board using one byte. The command fails on a reversed interval or width greater than 255. The iteration parity determines whether to add or subtract in reconstruction. DSG1 uses the successor's DSF2 header with magic changed to 0x31475344 followed by the width bytes. Always check the original hashes after reconstruction. A file of widths alone does not certify a value.
+
+```sh
+set -eo pipefail
+make build/factor_gap
+python3 scripts/factor_gap_test.py
+b=build/fw4full
+build/factor_gap pack "$b.prev" <"$b.last" | zstd -T1 -5 -c >"$b.gap.zst"
+zstd -dc "$b.gap.zst" | build/factor_gap unpack "$b.prev" | cmp "$b.last" -
+# To recover a missing .last file
+# zstd -dc "$b.gap.zst" | build/factor_gap unpack "$b.prev" >"$b.last"
+sha256sum -c certs/fw4.sha256
+```
+
+[Measured four-checker widths](../benchmarks/gap4.txt) use 112,271,315 compressed bytes in place of the 2,713,089,296-byte second file. The 2,713,089,296-byte first file is still required. The direct reconstruction passed a full byte comparison.

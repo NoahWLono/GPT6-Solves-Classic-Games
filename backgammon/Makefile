@@ -409,7 +409,8 @@ build/factor_refine: src/factor_refine.cpp src/factor_graph.hpp src/factor_price
 
 .PHONY: test-factor reproduce-factor2 reproduce-factor3
 FACTORTOOLS = build/factor build/factor_wide build/check_factor build/check_factor_wide build/factor_refine
-test-factor: $(FACTORTOOLS) build/contact build/factor_divide
+test-factor: $(FACTORTOOLS) build/contact build/factor_divide build/factor_gap
+	python3 scripts/factor_gap_test.py
 	build/factor_divide
 	python3 scripts/factor_test.py
 reproduce-factor2: $(FACTORTOOLS)
@@ -575,3 +576,6 @@ verify-factor4: build/check_factor_wide
 	build/check_factor_wide 4 build/fw4full proof=build/fw4full.delta
 	python3 scripts/factor_opening.py build/fw4full certs/opening4.json
 	python3 scripts/embedded.py build/fw4full
+
+build/factor_gap: src/factor_gap.cpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
