@@ -132,3 +132,4 @@ import DoubleSix.DanceTake
 import DoubleSix.StaticLimit
 import DoubleSix.BarSeeds
 import DoubleSix.ConeIntervals
+import DoubleSix.Parallel6Final

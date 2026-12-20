@@ -6,10 +6,12 @@ These certificates describe standard fifteen-checker positions. Every checker is
 |---|---:|---:|---:|---|
 | 4 | 209 | 43,681 | 1,572,516 | [Lean](../DoubleSix/Parallel4Final.lean), [win6 and trace check](../benchmarks/parallel4.txt) |
 | 5 | 461 | 212,521 | 7,650,756 | [Lean](../DoubleSix/Parallel5Final.lean), [win6 and trace check](../benchmarks/parallel5.txt) |
+| 6 | 923 | 851,929 | 30,669,444 | [Lean](../DoubleSix/Parallel6Final.lean), [win6 and trace check](../benchmarks/parallel6.txt) |
 
 ~~~sh
 LEAN_NUM_THREADS=1 make check-parallel N=4
 LEAN_NUM_THREADS=1 make check-parallel N=5
+LEAN_NUM_THREADS=1 make check-parallel N=6
 PYTHONPATH=src python3 scripts/parallel_home.py 4 3,3,3,3 1,1,1,4 --dice 1 1
 ~~~
 
@@ -48,3 +50,15 @@ PYTHONPATH=src python3 scripts/parallel_home.py 5 5,5,5,5,5 1,1,3,5,6 --dice 1 1
 ~~~
 
 The [kernel build](../benchmarks/parallel5-lean.txt) took 2,318 CPU seconds with peak RSS 5,469,228 KiB. [Regeneration](../benchmarks/regenerate-parallel5.txt) of the size-four and size-five Lean inputs gave identical files. A [proved alternate packing recurrence](../DoubleSix/HomeSpeed.lean) is available for larger sizes. Its final digit uses the original index function directly. This avoids repeatedly evaluating a composition of shifted indices.
+
+## Six-checker proof and example
+
+At size six the [data module](../DoubleSix/Parallel6Data.lean) uses 110 bits per digit and half-scale 8,459,117,637,862,050,464,804,269,719,552. The [77 row blocks](../benchmarks/parallel6-blocks.txt) each cover 12 of the 924 indices including zero. The last monolithic audit was stopped under memory pressure after the rows had passed. [HomeDomains](../DoubleSix/HomeDomains.lean) splits the remaining column and insertion tests into 22 further blocks of 42. Each block joins seven six-index kernel checks. The [final verification](../benchmarks/parallel6-lean.txt) includes the combined coverage and the game theorem. This is the successful replay reusing the earlier rows. The two build runs used 7,162 and 170 CPU seconds respectively, including some work on the superseded check. In the split build the peak was 2,547,608 KiB. [Regeneration](../benchmarks/regenerate-parallel6.txt) compared all the source modules at sizes four, five and six.
+
+~~~sh
+PYTHONPATH=src python3 scripts/parallel_home.py 6 6,6,6,6,6,6 1,2,3,4,5,6 --dice 2 1
+~~~
+
+Here the trailer should double and the leader should take. The trailer's match-winning probability is \(1303162128287057501/10661358011223638016\). If the trailer omits the double it is \(1199417037898485725/10661358011223638016\). The unique best endpoint on 2-1 after acceptance has one checker at 4, one at 5 and four at 6. With the same layout but the roller leading and the cube still centered, both legal endpoints earn one half. [Values and full traces](../benchmarks/parallel6.txt).
+
+This verifies standard last-six home positions in the stated phases. Six original checkers without earlier bear-offs have different scoring rules. The larger full-home calculations with gammons are reported [separately](precise.md).

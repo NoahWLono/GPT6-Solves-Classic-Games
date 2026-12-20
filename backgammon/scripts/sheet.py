@@ -97,11 +97,11 @@ abbrev region := graph.segment bits half column
 end DoubleSix.Endgame.Parallel{n}''')
 
 
-def merge(parts):
+def merge(parts,kind='segment'):
     if len(parts)==1:
         return parts[0]
     c=len(parts)//2
-    return f'(Steps.segment.append {merge(parts[:c])} {merge(parts[c:])})'
+    return f'(Steps.{kind}.append {merge(parts[:c],kind)} {merge(parts[c:],kind)})'
 
 
 def files(n):
@@ -143,11 +143,37 @@ end DoubleSix.Endgame.{root}
         yield current,wrap(prior,'\n'.join(lines))
         all.append(label)
         prior=current
+    domains=f'''theorem columns : sheet.Columns := by decide +kernel
+theorem extend : graph.Reach {n} := by decide +kernel'''
+    if n>=6:
+        checks=[]
+        for start in range(0,count,42):
+            end=min(start+42,count)
+            current=root+f'C{start:03d}'
+            label=f'cover{start}'
+            names=[]
+            lines=[]
+            for k in range(start,end,6):
+                names.append(f'part{k}')
+                lines.append(f'private theorem part{k} : graph.domain bits half column {n} '
+                             f'{k} {min(6,end-k)} := by decide +kernel')
+            lines.extend(['',f'theorem {label} : graph.domain bits half column {n} {start} {end-start} :=',
+                          '  '+merge(names,'domain'),f'#print axioms {label}'])
+            text=wrap(prior,'\n'.join(lines))
+            if start==0:
+                text='import DoubleSix.HomeDomains\n'+text
+            yield current,text
+            checks.append(label)
+            prior=current
+        domains=f'''theorem domain : graph.domain bits half column {n} 0 {count} :=
+  {merge(checks,'domain')}
+
+theorem columns : sheet.Columns := Steps.columns domain (by decide +kernel)
+theorem extend : graph.Reach {n} := Steps.coverage domain (by decide +kernel)'''
     yield root+'Final',wrap(prior,f'''theorem table : region 0 {count} :=
   {merge(all)}
 
-theorem columns : sheet.Columns := by decide +kernel
-theorem extend : graph.Reach {n} := by decide +kernel
+{domains}
 
 theorem verified : sheet.book.Check :=
   Book.replay (Steps.rows table columns) (by decide +kernel)
@@ -176,7 +202,7 @@ if __name__=='__main__':
             if d.check:
                 if text!=path.read_text():
                     raise ValueError(f'regeneration mismatch for {path}')
-            else:
+            elif not path.exists() or path.read_text()!=text:
                 path.write_text(text)
             print(name,len(text.encode()))
     else:
