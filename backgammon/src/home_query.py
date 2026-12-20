@@ -7,64 +7,24 @@ assumption, neural network, or simulated dice are used.
 import argparse
 from fractions import Fraction as Q
 from functools import lru_cache
-import mmap
-from pathlib import Path
-import struct
-import subprocess
+from storage import Reader
 from query import parse,active
-from rules import side,plays,multiplier
+from rules import side,plays
 from verify import boards,ROLLS
 
 UNIT=16383
 RIGHTS=('theirs','ours','center','jacoby')
 
 
-class Reader:
-    """Random access to a raw or seekable DSC1 matrix."""
-    def __init__(self,path,size,word,fields):
-        self.n=size
-        self.pipe=None
-        self.data=None
-        p=Path(path)
-        if p.suffix=='.dsc':
-            with p.open('rb') as f:
-                if struct.unpack('<4sIII',f.read(16))!=(b'DSC1',size,word,fields):
-                    raise ValueError('matrix header')
-            helper=Path(__file__).resolve().parents[1]/'build/codec'
-            self.pipe=subprocess.Popen([helper,'stream',str(p)],stdin=subprocess.PIPE,
-                                       stdout=subprocess.PIPE,text=True)
-        else:
-            self.fmt=struct.Struct('<'+('h' if word==2 else 'i')*fields)
-            if p.stat().st_size!=size*size*self.fmt.size:raise ValueError('matrix size')
-            with p.open('rb') as f:
-                self.data=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
-
-    @lru_cache(65536)
-    def get(self,a,b):
-        if self.pipe:
-            self.pipe.stdin.write(f'{a} {b}\n')
-            self.pipe.stdin.flush()
-            line=self.pipe.stdout.readline()
-            if not line:raise ValueError("DSC1 decoder stopped")
-            return tuple(map(int,line.split()))
-        return self.fmt.unpack_from(self.data,self.fmt.size*(b*self.n+a))
-
-    def close(self):
-        self.get.cache_clear()
-        if self.data is not None:self.data.close()
-        if self.pipe:
-            self.pipe.stdin.close()
-            self.pipe.stdout.close()
-            if self.pipe.wait():raise RuntimeError('decoder error')
-
-
 class Home:
-    def __init__(self,owned,n=15,center=None,jacoby=False):
+    def __init__(self,owned,n=15,center=None,jacoby=False,delta=None):
+        if delta and (not jacoby or not center):
+            raise ValueError("delta needs the ordinary base and Jacoby mode")
         self.n=n
         self.rows=boards(n)
         self.rank={x:i for i,x in enumerate(self.rows)}
         self.by_owner=Reader(owned,len(self.rows),2,2)
-        self.cent=Reader(center,len(self.rows),2,1) if center else None
+        self.cent=Reader(center,len(self.rows),2,1,delta) if center else None
         self.right=3 if jacoby else 2
 
     def close(self):
@@ -129,9 +89,10 @@ if __name__=='__main__':
     p.add_argument('--n',type=int,default=15)
     p.add_argument('--cube',choices=RIGHTS,default='ours')
     p.add_argument('--center-file')
+    p.add_argument('--jacoby-delta',help='differences relative to the ordinary center file')
     p.add_argument('--dice',nargs=2,type=int)
     args=p.parse_args()
-    db=Home(args.owned,args.n,args.center_file,args.cube=='jacoby')
+    db=Home(args.owned,args.n,args.center_file,args.cube=='jacoby',args.jacoby_delta)
     try:
         db.report(parse(args.x),parse(args.y),RIGHTS.index(args.cube),args.dice)
     finally:

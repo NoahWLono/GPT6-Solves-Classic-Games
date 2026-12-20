@@ -6,6 +6,7 @@ from fractions import Fraction
 from math import comb
 from rules import plays, side, consistent, multiplier
 from verify import boards, ROLLS
+from storage import Reader
 
 
 def encode(points, n):
@@ -25,23 +26,28 @@ class Database:
     def __init__(self,path,mode,n):
         self.n=n
         self.mode=mode
-        with open(path,'rb') as f:
-            self.v=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
         if mode=='home':
             self.ids={t:i for i,t in enumerate(boards(n))}
             self.size=len(self.ids)
             self.scale=2**30-1
             self.total=15
+            self.reader=Reader(path,self.size,4,1)
         else:
             self.size=comb(25+n,n)
             self.scale=2**56
             self.total=n
-        if len(self.v)!=self.size**2*(4 if mode=='home' else 16):
-            raise ValueError('matrix length')
+            with open(path,'rb') as f:
+                self.v=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
+            if len(self.v)!=self.size**2*16:
+                raise ValueError('matrix length')
+
+    def close(self):
+        if self.mode=='home':self.reader.close()
+        else:self.v.close()
 
     def interval(self,x,y):
         if self.mode=='home':
-            w,=struct.unpack_from('<i',self.v,4*(self.size*self.ids[y]+self.ids[x]))
+            w,=self.reader.get(self.ids[x],self.ids[y])
             return Fraction(w-33,self.scale),Fraction(w+33,self.scale)
         offset=16*(encode(x,self.n)*self.size+encode(y,self.n))
         a,b=struct.unpack_from('<qq',self.v,offset)
@@ -81,15 +87,18 @@ if __name__=='__main__':
     ap.add_argument('--dice',nargs=2,type=int)
     args=ap.parse_args()
     db=Database(args.file,args.mode,args.n)
-    if args.x is None and args.y is None:
-        print('opening winner conditional equity',*db.opening())
-    else:
-        x,y=parse(args.x),parse(args.y)
-        if not x or not y or not consistent((side(*x,n=db.total),side(*y,n=db.total)),db.total):
-            raise ValueError('not a live position')
-        print('roller equity',*db.interval(x,y))
-        if args.dice:
-            opts=db.options(x,y,tuple(args.dice))
-            for i,(l,h,trace) in enumerate(opts):
-                print('choose' if i==0 else 'excluded' if h<opts[0][0] else 'unresolved',
-                      l,h, ' '.join(f'{p.source}/{p.target}({p.die})' for p in trace) or 'dance')
+    try:
+        if args.x is None and args.y is None:
+            print('opening winner conditional equity',*db.opening())
+        else:
+            x,y=parse(args.x),parse(args.y)
+            if not x or not y or not consistent((side(*x,n=db.total),side(*y,n=db.total)),db.total):
+                raise ValueError('not a live position')
+            print('roller equity',*db.interval(x,y))
+            if args.dice:
+                opts=db.options(x,y,tuple(args.dice))
+                for i,(l,h,trace) in enumerate(opts):
+                    print('choose' if i==0 else 'excluded' if h<opts[0][0] else 'unresolved',
+                          l,h, ' '.join(f'{p.source}/{p.target}({p.die})' for p in trace) or 'dance')
+    finally:
+        db.close()

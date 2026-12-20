@@ -24,8 +24,9 @@ exact: small
 	build/exact win 6 >build/win6.txt
 	xz -dc certs/win6.txt.xz | cmp build/win6.txt -
 	python3 src/verify.py win 6 certs/win6.txt.xz
-test: small build/bounds build/check_bounds
+test: small build/bounds build/check_bounds build/codec
 	python3 scripts/matrix_test.py
+	python3 scripts/codec_test.py
 proof:
 	lake build
 matrix: build/bounds
