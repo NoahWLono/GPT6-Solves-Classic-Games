@@ -1,0 +1,16 @@
+working=12294673209 suffix=7217683200 maxPips=96 threads=4
+boards=339136154 bar=52674128 reversedPass=1508982 anchors=54183110 peakWidth=33 unpackedBytes=772601098
+bar suffixes ready
+pips=24 seconds=0.0334382
+pips=48 seconds=1.32424
+pips=72 seconds=14.7372
+pips=96 seconds=58.3525
+pips=120 seconds=114.096
+pips=144 seconds=138.834
+pips=168 seconds=141.545
+pips=192 seconds=141.596
+regenerated=286462026 prefixes=85297169802
+31e40cbaae92441a10a1d1b6608b325f83ba11704b5f42556778957247918853  prev
+234635abbf3805e5239709190f7caef1a8749f684ad63e60c14946fa855da480  last
+Both reconstructed SHA-256 digests match.
+['python3', 'scripts/fold_files.py', 'check', 'fws4'] status=0 wall=172.659s cpu=504.936s rss=11465708KiB

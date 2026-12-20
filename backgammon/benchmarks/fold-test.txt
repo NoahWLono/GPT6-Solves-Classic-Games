@@ -1,0 +1,7 @@
+g++ -O3 -std=c++20 -Wall -Wextra -fopenmp -march=native src/factor_fold.cpp -lcrypto -o build/factor_fold
+python3 scripts/fold_test.py
+round trip and corruption checks 1 113 singles False original bytes 9744 encoded 865
+round trip and corruption checks 1 113 singles True original bytes 9744 encoded 865
+round trip and corruption checks 2 366 singles False original bytes 1704960 encoded 179432
+round trip and corruption checks 2 366 singles True original bytes 1704960 encoded 179432
+['make', 'test-fold'] status=0 wall=7.543s cpu=5.204s rss=230944KiB

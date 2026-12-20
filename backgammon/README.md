@@ -102,6 +102,7 @@ make verify-system MODE=single # exact last-two rational values, including conta
 make verify-policy N=3    # Hypergammon intervals and exact optimal checker play
 make reproduce-factor3    # Low-memory Hypergammon recomputation. Requires AVX-512F
 make reproduce-factor4    # Four original checkers, AVX-512F and 16 GiB available
+make unpack-late4         # Decode both grids and independently verify the policy
 make reproduce-late4      # Last four of fifteen, includes independent action checks
 make verify-policy MODE=single N=3 # same for the last three of fifteen
 make verify-post          # same checker chart, post-Crawford cube and checker choices

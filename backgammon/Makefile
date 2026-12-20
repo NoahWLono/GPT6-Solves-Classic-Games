@@ -642,3 +642,17 @@ verify-late4: build/check_factor_wide
 post-late4: verify-late4 build/factor_post
 	build/factor_post 4 build/fws4full build/fws4full.delta build/fws4full.open
 	python3 scripts/late_match_test.py build/fws4full
+
+build/factor_fold: src/factor_fold.cpp src/factor_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -o $@
+
+.PHONY: test-fold
+test-fold: build/factor_fold build/factor_wide
+	python3 scripts/fold_test.py
+
+.PHONY: unpack-late4
+
+
+unpack-late4: build/factor_fold
+	python3 scripts/fold_files.py unpack fws4
+	$(MAKE) verify-late4
