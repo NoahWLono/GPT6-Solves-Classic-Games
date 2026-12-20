@@ -20,6 +20,7 @@
 | Up to two original or two left, unlimited cube | Exact decisions at all four rights and safe play from every root. Width ≤126/2⁵⁶ | [Proof and verifier](docs/safe-money.md) |
 | One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
 | Up to three **left** per side in standard play, including contact | [Exact checker choices](docs/exact-play.md) on 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
+| Standard two-away versus one-away with both sides off the gammon | [Crawford and post-Crawford formulas](docs/late-match.md) at any checker count. Every checker and cube choice with up to three left, including after a declined offer opportunity | [Lean](DoubleSix/Scores.lean), [all-roll check](benchmarks/post-certified.txt) |
 | Standard money without a cube cap | Two reachable profiles have no ordinary expectation, including [one checker left and pure play](docs/last-checker.md) | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
 
 Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. The [sorted search](DoubleSix/Compact.lean) proves computability for capped money and fixed match-score layers. The [exchange theorem](DoubleSix/Fair.lean) gives exactly 50% at every fresh equal-score opening. Its cost precludes obtaining the full numerical policies here. No neural evaluations or rollouts are used as proofs.
@@ -45,6 +46,7 @@ make verify-live N=3      # cube bounds, expected stake and win ranks
 make verify-single        # up to three active per side of the standard fifteen
 make verify-policy N=3    # Hypergammon intervals and exact optimal checker play
 make verify-policy MODE=single N=3 # same for the last three of fifteen
+make verify-post          # same checker chart, post-Crawford cube and checker choices
 ```
 
 Use `make races`, `make mini` and `make contact N=3` to regenerate the larger files. Use `python3 archive/fetch.py` to retrieve locally the referenced copyrighted rules. The checked six-point matrix takes 11,778,326,784 bytes on disk. The repository carries its exact generator and digests. Allow at least 16 GiB memory and 13 GB free disk for the following commands and run them separately from a cold Lean build.
@@ -66,6 +68,8 @@ python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
 python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
 # After make verify-policy N=3
 python3 src/policy.py contact 3 15,17,24 13,13,23 --dice 4 2
+# After make verify-post
+python3 src/late_match.py post trailer 6,6 6,6 --declined --dice 2 1
 # After make verify-live N=3
 python3 src/live_query.py 3 build/live3.audit 15,17,24 13,13,23 --cube jacoby --dice 4 2
 # After make matrix

@@ -239,3 +239,10 @@ fine-source: build/refine build/weights build/cube_lift
 	build/weights $(N) build/$(FINE).audit build/shield-$(FINE).raw 300 256
 	build/cube_lift $(N) build/fine-$(FINE).raw build/cube-$(FINE).txt
 	sha256sum -c certs/fine-$(FINE).sha256
+build/post: src/post.cpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+.PHONY: verify-post
+verify-post: build/post
+	$(MAKE) verify-policy N=3 MODE=single
+	python3 scripts/measure.py build/post build/single3.audit build/refined-single3.txt build/post.open

@@ -1,0 +1,4 @@
+boards=7953353 takes=2581210 passes=5372143 exactZero=0 signOpen=0 exactLeader=788857
+orderedDecisions=286320708 uncertainRolls=3324 uniquePairs=831 rolledWidthAtMost=91/72057594037927936
+needs more refinements
+['build/post', 'build/single3.audit', 'build/refined-single3.txt', 'build/post.open'] status=1 wall=347.383s cpu=223.696s rss=589384KiB

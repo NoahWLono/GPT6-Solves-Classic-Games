@@ -284,3 +284,25 @@ The independent 2-checker scans passed both money charts at grid 2^56, including
 The margin 256 weight checks passed on both variants at n=1,2. An independent checker certified all decisions on the finer 2^56 boxes. For each n=2 chart there are 15,343,488 ordered checker actions selected, 319,656 offer decisions, and 106,552 distinct response decisions. The late chart required three affine identities. The original and late charts respectively have peak widths 126/2^56 and 119/2^56. All four precise archives decoded bit-for-bit. Lean accepted the summability and limiting security lemma from aggregate drift, bounded fallback and gain assumptions.
 
 For three original checkers the earlier weight vector does not work at the new margin. The [first trial](../benchmarks/try-broad-live3.txt) has minimum slack −1514/36 when 12 additional branches are allowed, despite passing the original narrower test. Regenerating weights on the enlarged graph. The last-three standard chart reached width 125/2^28 at 167 turns. Its independent cutoff is in progress.
+
+### 04:56 · Standard match subgames
+
+From every last-three position with singles only, the cubeless solved checker policy also suffices at one-away all, in Crawford games, and after a take at two-away versus one-away. In the centered post-Crawford two-away game the trailer can always double for min(0,v) in roller signs. The leader on roll optimizes the positive part of each rolled cubeless advantage. Verify separately the legal trailer decision to roll instead of offering, since it changes the objective. Estimate two new independent graph passes on the 7.95 million boards, one CPU, 0.7 GiB RAM, 4–10 minutes with current concurrent experiments. No new full matrix on disk.
+
+## 04:58 · An exact standard-match doubling rule, all checker counts
+
+Lean accepted [always_double](../DoubleSix/Post.lean) for every live standard fifteen-checker position where both sides have borne off, with the trailer two away, opponent one away, post-Crawford, and a centered cube. The trailer can always double. The old-stake pass leaves a fresh tie, value zero. Taking makes the remainder decisive. Induction on Bellman iteration bounds the centered value above by both zero and the accepted value, and the offer attains the smaller of them. The theorem is valid with arbitrary hits and re-entry. It makes no statement about positions with gammons still possible.
+
+## 05:00 · Closed match subgames
+
+Lean accepted the affine comparison principle on the two-borne-off region, the one-away all identity, the Crawford formula (s−1)/2 for the player two away at 2–1 away, and the post-Crawford formula min(0,s) with the trailer on roll. Here s is the signed winning value of a single decisive game in trailer signs. A first trial used left addition rather than right addition in a monotonicity step, corrected before integration. Exact values of later openings drop out by equal-score symmetry.
+
+## 05:03 · Endgame match ties and an enlarged set of admissible actions
+
+The first [post-Crawford test](../benchmarks/post-initial.txt) separated all 7,953,353 take/pass decisions. The leader takes on 2,581,210 boards and passes on 5,372,143. The off-equilibrium trailer checker test left 831 distinct pairs. A Python pilot resolved all 831 by expressing 36 times the signed value on the leader's turn as a sum of positive parts or as 36 times the unclipped value plus negative-part corrections. Full independent replay in progress. No new points need be stored.
+
+The enlarged three-man Hypergammon retention graph [passed](../benchmarks/check-broad-live3.txt) with regenerated weights, maximum 72 and minimum slack exactly 1. Planned high-precision verification for each three-man chart after refinement uses two graph scans, 2 GiB per process and an estimated 3–10 CPU minutes in total. Budget 0.7 GB raw precise bounds, up to 0.3 GB sparse data, 0.2 GB compressed deltas per chart. Budget another 4.5 GiB working memory and 10–30 wall minutes for the late-game fine iteration, 2 GiB and 200–500 CPU seconds for the associated enlarged weights and check. Run with limited parallelism and stagger memory-heavy phases.
+
+## 05:09 · All post-Crawford checker choices closed, up to three left
+
+The independent [replay](../benchmarks/post-certified.txt) passed. It resolved 831 pairs by symbolic identities across 286,320,708 ordered post-roll decisions following an unused trailer offer opportunity. No further table was needed. Signed width at most 91/2⁵⁶ before the dice conditional on this choice. [Subgame documentation](late-match.md) separates the formal score theorems, numerical checks and value of the continuation at a tied fresh opening.
