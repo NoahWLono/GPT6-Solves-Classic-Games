@@ -1,0 +1,17 @@
+row=0 bytes=781182
+row=4096 bytes=219932688
+row=8192 bytes=513761552
+row=12288 bytes=818597664
+row=16384 bytes=1120720673
+row=20480 bytes=1415550318
+row=24576 bytes=1702363167
+row=28672 bytes=1974136908
+row=32768 bytes=2233270927
+row=36864 bytes=2472469285
+row=40960 bytes=2688960510
+row=45056 bytes=2874533124
+row=49152 bytes=3017591220
+row=53248 bytes=3102340492
+raw=5889163392 coded=3111536909 tiles=22896
+['build/codec', 'pack', '54264', '2', '1', '/dev/shm/doublesix/center15.bin', 'build/center15.dsc'] status=0 wall=23.936s cpu=36.103s rss=21712KiB
+db9b2b487244a0600eca1b5bad35acd0e31fafc1e23b7017be1d2b4c508c0528  -

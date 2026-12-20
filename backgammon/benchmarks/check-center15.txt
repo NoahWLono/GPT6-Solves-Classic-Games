@@ -1,0 +1,3 @@
+center pass=1 pairs=2944473169 error_flag=0 maxWidth=40/16383
+center pass=2 pairs=2944473169 error_flag=0
+['build/check_homecube', 'build/g15', 'build/c15.bin', 'center', '/dev/shm/doublesix/center15.bin'] status=0 wall=408.086s cpu=861.029s rss=16534932KiB

@@ -184,3 +184,9 @@ The full Lean build identifies rational checker plays and pre-roll and response 
 A different proof is possible for the normalized money game. Iterate from the worst and best trivial payoffs for a fixed player. Stop offering and refuse all offers when the horizon expires. This gives security bounds against every opponent at each finite iterate. Opposing players can each choose their own finite horizon. Even if only one does so, the resulting stake stays bounded. The extrema of the normalized fixed-point equations should equal the lower and upper values of the game on the union of strategies with a personal offer limit. Need to prove this and independently replay the iteration. The existing stationary-policy pair and rank checks alone do not certify that the initial ±3 box reaches the reported interval.
 
 Budget for independent initialization replay on the 7,953,353-state contact game, 172 sweeps, 2^−28 units, about 5 GiB and 10–30 minutes at three CPU threads. Use pilot sizes 1 and 2 first. Test for a common strict contraction on the remaining action sets using a weighted norm, allowing additional 100 sweeps, before drawing conclusions about exact uniqueness.
+
+## 04:04 · Center verified and Jacoby in progress
+
+Ordinary center solve 618.910 s wall, 1,385.195 s CPU. Two-pass independent check 408.086 s wall, 861.029 s CPU. All 2,944,473,169 fields verified with width ≤40/16,383. Peak mapped resident set reported as 16,534,932 KiB for the audit. Lossless 3,111,536,909-byte archive independently decoded twice, matching original bytes and digest. Temporary raw copy retired. Jacoby computation launched on the same ownership boundary.
+
+The independent finite-cutoff pilots matched all four fields for every position at 33 and 119 turns respectively. An initial test incorrectly included a timing footer in the turn count. Both 34 and 120 were rejected as required. The corrected counts come from the recorded step numbers.
