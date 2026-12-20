@@ -52,7 +52,7 @@ theorem evaluate (law : WinLaw r a b) (vis : Symmetry.Invisible r) (cone : Cone 
   rw [← same,true_values law cone t ⟨x,y,ok,rfl⟩]
   rfl
 
-theorem play_value (vis : Symmetry.Invisible r) (law : WinLaw r a b) (cone : Cone a b)
+theorem play_value (vis : Symmetry.Invisible r) (win : Optimal r)
     (one : One s) (f : d ∈ rolls) (t : Plays s d) (act : Follows t) :
     fold (pay _ (value _ (game r))) (choices r s s.2.2 d) =
       pay _ (value _ (game r)) (next r s s.2.2 d t) := by
@@ -63,7 +63,7 @@ theorem play_value (vis : Symmetry.Invisible r) (law : WinLaw r a b) (cone : Con
   have best : fold (pay _ (value _ (game r))) (choices r s' () d) =
       fold (pay _ (value _ (game r))) (choices r s s.2.2 d) :=
     Symmetry.best vis (Symmetry.value_eq vis) (a:=atBoard one.1) (b:=s.1) one.2 s.2.1 () d
-  rw [← best,optimal law cone w one.1 f]
+  rw [← best,win w one.1 f]
   by_cases e : finished u.val.2.swap
   · have g := p.swap.live.mp e
     simp only [u] at e
@@ -74,12 +74,15 @@ theorem play_value (vis : Symmetry.Invisible r) (law : WinLaw r a b) (cone : Con
   simp only [next,dif_neg e,dif_neg g,pay,Sum.elim_inr]
   exact Symmetry.value_eq vis _ _ p.swap _ _
 
-def advice (vis : Symmetry.Invisible r) (law : WinLaw r a b) (cone : Cone a b) :
+def program (vis : Symmetry.Invisible r) (no : ∀ j, r.canOffer j () = false) (win : Optimal r) :
     Realize.Advice r where
   applies := One
   checker := explicitMove
-  no_offer s _ := law.1 s.2.1
-  best _ one _ f := play_value vis law cone one f _ (implements one f)
+  no_offer s _ := no s.2.1
+  best _ one _ f := play_value vis win one f _ (implements one f)
+
+def advice (vis : Symmetry.Invisible r) (law : WinLaw r a b) (cone : Cone a b) :
+    Realize.Advice r := program vis law.1 (optimal law cone)
 
 #print axioms implements
 #print axioms evaluate

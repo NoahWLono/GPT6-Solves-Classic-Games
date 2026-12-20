@@ -1,0 +1,6 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 3.326s
+
+OK
+['python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_lone*.py'] status=0 wall=3.613s cpu=2.297s rss=24272KiB

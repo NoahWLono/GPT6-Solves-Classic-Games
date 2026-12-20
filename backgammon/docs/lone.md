@@ -80,3 +80,36 @@ python3 src/lone.py 13 13 --dice 1 6            # last of fifteen
 python3 src/lone.py 10 17 --dice 2 1 --prizes 2 3
 python3 src/lone.py 24 24 --prizes 1 5/3
 ```
+
+## Four different payouts
+
+The exact test extends to arbitrary real rewards to player zero. Write \(a,b,c,d\) respectively for a low win, high win, low loss and high loss, with “high” determined by the losing checker's distance, irrespective of the sign of a reward. Set
+
+\[
+ M=(a+c)/2,\quad P=(a-c)/2,\quad Q=(b-d)/2,\quad C=(b+d)/2-M.
+\]
+
+We computed a [third rational chart](../certs/lone-high.json) \(H(x,y)\). It gives the probability that either player wins the high award if **both use the rule**. In its renewal system the sign stays positive across every turn. The common scale has 455 bits. [Generation](../scripts/high_fixture.py) and [Lean kernel replay](../benchmarks/lone-high-replay.txt) are separate. With \(\sigma=+1\) for player zero on roll and \(-1\) otherwise, the prescription has fixed-policy value
+
+\[
+ M+\sigma((3P-2Q)V_s(x,y)+(Q-P)V_o(x,y)) + C H(x,y).
+\]
+
+**Necessary and sufficient for optimality everywhere**, check just two inequalities. For \((z,y)=(6,13),(7,17)\), use \(s,o\) as above, put \(v=|H(25,z)-H(y,z)|\), and require
+
+\[
+   (3P-2Q)s+(Q-P)o\ \ge\ |C|v.
+\]
+
+Indeed the premium risk is added for one turn orientation and subtracted for the other. [LoneHighRank](../DoubleSix/LoneHighRank.lean) verifies by integer cross products that each vector \((s_i,o_i)\) is a nonnegative combination of the two boundary vectors, and that the same combination of their \(v\)'s dominates \(v_i\). [LoneTilt](../DoubleSix/LoneTilt.lean) and [LoneBundle](../DoubleSix/LoneBundle.lean) prove the comparisons over the reals. The two witnesses worked in both orientations and thus force both inequalities. [LoneAdjust](../DoubleSix/LoneAdjust.lean) gives necessity, sufficiency and fixed-policy evaluation without assuming optimality. [LoneSchedule](../DoubleSix/LoneSchedule.lean) proves the result and security for any four rewards. For \(P=1\) the largest possible \(|C|\) is about 0.41922262, at \(Q\) about 1.15347719. These decimals help locate the intersection. The tests use exact arithmetic.
+
+The signed high-event contribution in roller coordinates is \(D=V_o-2V_s\). The probabilities that the roller wins a high award and that the other player wins a high award are \((H+D)/2,(H-D)/2\). Subtract these from \((1+V_s)/2,(1-V_s)/2\) respectively to obtain the two low masses. [LoneDistribution](../DoubleSix/LoneDistribution.lean) proves the four masses nonnegative, summing to one, and pricing every fixed-policy schedule. Optimal play can be nonunique. The distribution is for this particular rule.
+
+[Query and exact test](../src/lone_schedule.py) and [test log](../benchmarks/lone-schedule.txt) include the remaining two extreme rays, both turn orientations, outside perturbations and the joint distribution on every row. A score-dependent application requires the actual continuation prices and no future cube decisions. The criterion alone does not eliminate a live cube.
+
+```sh
+PYTHONPATH=src python3 scripts/high_fixture.py
+LEAN_NUM_THREADS=1 lake build DoubleSix.LoneDistribution
+PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_lone*.py'
+python3 src/lone_schedule.py 10 17 --pay 1 3/2 -1 -1 --dice 2 1
+```

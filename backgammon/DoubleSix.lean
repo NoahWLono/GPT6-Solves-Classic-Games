@@ -82,3 +82,5 @@ import DoubleSix.RateSolve
 import DoubleSix.RateEntropy
 import DoubleSix.LoneRank
 import DoubleSix.LoneSolution
+import DoubleSix.LoneSchedule
+import DoubleSix.LoneDistribution

@@ -12,14 +12,16 @@ open DoubleSix.Bear (rolls)
 variable {x y : Nat} {a b : ℝ} {s : State Unit} {v : State Unit → ℝ}
   {r : Terms Unit} {d : Roll}
 
-theorem interior (g : Game (layout Unit)) (v : State Unit → ℝ)
+def Fits (chart v : State Unit → ℝ) := ∀ s, inside s → v s = chart s
+
+theorem identify (chart : State Unit → ℝ) (g : Game (layout Unit)) (v : State Unit → ℝ)
     (eqv : ∀ s, inside s → T _ g v s = v s)
-    (eqw : ∀ u, Agrees a b u → ∀ s, inside s → T _ g u s = vector a b s) :
-    Agrees a b v := by
+    (eqw : ∀ u, Fits chart u → ∀ s, inside s → T _ g u s = chart s) :
+    Fits chart v := by
   classical
   let g' : Game (layout Unit) := fun s => if inside s then g s else .leaf (.inl (v s))
-  let w : State Unit → ℝ := fun s => if inside s then vector a b s else v s
-  have agree : Agrees a b w := fun s h => if_pos h
+  let w : State Unit → ℝ := fun s => if inside s then chart s else v s
+  have agree : Fits chart w := fun s h => if_pos h
   have ev : T _ g' v = v := by
     funext s
     by_cases e : inside s
@@ -29,13 +31,19 @@ theorem interior (g : Game (layout Unit)) (v : State Unit → ℝ)
     funext s
     by_cases e : inside s
     · have q := eqw w agree s e
-      change fold _ (g' s) = if inside s then vector a b s else v s
+      change fold _ (g' s) = if inside s then chart s else v s
       rw [if_pos e]
       exact (show g' s = g s from if_pos e) ▸ q
     simp only [T,g',if_neg e,fold,post,Sum.elim_inl,id,w]
   have same := (Arena.unique _ g').unique ev ew
   rw [same]
   exact agree
+
+theorem interior (g : Game (layout Unit)) (v : State Unit → ℝ)
+    (eqv : ∀ s, inside s → T _ g v s = v s)
+    (eqw : ∀ u, Agrees a b u → ∀ s, inside s → T _ g u s = vector a b s) :
+    Agrees a b v := by
+  exact identify (vector a b) g v eqv eqw
 
 theorem average_of (f : Roll → ℝ) (sgn a b : ℝ) (ok : live x y)
     (h : ∀ d ∈ rolls, f d = sgn * reward a b (choice x y d)) :

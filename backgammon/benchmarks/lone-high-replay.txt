@@ -1,0 +1,8 @@
+ℹ [2/6] Replayed DoubleSix.Rules
+info: ././././DoubleSix/Rules.lean:189:0: 'DoubleSix.Rules.moves_iff' depends on axioms: [propext, Quot.sound]
+info: ././././DoubleSix/Rules.lean:190:0: 'DoubleSix.Rules.turn_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5/6] Built DoubleSix.LoneHighCore
+ℹ [6/6] Built DoubleSix.LoneHigh
+info: ././././DoubleSix/LoneHigh.lean:73:0: 'DoubleSix.LoneHigh.sound' depends on axioms: [propext, Quot.sound]
+Build completed successfully.
+['lake', 'build', 'DoubleSix.LoneHigh'] status=0 wall=66.690s cpu=51.143s rss=2078984KiB

@@ -44,14 +44,6 @@ theorem determine {p : Bool} {u v : Select X} {x a : X} {l : List X} (wanted : A
     have ne : x ≠ z := fun h => e h.symm
     simpa [ne] using mem
 
-theorem ignore {p : Bool} {u v w z : Select X} (eq : if p then v=z else u=w)
-    (a : X) (l : List X) : pick u v (tree p a l) = pick w z (tree p a l) := by
-  induction l with
-  | nil => rfl
-  | cons y l ih =>
-    cases p <;> simp only [if_true,Bool.false_eq_true,if_false] at eq ih <;>
-      subst_vars <;> simp only [tree,if_true,Bool.false_eq_true,if_false,pick,ih]
-
 variable {C : Type}
 
 theorem realizes (r : Terms C) (s : State C) (d : Rules.Roll) (t : Plays s d)
