@@ -542,3 +542,9 @@ probe-factor: build/factor_probe build/factor build/factor_wide
 .PHONY: reject-mix
 reject-mix: build/check_factor
 	python3 scripts/measure.py python3 scripts/reject_mix.py
+
+.PHONY: coarse-factor4
+coarse-factor4: build/factor build/check_factor
+	build/factor 4 build/f4full 162
+	sha256sum -c certs/f4.sha256
+	build/check_factor 4 build/f4full

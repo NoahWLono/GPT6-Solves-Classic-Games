@@ -1,0 +1,9 @@
+grid=4512880008 suffix=3739357440 iteration=162
+bars=4 live=23750 elapsed=0.0180119
+bars=3 live=538876 elapsed=0.125679
+bars=2 live=6388902 elapsed=2.04005
+bars=1 live=52674128 elapsed=16.0473
+bars=0 live=339136154 elapsed=77.8045
+live=339136154 ordered=12208901544 prefixes=90564708531 underuse=38135805 maxWidth=60/134217728 errors=0 updateErrors=0
+verified both barriers and final update
+['build/check_factor', '4', 'build/f4full'] status=0 wall=101.144s cpu=326.613s rss=7645296KiB
