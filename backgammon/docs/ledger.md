@@ -170,3 +170,9 @@ Instead of even moves use threes and sixes. The bar belongs to residue class one
 ## 03:53 · Improved stopping constants integrated
 
 A full Lake rebuild succeeded with the 2,651-turn forced block and probability 36^−2651. The paper version uses ordered-roll classes and gives 2,649 turns with probability at least 36^−9 108^−1320. Both are uniform and neither makes full state enumeration feasible. Next attempt a rationality theorem by projecting the frozen greedy Bellman equations onto the rational scalars, avoiding a formal determinant bound. Then use a decidable rational certificate search to obtain a terminating specification-level algorithm.
+
+## 03:58 · Rationality and an exact total search
+
+The integrated Lean build accepted [Rational](../DoubleSix/Rational.lean), [Enumerate](../DoubleSix/Enumerate.lean) and [Exact](../DoubleSix/Exact.lean). Freeze a greedy pair, project its linear equations onto ℚ, then use the uniqueness of that pair's value. The projection need not preserve order. Completeness of an enumeration of rational vectors over all valid live unlocked boards now supplies a witness to Nat.find. The computable functions solve, matchSolve and start are proved correct for arbitrary finite caps and fixed match lengths in the model. All three exactness theorems print only propext, Classical.choice and Quot.sound. No full-board numerical instance was attempted. The generator examines ordered checker slots even before enumerating rational vectors. Do not evaluate it on this machine.
+
+The ordinary center generator has reported 2,944,473,169 fields at width 40/16,383. Independent verification in progress.

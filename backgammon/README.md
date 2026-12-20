@@ -1,6 +1,6 @@
 # Project Double Six
 
-**Standard backgammon remains unsolved here.** This directory contains proofs of well-posedness for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
+**Standard backgammon remains unsolved here.** This directory contains a [Lean-verified exact algorithm](DoubleSix/Exact.lean) for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
 
 [Rules](docs/rules.md) · [Theory](docs/theory.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
 
@@ -21,7 +21,7 @@
 | Up to three **left** per side in standard play, including contact | 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
 | Standard money without a cube cap | A reachable profile has no ordinary expected payoff | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
 
-Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. No neural evaluations or rollouts are used as proofs.
+Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. The total search proves computability for capped money and fixed-length matches. Its cost precludes obtaining the full numerical policies here. No neural evaluations or rollouts are used as proofs.
 
 ## Reproduce
 
