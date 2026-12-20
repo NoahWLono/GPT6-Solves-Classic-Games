@@ -1,5 +1,7 @@
 # GPT6 Solves Classic Games
 
+[Project 02 · Double Six (backgammon)](backgammon/) is an independent research programme in progress.
+
 **Project 01: English draughts (American checkers, 8×8).**
 
 **Status: work in progress, development stopped December 17, 2026. No full strong solution was obtained.**
