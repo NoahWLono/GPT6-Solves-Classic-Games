@@ -72,3 +72,14 @@ make test-fold       # small round-trip and rejection tests
 ```
 
 To regenerate the split files, replace `fws4` with `fw4` in the compression commands. Each archive has a manifest of chunks and a separate checksum of the complete compressed stream. [Reader](../scripts/fold_files.py). The algebra governing recovery and the calibrated memory estimates refer to these particular four-checker archives. Other sizes, rules or iteration counts can change the number of anchors, or violate the one-byte width limit.
+
+## Kernel-checked recovery
+
+The formal proof works for arbitrary equal checker counts and arbitrary natural-number price functions, including unsorted lists of checker distances. For a table indexed by canonical positions, lift the table by sorting each list before every lookup. Prices include the bias. Terminal values belong to the supplied data, so a decoder can calculate them directly from the award rule.
+
+* [FoldCut](../DoubleSix/FoldCut.lean) proves that every dependency of an unsaved position in the full legal turn relation is saved or has strictly smaller total pips. This includes hit sequences, passes and any order of the dice.
+* [FoldWindow](../DoubleSix/FoldWindow.lean) proves the equivalence of six first-step tests to the existence of a pass, the \(2d\) bound on two-step pip consumption, and injectivity of circular indexing in a window of at most the allocated capacity.
+* [FoldRestore](../DoubleSix/FoldRestore.lean) defines a reference decoder by bounded recursion on the pip count. It uses [Factor.optimal](../DoubleSix/Factor.lean) for the complete legal move set. The roll price depends only on the prices of legal full-turn successors, including when a different tied path is selected. Theorems `recover_from` and `injective` prove recovery and uniqueness under the stated order between the old and recomputed endpoint. The order is needed only on unsaved, valid boards.
+* [FoldBias](../DoubleSix/FoldBias.lean) proves the displayed subtractive update when prices lie in \([0,2c]\). Theorem `byte_correct` gives actual `UInt8` width recovery when the gap is at most 255 on the unsaved, valid boards.
+
+This establishes losslessness at the level of price functions. The proof does not check the compiled scanner, parallel scheduling, byte layout, the width hypothesis on the archived rows, or equality of a digest with some ideal data. Those remain separate native checks.
