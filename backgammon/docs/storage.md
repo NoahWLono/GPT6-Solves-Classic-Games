@@ -1,13 +1,14 @@
 # Large tables and lossless storage
 
-Release [doublesix-wip-2026-12-20](https://github.com/NoahWLono/GPT6-Solves-Classic-Games/releases/tag/doublesix-wip-2026-12-20) is a data archive. Use the manifests under [certs](../certs/) for files that have completed publication. The manifest gives the complete compressed-file digest and the order, size and SHA-256 of each part. Concatenate in ascending part number with no separators. The GitHub CLI helper checks each part and resumes a partial download. No service is required to generate the underlying matrices from scratch.
+The [research checkpoint](https://github.com/NoahWLono/GPT6-Solves-Classic-Games/releases/tag/doublesix-wip-2026-12-20) is a source tag. It has no separate binary assets. Use the current main branch for the newest results. The large home matrices can be regenerated locally. The [certificate directory](../certs/) contains raw-file digests and the smaller databases. The publishing utility in scripts/assets.py is for a maintainer with release asset permissions. It has no remote binary manifest to download at this checkpoint.
 
 For the cubeless fifteen-checker table, allow 22 GB free to retain both packed and unpacked forms. Use a C++20 compiler with OpenMP and the BSD-licensed Zstandard library and headers. Validity is established on the raw stream after unpacking. Zstandard versions may differ in compressed output. The raw digest, the independently derived edge list and the all-state scan are the relevant checks.
 
 ```sh
 make build/codec
-python3 scripts/assets.py download b15.dsc
-build/codec unpack build/b15.dsc >build/b15.bin
+make matrix
+build/codec pack 54264 4 1 build/b15.bin build/b15.dsc
+build/codec unpack build/b15.dsc | cmp build/b15.bin -
 make verify-matrix
 sha256sum -c certs/home.sha256
 # Alternatively, read a stored integer by roller and opponent ID
