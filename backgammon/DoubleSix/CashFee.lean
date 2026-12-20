@@ -133,9 +133,9 @@ structure Witness (G : Game S) (i : Bool) (a : S → ℝ) where
   apart : ∀ s, preserves i a v (G s)
   slack : ∀ s, v s+d ≤ step G i v s
 
-theorem obtain_witness [Finite S] (ok : Rules G)
+theorem obtain_precision [Finite S] (ok : Rules G)
     (least : IsLeast {x | step G i x=x} a) (edge : ∀ s, -4 < a s) :
-    Nonempty (Witness G i a) := by
+    ∃ n k : ℕ, good G i a (charged G i (1/((k:ℝ)+1)) n) := by
   have lower : initial ≤ a := fun s => (edge s).le
   have fx : step G i a = a := least.1
   obtain ⟨u,w,h⟩ := Extrema.bounds _ _ _ (increasing G i) (continuous_step G i)
@@ -144,22 +144,31 @@ theorem obtain_witness [Finite S] (ok : Rules G)
   have target : good G i a a := fun s => ⟨edge s,own _ _ _⟩
   have lim : Tendsto (ordinary G i) atTop (𝓝 a) := by rw [← eq]; exact h.lower
   obtain ⟨n,hn⟩ := (lim.eventually (neighborhood target)).exists
-  have g : Tendsto (fun d => charged G i d n) (𝓝[>] 0) (𝓝 (ordinary G i n)) := by
+  have g : Tendsto (fun d => charged G i d n) (𝓝 0) (𝓝 (ordinary G i n)) := by
     rw [← free ok i]
-    exact ((continuous_fee G i n).tendsto 0).mono_left nhdsWithin_le_nhds
-  have tiny : ∀ᶠ t in 𝓝[>] (0:ℝ), 0<t := self_mem_nhdsWithin
-  obtain ⟨d,p,t⟩ := (tiny.and (g.eventually (neighborhood hn))).exists
-  have pos : 0 < d := p
+    exact (continuous_fee G i n).tendsto 0
+  exact ⟨n, ((g.comp tendsto_one_div_add_atTop_nhds_zero_nat).eventually
+    (neighborhood hn)).exists⟩
+
+def funded (ok : Rules G) (fx : step G i a = a) (lower : initial ≤ a)
+    (n : ℕ) (d : ℝ) (pos : 0 < d) (t : good G i a (charged G i d n)) :
+    Witness G i a := by
   have top := (increasing G i).iterate n lower
   have stay : (step G i)^[n] a = a := IsFixedPt.iterate fx n
-  refine ⟨⟨n,d,charged G i d n,pos,cheaper ok i pos.le n,top.trans stay.le,fx,
-    fun s => (t s).2,?_⟩⟩
+  refine ⟨n,d,charged G i d n,pos,cheaper ok i pos.le n,top.trans stay.le,fx,
+    fun s => (t s).2,?_⟩
   intro s
   have le := charge_inc G i d (Nat.le_succ n) s
   change charged G i d n s ≤ charged G i d (n+1) s at le
   rw [charged,charged,iterate_succ_apply',fee] at le
   exact (le_sub_iff_add_le.mp ((le_max_iff.mp le).resolve_left
     (not_le.mpr (t s).1)))
+
+theorem obtain_witness [Finite S] (ok : Rules G)
+    (least : IsLeast {x | step G i x=x} a) (edge : ∀ s, -4 < a s) :
+    Nonempty (Witness G i a) := by
+  obtain ⟨n,k,t⟩ := obtain_precision ok least edge
+  exact ⟨funded ok least.1 (fun s => (edge s).le) n (1/((k:ℝ)+1)) (by positivity) t⟩
 
 #print axioms obtain_witness
 end

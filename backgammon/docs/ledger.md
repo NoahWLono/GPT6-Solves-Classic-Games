@@ -832,3 +832,7 @@ A positive fee in a finite clipped iteration provides a strict stake budget whil
 ## 17:06 · Opening and partial turns
 
 Extended attainment, safe-opponent equivalence and the saddle criterion to any phase, with the initial partial turn kept separate in terminal sums. The fresh lottery has 30 unequal ordered rolls. The counter treats a take and the compulsory roll as one turn. [All-phase theorem](../DoubleSix/CashPhases.lean) and [truncation](../DoubleSix/CashEntryClip.lean) passed the full build. Next derive a terminating rational witness search and check executable choices and memory updates.
+
+## 17:11 · Total rational strategy and decision procedure
+
+[Algorithm, costs and interfaces](cash-code.md). Proved the fee can be a reciprocal of a positive integer, justified natural-number search over fee and horizon and matched the two executable bit controllers to the real security policies. The rational compiler preserves each tree with its full action order. The checker decoder returns a path satisfying the declarative turn rules. Checker, roll/offer and response choices attain the exact root prices with fresh memory. A separate theorem decides existence of a saddle at any phase. The executable search remains far beyond the machine for a full board, even before considering recursive recomputation. Next test a compressed search on a small nonunique cyclic game.

@@ -113,3 +113,5 @@ import DoubleSix.Parallel5Final
 import DoubleSix.CapStabilize
 import DoubleSix.CapUnique
 import DoubleSix.CashEntryClip
+import DoubleSix.CashCode
+import DoubleSix.CashTrace
