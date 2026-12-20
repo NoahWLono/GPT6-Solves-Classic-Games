@@ -25,6 +25,8 @@ The [specification](../DoubleSix/CashCode.lean) contains `actions` matching both
 
 [Checker decoding](../DoubleSix/CashTrace.lean) returns `play j size s r c`, a complete trace including the board after movement, with a proof that the trace satisfies the mandatory dice rules. Each internal decision on its route is the certified actor's choice with unchanged memory. The opponent still watches the route. `pre` and `reply` return the chosen subtree. With fresh memory the chosen alternatives have exactly the root price. After switching to the reserve the policy instead protects its original guarantee.
 
+The [single-pass alternative](sweep.md) replaces the fee and horizon search with a decreasing sequence of charges. It includes an explicit bound on the tail of signed payouts.
+
 ## Termination and costs
 
 First compute the signed extremal vector a. Then enumerate n and k by pairing natural numbers. Evaluate \(G_d^n(-4)\) for \(d=1/(k+1)\). The [search predicate](../DoubleSix/CashSearch.lean) checks that every coordinate is strictly above the floor and both strict comparison implications hold at every branch. The [precision theorem](../DoubleSix/CashFee.lean) provides a successful pair by convergence at zero charge followed by continuity of a finite iterate along the reciprocal sequence. `Nat.find` is justified by this proof. [Controller instructions](../DoubleSix/CashActions.lean) use that pair with rational arithmetic in every mode.

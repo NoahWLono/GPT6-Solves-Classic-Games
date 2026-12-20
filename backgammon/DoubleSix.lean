@@ -115,3 +115,6 @@ import DoubleSix.CapUnique
 import DoubleSix.CashEntryClip
 import DoubleSix.CashCode
 import DoubleSix.CashTrace
+import DoubleSix.CashQuarterResult
+import DoubleSix.CashBlock
+import DoubleSix.CashRapid

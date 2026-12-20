@@ -836,3 +836,9 @@ Extended attainment, safe-opponent equivalence and the saddle criterion to any p
 ## 17:11 · Total rational strategy and decision procedure
 
 [Algorithm, costs and interfaces](cash-code.md). Proved the fee can be a reciprocal of a positive integer, justified natural-number search over fee and horizon and matched the two executable bit controllers to the real security policies. The rational compiler preserves each tree with its full action order. The checker decoder returns a path satisfying the declarative turn rules. Checker, roll/offer and response choices attain the exact root prices with fresh memory. A separate theorem decides existence of a saddle at any phase. The executable search remains far beyond the machine for a full board, even before considering recursive recomputation. Next test a compressed search on a small nonunique cyclic game.
+
+## 17:21 · Single-pass guard and geometric truncation proof
+
+[Method, constants and test case](sweep.md). Halving the charge after each sweep reaches a successful guard in finite time. The reachable memory gives a uniform geometric bound on signed cutoff error after any legal starting tree. This is a mathematical convergence result with an impractically large worst-case constant.
+
+The first tabulation as a function failed the runtime smoke test, with no output after more than a minute even on a four-state game. Stopped those exploratory runs and switched to explicit lists of rows. The [test module](../benchmarks/quarter-lean.txt) then checked in 4.58 seconds. Both controllers and the separate Python fractions run stop at 19 with identical entries. Security and absence of a saddle in this toy game were proved separately in the kernel. The full build passed. Next try solving the affine policy induced by each guard iterate and certifying the result, avoiding enumeration of global candidate vectors.

@@ -1,0 +1,23 @@
+'DoubleSix.Cash.Quarter.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Cash.Quarter.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+(19,
+ [(-4220112459 : Rat)/137438953472,
+  (30138315189 : Rat)/274877906944,
+  (-12085720967 : Rat)/68719476736,
+  (-12085589895 : Rat)/34359738368],
+ true,
+ false,
+ some 20,
+ none,
+ true)
+(19,
+ [(-12085720967 : Rat)/68719476736,
+  (-12085589895 : Rat)/34359738368,
+  (-4220112459 : Rat)/137438953472,
+  (30138315189 : Rat)/274877906944],
+ true,
+ false,
+ some 20,
+ none,
+ true)
+['lean', '-j1', '-o', 'build/DoubleSix/CashQuarterResult.olean', 'DoubleSix/CashQuarterResult.lean'] status=0 wall=4.582s cpu=2.963s rss=1858024KiB
