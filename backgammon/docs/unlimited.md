@@ -47,3 +47,23 @@ Consider a separate alternating game with no checker choices. The roller wins on
     Bᵢ = max(1/4 − (3/4) Aⱼ, min(1, 2Aᵢ)).
 
 Substitution gives Bᵢ=max(1/7,min(1,1/2−(3/2)Bⱼ)). Both (B₀,B₁)=(1/7,2/7) and (2/7,1/7) work, as does (1/5,1/5). In the symmetric solution both would double and take every turn. Successive absolute contributions have ratio 3/2. The example terminates almost surely and the normalized equations have multiple solutions. It is a counterexample to a general inference, not evidence that the full backgammon operator has multiple fixed points.
+
+## Replay a finite-cutoff certificate
+
+`src/cutoff.cpp` independently regenerates a graph by recursive moves on count vectors and reconstructs each interval beginning at ±3. It uses no candidate values during reconstruction. Only at the end does it compare the entire result with the published table. The common unit S is 2²⁸. In roller-relative signs, for every right r compute
+
+    Aᵣ = floor(−Σ w min U_old,swapped / 36),
+    Bᵣ = ceil (−Σ w min L_old,swapped / 36).
+
+Replace these by max(Aᵣ,min(S,2A₀)) and max(Bᵣ,min(S,2B₀)) when an offer is legal. Here 0 denotes opponent ownership. The L recurrence gives a security guarantee for the current roller. The negative of U gives one for their opponent. All transitions are from the previous horizon, apart from the current offer which uses the current roll-only A₀ and B₀. The two occurrences of factor 2 are protected by taking the minimum with one stake. The code tests nesting and all intermediate orderings. A difference of one turn can be detected, as happened during the pilots.
+
+```sh
+make verify-cutoff N=2
+python3 src/cutoff_query.py 2 build/previous2.raw 23,24 23,24 --cube jacoby --dice 3 2
+# After one turn, previous horizon 117 is needed for a decision with 118 turns left
+build/cutoff 2 - 118 out=build/previous2.raw
+```
+
+On each checker decision choose the successor minimizing the previous horizon's U. On each cube decision compare the two lower bounds and take if 2B₀≤S. Use the current horizon for the whole turn, including any actions after a take. At horizon zero follow the no-offer, pass-all fallback, and use any legal checker plays. The optional previous-horizon output is scratch. To recover any later decision it is sufficient (though costly) to regenerate that prefix. In contrast, the [stationary extractor](../src/live_query.py) keeps using the same values.
+
+The [one-checker replay](../benchmarks/cut1.txt) matched at 33 turns and the [two-checker replay](../benchmarks/cut2.txt) at 119 turns. Thus for these two domains the indicated widths bound the gap U−L, and there are time-dependent policies securing the corresponding lower and upper guarantees against every opposing strategy.

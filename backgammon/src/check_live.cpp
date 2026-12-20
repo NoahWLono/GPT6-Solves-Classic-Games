@@ -1,7 +1,7 @@
 // Independent verifier for the normalized money experiment. No graph file or
 // solver code. Verify all bracket inequalities, the two fixed policies'
 // stake supersolution, and a positive-probability attractor against deviations.
-#include "check_men.hpp"
+#include "audit_turns.hpp"
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
@@ -25,52 +25,16 @@ template<class T> vector<T> load(const char *path,int n) {
     return v;
 }
 
-struct Scan {
-    int m;
+struct Scan : independent::Walker {
     const vector<Equity> &v;
     const vector<Moment> &h;
     const vector<Rank> &r;
-    // All legal endpoints, including any ties. Four plies and 3 sources
-    // give at most 81 traces for a double. Non-doubles give at most 18.
-    struct Turns {
-        int ends[81];
-        int count=0,best=-1;
-    };
-    void walk(Turns &z,Men &a,Men &b,int first,int d,int e,int left,int used) const {
-        bool moved=false;
-        if(left && a.used) {
-            uint32_t moves=a.count[25]?1u<<25:a.used;
-            while(moves) {
-                int src=countr_zero(moves);
-                moves&=moves-1;
-                int q=max(0,src-d);
-                if(!q && (a.far()>6 || (d>src && a.far()!=src))) continue;
-                if(q && b.count[25-q]>=2) continue;
-                moved=true;
-                a.pop(src); a.put(q);
-                bool hit=q && b.count[25-q];
-                if(hit){b.pop(25-q);b.put(25);}
-                walk(z,a,b,first,e,e,left-1,used+1);
-                if(hit){b.pop(25);b.put(25-q);}
-                a.pop(q);a.put(src);
-            }
-        }
-        if(moved) return;
-        int quality=used*10+(used==1?first:0);
-        if(quality<z.best) return;
-        if(quality>z.best){z.best=quality;z.count=0;}
-        int id=a.used?b.index()*m+a.index():(b.count[0]?0:(b.far()>=19?2:1));
-        need(z.count<81,"trace bound");
-        z.ends[z.count++]=id;
-    }
     // Bits 0,1,2 report equity, stake or rank failures respectively.
     int audit(Men a, Men b,int id) const {
         I sum[8]{},stake[4]{};
         bool win[4]{};
         for(int d=1;d<=6;d++) for(int e=1;e<=d;e++) {
-            Turns t;
-            walk(t,a,b,d,d,e,d==e?4:2,0);
-            if(d!=e) walk(t,a,b,e,e,d,2,0);
+            Turns t=legal(a,b,d,e);
             int w=1+(e!=d);
             need(t.count>0,"no play");
             int choose[2]={t.ends[0],t.ends[0]};
@@ -142,20 +106,12 @@ int main(int argc,char **argv) try {
         peak=max(peak,h[i][j]);
         maxrank=max(maxrank,int(r[i][j]));
     }
-    vector<Men> sides(m);
-    for(int k=0;k<=25;k++) for(int j=0;j<=(n>=2?k:0);j++)
-        for(int i=0;i<=(n==3?j:0);i++) {
-            Men x;x.slots=n;
-            x.put(k); if(n>=2)x.put(j);if(n==3)x.put(i);
-            sides.at(x.index())=x;
-        }
-    for(int i=0;i<m;i++) need(sides[i].index()==i,"incomplete rank");
-    Scan scan{m,v,h,r};
+    auto sides=independent::sides(n);
+    Scan scan{{m},v,h,r};
     int badV=0,badH=0,badR=0,live=0;
     #pragma omp parallel for schedule(dynamic,2) reduction(+:badV,badH,badR,live)
     for(int a=1;a<m;a++) {
-        uint32_t enemy=0;
-        for(int p=1;p<25;p++) if(sides[a].count[p]) enemy|=1u<<(25-p);
+        uint32_t enemy=independent::mirror(sides[a]);
         for(int b=1;b<m;b++) if(!(sides[b].used&enemy)) {
             int flags=scan.audit(sides[a],sides[b],a*m+b);
             live++;badV+=bool(flags&1);badH+=bool(flags&2);badR+=bool(flags&4);

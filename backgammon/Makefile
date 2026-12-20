@@ -82,7 +82,7 @@ build/stake: src/stake.cpp src/contact_graph.hpp | build
 build/wins: src/wins.cpp src/contact_graph.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 
-build/check_live: src/check_live.cpp src/check_men.hpp | build
+build/check_live: src/check_live.cpp src/audit_turns.hpp src/check_men.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
 
 .PHONY: live verify-live
@@ -142,3 +142,12 @@ verify-cube6: build/check_races6
 .PHONY: unpack-races4
 unpack-races4: | build
 	python3 scripts/race_archive.py unpack build/race4.bin
+
+build/cutoff: src/cutoff.cpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+.PHONY: verify-cutoff
+HORIZON = $(word $(N),33 119 172)
+verify-cutoff: build/cutoff
+	python3 scripts/contact_files.py unpack $(N) --kind live
+	python3 scripts/measure.py build/cutoff $(N) build/live$(N).audit $(HORIZON) out=build/previous$(N).raw

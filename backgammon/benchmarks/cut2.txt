@@ -1,0 +1,17 @@
+positions=106552 actions=5966773 graphSeconds=0.2741
+turns=1 width=1610612736/268435456 elapsed=0.29759
+turns=10 width=1381037925/268435456 elapsed=0.403365
+turns=20 width=468060124/268435456 elapsed=0.501014
+turns=30 width=108921922/268435456 elapsed=0.591311
+turns=40 width=23281170/268435456 elapsed=0.681095
+turns=50 width=4820820/268435456 elapsed=0.771311
+turns=60 width=998636/268435456 elapsed=0.861293
+turns=70 width=207070/268435456 elapsed=0.951618
+turns=80 width=42970/268435456 elapsed=1.04298
+turns=90 width=8934/268435456 elapsed=1.13595
+turns=100 width=1878/268435456 elapsed=1.22619
+turns=110 width=412/268435456 elapsed=1.31587
+turns=119 width=122/268435456 elapsed=1.40626
+entire final table matched
+previous horizon=118 file=build/previous2.raw
+['build/cutoff', '2', 'build/live2.raw', '119', 'out=build/previous2.raw'] status=0 wall=1.419s cpu=2.800s rss=33968KiB
