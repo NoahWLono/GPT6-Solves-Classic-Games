@@ -1,0 +1,62 @@
+python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
+states 2404 ordered checker decisions 86544 policies {'roll/pass': 249, 'double/pass': 129, 'double/take': 223, 'roll': 1803}
+comparisons {'strict comparisons': 5522, 'polynomial ties': 560}
+positive root between 214411617516969877348538804739125386016699741/178405961588244985132285746181186892047843328 6861171760543036075153241751652012352534391713/5708990770823839524233143877797980545530986496
+decay factor between 5708990770823839524233143877797980545530986496/6861171760543036075153241751652012352534391713 178405961588244985132285746181186892047843328/214411617516969877348538804739125386016699741
+reciprocal midpoint about 0.832072271336345945632296976381043759
+cmp build/post1.poly certs/post1.poly
+python3 src/check_post_family.py certs/postfamily --poly certs/post1.poly --compare certs/match5.xz --index build/post1.index.xz
+tail verified {'roll': 3005, 'polynomial ties': 840, 'strict comparisons': 7682, 'roll/pass': 249, 'double/pass': 129, 'double/take': 223} window [4922, 4923, 4096]
+tail agrees with the rate polynomial
+score 1 in range 0 bits 2
+score 2 in range 0 bits 2
+score 3 in range 0 bits 493
+score 4 in range 0 bits 530
+score 5 in range 0 bits 1375
+score 6 in range 0 bits 1434
+score 7 in range 0 bits 2298
+score 8 in range 0 bits 2343
+score 9 in range 0 bits 3193
+score 10 in range 0 bits 4071
+score 11 in range 0 bits 4937
+score 12 in range 0 bits 4983
+score 13 in range 0 bits 5849
+score 14 in range 0 bits 6717
+score 15 in range 0 bits 7585
+score 16 in range 0 bits 7608
+score 17 in range 0 bits 8473
+score 18 in range 0 bits 8499
+score 19 in range 0 bits 8525
+score 20 in range 0 bits 8547
+score 21 in range 0 bits 9408
+score 22 in range 0 bits 9436
+score 23 in range 0 bits 9461
+score 24 in range 0 bits 9483
+score 25 in range 0 bits 10339
+score 26 in range 0 bits 10372
+score 27 in range 0 bits 10400
+score 28 in range 0 bits 10418
+score 29 in range 0 bits 11278
+score 30 in range 0 bits 11311
+score 31 in range 0 bits 11339
+score 32 in range 0 bits 11360
+score 33 in range 0 bits 12217
+score 34 in range 0 bits 12253
+score 35 in range 0 bits 12281
+score 36 in range 1 bits 12301
+score 37 in range 2 bits 13162
+score 38 in range 3 bits 13198
+score 39 in range 4 bits 13226
+score 40 in range 5 bits 13251
+score 41 in range 6 bits 14108
+linear constraints 1506 stationary policy from 33
+verified 41 finite scores and one infinite tail 151452 pre-roll nodes 5452272 ordered rolls
+xz -dc certs/post1.index.xz >build/post1.index
+xz -dc build/post1.index.xz | cmp - build/post1.index
+python3 -m unittest discover -s tests -p test_post.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.084s
+
+OK
+['make', 'check-post'] status=0 wall=11.690s cpu=11.647s rss=82500KiB

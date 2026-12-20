@@ -1,0 +1,5 @@
+'DoubleSix.Series.Sequence.product_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Sequence.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Law.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Sequence.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Sequence.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]

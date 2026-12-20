@@ -21,6 +21,7 @@
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to five **left** per player in standard non-contact play | 130,890,631 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
+| [One original checker, any one-away score](docs/series.md) | Exact match values, checker and cube actions on all 601 boards. One common policy from 33-away, with a strict switch at 32 | [Finite replay](benchmarks/post-replay.txt), [Lean propagation](DoubleSix/Stationary.lean), [query](src/post_query.py) |
 | [Two-original-checker matches through eleven](docs/chapters.md) | Exactly optimal checker, offer and response policies across 710 score and cube contexts. Signed widths ≤132/2⁵⁶ | [Openings](certs/ch2eleven/openings.csv), [replay](benchmarks/sharp-ch2eleven.txt), [compressed through five](certs/ch2match/) |
 | [Two original or last two of fifteen](docs/chapters.md), capped money | Exactly optimal checker and cube play through a 64 cube with and without Jacoby. Width ≤236/2⁵⁶ per stake | [Ordinary and Jacoby](benchmarks/sharp-ch2money.txt), [last two](benchmarks/sharp-ch2late.txt) |
 | Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
@@ -58,6 +59,7 @@ make verify-fine VARIANT=late N=2 # last two of fifteen
 make verify-fine VARIANT=late N=3 # last three of fifteen
 make verify-one-live      # exact unlimited money and unilateral stake bound
 make verify-weights N=3   # unconditional cutoffs and uniqueness
+make check-post           # infinite one-away family, including Crawford
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
 make verify-chapters CHART=ch2match # two-original matches through five
 make verify-chapters CHART=ch2money # two-original, cap 64

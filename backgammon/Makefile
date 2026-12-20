@@ -427,3 +427,20 @@ reproduce-factor3: $(FACTORTOOLS)
 .PHONY: compare-factor
 compare-factor:
 	python3 scripts/factor_cross.py
+
+.PHONY: check-post reproduce-post
+check-post: | build
+	python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
+	cmp build/post1.poly certs/post1.poly
+	python3 src/check_post_family.py certs/postfamily --poly certs/post1.poly --compare certs/match5.xz --index build/post1.index.xz
+	xz -dc certs/post1.index.xz >build/post1.index
+	xz -dc build/post1.index.xz | cmp - build/post1.index
+	python3 -m unittest discover -s tests -p test_post.py
+reproduce-post: | build
+	python3 src/post_rate.py build/post1.rate.xz
+	xz -dc build/post1.rate.xz >build/post1.rate
+	xz -dc certs/post1.rate.xz | cmp - build/post1.rate
+	python3 src/post_family.py build/postfamily
+	cmp build/postfamily/plan certs/postfamily/plan
+	for f in certs/postfamily/*.xz; do xz -dc $$f >build/post1.data && xz -dc build/postfamily/$$(basename $$f) | cmp - build/post1.data || exit 1; done
+	$(MAKE) check-post
