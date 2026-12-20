@@ -622,3 +622,7 @@ The [kernel run](../benchmarks/lean.txt) covered all new results including [the 
 ## 12:08 · Product inequalities for standard scores
 
 [Combined-score theorem](concatenation.md). All positive sufficient caps agree. A one-sided comparison also holds with just the opponent's distance covered by the first cap and the player's own distance covered by the second. The product of opening probabilities at two scores divided by two lower bounds the opening at the sum of scores. An auxiliary post-Crawford factor requires no division. [Lean rebuild](../benchmarks/add-match.txt) 24.073 s including the subadditive-sequence dependency. The next question is how to characterize exponential rates across all ratios by finite auxiliary games.
+
+## 12:17 · One-game exponential tests
+
+[Local and global comparisons](moments.md). Each pair \(A>1,0<L\le1\) passing a finite exponential test satisfies \(F(n,m)A^n L^m\le2\) and \(\rho(A-1)\le1-L\). Its admissible win bases are exactly \(1<A<t\) for the post-Crawford root. For \(A\) bounded away from one, a single finite exponent limit suffices for both local directions. The proof of that cutoff uses the smallest strictly positive cubeless win probability on a finite set and does not evaluate it. [Component builds](../benchmarks/exponential.txt) passed. Investigating whether these tests characterize the full decay rate at every ratio. The imported real logarithm dependency is building from source, with one process at a time, after the public cache host returned HTTP 403.

@@ -1,0 +1,22 @@
+'DoubleSix.Exponential.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/Exponential.olean', 'DoubleSix/Exponential.lean'] status=0 wall=4.804s cpu=2.585s rss=1749812KiB
+'DoubleSix.Exponential.Big.decline' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpLarge.olean', 'DoubleSix/ExpLarge.lean'] status=0 wall=15.684s cpu=5.349s rss=1555856KiB
+'DoubleSix.Exponential.Big.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpExtend.olean', 'DoubleSix/ExpExtend.lean'] status=0 wall=9.313s cpu=3.557s rss=1621124KiB
+'DoubleSix.Exponential.smallJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpPost.olean', 'DoubleSix/ExpPost.lean'] status=0 wall=5.775s cpu=4.121s rss=1768872KiB
+'DoubleSix.Exponential.top_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.low_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpCouple.olean', 'DoubleSix/ExpCouple.lean'] status=0 wall=4.415s cpu=3.259s rss=1837040KiB
+'DoubleSix.Exponential.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpLocal.olean', 'DoubleSix/ExpLocal.lean'] status=0 wall=3.210s cpu=2.561s rss=1839164KiB
+'DoubleSix.Exponential.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpScore.olean', 'DoubleSix/ExpScore.lean'] status=0 wall=4.883s cpu=3.632s rss=1843340KiB
+'DoubleSix.Exponential.Test.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpUniform.olean', 'DoubleSix/ExpUniform.lean'] status=0 wall=6.378s cpu=4.121s rss=1796236KiB
+'DoubleSix.Exponential.Test.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Exponential.Test.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+['lean', '-j1', '-o', 'build/DoubleSix/ExpBound.olean', 'DoubleSix/ExpBound.lean'] status=0 wall=4.607s cpu=3.509s rss=1840312KiB
