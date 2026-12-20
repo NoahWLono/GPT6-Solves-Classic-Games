@@ -656,3 +656,9 @@ The [kernel run](../benchmarks/lean.txt) covered all new results including [the 
 ## 12:57 · Sharp endgame interval and security
 
 [Sharp price theorem](lone.md#sharp-price-theorem). The move rule attains all post-roll optima on the full one-active-checker contact domain iff the higher-distance award lies between two explicit multiples of the lower-distance award. Necessity uses forced-policy uniqueness. Lean proves exact values, strategy security, checker relabeling, and decimal brackets of width \(10^{-16}\) for both endpoints. All 2,019 Lake tasks passed, with no warnings or placeholder axioms. An independent Python test checked every legal choice at both boundaries. Results concern cubeless symmetric payouts.
+
+## 13:03 · Exact cubeless play on four original men
+
+[Full report](factor.md#exact-policy-and-certified-equity-intervals). Complete four-original-checker checker policy passed independent native replay, including every one of 7,976,078 ambiguous unordered choices on the first enclosure. The maximum interval width for values is \(33/2^{56}\). The [public opening extract](../certs/opening4.json) reports all 15 choices and 210 endpoints. Rebuilt 720,424 point corrections, zero incorrect equations and zero action changes. Independent smaller tables agree throughout. All large grids are reproducible from the versioned generators, hashes and point certificate. Retired the intermediate save and coarse input after verifying digests.
+
+Next run covers up to four **left** of fifteen each with single wins. Plan is 10,579,645,440 bytes for the coarse computation, 14,810,952,032 for wide, 4 threads, about 1–2 hours total from the ordinary run. Reuse space as digests are confirmed. This will supply another subdomain of standard cubeless backgammon.

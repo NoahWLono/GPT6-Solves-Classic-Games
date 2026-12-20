@@ -560,3 +560,18 @@ test-critical:
 test-decay:
 	PYTHONPATH=src python3 -m unittest discover -s tests -p test_decay.py
 	python3 src/decay.py 1 11/10 6/5 13/10 7/5 3/2 2 3 5 10 20 50 100 1000 --digits 28
+
+.PHONY: reproduce-factor4 wide-factor4 verify-factor4
+reproduce-factor4: coarse-factor4
+	$(MAKE) wide-factor4
+
+wide-factor4: build/factor_wide
+	build/factor_wide 4 build/fw4full 230 from=build/f4full.last coarse
+	$(MAKE) verify-factor4
+
+verify-factor4: build/check_factor_wide
+	xz -dc certs/fw4.delta.xz >build/fw4full.delta
+	sha256sum -c certs/fw4.sha256
+	build/check_factor_wide 4 build/fw4full proof=build/fw4full.delta
+	python3 scripts/factor_opening.py build/fw4full certs/opening4.json
+	python3 scripts/embedded.py build/fw4full

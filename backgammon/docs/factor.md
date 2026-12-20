@@ -84,6 +84,7 @@ For the last n of fifteen append `late` at **each** solver, refinement and repla
 |---|---:|---:|---:|---:|---:|---:|---|
 | 2 | 106,552 | 0 | [232](../benchmarks/factor-wide2.txt) | 67 | 26,374 | 2,789 | [Log](../benchmarks/policy-wide2.txt) |
 | 3 | 7,953,353 | [158](../benchmarks/factor3.txt) | [184](../benchmarks/factor-wide3.txt) | 38 | 742,040 | 70,693 | [Log](../benchmarks/policy-wide3.txt) |
+| 4 | 339,136,154 | [162](../benchmarks/factor4.txt) | [230](../benchmarks/factor-wide4.txt) | 33 | 7,976,078 | 720,424 | [Log](../benchmarks/policy-wide4.txt) |
 
 Under the measured two-thread workload, the Hypergammon passes took 31.972 and 62.059 seconds. Final replay took 9.486 seconds. Peak producer RSS was 250,400 KiB, versus 3,945,264 KiB in the [earlier graph run](../benchmarks/contact3.txt). Timings were taken under changing concurrent load. Every [cross-checked interval](../benchmarks/factor-cross.txt) overlaps the corresponding earlier enclosure. Thirty three-checker intervals extend beyond an earlier endpoint. All point corrections agree exactly in rational value.
 
@@ -102,3 +103,47 @@ A landing point and an opponent tile determine every blot destination independen
 The first coarse enclosure now covers every live checker board, including hits, the bar and ordinary gammon and backgammon awards. [Generation](../benchmarks/factor4.txt) took 1,299.114 seconds at four threads with 10,339,056 KiB peak RSS. The [separate verifier](../benchmarks/check-factor4.txt) spent 101.144 seconds, 7,645,296 KiB peak. It checked 339,136,154 live boards, 12,208,901,544 ordered roll decisions and 90,564,708,531 prefixes, with no failure of either enclosure inequality or the final update. The maximum interval width is \(60/2^{27}\) in signed cubeless equity. This stage makes no assertion that the maximizing decisions on either one grid are optimal.
 
 To reproduce, allow 11 GB free RAM and 5 GB disk and run `OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE make coarse-factor4`. This uses [the fixed iteration count and two digests](../certs/f4.sha256). On the original platform the early-exit condition `gap=64` first held after step 162. The optional checkpoint argument `every=35` consumes an additional 2.26 GB on disk.
+
+### Exact policy and certified equity intervals
+
+**All 339,136,154 live boards** now have an exactly optimal checker policy under ordinary cubeless scoring with four original men per player. These are static nonoverlapping boards with both players active, including bar states. With four men a side cannot close its board. Reachability from a designated start is unnecessary.
+
+After the coarse stage, 230 [high-precision steps](../benchmarks/factor-wide4.txt) brought the total to 392. [Independent integer replay](../benchmarks/check-factor-wide4.txt) bounded every signed value in an interval of full width at most \(33/2^{56}<4.58\cdot10^{-16}\). The verifier reconstructed all 90,564,708,531 second-step prefixes and tested the Bellman inequalities. The final pass used the following refinement.
+
+| Measure | Count |
+|---|---:|
+| Ordered decisions | 12,208,901,544 |
+| Ordered decisions with overlapping first and rival prices | 14,584,502 |
+| Such decisions after exchanging dice | 7,976,078 |
+| Affected pre-roll boards | 2,888,751 |
+| Exact point corrections | 720,424 |
+| Actions changed from the raw upper-price choice | 0 |
+| Unresolved after independent replay | 0 |
+
+The [generator](../benchmarks/refine-wide4.txt) found no unequal overlapping trace prices. The [final independent checker](../benchmarks/policy-wide4.txt) rebuilt the flags, verified all point equations and checked every rival, with zero point errors. A repeated successor ID represents the same continuation. The deterministic policy minimizes the raw upper endpoint in opponent coordinates, then the successor ID, with any legal trace to that ID. The proof of this tie-break follows from the verified zero change count. Individual prices beyond the exact points are still enclosed. These are native integer checks. The Lean proof of the turn optimization and the stopping argument do not verify the native execution.
+
+[Embedding check](../benchmarks/embedded4.txt). Padding each side with an off checker is an independent check on a substantial subdomain. All 7,953,353 last-three intervals lie inside the previous single-award tables. The two certificates agree exactly at every one of the 63,559 common corrected points. All 601 independently derived last-one rational values lie in the new intervals.
+
+For a fresh game we set one checker at each of 21, 22, 23 and 24 per player. [Opening extract](../certs/opening4.json) includes a legal trace for each of 210 distinct endpoints across 15 unordered rolls, the selected traces and rational bounds. The conditional value to the opening roller lies in
+
+\[
+\left[\frac{26316331159255669}{360287970189639680},
+\frac{5263266231851163}{72057594037927936}\right].
+\]
+
+The midpoint is about 0.0730424919416654 points. Before determining the opening roller the signed value is zero by symmetry. [Opening list](../benchmarks/opening4.txt) and [6-3 example](../benchmarks/factor-opening4.txt). Both 6 then 3 and 3 then 6 can reach the selected board.
+
+### Regeneration
+
+Use a little-endian machine with AVX-512F for generation, four threads, at least 16 GiB available RAM, and 11 GB free disk without checkpoints. The coarse pair occupies 4,514,590,208 bytes, the wide pair 5,426,178,592. The source, [SHA-256 digests](../certs/fw4.sha256), [2,112,452-byte compressed point file](../certs/fw4.delta.xz), opening prices and measured logs are versioned. Regenerate the multi-gigabyte pair locally.
+
+```sh
+export OMP_NUM_THREADS=4 OMP_WAIT_POLICY=PASSIVE
+make reproduce-factor4    # includes checking, opening and embedding
+# If the coarse results already exist, start at make wide-factor4.
+# To recheck a saved wide pair, use make verify-factor4.
+python3 src/factor_query.py build/fw4full --opening --dice 6 3
+python3 src/factor_query.py build/fw4full 4,8,18,25 3,9,13,22 --dice 5 3
+```
+
+The wide producer took 3,393.002 seconds with 14,472,788 KiB peak RSS under shared load. Final replay took 318.678 seconds with 11,626,356 KiB. For extra restart protection add `every=40` to the wide invocation, allowing another 2.72 GB for the checkpoint. The raw flags can also be regenerated using the three-command sequence above with n=4 and base `build/fw4full`. Allow a few hundred megabytes extra for audit flags, corrections and compressed traces.

@@ -1,0 +1,3 @@
+exact one-checker equities contained 601
+embedded last-three 7953353 same raw 1089320 inside earlier 7953353 identical exact corrections 63559
+['python3', 'scripts/embedded.py', 'build/fw4full'] status=0 wall=46.059s cpu=34.571s rss=1363128KiB

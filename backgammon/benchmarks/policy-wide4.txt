@@ -1,0 +1,11 @@
+grid=9025760016 suffix=3739357440 iteration=392
+bars=4 live=23750 overlaps=0 elapsed=0.234233
+bars=3 live=538876 overlaps=25 elapsed=0.727172
+bars=2 live=6388902 overlaps=35 elapsed=6.04578
+bars=1 live=52674128 overlaps=6275 elapsed=44.7635
+bars=0 live=339136154 overlaps=7976078 elapsed=292.59
+live=339136154 ordered=12208901544 prefixes=90564708531 maxWidth=33/72057594037927936 affected=2888751 overlap=7976078 orderedOverlap=14584502 errors=0 updateErrors=0
+verified both barriers and final update
+refined=720424 decisions=7976078 changed=0 unsettled=0 pointErrors=0
+certified optimal actions
+['build/check_factor_wide', '4', 'build/fw4full', 'proof=build/fw4full.delta'] status=0 wall=318.678s cpu=1064.979s rss=11626356KiB
