@@ -1,0 +1,23 @@
+positions=7953353 actions=889942653 graphSeconds=35.552
+turns=1 width=1610612736/268435456 elapsed=40.6612
+turns=10 width=1608930703/268435456 elapsed=84.9853
+turns=20 width=1126266855/268435456 elapsed=129.288
+turns=30 width=526391122/268435456 elapsed=167.552
+turns=40 width=218008166/268435456 elapsed=205.744
+turns=50 width=77527072/268435456 elapsed=243.638
+turns=60 width=25050202/268435456 elapsed=281.138
+turns=70 width=8076346/268435456 elapsed=320.767
+turns=80 width=2598484/268435456 elapsed=359.969
+turns=90 width=834518/268435456 elapsed=398.769
+turns=100 width=267592/268435456 elapsed=437.612
+turns=110 width=85708/268435456 elapsed=475.691
+turns=120 width=27442/268435456 elapsed=514.31
+turns=130 width=8798/268435456 elapsed=553.778
+turns=140 width=2842/268435456 elapsed=593.588
+turns=150 width=940/268435456 elapsed=632.451
+turns=160 width=332/268435456 elapsed=672.402
+turns=170 width=138/268435456 elapsed=711.883
+turns=172 width=122/268435456 elapsed=719.492
+entire final table matched
+previous horizon=171 file=build/previous3.raw
+['build/cutoff', '3', 'build/live3.raw', '172', 'out=build/previous3.raw'] status=0 wall=719.886s cpu=2130.188s rss=4211976KiB

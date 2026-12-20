@@ -234,3 +234,13 @@ Every one of 4,259,645 interval inclusions passed in the [overlap check](../benc
 ## 04:36 · Lossless reduction in the exact solver
 
 Lean checked Symmetry.layer, Symmetry.extremes, Canonical.key, Canonical.no_duplicates, Canonical.contains, Compact.sound and Compact.succeeds. The last module implements total exact money and fixed match-score layer algorithms over sorted keys, with opposite-point exclusions during coordinate generation. In particular no optimality comparisons are lost by ignoring the order of slots. This changes ordered-board generation from 26^30 pairs to a placement count of order 10^19. Rational candidate search remains infeasible. Integrated Lake build passed through Compact. GitHub's temporary 401 on regular pushes was recovered using the GitHub connector with an equal tree, checked after fetching. The command-line connection then recovered.
+
+### Next computation
+
+Apply the same normalized-cube verification pipeline to the last three active checkers of the standard fifteen. Both sides have borne off, so all three terminal levels are signed singles. This changes the boundary, policies and values. Use the existing 106,552-board n=2 case as a pilot. Estimated 1 core for under 40 seconds and 0.2 GiB, then 3 cores for 25–50 minutes across the n=3 pipeline, about 5 GiB working RAM and 2 GB extra scratch with raw copies. Include a separate finite-horizon computation, weight search and independent replay. Before those runs, verify the original-boundary Hypergammon experiment.
+
+## 04:38 · Player exchange, pilot and Hypergammon cutoff
+
+Lean accepted the value equation under exchange of fixed player identities, including cube rights, away scores, Crawford status, and opening dice. A fresh equal-score game at every match length has signed equilibrium value exactly zero and match-win probability exactly one half. This familiar symmetry gives a computable exact starting scalar, independently of whether the intractable search is run. Opening moves remain unknown. The proof includes the symmetry of the conditional opening law on 30 ordered outcomes.
+
+The two-active-checker money pilot succeeded at 120 turns, width 126/2²⁸ and contraction weight peak 36. All 106,552 placements passed the three checks. Original-count Hypergammon cutoff matched the entire table at turn 172, taking 719.886 s and 4,211,976 KiB. The reported width is 122/2²⁸. Thus even without the forthcoming uniqueness calculation there are unconditional time-dependent strategies. The previous-turn array is scratch for policy extraction.

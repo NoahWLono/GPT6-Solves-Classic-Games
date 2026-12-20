@@ -19,3 +19,4 @@ import DoubleSix.Personal
 import DoubleSix.Germ
 import DoubleSix.LastSeries
 import DoubleSix.Compact
+import DoubleSix.Fair
