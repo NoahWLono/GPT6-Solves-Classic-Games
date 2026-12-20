@@ -1,0 +1,5 @@
+python3 scripts/contact_files.py unpack 2 --kind single
+xz -dc certs/lift-single2.xz >build/refined-single2.txt
+python3 scripts/measure.py build/check_lift 2 build/single2.audit build/refined-single2.txt single
+boards=106552 width=119/72057594037927936 refined=4395 checkedDecisions=2237592 orderedDecisions=3835872 overlapping=42468 overlappingTraces=104477 errors=0
+['build/check_lift', '2', 'build/single2.audit', 'build/refined-single2.txt', 'single'] status=0 wall=0.177s cpu=0.345s rss=8448KiB

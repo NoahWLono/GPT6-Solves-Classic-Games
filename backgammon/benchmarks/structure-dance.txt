@@ -1,0 +1,2 @@
+bar renewal property
+['build/structure', '2', 'build/contact2.audit', 'build/chosen2.bin'] status=1 wall=0.159s cpu=0.158s rss=22716KiB

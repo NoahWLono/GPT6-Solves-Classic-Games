@@ -1,0 +1,22 @@
+live=106552 nonterminalEdges=2045113 components=46318 cyclic=20 cyclicNodes=60254 cyclicEdges=995603 nonBarDances=776 barVariables=7517
+component=26074 live=52864 edges=891647 rollerBar=6685
+component=41124 live=7145 edges=101501 rollerBar=810
+component=45141 live=211 edges=2421 rollerBar=22
+component=40539 live=2 edges=2 rollerBar=0
+component=39363 live=2 edges=2 rollerBar=0
+component=39337 live=2 edges=2 rollerBar=0
+component=25869 live=2 edges=2 rollerBar=0
+component=25455 live=2 edges=2 rollerBar=0
+component=25449 live=2 edges=2 rollerBar=0
+component=24928 live=2 edges=2 rollerBar=0
+component=24922 live=2 edges=2 rollerBar=0
+component=24400 live=2 edges=2 rollerBar=0
+component=24394 live=2 edges=2 rollerBar=0
+component=24387 live=2 edges=2 rollerBar=0
+component=23783 live=2 edges=2 rollerBar=0
+component=23775 live=2 edges=2 rollerBar=0
+component=23090 live=2 edges=2 rollerBar=0
+component=23086 live=2 edges=2 rollerBar=0
+component=22359 live=2 edges=2 rollerBar=0
+component=21546 live=2 edges=2 rollerBar=0
+['build/structure', '2', 'build/contact2.audit', 'build/chosen2.bin'] status=0 wall=0.193s cpu=0.190s rss=22716KiB

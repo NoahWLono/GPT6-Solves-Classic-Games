@@ -1,0 +1,5 @@
+variables=106552 core=4362 prime=32749 fingerprint=12913877261988997684
+Schur seconds=1.62564
+LU seconds=40.9285 pivotsSwapped=0
+digits=512 seconds=49.0004
+['build/lift_system', 'build/chosen2.bin', 'build/feedback2.txt', 'build/system2', '512'] status=0 wall=49.010s cpu=138.241s rss=183004KiB

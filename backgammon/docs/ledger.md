@@ -338,3 +338,23 @@ The exact reduced-board evaluation suggests checking how large a linear system r
 ## 05:31 · Standard last-three money policies certified
 
 Every checker selection and cube decision across the four fields [passed replay](../benchmarks/check-fine-late3.txt). There are 1,145,282,832 ordered decisions including two equivalent centers. The width is at most 117/2⁵⁶ per stake. Of the 1,286,557 unordered overlaps, the point file left 312 distinct comparisons, all exactly equal by affine expansion. The roughly 104 MB incremental chart was decoded and all three raw streams matched. Test query at 15,17,24 against 13,13,23 with an owned cube and roll 4-2 passed.
+
+## 05:34 · Planning exact reconstruction for two original checkers
+
+The [component census](../benchmarks/structure-contact2.txt) found 52,864 boards in the largest cyclic block. The sum of internal edges over cyclic blocks is 995,603. An initial backward-edge test incorrectly omitted [forced dances](../benchmarks/structure-dance.txt). A nondecreasing edge either hits (the new roller has a checker on the bar) or exchanges the two sides with no progress. Splitting these dependencies leaves a triangular system. Try removing redundant cut vertices by testing for a path back to each through the present acyclic remainder, with an independent topological sort afterward. Budget for 106,552 nodes and 2.05 million edges is under 200 MiB and a worst-case tens of billions of edge visits per order. Measure the residual size before any dense integer solve.
+
+## 05:35 · Two-checker modular solver budget
+
+An ascending total-pip deletion order retained 4,362 feedback variables. Priority is exact rational reconstruction for 106,552 pre-roll equities by fixing the certified cubeless policy. Build the Schur matrix over the prime 32,749 in column groups of 128, with at most 30 MiB workspace per worker and a 37 MiB dense triangular factor. About 10 billion propagation additions and at most 28 billion modular elimination updates precede any solves. At 19 million triangular terms and 4.5 million sparse terms per lifting step, try 512 digits before a longer run. Allow 600 MiB and 3 CPU minutes for the pilot. A Hadamard bound of 106,552 log₂(72) < 658,000 bits gives a conservative 88,000 digits for unique bounded rational recovery by projection, or 770 MB of raw digits. Expect much less. Reconstruction will be verified by exact integer equalities and independent legal moves. The [Hypergammon](../benchmarks/structure-contact3.txt) and [last-three](../benchmarks/structure-single3.txt) policies each have a cyclic component above 3.6 million boards. A dense treatment of even the roller-bar slice of that component exceeds 790 GiB at two bytes per entry. Do not attempt it here.
+
+## 05:37 · Modular pilot
+
+The [512-digit pilot](../benchmarks/pilot-system2.txt) used 183,004 KiB and 49.0 s wall time, including 40.9 s setup and no modular pivot swaps. Resume to 38,400 digits, approximately 11 minutes on one core after setup and 336 MB. This gives about 287,000 bits of denominator capacity with a safety margin for projection. Also regenerate the 2-left singles interval chart and measure its feedback cut, allowing 300 MiB and two CPU minutes.
+
+## 05:38 · Standard two left
+
+[Independent interval and move replay](../benchmarks/check-lift-single2.txt) passed every ordered decision, including 42,468 unordered comparisons with overlapping ranges. The [same cut heuristic](../benchmarks/feedback-single2.txt) retained 4,344 variables. Run the same modular evaluation with the singles-only right side. Budget a further 335 MB, below 300 MiB RAM and 12–20 minutes under contention. The first resumed ordinary run used only 3.9 seconds for setup with three OpenMP workers. The five-worker pilot was heavily penalized by synchronization and the shared CPU quota.
+
+## 05:39 · Complete kernel replay of both reduced contact games
+
+Lean 4.19 accepted [four](../benchmarks/replay-reduced1.txt) and [eight](../benchmarks/replay-reduced2.txt) points in 23.1 and 823.0 seconds. Peak eight-point replay RSS was 8,070,096 KiB. The [end-to-end results](../DoubleSix/ReducedResult.lean) for all positions and both scoring variants compiled against these full replays. The exact conditional opening theorem for ordinary eight-point play reports no axiom dependencies. The two strong results use propext, Classical.choice and Quot.sound. This connects the full domain and optimal actions, arbitrary mixed histories, uniform stopping and both deviation bounds in one formalization. The ordinary integrated Lake build is repeating these checks.

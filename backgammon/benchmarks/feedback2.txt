@@ -1,0 +1,8 @@
+order=0 initial=7857 feedback=5099 visits=2373356462
+order=1 initial=7857 feedback=5096 visits=2259933270
+order=2 initial=7857 feedback=4362 visits=1867769731
+order=3 initial=7857 feedback=4738 visits=2282191136
+order=4 initial=7857 feedback=5007 visits=2515979220
+order=5 initial=7857 feedback=5081 visits=2360291036
+order=6 initial=7857 feedback=5094 visits=2279000792
+['build/feedback', 'build/chosen2.bin', 'build/feedback2.txt'] status=0 wall=74.523s cpu=74.355s rss=34164KiB
