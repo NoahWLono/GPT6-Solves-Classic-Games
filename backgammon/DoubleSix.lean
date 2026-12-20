@@ -112,3 +112,4 @@ import DoubleSix.DriftSafe
 import DoubleSix.Parallel5Final
 import DoubleSix.CapStabilize
 import DoubleSix.CapUnique
+import DoubleSix.CashLaw

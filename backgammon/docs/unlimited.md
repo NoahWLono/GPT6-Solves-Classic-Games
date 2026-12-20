@@ -1,5 +1,7 @@
 # The unlimited cube and personal offer limits
 
+**Update.** The [attainment theorem](attainment.md) identifies both of the personal-limit extrema below as attainable guarantees when the player making the guarantee may use any strategy safe against arbitrary opponents. It adds an explicit history model. The older finite-cap arguments below provide its fixed-point inputs.
+
 ## Which game has a value?
 
 With the ordinary expectation of signed winnings, the [reachable witness](theory.md) precludes a real-valued payoff on the product of all legal strategies. Infinite play is a null event. The obstruction comes from finite histories with increasing stakes.

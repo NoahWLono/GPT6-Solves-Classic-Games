@@ -1,60 +1,79 @@
-# Achieving the extremal money guarantees
+# Unlimited money play with well-defined unilateral deviations
 
-## Statement and scope
+**Theorem.** Start at any legal live unlocked pre-roll board of standard fifteen-checker backgammon, at any cube right and stake. Use ordinary or Jacoby scoring without automatic doubles, immediate redoubles or beavers. For every such state each player has a **deterministic strategy attaining their best safe guarantee against all opponents**. In signed points for player 0 per initial stake these guarantees are precisely the least and greatest real fixed points of the normalized Bellman equations. This assertion does not require uniqueness. [Lean statement](../DoubleSix/CashStandard.lean) · [full-tree construction](../DoubleSix/CashBoard.lean).
 
-Let Bᵢ contain the strategies of player i that stop offering beyond some personally chosen finite exponent. Let Sᵢ contain all strategies that give a finite uniform bound on expected **final stake** against any opposing play, in units of initial stake. The ordinary expectation of signed winnings is well defined if either player belongs to Sᵢ. There are [legal unrestricted pairs](last-checker.md) for which it is undefined.
+A strategy is *safe from a state* if, against every legal opposing strategy from that state, the absolute terminal award has finite expectation. The controller proved here even supplies a common finite bound independent of the opponent. Unrestricted opponents may use randomization and the entire history. Some pairs of unsafe strategies [have no expected signed payoff](theory.md), despite almost-sure termination. This definition therefore puts a condition on the strategy making the guarantee. It does not assign a value to an undefined payoff.
 
-Let a and b be the least and greatest solutions of the [normalized equations](unlimited.md). They exist, are rational and have [finite certificates](extremal.md). For every starting state the following lower and upper values hold in initial-stake units.
+Let \(a\le b\) be the two extremal solutions, and s the initial state. Write \(P(\sigma,\tau)\) for the ordinary expected signed payoff when defined. Then
+\[
+ a(s)=\max_{\sigma\ \mathrm{safe}}\inf_{\tau}P(\sigma,\tau),
+ \qquad
+ b(s)=\min_{\tau\ \mathrm{safe}}\sup_{\sigma}P(\sigma,\tau).
+\]
+Restricting the inner opponent to safe strategies gives the same two answers. A saddle with well-defined payoffs against **all** unilateral deviations exists at s if and only if \(a(s)=b(s)\). When they agree, the two constructed strategies give such a saddle. Safety is necessary for this interpretation since finite real expectation entails absolute integrability.
 
-    max over σ in S₀ of inf over τ in S₁ of E[G] = a
-    min over τ in S₁ of sup over σ in S₀ of E[G] = b
+The [cap parity theorem](cap-parity.md) now has a strategic interpretation. At an owned state existence of this saddle is equivalent to convergence of the ordinary sequence of common-cap values as the number of further takes grows. Convergence of just the first take prices for all boards and either roller is necessary and sufficient for existence throughout. See [CashParity](../DoubleSix/CashParity.lean). This does not decide that the two prices agree on all standard boards. A full table and a classification of equality at every board remain open.
 
-The outer extrema are achieved by strategies safe against **arbitrary** opponents. In fact those strategies secure their respective bounds even if the other side has no restriction. This statement allows a < b. Where a=b, the two prescriptions give a saddle point in the safe strategy classes. The values of the two Bᵢ optimizations are the same a and b as limits, without an assertion of attainment in Bᵢ. None of these conclusions extends ordinary expectation to the product of all unrestricted strategies.
+## Histories and expected payouts
 
-The proof works with the full board, with or without Jacoby. It supplies an algorithm conditional only on finite but potentially enormous work. No full-sized numerical value or result of the global uniqueness comparison is asserted. The separate [small numerical charts](safe-money.md) use a computable margin test in place of rational tables for the full space.
+The [state](../DoubleSix/Full.lean) retains both checker lists, the player about to roll and the cube owner. The stake is carried multiplicatively. A legal turn is a finite tree. Its nodes are a signed terminal payment, the next live state, either player's decision, a probability split, or a multiplication by two. Every offer is a choice between a voluntary roll and the opponent's response. That response offers a pass or a take followed by a mandatory roll by the offerer. The accepted cube changes owner. A uniform lottery on the 36 ordered rolls leads to the chooser's tree of legal checker traces. A linear list of alternatives is encoded by testing its elements in order. Its repeated first alternative is harmless. The same list order and a deterministic tie rule can be used throughout. Binary splits do not give a player any additional intervening action.
 
-## How to play
+[Actors](../DoubleSix/CashActor.lean) assign a probability to the next branch where they control the decision. Their memory type is arbitrary. Every observed edge updates both memories. In particular, a list of preceding trees and branch bits records the whole public path from a fixed root. Independent randomized decisions conditional on history are included. The maximizing and minimizing roles in the proof can be reversed by negating every award.
 
-Use the maximizing player's own signs throughout. For player 1 exchange minimum with maximum and negate terminal prices, giving T(x)=−F(−x). For player 0 use T=F. Write x for the least solution in these signs. The gate checker supplies an auxiliary w and n satisfying
+For a pair of actors use finite sums over histories. Define \(A_n\) as the expected absolute payout already realized through n turns, \(Y_n\) the corresponding signed sum and \(p_n\) the expectation of the current stake over live histories. The [probability calculation](../DoubleSix/CashLaw.lean) uses factor one on an accepted double. The [payout calculation](../DoubleSix/CashRun.lean) uses factor two. The [survival proof](../DoubleSix/CashStops.lean) uniformly bounds survival after \(1260j\) turns by \(\rho^j\), \(\rho=1-36^{-1260}<1\). Total probability of a finite payment is one. Since any payment has absolute value at least the current stake and stakes never fall,
+\[
+      (1-\rho)p_n \le A_{n+1260}-A_n.
+\]
+Hence bounded \(A_n\) implies \(p_n\to0\). The positive and negative terminal sums then converge, with \(P=\lim Y_n\). These are countable ordinary expectations. There is no truncation convention for an undefined expectation. See [CashTail](../DoubleSix/CashTail.lean) and [CashLimit](../DoubleSix/CashLimit.lean).
 
-    w < x,    w < T(w),    w ≤ Tⁿ(−3).
+## The finite charge construction
 
-Binary comparisons have a common weak ordering at both x and w. Whenever input A is strictly below input B at x, B evaluated at w is still at least A evaluated at x. The [witness existence proof](../DoubleSix/Strict.lean) can meet both requirements, since every strict comparison at x has a neighborhood where the inequalities hold. There are only finitely many gates.
+Use the designated player's signs throughout this proof. Write F for the Bellman operator in those signs, a for its **least** fixed point and \(T_t(x)\) for the price of a finite decision tree t given continuation x. For player 1 the relevant least fixed point is \(-b\) in the initial notation. The following argument is independent of the number of checker positions.
 
-1. At one's own decisions choose an input maximizing both tables. This is a genuine optimum at x, with ties broken by w.
-2. At an opposing minimum, retain every x-optimal branch. If the opponent chooses a strictly worse branch for them, switch permanently. The rest of that turn uses the maximizing choices for w.
-3. At the next pre-roll use the n-turn lower strategy obtained by backward induction from −3, then never offer and pass all future offers. This last mode has absolute payoff at most three current stakes. An unaccepted offer ends the game at the old stake and a take never comes from this last mode.
+1. Start at the constant −4. This is a lower barrier, since the designated player can decline to offer, pass every incoming offer, and risk at most three units otherwise. The iterates \(F^n(-4)\) increase to a by continuity, finiteness and minimality. All real solutions lie in \([-3,3]\) by [personal limits](unlimited.md). In particular a is strictly above the starting vector in every coordinate.
+2. For a small charge \(d>0\) per live turn use \(G_d(x)=\max(-4,F(x)-d)\) coordinatewise. There exist finite N and positive d with
+   \[
+        -4<v=G_d^N(-4)\le F^N(-4)\le a,\qquad v+d\le F(v).
+   \]
+   Moreover, at every decision between subtrees l and r,
+   \[
+          T_l(a)<T_r(a)\quad\Longrightarrow\quad T_l(a)<T_r(v)
+   \]
+   and conversely with l and r exchanged. To prove this first choose N large enough at zero charge. All required inequalities are strict and there are finitely many subtrees. Next use continuity of that **finite** iteration in d. Monotonicity from −4 and the strict inequality above the floor at step N give \(v+d\le F(v)\). [Lean proof](../DoubleSix/CashFee.lean).
+3. In the initial mode maximize at v. Every such choice is optimal at a. Monitor the opponent's actions. As long as they choose a minimizing branch at a, continue monitoring. At the first strict departure switch permanently to a reserve of N further turns, including the remainder of the current turn as an extra partial turn. In that remainder maximize using \(F^N(-4)\) for the next state. The value of the chosen opponent branch is at least its price at v, which exceeds the original minimum at a. Each following turn with m positive turns left uses \(F^{m-1}(-4)\) as continuation. At zero never offer and always pass. Any fixed legal checker choice suffices from then on. The [controller](../DoubleSix/CashPlan.lean) needs only the initial mode and a counter ranging from 0 through \(N+1\).
+4. Promise a in the initial mode and \(F^m(-4)\) with m reserve turns. The conditional expectation of payment or the new promise times the new stake is at least the previous promise times the previous stake, under every opponent choice. This is [CashGain](../DoubleSix/CashGain.lean). It remains essential to control the stake.
 
-At an opponent gate, selecting a branch worth B(x)>A(x) triggers the switch. Its guarantee is at least B(w)≥A(x), by the finite continuation bound and the separation test. This accounts for a loss-making opponent choice where it actually occurs, including before a roll. A checker menu may be encoded as nested binary gates. An observed legal checker trace identifies a path through that menu. An internal strict loss occurs exactly when the trace is globally suboptimal, since all comparisons in this menu have the same controller. No hidden knowledge of the opponent's future choices is needed.
+## Why the stake is integrable
 
-These prescriptions are designed from each queried root. A bounded fallback after a deviation need not still be optimal in every subgame considered afresh. This distinction matters for the stronger requirement of a single subgame-perfect prescription with the same safety property.
+Let R be the operator with zero terminal charges, no multiplier on a take, and both players maximizing a nonnegative continuation charge. A uniform bound \(R^{1260}1\le\rho\) gives a finite W satisfying
+\[
+                 1+R(W)\le W.
+\]
+One construction starts \(u_0=0,\ u_{n+1}=1+R(u_n)\). Subadditivity and positive homogeneity give \(u_{n+1}-u_n\le R^n1\) by induction. Take \(W=u_{1260}/(1-\rho)\). [Proof](../DoubleSix/CashRisk.lean).
 
-## Expected stakes and security
+In reserve mode at zero use the absolute budget \(H_0=3+3W\), since no accepted double is then possible. Choose \(B_0\ge\max_s H_0(s)\) and \(B_{m+1}=1+2B_m\). Use \(H_m=B_m\) for positive reserve m. These bounds pay for a live turn plus the terminal absolute payment or the next budget times any stake multiplier. [CashFund](../DoubleSix/CashFund.lean).
 
-Set h=x−w>0 and d=minᵢ(T(w)ᵢ−wᵢ)>0. Weight each surviving path by probability times current stake. The future weight due to a retained turn, measured with h, is at most h−d. At an optimizing gate, the common choice realizes both x and w. At an opponent gate a retained choice realizes its x minimum and is at least the w minimum. Hence its difference is at most the node difference. At a switch no future monitored weight remains. Payments and terminal exits also have zero future monitored weight. Dice averages and multiplication by two after a take preserve the inequalities. At the root the difference is x−T(w)≤h−d.
+In the initial mode set
+\[
+               H(s)=K(a(s)-v(s)),\qquad K=(1+2B_N)/d .
+\]
+At a current decision subtree t, the charge for the next monitored states is bounded by \(K(T_t(a)-T_t(v))\). At our own decision a maximizer at v suffices. When the opponent stays at a minimum at a, the child's difference is no larger than the parent's. If they leave that minimum, the charge for further monitored states is zero and the reserve budget applies. Probabilities average the bounds, and a take doubles them. Allowing \(2B_N\) additional units covers all reserve transitions and terminal payments in this turn. Thus at the root
+\[
+ 1+\mathbb E[\text{absolute payment or next budget with stake}]
+ \le 1+K(F(a)-F(v))+2B_N\le H.
+\]
+[CashDrift](../DoubleSix/CashDrift.lean) proves this with the full memory update and arbitrary opponent. Iteration bounds \(A_n\) by the initial H. The promise left on live histories has magnitude at most \(4p_n\), which tends to zero. This proves attainment.
 
-Let Aₖ(f) be the sum of probability times stake times f over live, unswitched histories after k turns. Charge the entire payoff of an exit, even one followed by a fallback, to that exit's turn. Call its two expected positive and negative parts uₖ and vₖ. Gate induction gives, for a finite C independent of opposing play,
+## Why the guarantee cannot be improved
 
-    Aₖ₊₁(h) + d Aₖ(1) ≤ Aₖ(h)
-    Aₖ(x) ≤ uₖ − vₖ + Aₖ₊₁(x)
-    uₖ + vₖ ≤ C Aₖ(1).
+For any safe strategy, let its opponent minimize every choice at a. With continuation a the conditional inequality now goes in the opposite direction. Integrability against that particular opponent makes the remainder vanish, so the expected payoff is at most a. [CashOptimal](../DoubleSix/CashOptimal.lean).
 
-For example, one may take C=3·2ⁿ⁺¹ since the current turn has at most one take before a switch and the fallback allows at most n further takes. This bounds the sum of monitored masses by h(start)/d. Since |x|≤3, the residual vanishes. Both reward parts are summable, with total absolute expectation bounded uniformly by C h(start)/d. In money play the absolute payoff is at least the final stake, proving safety. Summation proves the signed guarantee x(start). Histories entering the no-offer mode terminate almost surely by the standard stopping proof.
+This minimizing witness need not itself be safe. Copy it for n complete turns, then always decline to offer and pass any offer. This new opponent is safe against everyone, with an absolute payout bound \(3\cdot2^n\). Against a **fixed** safe player its expected signed payment to that player is at most \(Y_n+3p_n\) computed against the original opponent. Thus a guarantee against every safe opponent is a guarantee against every opponent. No uniform convergence in the opponent's strategy is used. See [CashClip](../DoubleSix/CashClip.lean) and [CashTruncate](../DoubleSix/CashTruncate.lean).
 
-There is a stronger uniform estimate. With M=max h+d and ρ=1−d/M in (0,1), the first inequality gives Aₖ₊₁(h)≤ρ Aₖ(h). Thus
+## Reproduction and limits of the result
 
-    Aₖ(1) + uₖ + vₖ ≤ (1+C) h(start) ρᵏ / d.
+```sh
+lake build DoubleSix.CashLaw
+```
 
-In particular the exit contribution remaining at k is bounded by a geometric tail independently of the opponent. Because exit at k can pay at most 3·2ᵏ⁺ⁿ⁺¹, there exists η>0 with 2^η ρ<1 and uniformly bounded (1+η)-moment of the payout. This last moment implication is a paper deduction.
-
-## Why the bounds cannot be improved within the safe classes
-
-For any fixed safe maximizing strategy use the minimizing replies from a at every opponent node. This gives a nonincreasing expected continuation in absolute stake units, regardless of the maximizing choices. The residual on live histories tends to zero by domination by three times final stake, integrable for this fixed pair. The expected payoff is at most a. These particular minimizing replies need not themselves be safe against other players.
-
-To recover the same infimum using only safe responses, truncate the replies at stake exponent k and switch to no-offer, pass-all. The resulting strategy has a finite personal limit. Couple the paths until the switch. On the event of reaching the cutoff the absolute difference in realized payoff is bounded by six times the original final stake. This event tends to the empty set almost surely. Dominated convergence now proves the infimum is at most a. The reverse bound holds by the prescription above. Reverse the roles and use b for the other equality. This argument uses pointwise convergence against one fixed strategy, so it needs no uniform integrability assumption on all of Sᵢ.
-
-## Verification boundary
-
-The primary [Lean theorem](../DoubleSix/Attainment.lean) identifies the extremal and personal-limit guarantees and proves attainment in a weighted tree semantics. [Plan](../DoubleSix/Plan.lean) constructs the finite continuation and [Monitor](../DoubleSix/Monitor.lean) selects the guarded actions in the compiled rational circuit. The circuit's [game interpretation](../DoubleSix/Circuit.lean) and dual keep all scaling coefficients nonnegative. [Flow](../DoubleSix/Flow.lean) permits arbitrary opponent decisions and real mixtures. [Process](../DoubleSix/Process.lean) adds weighted histories after each response, allows distinct choices at repeated states and proves the set of plays nonempty. [Integrable](../DoubleSix/Integrable.lean) proves both series summable, a common bound and the guarantee. [Geometric](../DoubleSix/Geometric.lean) proves the geometric envelope.
-
-In this semantics a no-offer exit is allowed **any** pair of expected positive and negative parts with sum at most three. The model treats it conservatively, without constructing its underlying probability space. The correspondence to ordinary histories via weighting by stake, the elementary no-offer bound and the truncation argument for arbitrary safe classes above are paper arguments. Lean does not run a numerical full-sized search or replay the large native tables.
+The proof is existential over finite but enormous sets. For an algorithm use the [rational extrema procedure](extremal.md), then search finite N and positive rational d, checking the strict tests in the displayed construction. A rational d exists by continuity and density. The fallbacks require no new fixed-point computations. The Lean theorem uses real arithmetic and proves existence of witnesses. An extracted or practically feasible full-size solver for these witnesses is still missing. Symmetric caps need not approximate both guarantees by one sequence. The security policies are for a given starting state with memory initialized before play. A finite fallback after an opponent's mistake need not be optimal for the subgame beginning after that mistake.
