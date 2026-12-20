@@ -1,6 +1,6 @@
 # Project Double Six
 
-**Standard backgammon remains unsolved here.** This directory contains a [Lean-verified exact algorithm](DoubleSix/Exact.lean) for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
+**Standard backgammon remains unsolved here.** This directory contains a [Lean-verified exact algorithm](DoubleSix/Exact.lean) for bounded play, exact solutions of restricted games, and independently checked numerical bounds for larger slices. [Exactly optimal cubeless checker play](docs/exact-play.md) is certified on every Hypergammon board and on every standard board with at most three checkers left per side. The results use faultless, untimed play. Original code, text and generated data here are [MIT licensed](LICENSE). Third-party rules retain their own rights.
 
 [Working paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Storage and data](docs/storage.md) · [Rules](docs/rules.md) · [Theory](docs/theory.md) · [Unlimited money](docs/unlimited.md) · [Prior work and GNU benchmark](docs/literature.md) · [Research ledger](docs/ledger.md) · [Lean entry point](DoubleSix.lean) · [Measured runs](benchmarks/)
 
@@ -16,9 +16,9 @@
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
 | Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
-| Two and three **original** checkers each, including contact | 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
-| One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. Finite expected stake for the policy pair. Security against deviations with defined payoff | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
-| Up to three **left** per side in standard play, including contact | 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
+| Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
+| One to three original checkers, unrestricted cube | For three, 31,813,412 normalized fields, width ≤122/2²⁸ per stake. [Unique normalized values](docs/unlimited.md) under personal limits. Finite-horizon security against arbitrary opponents | [Scope and proof](docs/stakes.md), [verification](benchmarks/check-live3.txt) |
+| Up to three **left** per side in standard play, including contact | [Exact checker choices](docs/exact-play.md) on 7,953,353 cubeless or one-point-match endgames, width ≤123/2⁵⁶ in signed payoff | [Replay](benchmarks/check-single3.txt), [overlap checks](benchmarks/overlap.txt) |
 | Standard money without a cube cap | Two reachable profiles have no ordinary expectation, including [one checker left and pure play](docs/last-checker.md) | [Constructive argument](docs/theory.md), [Lean prefix and dance counts](DoubleSix/Money.lean) |
 
 Coverage counts are normalized static positions, including positions whose reachability from the opening is unknown. The numerical certificates outside the small Lean replay rely on ordinary execution. The total search proves computability for capped money and fixed-length matches. Its cost precludes obtaining the full numerical policies here. No neural evaluations or rollouts are used as proofs.
@@ -35,12 +35,13 @@ make verify-races         # all 2,351,704 exact race values
 make verify-cube6         # 3,407,716 exact six-point race fields
 make unpack-races4 verify-races4 # 41,909,404 exact values, 1.34 GB on disk
 make verify-one-live      # exact unlimited money and unilateral stake bound
-make verify-weights N=2   # unconditional cutoffs and uniqueness
+make verify-weights N=3   # unconditional cutoffs and uniqueness
 make verify-mini          # money through 64, Jacoby through 64 and matches through five
 make renew                # generate exact cubeless one-man values again
 make verify-live N=3      # cube bounds, expected stake and win ranks
 make verify-single        # up to three active per side of the standard fifteen
-make verify-contact N=3   # unpack + independently scan the Hypergammon intervals
+make verify-policy N=3    # Hypergammon intervals and exact optimal checker play
+make verify-policy MODE=single N=3 # same for the last three of fifteen
 ```
 
 Use `make races`, `make mini` and `make contact N=3` to regenerate the larger files. Use `python3 archive/fetch.py` to retrieve locally the referenced copyrighted rules. The checked six-point matrix takes 11,778,326,784 bytes on disk. The repository carries its exact generator and digests. Allow at least 16 GiB memory and 13 GB free disk for the following commands and run them separately from a cold Lean build.
@@ -60,8 +61,8 @@ Enter distances from **each player's own bear-off**, with 25 for the bar. A slas
 ```sh
 python3 src/race_query.py 6,6 6,6 --cube center --dice 2 1
 python3 src/check_mini.py certs/match5.xz --length 5 --context 3 2 0 1 0 --position 24 24 --dice 6 3
-# After make verify-contact N=3
-python3 src/query.py contact 3 build/contact3.audit 15,17,24 13,13,23 --dice 4 2
+# After make verify-policy N=3
+python3 src/policy.py contact 3 15,17,24 13,13,23 --dice 4 2
 # After make verify-live N=3
 python3 src/live_query.py 3 build/live3.audit 15,17,24 13,13,23 --cube jacoby --dice 4 2
 # After make matrix

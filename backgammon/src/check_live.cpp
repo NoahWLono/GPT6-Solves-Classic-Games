@@ -86,7 +86,8 @@ struct Scan : independent::Walker {
     }
 };
 int main(int argc,char **argv) try {
-    if(argc!=5) throw invalid_argument("check_live N normalized pair ranks");
+    bool single=argc==6 && string(argv[5])=="single";
+    if(argc!=5 && !single) throw invalid_argument("check_live N normalized pair ranks [single]");
     int n=stoi(argv[1]);
     need(n>=1 && n<=3,"men");
     int m=n==1?26:n==2?351:3276;
@@ -94,7 +95,7 @@ int main(int argc,char **argv) try {
     auto h=load<Moment>(argv[3],m*m);
     auto r=load<Rank>(argv[4],m*m);
     for(int i=0;i<3;++i) {
-        for(int k=0;k<8;k++) need(v[i][k]==(k<6?-(i+1)*S:-S),"scores");
+        for(int k=0;k<8;k++) need(v[i][k]==(!single && k<6?-(i+1)*S:-S),"scores");
         for(int k=0;k<4;k++) need(h[i][k]==unit,"terminal stake");
     }
     int width=0,peak=0,maxrank=0;

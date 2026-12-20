@@ -1,0 +1,7 @@
+k=1 new=84176 uncovered=139333
+k=2 new=76069 uncovered=86912
+k=3 new=120020 uncovered=22042
+k=4 new=104071 uncovered=873
+k=5 new=6311 uncovered=116
+k=6 new=4754 uncovered=0
+['build/wins', '2', 'build/late2.raw', 'build/lwins2.raw'] status=0 wall=0.325s cpu=0.324s rss=31880KiB

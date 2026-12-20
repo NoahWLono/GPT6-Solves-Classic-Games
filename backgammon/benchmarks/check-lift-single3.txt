@@ -1,0 +1,2 @@
+boards=7953353 width=123/72057594037927936 refined=63559 checkedDecisions=167020413 orderedDecisions=286320708 overlapping=522944 overlappingTraces=1649851 errors=0
+['build/check_lift', '3', 'build/single3.audit', 'build/refined-single3.txt', 'single'] status=0 wall=121.687s cpu=99.820s rss=253480KiB

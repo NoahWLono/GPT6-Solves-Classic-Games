@@ -1,0 +1,2 @@
+boards=7953353 multipleChoices=149193166 ambiguous=742040 races=740889 comparisons=957276 distinctPairs=80263 contactPairs=186
+['build/ties', '3', 'build/contact3.audit', 'build/ties-contact3.bin'] status=0 wall=76.076s cpu=39.515s rss=189904KiB

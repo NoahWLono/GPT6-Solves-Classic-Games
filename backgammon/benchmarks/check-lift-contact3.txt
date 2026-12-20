@@ -1,0 +1,2 @@
+boards=7953353 width=116/72057594037927936 refined=70693 checkedDecisions=167020413 orderedDecisions=286320708 overlapping=742040 overlappingTraces=2320555 errors=0
+['build/check_lift', '3', 'build/contact3.audit', 'build/refined-contact3.txt'] status=0 wall=122.748s cpu=99.025s rss=253480KiB

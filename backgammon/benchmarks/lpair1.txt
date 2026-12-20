@@ -1,0 +1,8 @@
+k=1 peak=32 excess=16 time=0.000460762
+k=2 peak=70 excess=22 time=0.000548674
+k=3 peak=107 excess=21 time=0.000593441
+k=4 peak=136 excess=15 time=0.000637247
+k=5 peak=155 excess=11 time=0.000680712
+k=6 peak=170 excess=2 time=0.000724047
+k=7 peak=181 excess=0 time=0.000767472
+['build/stake', '1', 'build/late1.raw', 'build/lpair1.raw', '400', 'pair'] status=0 wall=0.003s cpu=0.003s rss=8448KiB

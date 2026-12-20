@@ -258,3 +258,7 @@ All 80,263 distinct Hypergammon comparisons have candidate exact equalities, wit
 ## 04:43 · Hypergammon normalized values are unique
 
 The owned-state contraction test succeeded. The independent [scan](../benchmarks/check-weight3.txt) verified 7,953,353 boards, 15,162,985 branches, peak 72 and minimum slack one full unit. Both centered values follow from stopping with fixed ownership continuation. Together with the independent 172-turn cutoff replay this proves equality of both normalized limits and gives rational values in the stated intervals. It does not define expected payoff for an arbitrary unbounded profile. A further consequence under investigation is to follow a stationary policy until a provably excluded move, then switch to a finite-horizon policy.
+
+## 04:45 · Exact checker-play policy certificates
+
+Every independent scan passed with zero errors. For cubeless Hypergammon, all 286,320,708 ordered decisions now have an exactly optimal selector, including the 742,040 unordered rolls where the intervals had overlapped. The 70,693 sharpened rows cost only 212,444 additional bytes. For the standard last-three game at single scoring 63,559 sharpened rows cost 209,548 bytes. Exact policies for one and two original checkers passed as well. [Proof, limitations and reproduction](exact-play.md). The signed value tables outside the sharpened rows are still rigorous intervals. Integrated Lean verified the abstract sparse inequalities and action-optimality test. The full numerical checks require ordinary native execution.

@@ -1,0 +1,4 @@
+k=1 new=1152 uncovered=412
+k=2 new=846 uncovered=10
+k=3 new=50 uncovered=0
+['build/wins', '1', 'build/late1.raw', 'build/lwins1.raw'] status=0 wall=0.003s cpu=0.003s rss=8448KiB

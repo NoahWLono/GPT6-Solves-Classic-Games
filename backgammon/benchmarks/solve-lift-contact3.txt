@@ -1,0 +1,2 @@
+comparisons=80263 strict=0 uncertified=0 exactRows=70693 maxDFS=3
+['build/lift', '3', 'build/contact3.audit', 'build/ties-contact3.bin', 'build/lift-contact3.txt'] status=0 wall=2.176s cpu=0.883s rss=188972KiB

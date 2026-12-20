@@ -1,0 +1,2 @@
+boards=601 width=96/72057594037927936 refined=0 checkedDecisions=12621 orderedDecisions=21636 overlapping=0 overlappingTraces=0 errors=0
+['build/check_lift', '1', 'build/contact1.raw', 'build/refined-contact1.txt'] status=0 wall=0.002s cpu=0.002s rss=8448KiB

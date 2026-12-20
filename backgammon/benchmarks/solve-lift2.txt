@@ -1,0 +1,2 @@
+comparisons=1988 strict=0 uncertified=0 exactRows=2789 maxDFS=3
+['build/lift', '2', 'build/contact2.raw', 'build/ties2.bin', 'build/lift2.txt'] status=0 wall=0.022s cpu=0.010s rss=8448KiB

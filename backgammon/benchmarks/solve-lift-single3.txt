@@ -1,0 +1,2 @@
+comparisons=53844 strict=0 uncertified=0 exactRows=63559 maxDFS=4
+['build/lift', '3', 'build/single3.audit', 'build/ties-single3.bin', 'build/lift-single3.txt'] status=0 wall=1.150s cpu=0.935s rss=188212KiB

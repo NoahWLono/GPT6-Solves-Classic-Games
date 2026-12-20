@@ -53,7 +53,13 @@ void save(const string &path,const vector<Row> &v) {
 }
 }
 int main(int argc,char **argv) try {
-    if(argc<4 || argc>5) throw invalid_argument("livecube N file steps [resume]");
+    if(argc<4 || argc>6) throw invalid_argument("livecube N file steps [single] [resume]");
+    bool single=false,resume=false;
+    for(int i=4;i<argc;i++) {
+        if(string(argv[i])=="single") single=true;
+        else if(string(argv[i])=="resume") resume=true;
+        else throw invalid_argument("unknown option");
+    }
     Boards g(stoi(argv[1]));
     string filename=argv[2];
     int count=stoi(argv[3]);
@@ -62,15 +68,17 @@ int main(int argc,char **argv) try {
     #pragma omp parallel for schedule(dynamic)
     for(int a=1;a<g.N;a++) graph[a].build(g,a);
     vector<Row> v(g.N*g.N);
-    for(int i=0;i<3;i++) for(int j=0;j<8;j++) v[i].x[j]=j>=6?-S:-(i+1)*S;
+    for(int i=0;i<3;i++) for(int j=0;j<8;j++) v[i].x[j]=single||j>=6?-S:-(i+1)*S;
     for(const auto& moves:graph) for(int id:moves.states)
         for(int j=0;j<8;j++) v[id].x[j]=(j%2?3:-3)*S;
-    if(argc==5) {
-        if(string(argv[4])!="resume") throw invalid_argument("resume");
+    if(resume) {
         ifstream f(filename,ios::binary);
         if(!f.read(reinterpret_cast<char*>(v.data()),v.size()*sizeof(Row))||f.peek()!=EOF)
             throw runtime_error("checkpoint");
         for(auto &r:v) for(auto x:r.x) if(x< -3*S || x>3*S) throw runtime_error("range");
+        for(int i=0;i<3;i++) for(int j=0;j<8;j++)
+            if(v[i].x[j]!=(single||j>=6?-S:-(i+1)*S))
+                throw runtime_error("checkpoint has different scoring rules");
     }
     auto other=v;
     for(int i=1;i<=count;i++) {

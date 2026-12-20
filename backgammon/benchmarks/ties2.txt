@@ -1,0 +1,2 @@
+boards=106552 multipleChoices=1625537 ambiguous=26374 races=26360 comparisons=27585 distinctPairs=1988 contactPairs=6
+['build/ties', '2', 'build/contact2.raw', 'build/ties2.bin'] status=0 wall=0.583s cpu=0.233s rss=8448KiB

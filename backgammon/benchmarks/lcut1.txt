@@ -1,0 +1,9 @@
+positions=601 actions=13161 graphSeconds=0.000535013
+turns=1 width=1610612736/268435456 elapsed=0.000620842
+turns=10 width=78652918/268435456 elapsed=0.000897778
+turns=20 width=393368/268435456 elapsed=0.00119724
+turns=30 width=1918/268435456 elapsed=0.00149432
+turns=36 width=88/268435456 elapsed=0.00166536
+entire final table matched
+previous horizon=35 file=build/lprevious1.raw
+['build/cutoff', '1', 'build/late1.raw', '36', 'single', 'out=build/lprevious1.raw'] status=0 wall=0.004s cpu=0.004s rss=8448KiB

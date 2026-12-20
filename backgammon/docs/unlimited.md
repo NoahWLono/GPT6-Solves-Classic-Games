@@ -111,3 +111,13 @@ Consequently **either** prescribed strategy ensures finite expected final stake 
 make one-live verify-one-live
 python3 src/check_one_live.py certs/one-live.xz --position 24 24 --cube center --dice 6 4
 ```
+
+## Last checkers of standard play
+
+The same verification procedure can be run with both players already having borne off. Each bear-off win then scores just one stake. Interactions with the bar and hits are unchanged. The small charts at [one](../benchmarks/lcheck1.txt) and [two](../benchmarks/lcheck2.txt) remaining use the normalized table format with the three scoring sentinels all equal to −1 stake. The one-left chart has width at most 88/2²⁸, horizon 36 and weight peak 15. Two left has width 126/2²⁸, horizon 120 and peak 36. These are terminal subgames of standard play. A new opening with many checkers already off is not part of standard rules.
+
+    make verify-late N=2
+    python3 src/live_query.py 2 build/late2.audit bar,12 7,8 --cube ours --dice 4 2
+    python3 src/cutoff_query.py 2 build/lprevious2.raw bar,12 7,8 --cube ours --dice 4 2
+
+Use make late N=2 to regenerate all four streams including stationary and cutoff verification.

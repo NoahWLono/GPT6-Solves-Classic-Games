@@ -6,7 +6,7 @@ export PYTHONPATH := src
 .PHONY: test small exact proof matrix verify-matrix clean-test paper
 build:
 	mkdir -p build
-build/exact: src/exact.cpp src/bear.hpp | build
+build/exact: src/exact.cpp src/bear.hpp src/wide.hpp | build
 	$(CXX) $(CXXFLAGS) $< -o $@
 build/bounds: src/bounds.cpp src/bear.hpp | build
 	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
@@ -179,3 +179,34 @@ paper:
 .PHONY: verify-home-overlap
 verify-home-overlap: build/codec
 	python3 scripts/cube_overlap.py
+build/ties: src/ties.cpp src/contact_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+build/lift: src/lift.cpp src/contact_graph.hpp src/wide.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/check_lift: src/check_lift.cpp src/audit_turns.hpp src/check_men.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -o $@
+
+.PHONY: late verify-late verify-policy produce-policy
+LATE_TURNS = $(word $(N),36 120 0)
+late:
+	scripts/late.sh $(N)
+verify-late: build/check_live build/cutoff build/check_weights
+	for k in late lwins lpair lweight; do python3 scripts/contact_files.py unpack $(N) --kind $$k || exit 1; done
+	build/cutoff $(N) build/late$(N).audit $(LATE_TURNS) single out=build/lprevious$(N).raw
+	build/check_weights $(N) build/late$(N).audit build/lweight$(N).audit
+	build/check_live $(N) build/late$(N).audit build/lpair$(N).audit build/lwins$(N).audit single
+
+MODE ?= contact
+POLICY := $(MODE)$(N)
+SCORING = $(if $(filter single,$(MODE)),single)
+verify-policy: build/check_lift
+	python3 scripts/contact_files.py unpack $(N) --kind $(MODE)
+	xz -dc certs/lift-$(POLICY).xz >build/refined-$(POLICY).txt
+	python3 scripts/measure.py build/check_lift $(N) build/$(POLICY).audit build/refined-$(POLICY).txt $(SCORING)
+produce-policy: build/ties build/lift
+	python3 scripts/contact_files.py unpack $(N) --kind $(MODE)
+	build/ties $(N) build/$(POLICY).audit build/ties-$(POLICY).bin
+	build/lift $(N) build/$(POLICY).audit build/ties-$(POLICY).bin build/lift-$(POLICY).txt
+	python3 scripts/shrink_lift.py build/$(POLICY).audit build/lift-$(POLICY).txt build/lift-$(POLICY).xz
+	xz -dc build/lift-$(POLICY).xz >build/refined-$(POLICY).txt
+	xz -dc certs/lift-$(POLICY).xz | cmp build/refined-$(POLICY).txt -
