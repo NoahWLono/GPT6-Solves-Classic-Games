@@ -1,0 +1,9 @@
+checked=22860 permittedOffers=9108 optimalOffers=5114 indifference=2684 r=1097/1000
+value 64797814019/135959091462
+opening 395072272073843/934129597738248
+action roll 704780823157/1631509097544
+action double 64797814019/135959091462
+response pass 1/2
+response take 64797814019/135959091462
+roll advance 704780823157/1631509097544
+['python3', 'src/check_toy.py', 'certs/toy12.xz', '--state', '3', '2', '0', '1', '0', '2', '0'] status=0 wall=0.379s cpu=0.309s rss=15104KiB

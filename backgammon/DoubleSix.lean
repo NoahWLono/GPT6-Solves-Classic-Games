@@ -87,3 +87,4 @@ import DoubleSix.LoneDistribution
 import DoubleSix.InfRate
 import DoubleSix.InfRigid
 import DoubleSix.InfWinners
+import DoubleSix.ToyGateGame

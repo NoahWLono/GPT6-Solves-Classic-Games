@@ -1,5 +1,7 @@
 # How far can two simultaneous cube comparisons go?
 
+See also the [symmetric comparison game](toy.md), which rules out replacing the threshold by a smaller one using only the general cube and stopping assumptions.
+
 Let \(R_0=(44-9\sqrt6)/20=1.0977296157\ldots\). For positive integers \(U,V\) the following are equivalent.
 
 * \(U/V>R_0\).

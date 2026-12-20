@@ -599,3 +599,11 @@ coarse-late4: build/factor build/check_factor
 	build/factor 4 build/fs4full 182 late
 	sha256sum -c certs/fs4.sha256
 	build/check_factor 4 build/fs4full late
+
+.PHONY: test-toy
+test-toy: | build
+	python3 src/toy.py build/toy12.xz --limit 12 --tilt 1097/1000
+	xz -dc build/toy12.xz >build/toy12.txt
+	xz -dc certs/toy12.xz | cmp build/toy12.txt -
+	python3 src/check_toy.py certs/toy12.xz --state 3 2 0 1 0 2 0
+	python3 -m unittest discover -s tests -p test_toy.py
