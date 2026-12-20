@@ -1,0 +1,2 @@
+contexts 104 live 62504 tie-broken policies {'roll': 41469, 'roll/pass': 9994, 'roll/take': 6679, 'double/pass': 2008, 'double/take': 2354}
+['python3', 'src/check_mini.py', 'build/match5.xz', '--length', '5'] status=0 wall=14.343s cpu=7.157s rss=63708KiB

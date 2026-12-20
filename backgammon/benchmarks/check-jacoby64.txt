@@ -1,0 +1,2 @@
+contexts 13 live 7813 tie-broken policies {'roll/pass': 1489, 'double/pass': 573, 'roll/take': 1287, 'double/take': 257, 'roll': 4207}
+['python3', 'src/check_mini.py', 'build/jacoby64.xz', '--cap', '64', '--jacoby'] status=0 wall=3.495s cpu=1.385s rss=28232KiB

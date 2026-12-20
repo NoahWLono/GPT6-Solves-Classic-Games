@@ -51,3 +51,23 @@ renew: build/contact
 	build/contact 1 build/contact1.raw 350
 	python3 src/renewal.py build/one.json build/contact1.raw
 	cmp build/one.json certs/one.json
+
+.PHONY: verify-mini mini races verify-races
+verify-mini:
+	python3 src/check_mini.py certs/money64.xz --cap 64
+	python3 src/check_mini.py certs/jacoby64.xz --cap 64 --jacoby
+	python3 src/check_mini.py certs/match5.xz --length 5
+mini: | build
+	python3 src/mini.py --cap 64 build/money64.xz
+	python3 src/mini.py --cap 64 --jacoby build/jacoby64.xz
+	python3 src/mini.py --length 5 build/match5.xz
+	for i in money64 jacoby64 match5; do xz -dc build/$$i.xz >build/check.json && xz -dc certs/$$i.xz | cmp build/check.json - || exit 1; done
+build/check_races: src/check_races.cpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+races: build/check_races
+	python3 src/races.py build/races.bin
+	xz -dc certs/races.xz | cmp build/races.bin -
+	build/check_races build/races.bin
+verify-races: build/check_races
+	xz -dc certs/races.xz >build/races.audit
+	build/check_races build/races.audit

@@ -47,3 +47,16 @@ Reduced one-checker contact from 601 equations to 25 affine boundary variables. 
 Lean checked the 15-turn witness from the standard layout, opening head and both dance counts, using the full declarative move generator. It proved the 2700 bound on the parity potential, decrease by at least the move count for even turns, availability of an even move on at least one side under the entry invariant, and preservation of that invariant along even prefixes. Also checked stake doubling, ownership, response, post-Crawford and match-size inequalities and opening support. Full almost-sure termination is still a paper proof.
 
 Next escalation is exact rational cube analysis for the one-checker contact game. Each stage uses one or two roller-relative contexts (up to 1202 states) and at most 50 renewal variables. Budget <1 GiB for short matches and small stakes, allow minutes per experiment depending on rational bit growth. All policy guesses require complete exact Bellman rechecks.
+
+## 02:58 · Cube pilot
+
+One checker per side, capped ordinary stakes through 4 and match through 3. Exact solver self-check successful with 1459- and 1660-bit maximum reported denominators respectively. Independent replay pending. For cap 64 expect 13 contexts, permit 2 minutes, 0.5 GiB and tens of MiB. For a five-point match expect under 200 contexts, allow 10 minutes and 1 GiB for denominator growth. All stages use integer elimination on at most 50 unknowns.
+
+## 02:59 · Next race slice
+
+For n≤3 men left per side out of fifteen, a conditioned non-contact slice has 587,926 live pairs. Target exact cubeless and three relative cube rights for ordinary money with no cap, 56.5 MB raw at 24 bytes per field. Horizon ≤37 by the sum of half-pips ceiling bounds. Allow ten minutes single-thread Python, <1 GiB, followed by C++ replay. Because both players have already borne off at least one checker, only singles remain. No claims for arbitrary 15-on-board races.
+
+## 03:01 · Checked exact cube slices
+
+* Three-left non-contact standard races, 587,926 pairs, 2,351,704 exact values (off, opponent, centered, owned). Independent C++ verifier passed, 4.954 s wall, peak 81,876 KiB. Python 22.187 s, 182,912 KiB generation.
+* One-checker contact capped money through 64 with and without Jacoby, each 13 contexts times 601 positions. One-checker match to five, 104 contexts times 601. All passed separate exact rational replay, with opening and score resets. Pilot cap four and length three also passed. The first replay attempt on the larger match raced an unfinished XZ stream and failed with EOF. After completion replay passed, and the generator now writes a temporary file and publishes it by rename.

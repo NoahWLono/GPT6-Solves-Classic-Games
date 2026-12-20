@@ -1,0 +1,2 @@
+exact races 2600 sides 587926 live pairs 192 bits
+['python3', 'src/races.py', 'build/races.bin'] status=0 wall=22.187s cpu=12.228s rss=182912KiB

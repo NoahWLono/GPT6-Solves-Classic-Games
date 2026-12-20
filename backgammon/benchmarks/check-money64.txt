@@ -1,0 +1,2 @@
+contexts 13 live 7813 tie-broken policies {'roll/pass': 1696, 'double/pass': 366, 'roll/take': 1297, 'double/take': 247, 'roll': 4207}
+['python3', 'src/check_mini.py', 'build/money64.xz', '--cap', '64'] status=0 wall=4.002s cpu=1.488s rss=28460KiB

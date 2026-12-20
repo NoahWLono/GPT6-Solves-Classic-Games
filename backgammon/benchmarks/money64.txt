@@ -1,0 +1,8 @@
+stage [(0, 0, 0, 64, -1), (0, 0, 0, 64, 1)] max bits 481 elapsed 0.71
+stage [(0, 0, 0, 32, -1), (0, 0, 0, 32, 1)] max bits 1176 elapsed 1.39
+stage [(0, 0, 0, 16, -1), (0, 0, 0, 16, 1)] max bits 1904 elapsed 2.33
+stage [(0, 0, 0, 8, -1), (0, 0, 0, 8, 1)] max bits 2620 elapsed 3.28
+stage [(0, 0, 0, 4, -1), (0, 0, 0, 4, 1)] max bits 3334 elapsed 4.42
+stage [(0, 0, 0, 2, -1), (0, 0, 0, 2, 1)] max bits 4047 elapsed 6.0
+stage [(0, 0, 0, 1, 0)] max bits 4326 elapsed 6.69
+['python3', 'src/mini.py', '--cap', '64', 'build/money64.xz'] status=0 wall=13.310s cpu=8.876s rss=65252KiB
