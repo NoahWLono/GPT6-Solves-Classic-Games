@@ -28,3 +28,4 @@ import DoubleSix.Extremal
 import DoubleSix.Attainment
 import DoubleSix.Geometric
 import DoubleSix.ReducedResult
+import DoubleSix.RaceEval
