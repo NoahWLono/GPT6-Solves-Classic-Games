@@ -1,0 +1,9 @@
+k=1 new=1618752 uncovered=14340319
+k=2 new=1572551 uncovered=12955562
+k=3 new=8686684 uncovered=6395378
+k=4 new=7940209 uncovered=3027261
+k=5 new=5247493 uncovered=762952
+k=6 new=4724940 uncovered=41221
+k=7 new=213987 uncovered=5943
+k=8 new=185409 uncovered=0
+['build/wins', '3', 'build/late3.raw', 'build/lwins3.raw'] status=0 wall=176.974s cpu=284.888s rss=4035364KiB

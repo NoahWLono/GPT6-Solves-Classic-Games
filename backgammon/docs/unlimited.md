@@ -121,3 +121,5 @@ The same verification procedure can be run with both players already having born
     python3 src/cutoff_query.py 2 build/lprevious2.raw bar,12 7,8 --cube ours --dice 4 2
 
 Use make late N=2 to regenerate all four streams including stationary and cutoff verification.
+
+For [three left](../benchmarks/lcheck3.txt) the entire 7,953,353-board final table [matched the 167-turn calculation](../benchmarks/lcut3.txt), with maximum width 125/2²⁸ per stake. The [weight replay](../benchmarks/lcheck-weight3.txt) gave strict drift with peak 65, proving uniqueness. Repeating with a [larger retention margin](../benchmarks/check-broad-late3.txt) also passed. The deterministic pair from the coarse table has an expected final stake bound of 617/16 initial stakes including centered play. Its win ranks peaked at eight. These last two results describe the coarse policy. Use make verify-late N=3 for replay.

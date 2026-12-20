@@ -318,3 +318,7 @@ The new [independent replay](../benchmarks/check-fine-live3.txt) passed with no 
 ## 05:20 · Attainment of the lower and upper money guarantees
 
 Lean accepted a rational policy compiler for the two normalized extremal solutions. A stricter gate test separates an opponent's strictly inferior branch from the fallback guarantee. A common choice at both vectors preserves exactness and gives strict drift of residual stake. The [weighted tree proof](../DoubleSix/Attainment.lean) allows an arbitrary mixture of responses at any history. Both terminal series converge absolutely with a common bound. [Geometric](../DoubleSix/Geometric.lean) gives a uniform geometric tail. The [paper argument](attainment.md) identifies the optimized safe-class values, deduces a moment of order greater than one and records what the Lean model leaves external. No equality between the two values was assumed. The compiler and full table search have theoretical rather than practical complexity.
+
+## 05:21 · Standard last-three unlimited-money coarse certificate
+
+All four streams regenerated and matched bit-for-bit. Independent checks passed. [Settled values](unlimited.md) under personal limits are unique with width at most 125/2²⁸. The larger margin retained 32 more branches and still satisfied strict drift with peak 65. The fine calculation remains active. Previous-horizon buffers can be reconstructed with the cutoff checker.
