@@ -27,3 +27,17 @@ Exact win6 C++ generation 2.812 s, peak 56,320 KiB. Independent verification pas
 Lean 4.19.0 kernel checked all 729 win2 Bellman rows using the padded pair game, 45.414 s, peak RSS 4,727,312 KiB. The replay theorem printed no axiom dependencies. Separate soundness bridge under development.
 
 The bounded ordinary equity solver ran 9,012,004 live pairs at n=8 in 0.686 s on up to three threads, peak 41,584 KiB. Plan n=15 with 54,263² live pairs, 4·54,264² bytes mapped, 9,208,660·54,263 endpoint probes, 3 CPU threads and no GPU. Allow 5–30 min generation and up to an hour independent replay (I/O dependent). Scale 2^30−1. Depth ≤66 implies value error ≤33/(2^30−1) points. Checkpoint every five pip strata. A generated multi-GB matrix is local, with code and verification metadata for regeneration in Git.
+
+## 02:50 · Contact solver plan
+
+For n=1,2,3 total checkers per player, normalized static live counts are 601, 106,552 and 7,953,353 including non-start-reachable test positions. Cubeless, gammons and backgammons relative to n. Pilot n=2 before launching n=3. Precompute legal endpoints with 24-bit child IDs, estimate up to 5 GiB plus <0.5 GiB vectors at n=3. Iterate outward-rounded 64-bit intervals (scale 2^56). Allow tens of minutes for ~100 sweeps and minutes for independent full replay. Avoid simultaneous large replay working sets. Store a raw pair of endpoints locally and publish compressed bounds.
+
+## 02:52 · Full six-point residual replay passed
+
+All 2,944,473,169 live pairs in the ordinary cubeless home game passed the independent graph residual test. No violations. Generation 195.418 s wall, peak 11,554,080 KiB. Verification 65.301 s, peak 11,608,996 KiB. See the two hashes in certs/home.sha256. Values within 33/1073741823 and implicit policies within 66/1073741823 points. No formal kernel replay of this full matrix.
+
+The n=1/2 contact pilots passed independent replay at max widths 96 and 120 units of 2^−56 (66 and 227 Jacobi sweeps). The independent rank check caught a padding error for n<3 in the verifier itself. Fixed to rank with the configured checker count. Pilot n=2 used 5,966,773 edges, 2.559 s and 30,988 KiB. Plan n=3 with up to 700 sweeps, early stopping at 128 units, checkpoints every 10.
+
+## 02:54 · Exact contact and declarative Lean rules
+
+Reduced one-checker contact from 601 equations to 25 affine boundary variables. Python rational replay passed all 601 Bellman equations with all legal deviations, including bar hits. Regeneration and verification took 2.104 s, peak 17,152 KiB. Contact n=2 certificate packed and unpacked, independently rechecked. Lean checker relation and executable enumeration now proved equivalent. Conservation, disjointness, re-entry, hitting, bearing-off implications, single-step permutation symmetry and roll-swap membership checked. No claim of equality between the Lean and compiled whole-board implementations.
