@@ -17,6 +17,8 @@ python3 src/post_query.py 10000000000000000000000 --digits 30
 
 The command takes the trailer's points to go. Distances are to the owning player's off-tray, with 25 the bar. Use a pair whose sum differs from 25 (for instance `4 22`). A proposed move reports the two resulting distances in **opponent, mover** order. A zero indicates a bear-off. To realize a move, use either legal full dice trace ending there. Without a board the query is for a fresh opening. The first given opening die belongs to the trailer. Stake one is centered, and `paid` is the leader's two cube after a take. All utilities here are match-winning **probabilities for the trailer**, including when the leader rolls.
 
+See also [a sufficient condition for eventual policy stability](stability.md) and the exact degree of the one-checker price parameter.
+
 ## The general opening operator
 
 The following argument also applies to the standard game. Write \(P_n\) for a fresh post-Crawford game with the trailer \(n\) away and leader one away. Let \(P_n=1\) for \(n\le0\). Define \(H(v)\) as the optimal trailer value at the opening with these rules for one game.

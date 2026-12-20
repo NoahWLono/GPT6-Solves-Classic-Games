@@ -1,0 +1,8 @@
+'DoubleSix.Series.Law.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Sequence.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Bias.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Exposure.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Atom.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Sequence.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Exposure.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleSix.Series.Exposure.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -430,6 +430,7 @@ compare-factor:
 
 .PHONY: check-post reproduce-post
 check-post: | build
+	python3 scripts/degree.py certs/post1.poly
 	python3 src/check_post_rate.py certs/post1.rate.xz --poly build/post1.poly
 	cmp build/post1.poly certs/post1.poly
 	python3 src/check_post_family.py certs/postfamily --poly certs/post1.poly --compare certs/match5.xz --index build/post1.index.xz
