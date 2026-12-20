@@ -36,3 +36,6 @@ import DoubleSix.RankCount
 import DoubleSix.Inverse
 import DoubleSix.Capacity
 import DoubleSix.Previous
+import DoubleSix.Recent
+import DoubleSix.Word64
+import DoubleSix.Window

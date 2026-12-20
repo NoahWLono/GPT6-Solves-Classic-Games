@@ -1,0 +1,5 @@
+verified graph sides=2600 stages=454 edges=286224
+verified=256 pairs=519292 seconds=0.473971
+verified=454 pairs=587926 seconds=0.543261
+pairs=587926 ordered=21165336 fields=2351704 strict_center_doubles=207991 strict_redoubles=201350 strict_pass=274256 marginal_reply=10 verified
+['build/check_race_sweep', '3', 'certs/sweep3.rows'] status=0 wall=0.547s cpu=0.492s rss=11484KiB

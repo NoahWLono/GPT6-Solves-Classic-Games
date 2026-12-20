@@ -93,7 +93,7 @@ theorem forward {n : ℕ} {w : Table} (ok : allLevels n w) {b : Board} (h : live
     rank n w b < total n 24 (root n) ∧
     ∃ c, unrank n w (rank n w b) = some c ∧ live n c ∧ Perm c b := by
   have m := (tag_iff (shape_of_live h)).mpr h
-  refine ⟨code_range ok m,_,?_,(realizes m).1,recovers h⟩
+  refine ⟨code_range ok le_rfl le_rfl m,_,?_,(realizes m).1,recovers h⟩
   unfold unrank rank
   rw [(code_get ok le_rfl le_rfl le_rfl m).2]
   rfl
@@ -101,7 +101,7 @@ theorem forward {n : ℕ} {w : Table} (ok : allLevels n w) {b : Board} (h : live
 theorem backward {n : ℕ} {w : Table} (ok : allLevels n w) {i : ℕ}
     (h : i < total n 24 (root n)) :
     ∃ b, unrank n w i = some b ∧ live n b ∧ rank n w b = i := by
-  obtain ⟨l,m,e,d⟩ := code_all ok h
+  obtain ⟨l,m,e,d⟩ := code_all ok le_rfl le_rfl h
   refine ⟨_,?_,(realizes m).1,?_⟩
   · rw [unrank,d]; rfl
   · rw [rank,(realizes m).2,e]

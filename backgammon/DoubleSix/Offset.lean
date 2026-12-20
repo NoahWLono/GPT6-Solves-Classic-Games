@@ -80,23 +80,23 @@ theorem code_get {p : ℕ} (lim : p ≤ 24) {s : State} (x : s.x ≤ n) (y : s.y
     rw [d]
     rfl
 
-theorem code_range {l : Word} (h : l ∈ words n 24 (root n)) :
-    encode n w 24 (root n) l < total n 24 (root n) := by
+theorem code_range {s : State} (x : s.x ≤ n) (y : s.y ≤ n) {l : Word} (h : l ∈ words n 24 s) :
+    encode n w 24 s l < total n 24 s := by
   rw [← length_words]
-  exact (List.getElem?_eq_some_iff.mp (code_get ok le_rfl le_rfl le_rfl h).1).choose
+  exact (List.getElem?_eq_some_iff.mp (code_get ok le_rfl x y h).1).choose
 
-theorem code_all {i : ℕ} (h : i < total n 24 (root n)) :
-    ∃ l ∈ words n 24 (root n), encode n w 24 (root n) l = i ∧
-      decode n w 24 (root n) i = some l := by
+theorem code_all {s : State} (x : s.x ≤ n) (y : s.y ≤ n) {i : ℕ} (h : i < total n 24 s) :
+    ∃ l ∈ words n 24 s, encode n w 24 s l = i ∧
+      decode n w 24 s i = some l := by
   rw [← length_words] at h
-  let l := (words n 24 (root n))[i]
-  have m : l ∈ words n 24 (root n) := List.getElem_mem h
-  obtain ⟨g,d⟩ := code_get ok le_rfl le_rfl le_rfl m
+  let l := (words n 24 s)[i]
+  have m : l ∈ words n 24 s := List.getElem_mem h
+  obtain ⟨g,d⟩ := code_get ok le_rfl x y m
   obtain ⟨lt,t⟩ := List.getElem?_eq_some_iff.mp g
-  have e : encode n w 24 (root n) l = i := by
-    have j := List.idxOf_getElem (distinct n 24 (root n)) _ lt
+  have e : encode n w 24 s l = i := by
+    have j := List.idxOf_getElem (distinct n 24 s) _ lt
     rw [t] at j
-    exact j.symm.trans (List.idxOf_getElem (distinct n 24 (root n)) i h)
+    exact j.symm.trans (List.idxOf_getElem (distinct n 24 s) i h)
   exact ⟨l,m,e,e ▸ d⟩
 
 #print axioms code_get

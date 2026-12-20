@@ -14,6 +14,8 @@ Use distances in each player's own coordinates. The roller or potential offerer 
 
 The strong specification includes arbitrary live unlocked placements. A fixed-width label for every such placement needs at least **65 bits**. The excess over 64-bit capacity is 81,839,897,440,881,403 placements. The [Lean pigeonhole argument](../DoubleSix/Capacity.lean) applies even to an encoding allowed to vary with the order of checkers, provided equal codes imply the same placement. There is a constructive matching upper bound.
 
+The [kernel-verified counts](../benchmarks/static-lean.txt) give both numbers. The [specialized theorem](../DoubleSix/Word64.lean) implements the 64-bit code as a bounded natural, proves inversion and collision freedom and checks closure of the domain after every continuing checker turn.
+
 For a search beginning at the opening, one can instead use **64 bits** without a collision. The following necessary condition is useful independently of the counting method.
 
 **Previous-turn lemma.** Suppose the previous mover is still on the bar after a checker turn. In the current player's home at least one of these is true.

@@ -1,0 +1,41 @@
+sides=2600 stages=454 edges=286224 uses=19700
+query stages=1
+sides=3 stages=2 edges=42 uses=1
+query stages=3
+sides=4 stages=3 edges=63 uses=2
+query stages=44
+sides=61 stages=54 edges=1831 uses=483
+query stages=3
+sides=29 stages=19 edges=653 uses=88
+query stages=4
+sides=5 stages=4 edges=84 uses=3
+query stages=10
+sides=34 stages=29 edges=881 uses=208
+query stages=2
+sides=16 stages=13 edges=315 uses=46
+query stages=2
+sides=65 stages=64 edges=2225 uses=1024
+query stages=2
+sides=128 stages=78 edges=5244 uses=1534
+query stages=2
+sides=128 stages=78 edges=5244 uses=1534
+query stages=2
+sides=3 stages=2 edges=47 uses=1
+query stages=66
+sides=132 stages=107 edges=5506 uses=2199
+query stages=5
+sides=110 stages=74 edges=4253 uses=1391
+query stages=75
+sides=78 stages=77 edges=2665 uses=1049
+query stages=3
+sides=478 stages=226 edges=29166 uses=7076
+query stages=2
+sides=15 stages=12 edges=294 uses=45
+query stages=4
+sides=8 stages=7 edges=147 uses=6
+query stages=256
+sides=518 stages=517 edges=32250 uses=18549
+query stages=27
+sides=384 stages=383 edges=21415 uses=11463
+16 three-left cones match all policies and values, three proof failures detected
+three six-left cones match every policy and value

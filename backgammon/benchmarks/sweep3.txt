@@ -1,0 +1,16 @@
+sides=2600 stages=454 edges=286224 uses=19700
+stage=3 pairs=15585 far=1 seconds=0.0114344
+stage=9 pairs=43101 far=2 seconds=0.0352894
+stage=19 pairs=83281 far=3 seconds=0.0669469
+stage=34 pairs=135586 far=4 seconds=0.121354
+stage=55 pairs=198355 far=5 seconds=0.181611
+stage=83 pairs=268915 far=6 seconds=0.254614
+stage=119 pairs=343651 far=7 seconds=0.339086
+stage=164 pairs=418036 far=8 seconds=0.407895
+stage=219 pairs=486621 far=9 seconds=0.875183
+stage=256 pairs=519292 far=10 seconds=0.92633
+stage=285 pairs=542985 far=10 seconds=0.9624
+stage=363 pairs=579645 far=11 seconds=1.01658
+stage=454 pairs=587926 far=12 seconds=1.04755
+pairs=587926 fields=2351704 denominator=36^54
+['build/race_sweep', '3', 'build/sweep3', 'dump'] status=0 wall=1.059s cpu=0.718s rss=10776KiB

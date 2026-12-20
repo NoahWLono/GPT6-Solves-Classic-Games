@@ -8,7 +8,7 @@
 
 | Domain | Result | Evidence |
 |---|---|---|
-| [Indexing all placements](docs/complexity.md) | 65 bits for arbitrary live unlocked boards, 64 suffice from the opening | [Lean capacity](DoubleSix/Capacity.lean), [previous-turn lemma](DoubleSix/Previous.lean), [cross-checks](benchmarks/ranking.txt) |
+| [Indexing all placements](docs/complexity.md) | 65 bits for arbitrary live unlocked boards, 64 suffice from the opening | [Lean capacity](DoubleSix/Capacity.lean), [64-bit proof](DoubleSix/Word64.lean), [cross-checks](benchmarks/ranking.txt) |
 | Full 24-point, 15-checker move model | Legal trace enumeration, checker conservation, uniform survival bound, unique bounded-game Bellman fixed point, [security against mixed deviations](DoubleSix/History.lean), [computable depth for capped money](DoubleSix/Depth.lean) and match recursion | [Lean](DoubleSix/Full.lean), [tail](DoubleSix/Tail.lean), [policies](DoubleSix/Saddle.lean), [match](DoubleSix/Match.lean). Theoretical bounds, no feasible full enumeration |
 | [Four- and eight-point contact games](docs/reduced.md), two checkers each, two-sided dice | Exact strong solutions for all 262 and 2,144 live boards, with both ordinary and singles-only scoring | [Lean rules, table replay, stopping, optimal play and opening](DoubleSix/ReducedResult.lean) |
 | [All separated 24-point races](docs/separated.md) | Exact finite-depth algorithm for rational awards, plus [unlimited money values and strategies](DoubleSix/OpenRace.lean). At most 65 turns in six-point homes | [Lean proof](DoubleSix/RaceEval.lean), [endpoint reduction](DoubleSix/Padded.lean) |
@@ -19,7 +19,7 @@
 | [Up to ten left in each home](docs/precise.md) | Exact cubeless equity for 64,112,049 live pairs by streamed replay | [Arithmetic and policy margin audit](benchmarks/check-precise10.txt) |
 | [Full six-point homes, up to 15 each](docs/precise.md) | Exact cubeless equity and optimal play at all 2,944,473,169 live pairs, including gammons. A 48-bit fractional grid suffices for optimal play | [Independent exact replay](benchmarks/check-precise15.txt), [closest projected gap](benchmarks/price-gap15.txt), [conditional Lean theorem](DoubleSix/Grid48.lean) |
 | Full six-point homes, owned and centered cube | 11,777,892,676 bounded fields including redoubles and Jacoby, width ≤40/16,383 per unit | [Certificate](docs/homecube.md), [owned audit](benchmarks/check-c15.txt), [center audit](benchmarks/check-center15.txt), [Jacoby](benchmarks/check-jacoby15.txt) |
-| Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md) |
+| Up to four **left** per player in standard non-contact play | 10,477,351 pairs, four exact values each including unrestricted money cube | [Race equations and data](docs/cube.md), [independent exact sweeps](docs/race-sweep.md) |
 | One **original** checker each, including contact | 601 exact cubeless values, [exact unlimited money values and safe policies](docs/unlimited.md), capped money with and without Jacoby, all scores through a five-point match | [Renewal method](docs/contact.md) and [cube certificates](docs/cube.md) |
 | Two **original** and last two of fifteen, including contact | [Exact rational values](docs/rationals.md) and optimal checker policies for both sets of 106,552 boards. Common scales have 149,758 and 148,842 bits | [Ordinary audit](benchmarks/check-system2.txt) and [last two](benchmarks/check-system-single2.txt) |
 | Two and three **original** checkers each, including contact | [Exactly optimal policies](docs/exact-play.md), 106,552 and 7,953,353 cubeless values with maximum interval widths 120/2⁵⁶ and 116/2⁵⁶ | [Independent streaming replay](src/check_contact.cpp), [Hypergammon log](benchmarks/audit3.txt) |
@@ -39,6 +39,7 @@ Run from this directory. Use Linux little-endian x86-64, Python 3.11 or later, a
 ```sh
 make test                 # rules, small certificates, restart and corruption checks
 make static-rank          # numerical ranking, both domains
+make verify-sweep N=4     # 41,909,404 exact race fields
 make reduced              # regenerate and compare both reduced contact games
 LEAN_NUM_THREADS=1 make proof # lake build, allow 10 GiB, may compile Mathlib
 make exact                # regenerate and independently replay time15 and win1,2,6

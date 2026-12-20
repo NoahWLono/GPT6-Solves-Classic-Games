@@ -2,29 +2,33 @@ import Mathlib.Data.List.Sort
 import Mathlib.Data.List.Nodup
 
 /-! Enumerative coding of static positions. At a cut between points
-we keep the two remaining checker budgets and a bit recording whether
-both home boards can still be completely closed. -/
+we keep the checker budgets, whether both home boards can still be closed,
+and whether a required witness for the previous turn is still missing. -/
 namespace DoubleSix.Static
 
 structure State where
   x : ℕ
   y : ℕ
   closed : Bool
+  waiting : Bool
   deriving DecidableEq
 
 abbrev Cell := ℕ × ℕ
 abbrev Word := List Cell
-def root (n : ℕ) : State := ⟨n,n,true⟩
+def root (n : ℕ) : State := ⟨n,n,true,false⟩
+def recent (n : ℕ) : State := ⟨n,n,true,true⟩
 
 def lines (s : State) : List Cell :=
   (List.range (s.x+1)).map (·,0) ++ (List.range s.y).map (fun j => (0,j+1))
 
 def cut (p : ℕ) (s : State) (a : Cell) : State :=
-  ⟨s.x-a.1,s.y-a.2,s.closed && decide ((p ≤ 6 → 2 ≤ a.1) ∧ (19 ≤ p → 2 ≤ a.2))⟩
+  ⟨s.x-a.1,s.y-a.2,s.closed && decide ((p ≤ 6 → 2 ≤ a.1) ∧ (19 ≤ p → 2 ≤ a.2)),
+   s.waiting && decide (p ≤ 6 → a.1 < 2 ∧ a.2 = 0)⟩
 
 def bars (n : ℕ) (s : State) : List Cell :=
   ((List.range (s.x+1)).flatMap (fun i => (List.range (s.y+1)).map (i,·))).filter fun a =>
-    decide ((s.x<n ∨ 0<a.1) ∧ (s.y<n ∨ 0<a.2) ∧ ¬(s.closed ∧ 0<a.1 ∧ 0<a.2))
+    decide ((s.x<n ∨ 0<a.1) ∧ (s.y<n ∨ 0<a.2) ∧ ¬(s.closed ∧ 0<a.1 ∧ 0<a.2) ∧
+      ¬(s.waiting ∧ 0<a.2))
 
 theorem mem_lines {s : State} {a : Cell} :
     a ∈ lines s ↔ a.1 ≤ s.x ∧ a.2 ≤ s.y ∧ (a.1=0 ∨ a.2=0) := by
@@ -39,10 +43,13 @@ theorem mem_lines {s : State} {a : Cell} :
 
 theorem mem_bars {n : ℕ} {s : State} {a : Cell} :
     a ∈ bars n s ↔ a.1 ≤ s.x ∧ a.2 ≤ s.y ∧
-    (s.x<n ∨ 0<a.1) ∧ (s.y<n ∨ 0<a.2) ∧ ¬(s.closed ∧ 0<a.1 ∧ 0<a.2) := by
-  rcases a with ⟨i,j⟩
-  cases h : s.closed <;> simp [bars,Nat.lt_succ_iff,and_assoc,h]
-  omega
+    (s.x<n ∨ 0<a.1) ∧ (s.y<n ∨ 0<a.2) ∧ ¬(s.closed ∧ 0<a.1 ∧ 0<a.2) ∧
+      ¬(s.waiting ∧ 0<a.2) := by
+  have eq : a ∈ ((List.range (s.x+1)).flatMap fun i =>
+      (List.range (s.y+1)).map (i,·)) ↔ a.1 ≤ s.x ∧ a.2 ≤ s.y := by
+    rcases a with ⟨i,j⟩
+    simp [Nat.lt_succ_iff]
+  rw [bars,List.mem_filter,eq,decide_eq_true_eq,and_assoc]
 
 theorem lines_nodup (s : State) : (lines s).Nodup := by
   refine List.nodup_append.mpr ⟨List.nodup_range.map ?_,List.nodup_range.map ?_,?_⟩
@@ -97,7 +104,10 @@ theorem mem_next {n p : ℕ} {s : State} {a : Cell} {l : Word} :
 
 def checkLine (n : ℕ) (f g : State → ℕ) (x : ℕ) : Bool :=
   (List.range (n+1)).all fun y =>
-    (f ⟨x,y,false⟩ == g ⟨x,y,false⟩) && (f ⟨x,y,true⟩ == g ⟨x,y,true⟩)
+    (f ⟨x,y,false,false⟩ == g ⟨x,y,false,false⟩) &&
+    (f ⟨x,y,true,false⟩ == g ⟨x,y,true,false⟩) &&
+    (f ⟨x,y,false,true⟩ == g ⟨x,y,false,true⟩) &&
+    (f ⟨x,y,true,true⟩ == g ⟨x,y,true,true⟩)
 
 def same (n : ℕ) (f g : State → ℕ) : Bool :=
   (List.range (n+1)).all (checkLine n f g)
@@ -119,12 +129,15 @@ theorem combine {n : ℕ} {f g : State → ℕ}
 
 theorem same_sound {n : ℕ} {f g : State → ℕ} (h : same n f g) (s : State)
     (x : s.x ≤ n) (y : s.y ≤ n) : f s = g s := by
-  rcases s with ⟨i,j,b⟩
+  rcases s with ⟨i,j,b,c⟩
   simp only [same,checkLine,List.all_eq_true,List.mem_range,Nat.lt_succ_iff,
     Bool.and_eq_true,beq_iff_eq] at h
-  cases b
-  · exact (h i x j y).1
-  · exact (h i x j y).2
+  have t := h i x j y
+  cases c <;> cases b
+  · exact t.1.1.1
+  · exact t.1.1.2
+  · exact t.1.2
+  · exact t.2
 
 def level (p : ℕ) (f : State → ℕ) (s : State) : ℕ :=
   ((lines s).map fun a => f (cut p s a)).sum
@@ -145,6 +158,6 @@ theorem advance {n p : ℕ} {f : State → ℕ} (g : State → ℕ)
   exact prev _ ((Nat.sub_le _ _).trans x) ((Nat.sub_le _ _).trans y)
 
 def lookup (f : ℕ → ℕ) (s : State) : ℕ :=
-  (f s.x >>> (65*(2*s.y+s.closed.toNat))) % 2^65
+  (f s.x >>> (65*(4*s.y+2*s.waiting.toNat+s.closed.toNat))) % 2^65
 
 end DoubleSix.Static

@@ -1,0 +1,11 @@
+verified graph sides=17550 stages=1819 edges=3398308
+verified=256 pairs=4406442 seconds=5.38747
+verified=512 pairs=6821518 seconds=9.42
+verified=768 pairs=8389710 seconds=12.0773
+verified=1024 pairs=9464526 seconds=14.1505
+verified=1280 pairs=10092750 seconds=15.729
+verified=1536 pairs=10397262 seconds=16.33
+verified=1792 pairs=10476622 seconds=16.5347
+verified=1819 pairs=10477351 seconds=16.5398
+pairs=10477351 ordered=377184636 fields=41909404 strict_center_doubles=3261544 strict_redoubles=3143681 strict_pass=4751664 marginal_reply=31 verified
+['build/check_race_sweep', '4', 'certs/sweep4.rows'] status=0 wall=16.545s cpu=15.734s rss=107160KiB

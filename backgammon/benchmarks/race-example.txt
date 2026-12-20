@@ -1,0 +1,10 @@
+query stages=334
+sides=412 stages=411 edges=22770 uses=12928
+right center equity 1 roll equity 54277557170597/64268410079232
+offer 1 optimal double response pass take equity 7628780997908981/6169767367606272
+conditional on rolling without an offer
+dice 4 5 equity 1606655/1889568 optimal traces 4
+  5/1(4) 5/0(5)
+conditional on an accepted double, in units of the new stake
+dice 4 5 equity 2199299213/3265173504 optimal traces 2
+  6/2(4) 5/0(5)

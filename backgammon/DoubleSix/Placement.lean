@@ -1,5 +1,5 @@
 import DoubleSix.Bags
-import DoubleSix.Escape
+import DoubleSix.Previous
 
 /-! Relate finite words to exactly the static rules domain. No
 reachability-from-the-opening assumption is used. -/
@@ -84,10 +84,11 @@ theorem tag_iff {n : ℕ} {b : Board} (h : shape n b) :
   have mx := accounting front u
   have my := accounting back v
   rw [tag,put_iff (n := n) (s := root n) le_rfl le_rfl,fits]
+  simp only [root,Bool.false_eq_true,false_and,not_false_eq_true,and_true]
   change (mass (histogram front b.1) 24 ≤ n ∧ mass (histogram back b.2) 24 ≤ n ∧
     (n < n ∨ 0 < mass (histogram front b.1) 24) ∧
     (n < n ∨ 0 < mass (histogram back b.2) 24) ∧
-    each 24 (clear (cells b)) ∧ ¬(true = true ∧ each 24 (shut (cells b)) ∧
+    each 24 (clear (cells b)) ∧ ¬(True ∧ each 24 (shut (cells b)) ∧
     0 < (cells b 0).1 ∧ 0 < (cells b 0).2)) ↔ _
   simp only [eq_self,true_and,← safe,mixing,positive_iff _ u,positive_iff _ v]
   simp only [Nat.lt_irrefl,false_or]
@@ -98,5 +99,34 @@ theorem tag_iff {n : ℕ} {b : Board} (h : shape n b) :
     exact ⟨by omega,by omega,Classical.byContradiction (fun e => k (.inl e)),
       Classical.byContradiction (fun e => k (.inr e)),z.2.2.2.2,t⟩
 
+theorem prev_test (b : Board) : previous b ↔
+    ¬(each 24 (missing (cells b)) ∧ 0 < (cells b 0).2) := by
+  change previous b ↔ ¬(each 24 (missing (cells b)) ∧ 0 < b.2.count 25)
+  rw [List.count_pos_iff]
+  constructor
+  · rintro h ⟨wrong,bar⟩
+    obtain ⟨d,u,l,e⟩ := h bar
+    have c := wrong d u (by omega)
+    rw [missing,cell_point b u] at c
+    have t : b.1.count d < 2 ∧ b.2.count (25-d) = 0 := c l
+    exact e.elim (Nat.not_le_of_gt t.1) (List.not_mem_of_count_eq_zero t.2)
+  · intro h bar
+    by_contra no
+    refine h ⟨?_,bar⟩
+    intro d u _
+    rw [missing,cell_point b u]
+    intro l
+    by_cases k : 2 ≤ b.1.count d
+    · exact False.elim (no ⟨d,u,l,.inl k⟩)
+    · exact ⟨Nat.lt_of_not_le k,List.count_eq_zero_of_not_mem (fun z => no ⟨d,u,l,.inr z⟩)⟩
+
+theorem restricted {n : ℕ} {b : Board} (h : shape n b) :
+    tag b ∈ words n 24 (recent n) ↔ live n b ∧ previous b := by
+  rw [← tag_iff h,prev_test,tag,put_iff (n := n) (s := root n) le_rfl le_rfl,
+    put_iff (n := n) (s := recent n) le_rfl le_rfl]
+  simp only [fits,root,recent,Bool.false_eq_true,eq_self,true_and,false_and,
+    not_false_eq_true,and_true,and_assoc]
+
+#print axioms restricted
 #print axioms tag_iff
 end DoubleSix.Static

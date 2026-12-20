@@ -1,0 +1,140 @@
+farthest=1 stage=3 pairs=15585 rectangular=83072 trimmed=69056 group_peak=69056
+farthest=2 stage=9 pairs=43101 rectangular=274800 trimmed=237632 group_peak=237632
+farthest=3 stage=19 pairs=83281 rectangular=561120 trimmed=484736 group_peak=484736
+farthest=4 stage=34 pairs=135586 rectangular=999936 trimmed=860160 group_peak=869160
+farthest=5 stage=55 pairs=198355 rectangular=1602720 trimmed=1369840 group_peak=1447616
+farthest=6 stage=83 pairs=268915 rectangular=2312576 trimmed=1953096 group_peak=2127448
+farthest=7 stage=119 pairs=343651 rectangular=3035520 trimmed=2509760 group_peak=2723408
+farthest=8 stage=164 pairs=418036 rectangular=3646944 trimmed=2935784 group_peak=3303592
+farthest=9 stage=219 pairs=486621 rectangular=3952672 trimmed=3033680 group_peak=3625664
+farthest=10 stage=285 pairs=542985 rectangular=3700448 trimmed=2556104 group_peak=3407856
+farthest=11 stage=363 pairs=579645 rectangular=2535456 trimmed=1162616 group_peak=2545200
+farthest=12 stage=454 pairs=587926 rectangular=0 trimmed=0 group_peak=1145520
+n=3 pairs=587926 cells=131856 small_height=13 edges=29163 uses=19700 last=0 rough=7309344 rectangular=3952672 peak=3625664 where=209 bits=16
+['build/race_plan', '3', '12', '16'] status=0 wall=0.003s cpu=0.002s rss=8448KiB
+farthest=1 stage=4 pairs=140376 rectangular=842160 trimmed=717360 group_peak=717360
+farthest=2 stage=14 pairs=439176 rectangular=2987000 trimmed=2527000 group_peak=2527000
+farthest=3 stage=34 pairs=944176 rectangular=7569000 trimmed=6354600 group_peak=6372480
+farthest=4 stage=69 pairs=1684321 rectangular=15538432 trimmed=12931520 group_peak=13576376
+farthest=5 stage=125 pairs=2665105 rectangular=27304312 trimmed=22487192 group_peak=23977040
+farthest=6 stage=209 pairs=3865801 rectangular=42573160 trimmed=34603800 group_peak=37879656
+farthest=7 stage=329 pairs=5237401 rectangular=60033480 trimmed=47825160 group_peak=53725872
+farthest=8 stage=494 pairs=6700126 rectangular=77116800 trimmed=59836096 group_peak=68992288
+farthest=9 stage=714 pairs=8139366 rectangular=89089624 trimmed=65995480 group_peak=79991424
+farthest=10 stage=1000 pairs=9398910 rectangular=88668776 trimmed=59293696 group_peak=81245040
+farthest=11 stage=1364 pairs=10270326 rectangular=64594600 trimmed=28883400 group_peak=62406088
+farthest=12 stage=1819 pairs=10477351 rectangular=0 trimmed=0 group_peak=28798128
+n=4 pairs=10477351 cells=2256954 small_height=17 edges=178563 uses=132035 last=0 rough=164720000 rectangular=89089624 peak=81245040 where=934 bits=16
+['build/race_plan', '4', '12', '16'] status=0 wall=0.009s cpu=0.006s rss=8448KiB
+farthest=1 stage=5 pairs=982765 rectangular=6289536 trimmed=5166336 group_peak=5166336
+farthest=2 stage=20 pairs=3404260 rectangular=25826880 trimmed=21042880 group_peak=21042880
+farthest=3 stage=55 pairs=8006165 rectangular=75188256 trimmed=60716656 group_peak=63214696
+farthest=4 stage=125 pairs=15431625 rectangular=167916672 trimmed=134253504 group_peak=143241504
+farthest=5 stage=251 pairs=26095005 rectangular=316720992 trimmed=250343912 group_peak=274566448
+farthest=6 stage=461 pairs=40077645 rectangular=525947576 trimmed=410019456 group_peak=459568200
+farthest=7 stage=791 pairs=57044265 rectangular=785263248 trimmed=600733272 group_peak=687736760
+farthest=8 stage=1286 pairs=76160670 rectangular=1062592128 trimmed=792029376 group_peak=941590584
+farthest=9 stage=2001 pairs=95979755 rectangular=1291871360 trimmed=920585920 group_peak=1151298704
+farthest=10 stage=3002 pairs=114249006 rectangular=1353780000 trimmed=873096000 group_peak=1209599304
+farthest=11 stage=4367 pairs=127578231 rectangular=1040827200 trimmed=450733920 group_peak=986147456
+farthest=12 stage=6187 pairs=130890631 rectangular=0 trimmed=0 group_peak=450398952
+n=5 pairs=130890631 cells=27017502 small_height=21 edges=857470 uses=661514 last=0 rough=2485656000 rectangular=1353780000 peak=1209599304 where=2836 bits=16
+['build/race_plan', '5', '12', '16'] status=0 wall=0.021s cpu=0.021s rss=8536KiB
+farthest=1 stage=6 pairs=5700192 rectangular=38001040 trimmed=30138640 group_peak=30138640
+farthest=2 stage=27 pairs=21522537 rectangular=186849152 trimmed=146807072 group_peak=146807072
+farthest=3 stage=83 pairs=54669385 rectangular=594219408 trimmed=462133168 group_peak=486895968
+farthest=4 stage=209 pairs=112650301 rectangular=1427964160 trimmed=1098133120 group_peak=1198725336
+farthest=5 stage=461 pairs=201739357 rectangular=2870014224 trimmed=2179409232 group_peak=2449403904
+farthest=6 stage=923 pairs=325465729 rectangular=5023928448 trimmed=3759264432 group_peak=4369675240
+farthest=7 stage=1715 pairs=483274897 rectangular=7855919808 trimmed=5768908128 group_peak=6762351472
+farthest=8 stage=3002 pairs=669255406 rectangular=11089238160 trimmed=7936150920 group_peak=9601786952
+farthest=9 stage=5004 pairs=870496446 rectangular=14047090512 trimmed=9624220368 group_peak=12320147040
+farthest=10 stage=8007 pairs=1064210967 rectangular=15360008960 trimmed=9550673216 group_peak=13583320368
+farthest=11 stage=12375 pairs=1212198807 rectangular=12374263552 trimmed=5188217216 group_peak=11493078128
+farthest=12 stage=18563 pairs=1250490151 rectangular=0 trimmed=0 group_peak=5187081808
+n=6 pairs=1250490151 cells=246492036 small_height=25 edges=3420578 uses=2708760 last=0 rough=27577901568 rectangular=15360008960 peak=13583320368 where=7501 bits=16
+['build/race_plan', '6', '12', '16'] status=0 wall=0.140s cpu=0.088s rss=23304KiB
+farthest=1 stage=7 pairs=28501137 rectangular=211722368 trimmed=162320288 group_peak=162320288
+farthest=2 stage=35 pairs=115903585 rectangular=1136221632 trimmed=861954912 group_peak=872290200
+farthest=3 stage=119 pairs=314809201 rectangular=3854843520 trimmed=2891034960 group_peak=3052122448
+farthest=4 stage=329 pairs=687687301 rectangular=9864122400 trimmed=7305806640 group_peak=8143452240
+farthest=5 stage=791 pairs=1294976137 rectangular=20887598336 trimmed=15257235136 group_peak=17558837800
+farthest=6 stage=1715 pairs=2180992345 rectangular=38230586944 trimmed=27487672608 group_peak=32829443968
+farthest=7 stage=3431 pairs=3359987305 rectangular=62149735296 trimmed=43833148728 group_peak=53491304760
+farthest=8 stage=6434 pairs=4802769646 rectangular=90859502976 trimmed=62454500544 group_peak=77637653280
+farthest=9 stage=11439 pairs=6420450711 rectangular=119086161920 trimmed=78465247808 group_peak=102447528960
+farthest=10 stage=19447 pairs=8035440087 rectangular=135017892864 trimmed=80968456800 group_peak=117623509280
+farthest=11 stage=31823 pairs=9319672855 rectangular=113366292480 trimmed=46052086080 group_peak=102451376040
+farthest=12 stage=50387 pairs=9664294951 rectangular=0 trimmed=0 group_peak=46048714336
+n=7 pairs=9664294951 cells=1883091904 small_height=29 edges=11794204 uses=9517636 last=0 rough=256100498944 rectangular=135017892864 peak=117623509280 where=17731 bits=16
+['build/race_plan', '7', '12', '16'] status=0 wall=0.497s cpu=0.436s rss=82724KiB
+farthest=1 stage=3 pairs=15585 rectangular=124608 trimmed=105792 group_peak=105792
+farthest=2 stage=9 pairs=43101 rectangular=329760 trimmed=285968 group_peak=285968
+farthest=3 stage=19 pairs=83281 rectangular=641280 trimmed=552928 group_peak=552928
+farthest=4 stage=34 pairs=135586 rectangular=1138816 trimmed=980560 group_peak=995184
+farthest=5 stage=55 pairs=198355 rectangular=1828288 trimmed=1563488 group_peak=1668448
+farthest=6 stage=83 pairs=268915 rectangular=2591680 trimmed=2188272 group_peak=2391152
+farthest=7 stage=119 pairs=343651 rectangular=3361920 trimmed=2781440 group_peak=3009776
+farthest=8 stage=164 pairs=418036 rectangular=4000704 trimmed=3222224 group_peak=3638128
+farthest=9 stage=219 pairs=486621 rectangular=4300736 trimmed=3300400 group_peak=3947120
+farthest=10 stage=285 pairs=542985 rectangular=4003040 trimmed=2764128 group_peak=3688848
+farthest=11 stage=363 pairs=579645 rectangular=2725184 trimmed=1249248 group_peak=2753072
+farthest=12 stage=454 pairs=587926 rectangular=0 trimmed=0 group_peak=1231200
+n=3 pairs=587926 cells=131856 small_height=13 edges=29163 uses=19700 last=0 rough=8353536 rectangular=4300736 peak=3947120 where=209 bits=32
+['build/race_plan', '3', '12', '32'] status=0 wall=0.005s cpu=0.002s rss=8448KiB
+farthest=1 stage=4 pairs=140376 rectangular=1122880 trimmed=956480 group_peak=956480
+farthest=2 stage=14 pairs=439176 rectangular=3345440 trimmed=2830240 group_peak=2830240
+farthest=3 stage=34 pairs=944176 rectangular=8679120 trimmed=7286608 group_peak=7369344
+farthest=4 stage=69 pairs=1684321 rectangular=17396288 trimmed=14477680 group_peak=15225792
+farthest=5 stage=125 pairs=2665105 rectangular=30167424 trimmed=24845184 group_peak=26360832
+farthest=6 stage=209 pairs=3865801 rectangular=46495120 trimmed=37791600 group_peak=41464240
+farthest=7 stage=329 pairs=5237401 rectangular=64964640 trimmed=51762240 group_peak=58133232
+farthest=8 stage=494 pairs=6700126 rectangular=82824000 trimmed=64271968 group_peak=74136976
+farthest=9 stage=714 pairs=8139366 rectangular=95082880 trimmed=70430720 group_peak=85528320
+farthest=10 stage=1000 pairs=9398910 rectangular=94153952 trimmed=62954752 group_peak=86349840
+farthest=11 stage=1364 pairs=10270326 rectangular=68272960 trimmed=30525040 group_peak=66127712
+farthest=12 stage=1819 pairs=10477351 rectangular=0 trimmed=0 group_peak=30436160
+n=4 pairs=10477351 cells=2256954 small_height=17 edges=178563 uses=132035 last=0 rough=180556320 rectangular=95082880 peak=86349840 where=934 bits=32
+['build/race_plan', '4', '12', '32'] status=0 wall=0.007s cpu=0.007s rss=8448KiB
+farthest=1 stage=5 pairs=982765 rectangular=7861920 trimmed=6457920 group_peak=6457920
+farthest=2 stage=20 pairs=3404260 rectangular=29700912 trimmed=24199312 group_peak=24199312
+farthest=3 stage=55 pairs=8006165 rectangular=85178304 trimmed=68783904 group_peak=72800400
+farthest=4 stage=125 pairs=15431625 rectangular=184877952 trimmed=147814464 group_peak=157064768
+farthest=5 stage=251 pairs=26095005 rectangular=344776320 trimmed=272519520 group_peak=300061520
+farthest=6 stage=461 pairs=40077645 rectangular=566568464 trimmed=441686784 group_peak=495016000
+farthest=7 stage=791 pairs=57044265 rectangular=839003616 trimmed=641881200 group_peak=735405360
+farthest=8 stage=1286 pairs=76160670 rectangular=1127860416 trimmed=840708384 group_peak=1000598208
+farthest=9 stage=2001 pairs=95979755 rectangular=1363810016 trimmed=971824288 group_peak=1215906656
+farthest=10 stage=3002 pairs=114249006 rectangular=1422780000 trimmed=917563360 group_peak=1272059008
+farthest=11 stage=4367 pairs=127578231 rectangular=1089715200 trimmed=471889600 group_peak=1033436992
+farthest=12 stage=6187 pairs=130890631 rectangular=0 trimmed=0 group_peak=471543008
+n=5 pairs=130890631 cells=27017502 small_height=21 edges=857470 uses=661514 last=0 rough=2593680192 rectangular=1422780000 peak=1272059008 where=2716 bits=32
+['build/race_plan', '5', '12', '32'] status=0 wall=0.036s cpu=0.021s rss=8584KiB
+farthest=1 stage=6 pairs=5700192 rectangular=45601248 trimmed=36166368 group_peak=36166368
+farthest=2 stage=27 pairs=21522537 rectangular=216986112 trimmed=170485632 group_peak=171348192
+farthest=3 stage=83 pairs=54669385 rectangular=662874240 trimmed=515527040 group_peak=539767488
+farthest=4 stage=209 pairs=112650301 rectangular=1553095040 trimmed=1194361280 group_peak=1307569520
+farthest=5 stage=461 pairs=201739357 rectangular=3086219136 trimmed=2343589248 group_peak=2636206080
+farthest=6 stage=923 pairs=325465729 rectangular=5351157504 trimmed=4004120736 group_peak=4658641792
+farthest=7 stage=1715 pairs=483274897 rectangular=8308413168 trimmed=6101318448 group_peak=7155877584
+farthest=8 stage=3002 pairs=669255406 rectangular=11661545280 trimmed=8345828832 group_peak=10107176160
+farthest=9 stage=5004 pairs=870496446 rectangular=14703614464 trimmed=10073920960 group_peak=12908424000
+farthest=10 stage=8007 pairs=1064210967 rectangular=16016133632 trimmed=9958516288 group_peak=14165717792
+farthest=11 stage=12375 pairs=1212198807 rectangular=12861093504 trimmed=5392272704 group_peak=11959453520
+farthest=12 stage=18563 pairs=1250490151 rectangular=0 trimmed=0 group_peak=5391104320
+n=6 pairs=1250490151 cells=246492036 small_height=25 edges=3420578 uses=2708760 last=0 rough=27607108032 rectangular=16016133632 peak=14165717792 where=7501 bits=32
+['build/race_plan', '6', '12', '32'] status=0 wall=0.090s cpu=0.081s rss=23304KiB
+farthest=1 stage=7 pairs=28501137 rectangular=260581376 trimmed=199778816 group_peak=199778816
+farthest=2 stage=35 pairs=115903585 rectangular=1298539008 trimmed=985091328 group_peak=1005762048
+farthest=3 stage=119 pairs=314809201 rectangular=4243169280 trimmed=3182269440 group_peak=3352825536
+farthest=4 stage=329 pairs=687687301 rectangular=10623993600 trimmed=7868600960 group_peak=8785484160
+farthest=5 stage=791 pairs=1294976137 rectangular=22264687104 trimmed=16263122304 group_peak=18751625024
+farthest=6 stage=1715 pairs=2180992345 rectangular=40410922112 trimmed=29055326784 group_peak=34755321664
+farthest=7 stage=3431 pairs=3359987305 rectangular=65277645312 trimmed=46039614528 group_peak=56206495632
+farthest=8 stage=6434 pairs=4802769646 rectangular=94950243168 trimmed=65266672368 group_peak=81187719888
+farthest=9 stage=11439 pairs=6420450711 rectangular=123935651840 trimmed=81660150848 group_peak=106672890048
+farthest=10 stage=19447 pairs=8035440087 rectangular=140037663744 trimmed=83978326656 group_peak=122070465088
+farthest=11 stage=31823 pairs=9319672855 rectangular=117243506688 trimmed=47626907328 group_peak=106031976960
+farthest=12 stage=50387 pairs=9664294951 rectangular=0 trimmed=0 group_peak=47623450752
+n=7 pairs=9664294951 cells=1883091904 small_height=29 edges=11794204 uses=9517636 last=0 rough=271165234176 rectangular=140037663744 peak=122070465088 where=17731 bits=32
+['build/race_plan', '7', '12', '32'] status=0 wall=0.320s cpu=0.295s rss=82764KiB

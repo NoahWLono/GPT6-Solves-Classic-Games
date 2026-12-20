@@ -47,10 +47,13 @@ def clear (v : Profile) (p : ℕ) := (v p).1 = 0 ∨ (v p).2 = 0
 def shut (v : Profile) (p : ℕ) :=
   (p ≤ 6 → 2 ≤ (v p).1) ∧ (19 ≤ p → 2 ≤ (v p).2)
 
+def missing (v : Profile) (p : ℕ) := p ≤ 6 → (v p).1 < 2 ∧ (v p).2 = 0
+
 def fits (n p : ℕ) (s : State) (v : Profile) :=
   mass (first v) p ≤ s.x ∧ mass (second v) p ≤ s.y ∧
   (s.x < n ∨ 0 < mass (first v) p) ∧ (s.y < n ∨ 0 < mass (second v) p) ∧
-  each p (clear v) ∧ ¬(s.closed ∧ each p (shut v) ∧ 0 < (v 0).1 ∧ 0 < (v 0).2)
+  each p (clear v) ∧ ¬(s.closed ∧ each p (shut v) ∧ 0 < (v 0).1 ∧ 0 < (v 0).2) ∧
+  ¬(s.waiting ∧ each p (missing v) ∧ 0 < (v 0).2)
 
 theorem each_next (p : ℕ) (F : ℕ → Prop) :
     each (p+1) F ↔ F (p+1) ∧ each p F := by
@@ -64,14 +67,16 @@ theorem each_next (p : ℕ) (F : ℕ → Prop) :
 theorem fits_next {p n : ℕ} {s : State} {v : Profile} (x : s.x ≤ n) (y : s.y ≤ n) :
     fits n (p+1) s v ↔ v (p+1) ∈ lines s ∧ fits n p (cut (p+1) s (v (p+1))) v := by
   simp only [fits,mem_lines,mass,cut,Bool.and_eq_true,decide_eq_true_eq,each_next,
-    first,second,clear,shut]
+    first,second,clear,shut,missing]
   constructor
-  · rintro ⟨a,b,c,d,⟨e,f⟩,g⟩
-    refine ⟨⟨by omega,by omega,e⟩,by omega,by omega,by omega,by omega,f,?_⟩
+  · rintro ⟨a,b,c,d,⟨e,f⟩,g,h⟩
+    refine ⟨⟨by omega,by omega,e⟩,by omega,by omega,by omega,by omega,f,?_,?_⟩
     exact fun ⟨⟨z,t⟩,u,j⟩ => g ⟨z,⟨t,u⟩,j⟩
-  · rintro ⟨⟨a,b,c⟩,d,e,f,g,h,k⟩
-    refine ⟨by omega,by omega,by omega,by omega,⟨c,h⟩,?_⟩
+    exact fun ⟨⟨z,t⟩,u,j⟩ => h ⟨z,⟨t,u⟩,j⟩
+  · rintro ⟨⟨a,b,c⟩,d,e,f,g,h,k,l⟩
+    refine ⟨by omega,by omega,by omega,by omega,⟨c,h⟩,?_,?_⟩
     exact fun ⟨z,⟨t,u⟩,j⟩ => k ⟨⟨z,t⟩,u,j⟩
+    exact fun ⟨z,⟨t,u⟩,j⟩ => l ⟨⟨z,t⟩,u,j⟩
 
 theorem put_iff {n p : ℕ} {s : State} {v : Profile} (x : s.x ≤ n) (y : s.y ≤ n) :
     put v p ∈ words n p s ↔ fits n p s v := by

@@ -340,3 +340,30 @@ static-rank: build/static_rank
 	python3 scripts/check_rank.py
 	python3 scripts/measure.py build/static_rank 15 1000000
 	python3 scripts/measure.py build/static_rank 15a 1000000
+build/race_plan: src/race_plan.cpp src/race_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/race_sweep: src/race_sweep.cpp src/race_graph.hpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -o $@
+build/compare_sweep: src/compare_sweep.cpp | build
+	$(CXX) $(CXXFLAGS) $< -lcrypto -o $@
+build/check_race_sweep: src/check_race_sweep.cpp | build
+	$(CXX) $(CXXFLAGS) $(PAR) $< -lcrypto -o $@
+
+.PHONY: test-sweep sweep compare-sweep verify-sweep check-ranking
+test-sweep: build/race_sweep build/check_race_sweep
+	python3 scripts/race_restart.py
+	python3 scripts/race_cones.py
+sweep: build/race_sweep
+	python3 scripts/measure.py build/race_sweep $(N) build/sweep$(N) $(DUMP) $(RESUME)
+	cmp build/sweep$(N).rows certs/sweep$(N).rows
+verify-sweep: build/check_race_sweep
+	python3 scripts/measure.py build/check_race_sweep $(N) certs/sweep$(N).rows
+compare-sweep: build/compare_sweep
+	bash -o pipefail -c 'xz -dc certs/races.xz | build/compare_sweep 3 certs/sweep3.rows'
+	bash -o pipefail -c 'python3 scripts/stream_four.py | build/compare_sweep 4 certs/sweep4.rows'
+check-ranking: build/static_rank
+	python3 scripts/rank_fixture.py >build/RankCount.lean
+	cmp build/RankCount.lean DoubleSix/RankCount.lean
+	python3 scripts/counts.py >build/counts.csv
+	cmp build/counts.csv benchmarks/counts.csv
+test: check-ranking test-sweep

@@ -13,8 +13,8 @@ for p in range(25):
     print(f'private def row{p} : ℕ → ℕ')
     for x in range(16):
         integer=0
-        for k in range(32):
-            v=completions(15,p,State(x,k//2,bool(k%2)))
+        for k in range(64):
+            v=completions(15,p,State(x,k//4,bool(k%2),bool((k//2)%2)))
             if not 0<=v<2**65:raise ValueError((p,x,k,v))
             integer+=v<<(65*k)
         print(f'  | {x} => 0x{integer:x}')
@@ -59,6 +59,16 @@ theorem bits : 2^64 < total 15 24 (root 15) ∧ total 15 24 (root 15) ≤ 2^65 :
   rw [static_total]
   decide +kernel
 
+theorem recent_total : total 15 24 (recent 15) = 18334992034513260059 := by
+  rw [checked24 (recent 15) le_rfl le_rfl]
+  decide +kernel
+
+theorem recent_bits : 2^63 < total 15 24 (recent 15) ∧ total 15 24 (recent 15) ≤ 2^64 := by
+  rw [recent_total]
+  decide +kernel
+
+#print axioms recent_total
+#print axioms recent_bits
 #print axioms static_total
 #print axioms bits
 end DoubleSix.Static''')
