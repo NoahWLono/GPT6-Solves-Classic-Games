@@ -14,6 +14,12 @@ Restricting the inner opponent to safe strategies gives the same two answers. A 
 
 The [cap parity theorem](cap-parity.md) now has a strategic interpretation. At an owned state existence of this saddle is equivalent to convergence of the ordinary sequence of common-cap values as the number of further takes grows. Convergence of just the first take prices for all boards and either roller is necessary and sufficient for existence throughout. See [CashParity](../DoubleSix/CashParity.lean). This does not decide that the two prices agree on all standard boards. A full table and a classification of equality at every board remain open.
 
+## Starting in any phase
+
+For a phase represented by a tree t the two prices in player 0's signs are exactly \(T_t(a)\) and \(T_t(b)\). This includes a voluntary roll, a revealed ordered roll, an offer awaiting reply, an accepted cube with a compulsory roll left, every intermediate binary decision and a terminal payment. In the accepted phase prices use units of the **old** cube. The fresh game samples the 30 unequal ordered opening rolls uniformly. The higher roller plays the two numbers immediately. Independent tied openings have been conditioned out, with no automatic doubles. [Opening tree](../DoubleSix/CashOpening.lean).
+
+The same two controllers suffice, initialized in their monitoring modes at the chosen root. The first partial turn is integrated as a finite tree followed by n entire turns. The fallback proof applies because the separation inequalities hold in every allowed starting subtree, including mandatory rolls on both sides of the opening. The [all-phase theorem](../DoubleSix/CashPhases.lean) gives the same equality criterion and proves that global existence is equivalent to convergence of the first take prices above. The [truncation proof](../DoubleSix/CashEntryClip.lean) also gives equivalence of the two opposing classes for any particular safe guarantee.
+
 ## Histories and expected payouts
 
 The [state](../DoubleSix/Full.lean) retains both checker lists, the player about to roll and the cube owner. The stake is carried multiplicatively. A legal turn is a finite tree. Its nodes are a signed terminal payment, the next live state, either player's decision, a probability split, or a multiplication by two. Every offer is a choice between a voluntary roll and the opponent's response. That response offers a pass or a take followed by a mandatory roll by the offerer. The accepted cube changes owner. A uniform lottery on the 36 ordered rolls leads to the chooser's tree of legal checker traces. A linear list of alternatives is encoded by testing its elements in order. Its repeated first alternative is harmless. The same list order and a deterministic tie rule can be used throughout. Binary splits do not give a player any additional intervening action.
@@ -73,7 +79,7 @@ This minimizing witness need not itself be safe. Copy it for n complete turns, t
 ## Reproduction and limits of the result
 
 ```sh
-lake build DoubleSix.CashLaw
+lake build DoubleSix.CashLaw DoubleSix.CashPhases DoubleSix.CashEntryClip
 ```
 
 The proof is existential over finite but enormous sets. For an algorithm use the [rational extrema procedure](extremal.md), then search finite N and positive rational d, checking the strict tests in the displayed construction. A rational d exists by continuity and density. The fallbacks require no new fixed-point computations. The Lean theorem uses real arithmetic and proves existence of witnesses. An extracted or practically feasible full-size solver for these witnesses is still missing. Symmetric caps need not approximate both guarantees by one sequence. The security policies are for a given starting state with memory initialized before play. A finite fallback after an opponent's mistake need not be optimal for the subgame beginning after that mistake.
