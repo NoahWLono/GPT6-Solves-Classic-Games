@@ -498,3 +498,9 @@ A search over separate per-step bounds suggested that the 46-unit height in the 
 ## 08:57 · Post-Crawford price polynomial and universal trailer offers
 
 [Applied the six-term opening law](series.md#standard-fifteen-checker-theorems) to the actual 24-point opening, with no restriction on contact or gammons. All positive exponent caps give the same opening. The geometric bound and the existence of a nonnegative rational polynomial representation now have Lean proofs. A new [fixed-pair evaluation](../DoubleSix/Frozen.lean) uses repeated terminal repricing and uniqueness instead of storing an inverse matrix. [Leader-off formulas](late-match.md#any-trailer-score) cover all scores with one player one-away and the leader safe from gammons, independently of the trailer's borne-off count. [Integrated build](../benchmarks/lean.txt) with 1,656 jobs in 25.755 seconds incremental after the earlier full bound rebuild. No numerical coefficients or eventual common policy for the full game are inferred.
+
+## 09:00 · Fifteen-checker exact production complete
+
+[The two centers](../benchmarks/vault15-center.txt) finished in 4,159.260 seconds with 15,142,304 KiB peak RSS and 5,095,043,892 bytes of simultaneous spill data. The [stage digests](../certs/vault15.center.rows) record all 5,888,946,338 centered fields and the corresponding journal rows. Both generation passes completed. Independent verification is pending.
+
+The journal was rehashed before removal. The verifier rebuilds its own version. Free disk after release was 15.07 GB. The owned producer's largest sampled live spill plus book size was 14.45 GB. Plan roughly 1–2 hours per independent replay pass at four threads and the same 15,100 MB internal cap. Retired regenerable local copies of the two-checker score files and two preliminary three-checker iterations to make room. Published hashes, compressed certificates and the high-precision charts remain available.
