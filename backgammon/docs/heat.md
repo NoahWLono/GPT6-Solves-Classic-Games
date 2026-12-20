@@ -42,3 +42,32 @@ This last argument proves rationality without giving a search tolerance for nume
 | Exact rational oracle and rationality of the root | [HeatRational](../DoubleSix/HeatRational.lean) |
 
 The cap is fixed here. Removing the cap as the match length grows would require bounds uniform in \(k\) or another argument. No numerical value for the full starting position is asserted.
+
+## From a local inequality to a uniform normal approximation
+
+Write \(G_\sigma\) for the survival function of a centred normal random variable of variance \(\sigma\). The elementary construction in [GaussArea](../DoubleSix/GaussArea.lean), [GaussMass](../DoubleSix/GaussMass.lean) and [GaussTail](../DoubleSix/GaussTail.lean) starts from \(g(x)=\exp(-x^2/(2\sigma))\). For \(x\ge0\), take the supremum \(A(x)\) of \(f(x)\) over functions with \(f(0)=0\) and \(f(b)-f(a)\le (b-a)g(a)\) whenever \(0\le a\le b\). Extending at \(a\) by slope \(g(b)\) up to \(b\) and then by a constant proves the reverse estimate \((b-a)g(b)\le A(b)-A(a)\). This specifies the usual area. For \(\sigma\ge1\), the inequality
+
+\[
+  g(i) \le 12\sigma/(i+1)-12\sigma/(i+2)\quad (i\ge0)
+\]
+
+gives a positive finite half-integral \(M=\sup_{x\ge0} A(x)\). Extend \(A\) oddly and set \(G_\sigma(x)=1/2-A(x)/(2M)\). Its tails, symmetry, and global Lipschitz constant \(1/(2M)\) follow from the area bounds.
+
+Put \(t=n+m\), \(x=n-m\) and \(U(x,t)=G_\sigma(x/\sqrt t)\). The [uniform comparison theorem](../DoubleSix/HeatUniform.lean) has one analytic hypothesis. Suppose for all real \(x\) and all sufficiently large \(t\),
+
+\[
+ U(x,t) \le H_k\big((U(x-z(p,j),t-j))_{p,j}\big)+Ct^{-3/2}.
+ \tag{1}
+\]
+
+Then for each \(\epsilon>0\), all positive \(n,m\) with sufficiently large sum satisfy \(|F_k(n,m)-U(n-m,n+m)|\le\epsilon\). Only a lower comparison is needed in (1). This implication holds independently of how (1) is obtained.
+
+**Score edges.** A [one-game upper comparison](../DoubleSix/HeatCoin.lean) bounds the opening chance by \((a+b)/2\) whenever \(0\le b\le a\) and all win and loss payments are bounded by \(a,b\) respectively. The minimizing player can take every offer and refrain from offering. Against prizes depending only on the winner this leaves a fair game. This argument is valid at every Crawford status, even without a cube. If \(q>1\) satisfies \(q^D\le3/2\), the [geometric envelope](../DoubleSix/HeatBound.lean) \(B=2^m/q^n\) pays at most \(3B/2\) on wins and \(B/2\) on losses, counting terminal payments. Score induction proves \(F_k(n,m)\le B\). Thus for \(n\le D\) and \(m\) sufficiently large, \(F_k(n,m)\ge1-\epsilon\) by exchange.
+
+**Global comparison.** Let \(r(t)=2C/\sqrt t\). For positive \(t-j\) and \(j\ge1\), \(r(t-j)-r(t)\ge Ct^{-3/2}\) by [elementary algebra](../DoubleSix/HeatReserve.lean). Take \(N\) large enough to apply (1), to ensure \(r(t)\le\epsilon\) for \(t\ge N\), and to apply the edge bound when \(n\le D,\ t\ge N\). A single large horizontal shift \(a\ge0\) gives \(U(x+a,t)\le\epsilon\) whenever \(m\le N+D\). Indeed \(a=2(N+D)+b^2\) suffices if \(G_\sigma(b)\le\epsilon\).
+
+The [induction](../DoubleSix/HeatInduction.lean) proves
+\[
+ U(x+a,t)+r(t)\le F_k(n,m)+2\epsilon\qquad(t\ge N).
+\]
+The two edge estimates cover all initial cases. Otherwise every child has total at least \(N\), so the increment of \(r\) absorbs (1) through the affine comparison theorem. Removing the shift costs at most \(a/(2M\sqrt t)\). Exchange gives the other side, and \(\epsilon\) was arbitrary.

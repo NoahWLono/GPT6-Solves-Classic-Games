@@ -696,3 +696,7 @@ The [single-win computation](../benchmarks/factor-late4.txt) used 1,416.548 seco
 [Fixed-cap response](heat.md). Generalized the full-game finite label proof to all segment weights. Proved the exact recursion for fresh scores exceeding the maximum award, continuity of the opening price, affine behaviour along every sufficiently short ray from every schedule, and existence, uniqueness and rationality of a common neutral slope on a two-sided interval. The interval size and the standard slope have no practical numerical evaluation yet. Next test is a uniform Gaussian comparison for long fixed-cap matches.
 
 The last-four 56-bit run resumed from the audited coarse result. After checking the new checkpoint header and dimensions at step 280 and rechecking the coarse last-vector SHA-256, retired that roughly 2.2 GiB temporary to reserve space for the fine pair. Reproducible hashes remain in the repository.
+
+## 14:04 · Uniform score comparison and a cap-independent proof method for the edges
+
+[Gaussian comparison](heat.md#from-a-local-inequality-to-a-uniform-normal-approximation). Checked the half-integral and normalization, all-score geometric edge bound including k=0 and Crawford, and a local-to-uniform theorem for the full game. A single one-sided local error of order \(t^{-3/2}\) implies a normal approximation with absolute error tending to zero uniformly in positive scores. Proved this implication by induction with an explicit decreasing reserve. The local error estimate itself is still needed. The 2,083-task integrated build passed.

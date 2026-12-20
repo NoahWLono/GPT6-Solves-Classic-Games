@@ -89,3 +89,4 @@ import DoubleSix.InfRigid
 import DoubleSix.InfWinners
 import DoubleSix.ToyGateGame
 import DoubleSix.HeatRational
+import DoubleSix.HeatUniform
